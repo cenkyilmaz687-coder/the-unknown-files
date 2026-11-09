@@ -1,4 +1,3 @@
-
 name: Test THE UNKNOWN FILES Automation
 
 on:
@@ -28,3 +27,6 @@ jobs:
 
       - name: Run discovery module
         run: python 07_AUTOMATION/discover.py
+
+      - name: Run source verification
+        run: python 07_AUTOMATION/verify_sources.py
