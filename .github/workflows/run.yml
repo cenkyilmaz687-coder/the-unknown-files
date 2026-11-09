@@ -17,8 +17,14 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install dependencies
+        run: pip install feedparser
+
       - name: Run main automation
         run: python 07_AUTOMATION/main.py
 
       - name: Run research module
         run: python 07_AUTOMATION/research.py
+
+      - name: Run discovery module
+        run: python 07_AUTOMATION/discover.py
