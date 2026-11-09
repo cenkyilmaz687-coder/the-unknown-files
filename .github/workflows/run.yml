@@ -33,9 +33,9 @@ jobs:
 
       - name: Generate research report
         run: python 07_AUTOMATION/research_report.py
-              - name: Save research reports
+
+      - name: Save research reports
         uses: actions/upload-artifact@v4
         with:
           name: the-unknown-files-research
           path: 07_AUTOMATION/data/
-           
