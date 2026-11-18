@@ -1,0 +1,280 @@
+
+"""Applies the editor's manual source decisions to source_review.json.
+
+Link reachability and editorial approval are kept separate:
+- A failed link cannot be approved.
+- An accessible link is not automatically approved.
+- Every approval/rejection needs an editor and a meaningful note.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+from dataclasses import dataclass, field
+from datetime import date, datetime
+from pathlib import Path
+
+import review_io as rio
+import topic_schema as ts
+
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+RUNTIME_DIR = REPO / "07_AUTOMATION" / "data"
+REPORT_DIR = RUNTIME_DIR / "review_reports"
+
+DEFAULT_TOPICS = RUNTIME_DIR / "topics.json"
+DEFAULT_DECISIONS = HERE / "data" / "review_decisions.txt"
+DEFAULT_REVIEWS = REPORT_DIR / "source_review.json"
+CRITERIA_PATH = HERE / "scoring_criteria.json"
+
+
+@dataclass
+class ApplyResult:
+    doc: dict | None = None
+    errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+    changes: list[str] = field(default_factory=list)
+    checks: list = field(default_factory=list)
+
+
+def _read_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8")), None
+    except (OSError, json.JSONDecodeError) as exc:
+        return None, f"{path} okunamadı: {exc}"
+
+
+def _source_for_code(topics, code: str):
+    """Return the Topic and Source represented by a T01.2-style code."""
+    try:
+        topic_no, source_no = code[1:].split(".", 1)
+        ti = int(topic_no) - 1
+        si = int(source_no) - 1
+        topic = topics[ti]
+        source = topic.sources[si]
+        return topic, source
+    except (ValueError, IndexError):
+        return None, None
+
+
+def apply_decisions(
+    topics: list,
+    criteria,
+    existing: dict | None,
+    decision_text: str,
+    today: str | None = None,
+) -> ApplyResult:
+    """Validate and apply a decision text; never writes files."""
+    result = ApplyResult()
+    today = today or date.today().isoformat()
+
+    codes = rio.source_codes(topics)
+    parsed = rio.parse_decisions(decision_text, set(codes))
+
+    if parsed.errors:
+        result.errors.extend(parsed.errors)
+        return result
+
+    current_hash = rio.package_hash(topics)
+    if not parsed.report_hash:
+        result.errors.append("'rapor:' satırı yok; kararların hangi konu raporuna ait olduğu doğrulanamadı.")
+        return result
+
+    if parsed.report_hash != current_hash:
+        result.errors.append(
+            f"Karar dosyası eski bir rapora ait. Dosyadaki hash: "
+            f"{parsed.report_hash}; güncel hash: {current_hash}."
+        )
+        return result
+
+    editor = parsed.editor.strip()
+    reviewed_on = parsed.reviewed_on.strip() or today
+
+    # An approval is never allowed for a source whose link check failed.
+    # A rejected decision is allowed even when the link failed.
+    for decision in parsed.decisions:
+        if decision.status == ts.STATUS_PENDING:
+            continue
+
+        if not decision.note.strip():
+            result.errors.append(
+                f"Satır {decision.line}: {decision.code} için editör notu zorunludur."
+            )
+            continue
+
+        _, source = _source_for_code(topics, decision.code)
+        if source is None:
+            result.errors.append(
+                f"Satır {decision.line}: {decision.code} kaynak bilgisi bulunamadı."
+            )
+            continue
+
+        if decision.status == ts.STATUS_APPROVED and source.link_check == "failed":
+            result.errors.append(
+                f"Satır {decision.line}: {decision.code} onaylanamaz; "
+                "bağlantı kontrolü başarısız."
+            )
+
+    if result.errors:
+        return result
+
+    existing_reviews = []
+    if existing is not None:
+        if not isinstance(existing, dict):
+            result.errors.append("Mevcut source_review.json geçerli bir nesne değil.")
+            return result
+
+        validation_errors = ts.validate_source_reviews(existing, criteria, topics)
+        if validation_errors:
+            result.errors.extend(
+                [f"Mevcut source_review.json: {e}" for e in validation_errors]
+            )
+            return result
+
+        existing_reviews = existing.get("reviews", [])
+
+    kept_reviews, orphan_reviews = rio.split_orphans(existing_reviews, codes)
+    if orphan_reviews:
+        result.warnings.append(
+            f"{len(orphan_reviews)} eski kaynak kararı güncel konu paketinde bulunmadığı için atıldı."
+        )
+
+    merged, changes, needs_editor = rio.merge_reviews(
+        kept_reviews,
+        parsed.decisions,
+        codes,
+        editor,
+        reviewed_on,
+    )
+
+    if needs_editor:
+        result.errors.append(
+            "Bu kararları kaydetmek için editör adı gerekli: "
+            + ", ".join(needs_editor)
+        )
+        return result
+
+    result.changes = changes
+
+    doc = {
+        "schema_version": ts.SCHEMA_VERSION,
+        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "report_hash": current_hash,
+        "reviews": merged,
+    }
+
+    validation_errors = ts.validate_source_reviews(doc, criteria, topics)
+    if validation_errors:
+        result.errors.extend(validation_errors)
+        return result
+
+    result.checks = [
+        ts.final_source_check(topic, merged, criteria)
+        for topic in topics
+    ]
+    result.doc = doc
+    return result
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Editör kararlarını source_review.json dosyasına uygular."
+    )
+    parser.add_argument("--topics", default=str(DEFAULT_TOPICS))
+    parser.add_argument("--decisions", default=str(DEFAULT_DECISIONS))
+    parser.add_argument("--reviews", default=str(DEFAULT_REVIEWS))
+    parser.add_argument("--criteria", default=str(CRITERIA_PATH))
+    parser.add_argument("--today", default=date.today().isoformat())
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args(argv)
+
+    topics_path = Path(args.topics)
+    decisions_path = Path(args.decisions)
+    reviews_path = Path(args.reviews)
+    criteria_path = Path(args.criteria)
+
+    try:
+        criteria = ts.load_criteria(criteria_path)
+        topics = ts.load_topics(topics_path, criteria)
+    except (ts.SchemaError, OSError, json.JSONDecodeError) as exc:
+        print(f"HATA: Konu paketi veya puanlama kriterleri yüklenemedi: {exc}")
+        return 1
+
+    try:
+        decision_text = decisions_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        print(f"HATA: Karar dosyası okunamadı: {exc}")
+        return 1
+
+    existing = None
+    if reviews_path.exists():
+        existing, error = _read_json(reviews_path)
+        if error:
+            print(f"HATA: {error}")
+            return 1
+
+    result = apply_decisions(
+        topics,
+        criteria,
+        existing,
+        decision_text,
+        args.today,
+    )
+
+    for warning in result.warnings:
+        print("UYARI:", warning)
+
+    if result.errors:
+        for error in result.errors:
+            print("HATA:", error)
+        print("Hata olduğu için source_review.json değiştirilmedi.")
+        return 1
+
+    for change in result.changes:
+        print("DEĞİŞİKLİK:", change)
+
+    cleared = sum(1 for check in result.checks if check.selectable)
+    print(f"Konu özeti: {cleared}/{len(result.checks)} konu kaynak şartını sağlıyor.")
+
+    if args.dry_run:
+        print("DRY-RUN: Dosyaya yazılmadı.")
+        return 0
+
+    reviews_path.parent.mkdir(parents=True, exist_ok=True)
+
+    # Keep the previous valid file as a backup before replacing it.
+    if reviews_path.exists():
+        backup_path = reviews_path.with_name("source_review.bak.json")
+        try:
+            backup_path.write_text(
+                reviews_path.read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+        except OSError as exc:
+            print(f"HATA: Yedek dosya oluşturulamadı: {exc}")
+            return 1
+
+    temp_path = reviews_path.with_suffix(".tmp")
+    try:
+        temp_path.write_text(
+            json.dumps(result.doc, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        os.replace(temp_path, reviews_path)
+    except OSError as exc:
+        try:
+            temp_path.unlink(missing_ok=True)
+        except OSError:
+            pass
+        print(f"HATA: source_review.json yazılamadı: {exc}")
+        return 1
+
+    print(f"Tamamlandı: {reviews_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
