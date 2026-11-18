@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import json
-import re
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
@@ -15,8 +14,16 @@ FINAL_AWAITING = "awaiting"
 FINAL_CLEARED = "cleared"
 FINAL_VETO = "veto"
 
+STATUS_APPROVED = "approved"
+STATUS_PENDING = "pending"
+STATUS_REJECTED = "rejected"
+
 VALID_LINK_CHECKS = {"ok", "failed", "unchecked"}
-VALID_REVIEW_STATUSES = {"pending", "approved", "rejected"}
+VALID_REVIEW_STATUSES = {
+    STATUS_PENDING,
+    STATUS_APPROVED,
+    STATUS_REJECTED,
+}
 
 
 class SchemaError(ValueError):
@@ -534,7 +541,7 @@ def validate_source_reviews(
             errors.append(f"İnceleme {index}: status geçersiz")
             continue
 
-        if status == "pending":
+        if status == STATUS_PENDING:
             continue
 
         for field in ("reviewer", "reviewed_at", "note"):
@@ -547,7 +554,7 @@ def validate_source_reviews(
 
         source = source_map[key]
 
-        if status == "approved" and source.link_check != "ok":
+        if status == STATUS_APPROVED and source.link_check != "ok":
             errors.append(
                 f"İnceleme {index}: bağlantısı açılmayan kaynak onaylanamaz"
             )
@@ -591,13 +598,13 @@ def final_source_check(
 
         status = review.get("status")
 
-        if status == "rejected":
+        if status == STATUS_REJECTED:
             veto_reasons.append(
                 f"{source.publisher}: editör tarafından reddedildi"
             )
             continue
 
-        if status != "approved":
+        if status != STATUS_APPROVED:
             continue
 
         if source.link_check != "ok":
