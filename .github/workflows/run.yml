@@ -24,7 +24,7 @@ jobs:
         run: pip install pytest
 
       - name: Run topic selection tests
-        run: pytest topic_selection -v
+        run: pytest -v
 
       - name: Run main automation
         run: python 07_AUTOMATION/main.py
