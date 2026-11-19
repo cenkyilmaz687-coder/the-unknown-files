@@ -1,3 +1,4 @@
+
 import json
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -7,6 +8,7 @@ from datetime import datetime
 BASE_DIR = Path(__file__).resolve().parent
 INPUT_FILE = BASE_DIR / "data" / "discovered_topics.json"
 OUTPUT_FILE = BASE_DIR / "data" / "verified_topics.json"
+
 
 def check_link(url):
     if not url:
@@ -24,33 +26,85 @@ def check_link(url):
     except (URLError, HTTPError, TimeoutError, ValueError):
         return False
 
+
 def verify_sources():
     if not INPUT_FILE.exists():
         print("HATA: Keşif raporu bulunamadı.")
-        return
+        return 1
 
-    topics = json.loads(INPUT_FILE.read_text(encoding="utf-8"))
+    try:
+        topics = json.loads(
+            INPUT_FILE.read_text(encoding="utf-8")
+        )
+    except (json.JSONDecodeError, OSError) as error:
+        print("HATA: Keşif dosyası okunamadı:", error)
+        return 1
+
+    if not isinstance(topics, list):
+        print("HATA: Konu listesi geçersiz.")
+        return 1
+
     verified = []
+    seen_links = set()
+    seen_titles = set()
 
     print("\nTHE UNKNOWN FILES - KAYNAK KONTROLÜ")
-    print("=" * 45)
+    print("=" * 50)
 
     for topic in topics:
-        link = topic.get("link", "")
+        if not isinstance(topic, dict):
+            continue
+
+        link = topic.get("link", "").strip()
+        title = topic.get("title", "").strip()
+
+        normalized_link = link.lower().rstrip("/")
+        normalized_title = title.lower().strip()
+
+        if (
+            normalized_link in seen_links
+            or normalized_title in seen_titles
+        ):
+            print("MÜKERRER KONU:", title)
+            continue
+
+        seen_links.add(normalized_link)
+        seen_titles.add(normalized_title)
+
         is_available = check_link(link)
 
         topic["link_status"] = (
             "accessible" if is_available else "unavailable"
         )
+
         topic["checked_at"] = datetime.now().isoformat()
+
+        # Bağımsız kaynak doğrulaması henüz yapılmıyor.
+        topic["independent_sources"] = []
+        topic["independent_source_count"] = 0
+        topic["source_verification_status"] = "not_verified"
 
         verified.append(topic)
 
-        status = "ERİŞİLEBİLİR" if is_available else "ERİŞİLEMİYOR"
-        print(f"{status} | {topic.get('title', 'Başlıksız')}")
+        status = (
+            "ERİŞİLEBİLİR"
+            if is_available
+            else "ERİŞİLEMİYOR"
+        )
+
+        print(f"{status} | {title}")
+
+    OUTPUT_FILE.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     OUTPUT_FILE.write_text(
-        json.dumps(verified, ensure_ascii=False, indent=4),
+        json.dumps(
+            verified,
+            ensure_ascii=False,
+            indent=4
+        ),
         encoding="utf-8"
     )
 
@@ -59,9 +113,14 @@ def verify_sources():
         if topic["link_status"] == "accessible"
     )
 
-    print("\nToplam konu:", len(verified))
-    print("Erişilebilir bağlantı:", accessible)
-    print("Rapor: verified_topics.json")
+    print("\nTOPLAM KONU:", len(verified))
+    print("MÜKERRER KAYITLAR ATLANDI:", len(topics) - len(verified))
+    print("ERİŞİLEBİLİR:", accessible)
+    print("BAĞIMSIZ KAYNAK DOĞRULAMASI: HENÜZ YAPILMADI")
+    print("RAPOR: verified_topics.json")
+
+    return 0
+
 
 if __name__ == "__main__":
-    verify_sources()
+    raise SystemExit(verify_sources())
