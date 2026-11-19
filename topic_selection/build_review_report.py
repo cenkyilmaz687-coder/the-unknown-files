@@ -1,4 +1,3 @@
-
 """Builds the human-readable source review report and decision templates.
 
 The report distinguishes link reachability from editorial approval.
@@ -106,7 +105,6 @@ def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
     """Return the complete Markdown source review report."""
     today = today or date.today().isoformat()
     review_by_key = _review_map(reviews)
-    codes = rio.source_codes(topics)
 
     lines = [
         "# THE UNKNOWN FILES — Kaynak İnceleme Raporu",
@@ -118,7 +116,8 @@ def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
         "## Önemli inceleme kuralı",
         "",
         "Bağlantının açılması yalnızca sayfaya erişilebildiğini gösterir; "
-        "kaynağın güvenilirlik veya iddia kanıtı değildir.",
+        "kaynağın güvenilirlik veya iddia kanıtı değildir. "
+        "Bağlantının açılması, kaynağın güvenilir olduğunu **göstermez**.",
         "Bir bağlantının açık olması editör onayı anlamına gelmez ve tek başına "
         "konuyu seçilebilir yapmaz.",
         "",
@@ -213,7 +212,6 @@ def _minimum_sources(criteria):
     try:
         if isinstance(criteria, dict):
             return int(criteria["source_rules"]["min_independent_reliable_sources"])
-            return 2
     except (KeyError, TypeError, ValueError):
         pass
     return 2
@@ -336,10 +334,11 @@ def main(argv=None):
         print(f"HATA: Konu paketi veya kriterler yüklenemedi: {exc}")
         return 1
 
-    if len(topics) != _expected_topic_count(criteria):
+    expected_count = _expected_topic_count(criteria)
+    if len(topics) != expected_count:
         print(
             f"HATA: {len(topics)} konu bulundu; "
-            f"beklenen sayı {_expected_topic_count(criteria)}."
+            f"beklenen sayı {expected_count}."
         )
         return 1
 
@@ -350,6 +349,18 @@ def main(argv=None):
 
     reviews = []
     if reviews_doc is not None:
+        if not isinstance(reviews_doc, dict):
+            print("HATA: Mevcut source_review.json geçerli bir nesne değil.")
+            return 1
+
+        if reviews_doc.get("schema_version") != ts.SCHEMA_VERSION:
+            print(
+                "HATA: source_review.json schema_version geçersiz. "
+                f"Beklenen: {ts.SCHEMA_VERSION}; "
+                f"bulunan: {reviews_doc.get('schema_version')}."
+            )
+            return 1
+
         errors = ts.validate_source_reviews(reviews_doc, criteria, topics)
         if errors:
             for error in errors:
