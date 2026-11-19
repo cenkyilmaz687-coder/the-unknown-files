@@ -12,24 +12,24 @@ from urllib.parse import quote, urlparse
 import feedparser
 
 
+# --------------------------------------------------
+# DOSYA YOLLARI
+# discover.py ile aynı data klasörünü kullanır.
+# --------------------------------------------------
+
 BASE_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = BASE_DIR.parent
+DATA_DIR = BASE_DIR / "data"
 
-INPUT_CANDIDATES = [
-    BASE_DIR / "discovered_topics.json",
-    PROJECT_DIR / "discovered_topics.json",
-]
-
-INPUT_FILE = next(
-    (path for path in INPUT_CANDIDATES if path.exists()),
-    INPUT_CANDIDATES[0],
-)
-
-OUTPUT_FILE = BASE_DIR / "verified_topics.json"
+INPUT_FILE = DATA_DIR / "discovered_topics.json"
+OUTPUT_FILE = DATA_DIR / "verified_topics.json"
 
 TIMEOUT = 15
 USER_AGENT = "Mozilla/5.0 (compatible; TheUnknownFilesResearch/1.0)"
 
+
+# --------------------------------------------------
+# GENEL YARDIMCI FONKSİYONLAR
+# --------------------------------------------------
 
 def now_utc():
     return datetime.now(timezone.utc).isoformat()
@@ -41,12 +41,16 @@ def clean_text(value):
 
 def normalize_url(url):
     url = clean_text(url)
+
     if not url:
         return ""
 
     parsed = urlparse(url)
 
-    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+    if parsed.scheme not in ("http", "https"):
+        return ""
+
+    if not parsed.netloc:
         return ""
 
     return url
@@ -54,14 +58,15 @@ def normalize_url(url):
 
 def get_domain(url):
     try:
-        return (
-            (urlparse(url).hostname or "")
-            .lower()
-            .removeprefix("www.")
-        )
+        hostname = urlparse(url).hostname or ""
+        return hostname.lower().removeprefix("www.")
     except Exception:
         return ""
 
+
+# --------------------------------------------------
+# BAĞLANTI KONTROLÜ
+# --------------------------------------------------
 
 def fetch_url(url):
     if not url:
@@ -69,12 +74,12 @@ def fetch_url(url):
             "ok": False,
             "status_code": None,
             "final_url": "",
-            "error": "Geçerli URL bulunamadı.",
+            "error": "Geçerli URL bulunamadı."
         }
 
     request = urllib.request.Request(
         url,
-        headers={"User-Agent": USER_AGENT},
+        headers={"User-Agent": USER_AGENT}
     )
 
     try:
@@ -82,14 +87,15 @@ def fetch_url(url):
             request,
             timeout=TIMEOUT
         ) as response:
-            final_url = response.geturl()
+
             status = response.status
+            final_url = normalize_url(response.geturl())
 
             return {
                 "ok": 200 <= status < 400,
                 "status_code": status,
-                "final_url": normalize_url(final_url),
-                "error": None,
+                "final_url": final_url,
+                "error": None
             }
 
     except urllib.error.HTTPError as error:
@@ -97,7 +103,7 @@ def fetch_url(url):
             "ok": False,
             "status_code": error.code,
             "final_url": normalize_url(error.geturl() or url),
-            "error": str(error),
+            "error": str(error)
         }
 
     except Exception as error:
@@ -105,17 +111,15 @@ def fetch_url(url):
             "ok": False,
             "status_code": None,
             "final_url": "",
-            "error": str(error),
+            "error": str(error)
         }
 
 
-def resolve_google_news_link(url):
-    """
-    Google News RSS bağlantısını gerçek yayıncı adresine
-    yönlendirmeyi dener.
-    Çözülemezse boş bağlantı döndürür.
-    """
+# --------------------------------------------------
+# GOOGLE NEWS BAĞLANTISINI ÇÖZME
+# --------------------------------------------------
 
+def resolve_google_news_link(url):
     url = normalize_url(url)
 
     if not url:
@@ -136,6 +140,10 @@ def resolve_google_news_link(url):
     return ""
 
 
+# --------------------------------------------------
+# BAĞIMSIZ KAYNAK ADAYLARINI BULMA
+# --------------------------------------------------
+
 def search_independent_sources(title, original_domain):
     query = quote(f'"{title}"')
 
@@ -150,20 +158,31 @@ def search_independent_sources(title, original_domain):
     seen_domains = set()
 
     for entry in feed.entries[:15]:
-        candidate_title = clean_text(entry.get("title"))
-        google_link = normalize_url(entry.get("link"))
+
+        candidate_title = clean_text(
+            entry.get("title")
+        )
+
+        google_link = normalize_url(
+            entry.get("link")
+        )
 
         if not google_link:
             continue
 
-        article_url = resolve_google_news_link(google_link)
+        article_url = resolve_google_news_link(
+            google_link
+        )
 
         if not article_url:
             continue
 
         domain = get_domain(article_url)
 
-        if not domain or domain == original_domain:
+        if not domain:
+            continue
+
+        if domain == original_domain:
             continue
 
         if domain in seen_domains:
@@ -189,7 +208,7 @@ def search_independent_sources(title, original_domain):
             "published_at": published_at,
             "link_status": "not_checked",
             "reliability_status": "not_reviewed",
-            "independence_status": "not_reviewed",
+            "independence_status": "not_reviewed"
         })
 
         if len(candidates) >= 5:
@@ -198,20 +217,19 @@ def search_independent_sources(title, original_domain):
     return candidates
 
 
+# --------------------------------------------------
+# TEK BİR KONUYU DOĞRULAMA
+# --------------------------------------------------
+
 def verify_topic(topic):
     title = clean_text(topic.get("title"))
-    original_url = normalize_url(topic.get("link"))
+    original_url = normalize_url(
+        topic.get("link")
+    )
+
     original_domain = get_domain(original_url)
 
-    if original_url:
-        original_check = fetch_url(original_url)
-    else:
-        original_check = {
-            "ok": False,
-            "status_code": None,
-            "final_url": "",
-            "error": "Geçerli makale bağlantısı bulunamadı.",
-        }
+    original_check = fetch_url(original_url)
 
     candidates = []
 
@@ -224,7 +242,10 @@ def verify_topic(topic):
     checked_candidates = []
 
     for candidate in candidates:
-        check = fetch_url(candidate["article_url"])
+
+        check = fetch_url(
+            candidate["article_url"]
+        )
 
         candidate["link_status"] = (
             "accessible" if check["ok"] else "unavailable"
@@ -247,10 +268,11 @@ def verify_topic(topic):
         "url": original_url,
         "domain": original_domain,
         "link_status": (
-            "accessible" if original_check["ok"] else "unavailable"
+            "accessible" if original_check["ok"]
+            else "unavailable"
         ),
         "http_status": original_check["status_code"],
-        "checked_at": now_utc(),
+        "checked_at": now_utc()
     }
 
     topic["independent_sources"] = checked_candidates
@@ -275,16 +297,20 @@ def verify_topic(topic):
     return topic
 
 
+# --------------------------------------------------
+# ANA ÇALIŞMA
+# --------------------------------------------------
+
 def main():
-    print(f"Girdi dosyası aranıyor: {INPUT_FILE}")
 
-    if not INPUT_FILE.exists():
-        print("HATA: discovered_topics.json bulunamadı.")
-        print("Kontrol edilen konumlar:")
+    print("THE UNKNOWN FILES - SOURCE VERIFICATION")
+    print("---------------------------------------")
+    print(f"Girdi: {INPUT_FILE}")
+    print(f"Çıktı: {OUTPUT_FILE}")
 
-        for path in INPUT_CANDIDATES:
-            print(f"- {path}")
-
+    if not INPUT_FILE.is_file():
+        print("\nHATA: discovered_topics.json bulunamadı.")
+        print(f"Beklenen konum: {INPUT_FILE}")
         return 1
 
     try:
@@ -295,82 +321,89 @@ def main():
             data = json.load(file)
 
     except Exception as error:
-        print(
-            f"HATA: discovered_topics.json okunamadı: {error}"
-        )
+        print(f"\nHATA: JSON okunamadı: {error}")
         return 1
 
-    if isinstance(data, dict):
-        topics = data.get("topics", [])
-    elif isinstance(data, list):
+    if isinstance(data, list):
         topics = data
+
+    elif isinstance(data, dict):
+        topics = data.get("topics", [])
+
     else:
-        print("HATA: Beklenmeyen JSON yapısı.")
+        print("\nHATA: JSON biçimi geçersiz.")
         return 1
 
     if not isinstance(topics, list):
-        print("HATA: topics alanı liste olmalı.")
+        print("\nHATA: topics alanı liste değil.")
+        return 1
+
+    if not topics:
+        print("\nHATA: İşlenecek konu bulunamadı.")
         return 1
 
     results = []
 
     for index, topic in enumerate(topics, start=1):
+
         if not isinstance(topic, dict):
-            print(
-                f"Uyarı: {index}. kayıt geçersiz, atlandı."
-            )
+            print(f"Uyarı: {index}. kayıt atlandı.")
             continue
 
         try:
-            results.append(verify_topic(topic))
+            result = verify_topic(topic)
+            results.append(result)
 
             print(
-                f"[{index}/{len(topics)}] Kontrol edildi: "
-                f"{topic.get('title', '')}"
+                f"[{index}/{len(topics)}] "
+                f"{topic.get('title', 'Başlıksız konu')}"
             )
 
         except Exception as error:
+
             topic["source_verification_status"] = (
                 "verification_error"
             )
+
             topic["verification_error"] = str(error)
 
             results.append(topic)
 
             print(
-                f"[{index}/{len(topics)}] Hata: {error}"
+                f"[{index}/{len(topics)}] "
+                f"İşlem hatası: {error}"
             )
 
-    output = {
-        "generated_at": now_utc(),
-        "topic_count": len(results),
-        "notice": (
-            "Bu rapor bağlantı erişimini ve kaynak adaylarını "
-            "gösterir. Kaynak güvenilirliği, bağımsızlığı ve "
-            "iddiaların doğruluğu henüz insan incelemesiyle "
-            "onaylanmamıştır."
-        ),
-        "topics": results,
-    }
+    if not results:
+        print("\nHATA: Hiçbir konu işlenemedi.")
+        return 1
+
+    DATA_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     try:
         with OUTPUT_FILE.open(
             "w",
             encoding="utf-8"
         ) as file:
+
             json.dump(
-                output,
+                results,
                 file,
                 ensure_ascii=False,
                 indent=2
             )
 
     except Exception as error:
-        print(f"HATA: Çıktı dosyası yazılamadı: {error}")
+        print(f"\nHATA: Çıktı kaydedilemedi: {error}")
         return 1
 
-    print(f"\nTamamlandı. {len(results)} konu kaydedildi.")
-    print(f"Çıktı: {OUTPUT_FILE}")
+    print("\n---------------------------------------")
+    print(f"İşlenen konu: {len(results)}")
+    print(f"Sonuç dosyası: {OUTPUT_FILE}")
+    print("İşlem tamamlandı.")
 
     return 0
 
