@@ -1,4 +1,3 @@
-
 """Applies the editor's manual source decisions to source_review.json.
 
 Link reachability and editorial approval are kept separate:
@@ -80,7 +79,9 @@ def apply_decisions(
 
     current_hash = rio.package_hash(topics)
     if not parsed.report_hash:
-        result.errors.append("'rapor:' satırı yok; kararların hangi konu raporuna ait olduğu doğrulanamadı.")
+        result.errors.append(
+            "'rapor:' satırı yok; kararların hangi konu raporuna ait olduğu doğrulanamadı."
+        )
         return result
 
     if parsed.report_hash != current_hash:
@@ -127,23 +128,40 @@ def apply_decisions(
             result.errors.append("Mevcut source_review.json geçerli bir nesne değil.")
             return result
 
-        validation_errors = ts.validate_source_reviews(existing, criteria, topics)
+        raw_reviews = existing.get("reviews", [])
+        if not isinstance(raw_reviews, list):
+            result.errors.append(
+                "Mevcut source_review.json içindeki reviews alanı liste olmalıdır."
+            )
+            return result
+
+        # First remove reviews that refer to topics/sources no longer in the
+        # current package. Validate the remaining records afterwards.
+        # This prevents obsolete reviews from blocking the current workflow.
+        kept_reviews, orphan_reviews = rio.split_orphans(raw_reviews, codes)
+
+        if orphan_reviews:
+            result.warnings.append(
+                f"{len(orphan_reviews)} eski kaynak kararı güncel konu "
+                "paketinde bulunmadığı için atıldı."
+            )
+
+        cleaned_existing = dict(existing)
+        cleaned_existing["reviews"] = kept_reviews
+
+        validation_errors = ts.validate_source_reviews(
+            cleaned_existing, criteria, topics
+        )
         if validation_errors:
             result.errors.extend(
                 [f"Mevcut source_review.json: {e}" for e in validation_errors]
             )
             return result
 
-        existing_reviews = existing.get("reviews", [])
-
-    kept_reviews, orphan_reviews = rio.split_orphans(existing_reviews, codes)
-    if orphan_reviews:
-        result.warnings.append(
-            f"{len(orphan_reviews)} eski kaynak kararı güncel konu paketinde bulunmadığı için atıldı."
-        )
+        existing_reviews = kept_reviews
 
     merged, changes, needs_editor = rio.merge_reviews(
-        kept_reviews,
+        existing_reviews,
         parsed.decisions,
         codes,
         editor,
