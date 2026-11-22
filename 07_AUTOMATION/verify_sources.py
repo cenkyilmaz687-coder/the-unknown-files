@@ -1,15 +1,14 @@
 
 """Find independent reporting for discovered topics.
 
-Input : 07_AUTOMATION/data/discovered_topics.json (list or {"topics": [...]})
-Output: 07_AUTOMATION/data/verified_topics.json (same list shape as input)
-Cache : 07_AUTOMATION/data/source_search_cache.json
+Input : data/discovered_topics.json
+Output: data/verified_topics.json
+Cache : data/source_search_cache.json
 
-Discovery uses GDELT DOC 2.0 and Bing News RSS.
-Search engines and aggregators are never counted as publishers.
-Bing redirect URLs must resolve to a direct publisher URL.
-A candidate is never marked fact-verified automatically.
-Different publisher domains are required.
+GDELT and Bing are both searched for every topic.
+All search queries are attempted; results are deduplicated by publisher.
+Up to 12 candidates are checked for link accessibility.
+No candidate is automatically marked fact-verified.
 """
 from __future__ import annotations
 
@@ -32,32 +31,20 @@ INPUT = DATA / "discovered_topics.json"
 OUTPUT = DATA / "verified_topics.json"
 CACHE_FILE = DATA / "source_search_cache.json"
 
-USER_AGENT = "THE-UNKNOWN-FILES-research-bot/2.0 (source discovery)"
+USER_AGENT = "THE-UNKNOWN-FILES-research-bot/3.0 (source discovery)"
 TIMEOUT = 18
 MAX_CANDIDATES_PER_TOPIC = 12
-MAX_LINK_CHECKS_PER_TOPIC = 6
+MAX_LINK_CHECKS_PER_TOPIC = 12
 MIN_MATCH_SCORE = 2
 CACHE_TTL_SECONDS = 24 * 60 * 60
 GDELT_MIN_INTERVAL = 5.2
 _LAST_GDELT_CALL = 0.0
 
-# Search engines, news aggregators and discovery platforms are not publishers.
 NON_PUBLISHER_DOMAINS = {
-    "bing.com",
-    "microsoft.com",
-    "google.com",
-    "google.co.uk",
-    "news.google.com",
-    "gdeltproject.org",
-    "yahoo.com",
-    "msn.com",
-    "duckduckgo.com",
-    "search.brave.com",
-    "feedly.com",
-    "flipboard.com",
-    "smartnews.com",
-    "newsbreak.com",
-    "ground.news",
+    "bing.com", "microsoft.com", "google.com", "google.co.uk",
+    "gdeltproject.org", "yahoo.com", "msn.com", "duckduckgo.com",
+    "search.brave.com", "feedly.com", "flipboard.com",
+    "smartnews.com", "newsbreak.com", "ground.news",
 }
 
 TRACKING_PARAMS = {
@@ -91,7 +78,7 @@ def now_iso() -> str:
 def load_json(path: Path, default):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
-    except FileNotFoundError:
+    except (FileNotFoundError, json.JSONDecodeError, OSError):
         return default
 
 
@@ -137,7 +124,7 @@ def cache_read(cache: dict, key: str) -> list[dict] | None:
 
 
 def cache_write(cache: dict, key: str, items: list[dict]) -> None:
-    # Empty results are not cached; temporary failures must be retried.
+    # Empty results are not cached; temporary failures can be retried.
     if items:
         cache[key] = {"saved_at": now_iso(), "items": items}
 
@@ -152,27 +139,20 @@ def norm_words(text: str) -> list[str]:
 
 
 def terms_for(title: str, summary: str) -> list[str]:
-    title_terms = norm_words(title)
-    summary_terms = norm_words(summary)
     result = []
-
-    # Prefer distinctive title terms, then add summary terms.
-    for word in title_terms + summary_terms:
+    for word in norm_words(title) + norm_words(summary):
         if word not in result:
             result.append(word)
-        if len(result) == 8:
+        if len(result) == 10:
             break
-
     return result
 
 
 def match_score(topic_text: str, candidate_title: str) -> int:
     topic_words = set(norm_words(topic_text))
     candidate_words = set(norm_words(candidate_title))
-
     if not topic_words or not candidate_words:
         return 0
-
     return len(topic_words & candidate_words)
 
 
@@ -181,19 +161,13 @@ def host_of(url: str) -> str:
         host = (urlparse(url).hostname or "").lower().rstrip(".")
     except ValueError:
         return ""
-
-    if host.startswith("www."):
-        host = host[4:]
-
-    return host
+    return host[4:] if host.startswith("www.") else host
 
 
 def is_non_publisher_host(host: str) -> bool:
     host = (host or "").lower().rstrip(".")
-
     if not host:
         return True
-
     return any(
         host == domain or host.endswith("." + domain)
         for domain in NON_PUBLISHER_DOMAINS
@@ -201,19 +175,16 @@ def is_non_publisher_host(host: str) -> bool:
 
 
 def publisher_key(url: str, publisher: str = "") -> str:
-    # Publisher identity comes from the real article hostname,
-    # never from a search provider's display-name field.
     host = host_of(url)
-
     if not host or is_non_publisher_host(host):
         return ""
 
     parts = host.split(".")
-
-    # Handle common multi-part public suffixes such as bbc.co.uk.
     if (
         len(parts) >= 3
-        and parts[-2] in {"co", "com", "org", "gov", "ac", "edu", "net"}
+        and parts[-2] in {
+            "co", "com", "org", "gov", "ac", "edu", "net"
+        }
     ):
         return ".".join(parts[-3:])
 
@@ -221,7 +192,6 @@ def publisher_key(url: str, publisher: str = "") -> str:
 
 
 def canonical_url(url: str) -> str:
-    """Normalize an article URL without destroying meaningful parameters."""
     try:
         parsed = urlparse((url or "").strip())
     except ValueError:
@@ -247,34 +217,28 @@ def canonical_url(url: str) -> str:
     ):
         netloc = f"{host}:{port}"
 
-    # Remove only known tracking parameters.
     query_parts = []
-    if parsed.query:
-        for part in parsed.query.split("&"):
-            key = part.split("=", 1)[0].lower()
-            if key not in TRACKING_PARAMS:
-                query_parts.append(part)
-
-    query = "&".join(query_parts)
+    for part in parsed.query.split("&") if parsed.query else []:
+        key = part.split("=", 1)[0].lower()
+        if key not in TRACKING_PARAMS:
+            query_parts.append(part)
 
     return urlunparse((
         parsed.scheme.lower(),
         netloc,
         parsed.path or "/",
         "",
-        query,
+        "&".join(query_parts),
         "",
     ))
 
 
 def _decode_bing_destination(value: str) -> str:
-    """Decode common Bing News RSS destination parameter formats."""
     if not value:
         return ""
 
     value = unquote(value.strip())
 
-    # Bing sometimes prefixes a URL-safe base64 value with "a1".
     if value.startswith("a1"):
         encoded = value[2:]
         try:
@@ -288,45 +252,35 @@ def _decode_bing_destination(value: str) -> str:
         except (ValueError, UnicodeDecodeError):
             pass
 
-    if value.startswith(("http://", "https://")):
-        return value
-
-    return ""
+    return value if value.startswith(("http://", "https://")) else ""
 
 
 def extract_bing_destination(url: str) -> str:
-    """Extract the real article URL from Bing's apiclick redirect."""
     try:
-        parsed = urlparse(url)
-        params = parse_qs(parsed.query)
+        params = parse_qs(urlparse(url).query)
     except ValueError:
         return ""
 
-    if host_of(url) not in {"bing.com", "www.bing.com"}:
+    if host_of(url) != "bing.com":
         return canonical_url(url)
 
-    # Bing News RSS commonly stores the destination in the "url" parameter.
     for key in ("url", "u", "target", "destination"):
         for value in params.get(key, []):
             destination = _decode_bing_destination(value)
-            if destination and not is_non_publisher_host(host_of(destination)):
+            if (
+                destination
+                and not is_non_publisher_host(host_of(destination))
+            ):
                 return canonical_url(destination)
 
     return ""
 
 
 def resolve_bing_url(url: str) -> tuple[str, str]:
-    """
-    Return (resolved article URL, resolution status).
-
-    A Bing URL is never returned as a publisher article URL.
-    """
     if not url:
         return "", "invalid_url"
 
-    host = host_of(url)
-
-    if not is_non_publisher_host(host):
+    if not is_non_publisher_host(host_of(url)):
         normalized = canonical_url(url)
         return (normalized, "direct") if normalized else ("", "invalid_url")
 
@@ -334,7 +288,6 @@ def resolve_bing_url(url: str) -> tuple[str, str]:
     if extracted:
         return extracted, "destination_parameter"
 
-    # Fallback: follow the actual HTTP redirect.
     try:
         req = Request(
             url,
@@ -354,7 +307,6 @@ def resolve_bing_url(url: str) -> tuple[str, str]:
         final_url = canonical_url(exc.geturl() or "")
         if final_url and not is_non_publisher_host(host_of(final_url)):
             return final_url, "http_redirect"
-
     except (URLError, TimeoutError, OSError, ValueError):
         pass
 
@@ -369,13 +321,10 @@ def candidate(
     topic_text: str,
 ) -> dict | None:
     normalized_url = canonical_url(url)
-
     if not normalized_url or not title:
         return None
 
     host = host_of(normalized_url)
-
-    # Aggregators and search platforms cannot become publishers.
     if is_non_publisher_host(host):
         return None
 
@@ -387,8 +336,6 @@ def candidate(
     if score < MIN_MATCH_SCORE:
         return None
 
-    # Use the real hostname as the publisher identity.
-    # Provider-supplied labels are not trusted as publisher identities.
     return {
         "url": normalized_url,
         "title": title.strip(),
@@ -402,8 +349,7 @@ def candidate(
 
 
 def search_gdelt(title: str, summary: str, cache: dict) -> list[dict]:
-    # v2 intentionally invalidates the old cache containing bad Bing URLs.
-    key = "v2:gdelt:" + hashlib.sha1(
+    key = "v3:gdelt:" + hashlib.sha1(
         (title + "|" + summary).encode()
     ).hexdigest()
 
@@ -415,16 +361,19 @@ def search_gdelt(title: str, summary: str, cache: dict) -> list[dict]:
     if len(terms) < 2:
         return []
 
-    queries = [
-        '"' + " ".join(terms[:3]) + '"',
-        " ".join(terms[:5]),
-    ]
+    queries = []
+    queries.append('"' + " ".join(terms[:3]) + '"')
+    queries.append(" ".join(terms[:5]))
+    if len(terms) >= 6:
+        queries.append(" ".join(terms[2:8]))
 
-    found: list[dict] = []
+    found = []
+    seen_urls = set()
 
+    global _LAST_GDELT_CALL
+
+    # Important: do not stop after the first query returns results.
     for query in queries:
-        global _LAST_GDELT_CALL
-
         wait = GDELT_MIN_INTERVAL - (
             time.monotonic() - _LAST_GDELT_CALL
         )
@@ -449,30 +398,20 @@ def search_gdelt(title: str, summary: str, cache: dict) -> list[dict]:
             payload = json.loads(body)
 
             for row in payload.get("articles", []):
-                article_url = row.get("url", "")
-                article_title = row.get("title", "")
-
                 item = candidate(
-                    article_url,
-                    article_title,
+                    row.get("url", ""),
+                    row.get("title", ""),
                     row.get("domain", ""),
                     "GDELT",
                     title + " " + summary,
                 )
-
-                if item:
+                if item and item["url"] not in seen_urls:
+                    seen_urls.add(item["url"])
                     found.append(item)
 
-            if found:
-                break
-
         except (
-            HTTPError,
-            URLError,
-            TimeoutError,
-            OSError,
-            ValueError,
-            json.JSONDecodeError,
+            HTTPError, URLError, TimeoutError, OSError,
+            ValueError, json.JSONDecodeError,
         ):
             continue
 
@@ -481,7 +420,7 @@ def search_gdelt(title: str, summary: str, cache: dict) -> list[dict]:
 
 
 def search_bing(title: str, summary: str, cache: dict) -> list[dict]:
-    key = "v2:bing:" + hashlib.sha1(
+    key = "v3:bing:" + hashlib.sha1(
         (title + "|" + summary).encode()
     ).hexdigest()
 
@@ -493,69 +432,70 @@ def search_bing(title: str, summary: str, cache: dict) -> list[dict]:
     if len(terms) < 2:
         return []
 
-    query = " ".join(terms[:6])
-    params = urlencode({
-        "q": query,
-        "format": "rss",
-        "setlang": "en-US",
-        "cc": "US",
-    })
+    queries = [
+        " ".join(terms[:6]),
+        " ".join(terms[2:8]) if len(terms) >= 6 else " ".join(terms),
+    ]
 
-    found: list[dict] = []
+    found = []
+    seen_urls = set()
     unresolved = 0
 
-    try:
-        _, body = get_url(
-            "https://www.bing.com/news/search?" + params,
-            "application/rss+xml, application/xml, text/xml, */*",
-        )
+    for query in queries:
+        params = urlencode({
+            "q": query,
+            "format": "rss",
+            "setlang": "en-US",
+            "cc": "US",
+        })
 
-        root = ET.fromstring(body)
-        namespaces = {
-            "news": "http://schemas.microsoft.com/News/2007/10/News"
-        }
-
-        for row in root.findall(".//item"):
-            raw_link = (row.findtext("link") or "").strip()
-            heading = (row.findtext("title") or "").strip()
-            source_label = row.findtext(
-                "news:Source",
-                default="",
-                namespaces=namespaces,
-            ).strip()
-
-            if not raw_link or not heading:
-                continue
-
-            resolved_url, resolution_status = resolve_bing_url(raw_link)
-
-            if not resolved_url:
-                unresolved += 1
-                continue
-
-            item = candidate(
-                resolved_url,
-                heading,
-                source_label,
-                "Bing News",
-                title + " " + summary,
+        try:
+            _, body = get_url(
+                "https://www.bing.com/news/search?" + params,
+                "application/rss+xml, application/xml, text/xml, */*",
             )
 
-            if item:
-                item["redirect_status"] = resolution_status
-                found.append(item)
+            root = ET.fromstring(body)
+            namespaces = {
+                "news": "http://schemas.microsoft.com/News/2007/10/News"
+            }
 
-    except (
-        HTTPError,
-        URLError,
-        TimeoutError,
-        OSError,
-        ET.ParseError,
-        ValueError,
-    ):
-        pass
+            for row in root.findall(".//item"):
+                raw_link = (row.findtext("link") or "").strip()
+                heading = (row.findtext("title") or "").strip()
+                source_label = row.findtext(
+                    "news:Source",
+                    default="",
+                    namespaces=namespaces,
+                ).strip()
 
-    # Preserve diagnostics without counting unresolved redirects as sources.
+                if not raw_link or not heading:
+                    continue
+
+                resolved_url, resolution_status = resolve_bing_url(raw_link)
+                if not resolved_url:
+                    unresolved += 1
+                    continue
+
+                item = candidate(
+                    resolved_url,
+                    heading,
+                    source_label,
+                    "Bing News",
+                    title + " " + summary,
+                )
+
+                if item and item["url"] not in seen_urls:
+                    item["redirect_status"] = resolution_status
+                    seen_urls.add(item["url"])
+                    found.append(item)
+
+        except (
+            HTTPError, URLError, TimeoutError, OSError,
+            ET.ParseError, ValueError,
+        ):
+            continue
+
     for item in found:
         item["unresolved_bing_redirects_in_search"] = unresolved
 
@@ -564,17 +504,14 @@ def search_bing(title: str, summary: str, cache: dict) -> list[dict]:
 
 
 def check_link_details(url: str) -> tuple[str, int | None, str]:
-    """
-    Check a URL and return:
-    (status, HTTP status code, final redirected URL).
-    """
+    """Return link status, HTTP code and final URL."""
+
     for method in ("HEAD", "GET"):
         try:
             headers = {
                 "User-Agent": USER_AGENT,
                 "Accept": "text/html,application/xhtml+xml,*/*",
             }
-
             if method == "GET":
                 headers["Range"] = "bytes=0-2047"
 
@@ -594,13 +531,10 @@ def check_link_details(url: str) -> tuple[str, int | None, str]:
 
             if exc.code == 403 and method == "HEAD":
                 continue
-
             if exc.code in (403, 429):
                 return "blocked", exc.code, final_url
-
             if method == "HEAD" and exc.code in (400, 405, 501):
                 continue
-
             if 500 <= exc.code <= 599:
                 return "unknown", exc.code, final_url
 
@@ -609,14 +543,12 @@ def check_link_details(url: str) -> tuple[str, int | None, str]:
         except (URLError, TimeoutError, OSError, ValueError):
             if method == "HEAD":
                 continue
-
             return "unknown", None, url
 
     return "unknown", None, url
 
 
 def check_link(url: str) -> tuple[str, int | None]:
-    """Backward-compatible wrapper."""
     status, http_status, _ = check_link_details(url)
     return status, http_status
 
@@ -624,10 +556,8 @@ def check_link(url: str) -> tuple[str, int | None]:
 def _headline_overlap(a: str, b: str) -> float:
     words_a = set(norm_words(a))
     words_b = set(norm_words(b))
-
     if not words_a or not words_b:
         return 0.0
-
     return len(words_a & words_b) / len(words_a | words_b)
 
 
@@ -637,17 +567,15 @@ def process_topic(topic: dict, cache: dict) -> dict:
         topic.get("summary", topic.get("description", ""))
     ).strip()
     original_url = str(topic.get("link", "")).strip()
-
     original_host = publisher_key(original_url)
 
-    all_candidates = search_gdelt(title, summary, cache)
+    # Always run both discovery providers.
+    gdelt_candidates = search_gdelt(title, summary, cache)
+    bing_candidates = search_bing(title, summary, cache)
+    all_candidates = gdelt_candidates + bing_candidates
 
-    # Bing supplements GDELT discovery. It is not itself a publisher.
-    if len(all_candidates) < 4:
-        all_candidates.extend(search_bing(title, summary, cache))
-
-    # First deduplicate by the actual publisher domain.
-    unique: dict[str, dict] = {}
+    # Deduplicate by real publisher domain before checking links.
+    unique = {}
 
     for item in sorted(
         all_candidates,
@@ -658,15 +586,10 @@ def process_topic(topic: dict, cache: dict) -> dict:
         host = host_of(url)
         key = publisher_key(url)
 
-        if not url or not key:
+        if not url or not key or is_non_publisher_host(host):
             continue
-
-        if is_non_publisher_host(host):
-            continue
-
         if original_host and key == original_host:
             continue
-
         if key in unique:
             continue
 
@@ -680,18 +603,17 @@ def process_topic(topic: dict, cache: dict) -> dict:
 
     sources = list(unique.values())
 
-    # Check a limited number of direct publisher URLs.
-    checked_sources = []
-    for item in sources[:MAX_LINK_CHECKS_PER_TOPIC]:
+    # Check every retained candidate, not just the first six.
+    for index, item in enumerate(sources[:MAX_LINK_CHECKS_PER_TOPIC], 1):
         state, http_status, final_url = check_link_details(item["url"])
 
         item["link_status"] = state
         item["http_status"] = http_status
         item["checked_at"] = now_iso()
+        item["final_url"] = final_url
 
         final_host = host_of(final_url)
 
-        # A redirect to an aggregator/search engine is not a publisher source.
         if final_url and is_non_publisher_host(final_host):
             item["link_status"] = "aggregator_redirect"
             item["redirected_to_domain"] = final_host
@@ -701,20 +623,19 @@ def process_topic(topic: dict, cache: dict) -> dict:
             item["domain"] = final_host
             item["publisher"] = final_host
 
-        checked_sources.append(item)
+        print(
+            f"    Kaynak {index}/{min(len(sources), MAX_LINK_CHECKS_PER_TOPIC)}: "
+            f"{item['publisher']} - {item['link_status']}",
+            flush=True,
+        )
         time.sleep(0.15)
 
-    # Deduplicate again after redirects, because different URLs may lead
-    # to the same final publisher.
-    final_unique: dict[str, dict] = {}
+    # Deduplicate again after redirects.
+    final_unique = {}
 
     for item in sources:
         key = publisher_key(item.get("url", ""))
-
-        if not key:
-            continue
-
-        if key not in final_unique:
+        if key and key not in final_unique:
             final_unique[key] = item
 
     sources = list(final_unique.values())
@@ -731,24 +652,19 @@ def process_topic(topic: dict, cache: dict) -> dict:
         }
     ]
 
-    # Similar headlines can indicate syndicated reporting.
-    # This is a warning for human review, not automatic fact verification.
+    # Headline similarity is only a warning, not proof of syndication.
     for index, item in enumerate(sources):
-        risks = [
-            _headline_overlap(
-                item.get("title", ""),
-                other.get("title", ""),
-            )
+        overlaps = [
+            _headline_overlap(item.get("title", ""), other.get("title", ""))
             for other_index, other in enumerate(sources)
             if other_index != index
         ]
 
         item["syndication_risk"] = (
             "possible"
-            if any(score >= 0.78 for score in risks)
+            if any(score >= 0.78 for score in overlaps)
             else "not_obvious_from_headline"
         )
-
         item["independence_status"] = (
             "distinct_publisher_domain_candidate_manual_editorial_check_required"
         )
@@ -767,24 +683,17 @@ def process_topic(topic: dict, cache: dict) -> dict:
 
     if original_url:
         state, http_status, final_url = check_link_details(original_url)
-
         original_meta.update({
             "link_status": state,
             "http_status": http_status,
             "checked_at": now_iso(),
         })
-
         if final_url:
             original_meta["final_url"] = final_url
 
     result["original_source"] = original_meta
-
-    result["link_status"] = original_meta.get(
-        "link_status", "not_checked"
-    )
-    result["checked_at"] = original_meta.get(
-        "checked_at", now_iso()
-    )
+    result["link_status"] = original_meta.get("link_status", "not_checked")
+    result["checked_at"] = original_meta.get("checked_at", now_iso())
 
     result["independent_sources"] = sources
     result["independent_source_candidate_count"] = len(sources)
@@ -827,10 +736,7 @@ def main() -> int:
     DATA.mkdir(parents=True, exist_ok=True)
 
     if not INPUT.exists():
-        print(
-            f"ERROR: Input file not found: {INPUT}",
-            file=sys.stderr,
-        )
+        print(f"ERROR: Input file not found: {INPUT}", file=sys.stderr)
         return 2
 
     raw = load_json(INPUT, [])
@@ -838,7 +744,6 @@ def main() -> int:
         isinstance(raw, dict)
         and isinstance(raw.get("topics"), list)
     )
-
     topics = raw["topics"] if wrapped else raw
 
     if not isinstance(topics, list):
@@ -861,7 +766,7 @@ def main() -> int:
             continue
 
         print(
-            f"[{index}/{total}] Kaynak aranıyor: "
+            f"\n[{index}/{total}] Kaynak aranıyor: "
             f"{topic.get('title', 'Başlıksız')}",
             flush=True,
         )
@@ -882,6 +787,7 @@ def main() -> int:
                 "claim_verification_status": "not_reviewed",
             })
             output.append(failed)
+            print(f"    HATA: {exc}", flush=True)
 
         save_json(CACHE_FILE, cache)
 
@@ -896,7 +802,6 @@ def main() -> int:
         counts[state] = counts.get(state, 0) + 1
 
     print(f"\nTamamlandı: {len(output)} konu işlendi.")
-
     for state, count in sorted(counts.items()):
         print(f"- {state}: {count}")
 
