@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
@@ -27,7 +28,7 @@ VALID_REVIEW_STATUSES = {
 
 
 class SchemaError(ValueError):
-    """Raised when a project data file does not match its schema."""
+    """Raised when project data does not match its schema."""
 
 
 @dataclass(frozen=True)
@@ -54,6 +55,7 @@ class Criteria:
     labels: dict[str, str]
     min_independent_reliable_sources: int
     min_eligible_score: float
+    disagreement_gap_threshold: int
     top_n: int
     expected_topic_count: int
     score_min: int
@@ -116,14 +118,18 @@ def normalize_url(value: str) -> str:
         ):
             host = f"{host}:{port}"
 
-        path = parts.path.rstrip("/")
+        path = parts.path.rstrip("/") or "/"
 
-        return urlunsplit(
-            (scheme, host, path, parts.query, "")
-        )
+        return urlunsplit((scheme, host, path, parts.query, ""))
 
     except (ValueError, TypeError):
         return ""
+
+
+def _positive_int(value, field: str) -> int:
+    if not isinstance(value, int) or isinstance(value, bool) or value < 1:
+        raise SchemaError(f"{field} pozitif tam sayı olmalı")
+    return value
 
 
 def load_criteria(path) -> Criteria:
@@ -149,9 +155,13 @@ def load_criteria(path) -> Criteria:
     score_min = score_scale.get("min")
     score_max = score_scale.get("max")
 
-    if not isinstance(score_min, int) or not isinstance(score_max, int):
-        raise SchemaError("Puan sınırları tam sayı olmalı")
-    if score_min >= score_max:
+    if (
+        not isinstance(score_min, int)
+        or isinstance(score_min, bool)
+        or not isinstance(score_max, int)
+        or isinstance(score_max, bool)
+        or score_min >= score_max
+    ):
         raise SchemaError("Puan aralığı geçersiz")
 
     weights = {}
@@ -165,10 +175,14 @@ def load_criteria(path) -> Criteria:
         weight = item.get("weight")
         direction = item.get("direction")
 
-        if not isinstance(weight, (int, float)) or isinstance(weight, bool):
-            raise SchemaError(f"{key}: weight sayısal olmalı")
-        if weight < 0:
-            raise SchemaError(f"{key}: weight negatif olamaz")
+        if (
+            not isinstance(weight, (int, float))
+            or isinstance(weight, bool)
+            or not math.isfinite(weight)
+            or weight < 0
+        ):
+            raise SchemaError(f"{key}: weight geçersiz")
+
         if direction not in {"higher_is_better", "lower_is_better"}:
             raise SchemaError(f"{key}: direction geçersiz")
 
@@ -179,19 +193,33 @@ def load_criteria(path) -> Criteria:
     if abs(sum(weights.values()) - 1.0) > 0.0001:
         raise SchemaError("Kriter ağırlıklarının toplamı 1.0 olmalı")
 
-    min_sources = source_rules.get("min_independent_reliable_sources")
-    min_score = selection.get("min_eligible_weighted_score")
-    top_n = doc.get("top_n")
-    expected_count = doc.get("expected_topic_count")
+    min_sources = _positive_int(
+        source_rules.get("min_independent_reliable_sources"),
+        "min_independent_reliable_sources",
+    )
 
-    if not isinstance(min_sources, int) or min_sources < 1:
-        raise SchemaError("Minimum bağımsız kaynak sayısı geçersiz")
-    if not isinstance(min_score, (int, float)) or isinstance(min_score, bool):
+    min_score = selection.get("min_eligible_weighted_score")
+    if (
+        not isinstance(min_score, (int, float))
+        or isinstance(min_score, bool)
+        or not math.isfinite(min_score)
+        or not score_min <= min_score <= score_max
+    ):
         raise SchemaError("Minimum uygunluk puanı geçersiz")
-    if not isinstance(top_n, int) or top_n < 1:
-        raise SchemaError("top_n geçersiz")
-    if not isinstance(expected_count, int) or expected_count < 1:
-        raise SchemaError("expected_topic_count geçersiz")
+
+    disagreement = selection.get("disagreement_gap_threshold", 2)
+    if (
+        not isinstance(disagreement, int)
+        or isinstance(disagreement, bool)
+        or disagreement < 0
+    ):
+        raise SchemaError("disagreement_gap_threshold geçersiz")
+
+    top_n = _positive_int(doc.get("top_n"), "top_n")
+    expected_count = _positive_int(
+        doc.get("expected_topic_count"),
+        "expected_topic_count",
+    )
 
     return Criteria(
         weights=weights,
@@ -199,6 +227,7 @@ def load_criteria(path) -> Criteria:
         labels=labels,
         min_independent_reliable_sources=min_sources,
         min_eligible_score=float(min_score),
+        disagreement_gap_threshold=disagreement,
         top_n=top_n,
         expected_topic_count=expected_count,
         score_min=score_min,
@@ -232,8 +261,8 @@ def load_topics(path, criteria: Criteria) -> list[Topic]:
 
         topic_id = _required_text(raw.get("id"), f"Konu {index} id")
         title = _required_text(raw.get("title"), f"{topic_id} title")
-
         summary = raw.get("summary", "")
+
         if not isinstance(summary, str):
             raise SchemaError(f"{topic_id}: summary metin olmalı")
 
@@ -242,7 +271,6 @@ def load_topics(path, criteria: Criteria) -> list[Topic]:
         seen_ids.add(topic_id)
 
         raw_sources = raw.get("sources", [])
-
         if not isinstance(raw_sources, list):
             raise SchemaError(f"{topic_id}: sources liste olmalı")
 
@@ -259,7 +287,6 @@ def load_topics(path, criteria: Criteria) -> list[Topic]:
                 item.get("url"),
                 f"{topic_id} kaynak {source_index} url",
             )
-
             normalized = normalize_url(url)
 
             if not normalized:
@@ -277,7 +304,6 @@ def load_topics(path, criteria: Criteria) -> list[Topic]:
                 item.get("publisher"),
                 f"{topic_id} kaynak {source_index} publisher",
             )
-
             claim = _required_text(
                 item.get("claim_supported"),
                 f"{topic_id} kaynak {source_index} claim_supported",
@@ -290,14 +316,12 @@ def load_topics(path, criteria: Criteria) -> list[Topic]:
                 )
 
             link_check = item.get("link_check", "unchecked")
-
             if link_check not in VALID_LINK_CHECKS:
                 raise SchemaError(
                     f"{topic_id} kaynak {source_index}: link_check geçersiz"
                 )
 
             checked_at = item.get("link_checked_at")
-
             if checked_at is not None and not isinstance(checked_at, str):
                 raise SchemaError(
                     f"{topic_id}: link_checked_at metin olmalı"
@@ -337,7 +361,6 @@ def compute_topic_result(
         raise SchemaError("Değerlendirme konu ID'si eşleşmiyor")
 
     raw_scores = evaluation.get("scores")
-
     if not isinstance(raw_scores, dict):
         raise SchemaError(f"{topic.id}: scores nesnesi gerekli")
 
@@ -351,37 +374,33 @@ def compute_topic_result(
 
     for key, weight in criteria.weights.items():
         item = raw_scores[key]
-
         if not isinstance(item, dict):
             raise SchemaError(f"{topic.id}/{key}: puan nesnesi geçersiz")
 
         score = item.get("score")
         reason = item.get("reason")
 
-        if not isinstance(score, int) or isinstance(score, bool):
-            raise SchemaError(f"{topic.id}/{key}: puan tam sayı olmalı")
-
-        if not criteria.score_min <= score <= criteria.score_max:
-            raise SchemaError(f"{topic.id}/{key}: puan aralık dışında")
+        if (
+            not isinstance(score, int)
+            or isinstance(score, bool)
+            or not criteria.score_min <= score <= criteria.score_max
+        ):
+            raise SchemaError(f"{topic.id}/{key}: puan geçersiz")
 
         if not isinstance(reason, str) or not reason.strip():
             raise SchemaError(f"{topic.id}/{key}: gerekçe gerekli")
 
         scores[key] = score
+        effective_score = score
 
         if criteria.directions[key] == "lower_is_better":
             effective_score = (
                 criteria.score_max + criteria.score_min - score
             )
-        else:
-            effective_score = score
 
         total += effective_score * weight
 
-    return TopicResult(
-        weighted_score=round(total, 3),
-        scores=scores,
-    )
+    return TopicResult(round(total, 3), scores)
 
 
 def validate_evaluation(
@@ -401,7 +420,6 @@ def validate_evaluation(
         errors.append("evaluator chatgpt veya claude olmalı")
 
     evaluations = doc.get("evaluations")
-
     if not isinstance(evaluations, list):
         return errors + ["evaluations liste olmalı"]
 
@@ -414,7 +432,6 @@ def validate_evaluation(
             continue
 
         topic_id = evaluation.get("topic_id")
-
         if topic_id not in topic_map:
             errors.append(f"Bilinmeyen topic_id: {topic_id!r}")
             continue
@@ -435,7 +452,6 @@ def validate_evaluation(
             errors.append(str(exc))
 
     missing = set(topic_map) - seen
-
     if missing:
         errors.append(
             "Eksik konu değerlendirmeleri: "
@@ -443,50 +459,62 @@ def validate_evaluation(
         )
 
     top3 = doc.get("top3")
-
     if not isinstance(top3, list):
         errors.append("top3 liste olmalı")
-    else:
-        if len(top3) != criteria.top_n:
-            errors.append(
-                f"top3 tam olarak {criteria.top_n} konu içermeli"
+        return errors
+
+    if len(top3) != criteria.top_n:
+        errors.append(
+            f"top3 tam olarak {criteria.top_n} konu içermeli"
+        )
+
+    if any(not isinstance(item, str) for item in top3):
+        errors.append("top3 konu ID'leri metin olmalı")
+        return errors
+
+    if len(set(top3)) != len(top3):
+        errors.append("top3 içinde tekrar eden konu var")
+
+    evaluation_map = {
+        item["topic_id"]: item
+        for item in evaluations
+        if isinstance(item, dict)
+        and isinstance(item.get("topic_id"), str)
+    }
+
+    eligible = []
+
+    for topic_id, item in evaluation_map.items():
+        if topic_id not in topic_map:
+            continue
+
+        try:
+            result = compute_topic_result(
+                item,
+                topic_map[topic_id],
+                criteria,
             )
+        except SchemaError:
+            continue
 
-        if any(not isinstance(item, str) for item in top3):
-            errors.append("top3 konu ID'leri metin olmalı")
-        elif len(set(top3)) != len(top3):
-            errors.append("top3 içinde tekrar eden konu var")
+        if result.weighted_score >= criteria.min_eligible_score:
+            eligible.append((topic_id, result.weighted_score))
 
-        evaluation_map = {
-            item.get("topic_id"): item
-            for item in evaluations
-            if isinstance(item, dict)
-        }
+    eligible.sort(key=lambda pair: (-pair[1], pair[0]))
+    expected_top = [
+        topic_id for topic_id, _ in eligible[:criteria.top_n]
+    ]
 
-        for topic_id in top3:
-            if topic_id not in topic_map:
-                errors.append(f"top3 bilinmeyen konu içeriyor: {topic_id}")
-                continue
+    for topic_id in top3:
+        if topic_id not in topic_map:
+            errors.append(f"top3 bilinmeyen konu içeriyor: {topic_id}")
+        elif topic_id not in evaluation_map:
+            errors.append(f"top3 değerlendirilmemiş konu içeriyor: {topic_id}")
 
-            item = evaluation_map.get(topic_id)
-
-            if item is None:
-                continue
-
-            try:
-                result = compute_topic_result(
-                    item,
-                    topic_map[topic_id],
-                    criteria,
-                )
-
-                if result.weighted_score < criteria.min_eligible_score:
-                    errors.append(
-                        f"{topic_id}: minimum uygunluk puanının altında"
-                    )
-
-            except SchemaError:
-                pass
+    if len(expected_top) == criteria.top_n and top3 != expected_top:
+        errors.append(
+            "top3, uygun konuların puan sıralamasıyla eşleşmiyor"
+        )
 
     return errors
 
@@ -500,7 +528,6 @@ def validate_source_reviews(
         return ["Kaynak inceleme dosyası JSON nesnesi olmalı"]
 
     reviews = doc.get("reviews")
-
     if not isinstance(reviews, list):
         return ["reviews liste olmalı"]
 
@@ -546,18 +573,22 @@ def validate_source_reviews(
 
         for field in ("reviewer", "reviewed_at", "note"):
             value = review.get(field)
-
             if not isinstance(value, str) or not value.strip():
-                errors.append(
-                    f"İnceleme {index}: {field} gerekli"
-                )
+                errors.append(f"İnceleme {index}: {field} gerekli")
 
         source = source_map[key]
-
         if status == STATUS_APPROVED and source.link_check != "ok":
             errors.append(
                 f"İnceleme {index}: bağlantısı açılmayan kaynak onaylanamaz"
             )
+
+    expected = set(source_map)
+    missing = expected - seen
+
+    if missing:
+        errors.append(
+            f"İncelenmemiş kaynak sayısı: {len(missing)}"
+        )
 
     return errors
 
@@ -573,15 +604,18 @@ def final_source_check(
     }
 
     approved_publishers = set()
-    veto_reasons = []
+    rejected = []
+    pending = []
 
     if not topic.sources:
         return SourceCheck(
-            status=FINAL_VETO,
-            selectable=False,
-            approved_independent=0,
-            veto_reasons=("Konu için kaynak bulunmuyor",),
+            FINAL_VETO,
+            False,
+            0,
+            ("Konu için kaynak bulunmuyor",),
         )
+
+    review_map = {}
 
     for review in reviews:
         if not isinstance(review, dict):
@@ -591,23 +625,32 @@ def final_source_check(
             continue
 
         url = normalize_url(review.get("url", ""))
-        source = source_map.get(url)
+        if url in source_map:
+            review_map[url] = review
 
-        if source is None:
+    for url, source in source_map.items():
+        review = review_map.get(url)
+
+        if review is None:
+            pending.append(f"{source.publisher}: inceleme bekliyor")
             continue
 
         status = review.get("status")
 
         if status == STATUS_REJECTED:
-            veto_reasons.append(
+            rejected.append(
                 f"{source.publisher}: editör tarafından reddedildi"
             )
             continue
 
         if status != STATUS_APPROVED:
+            pending.append(f"{source.publisher}: onay bekliyor")
             continue
 
         if source.link_check != "ok":
+            rejected.append(
+                f"{source.publisher}: bağlantı doğrulanmadı"
+            )
             continue
 
         approved_publishers.add(
@@ -619,21 +662,21 @@ def final_source_check(
 
     if approved_count >= required:
         return SourceCheck(
-            status=FINAL_CLEARED,
-            selectable=True,
-            approved_independent=approved_count,
-            veto_reasons=(),
+            FINAL_CLEARED,
+            True,
+            approved_count,
+            (),
         )
 
-    if approved_count < required:
-        veto_reasons.append(
-            "Bağımsız editör onaylı kaynak sayısı yetersiz: "
-            f"{approved_count}/{required}"
-        )
+    reasons = rejected + pending
+    reasons.append(
+        "Bağımsız editör onaylı kaynak sayısı yetersiz: "
+        f"{approved_count}/{required}"
+    )
 
     return SourceCheck(
-        status=FINAL_AWAITING,
-        selectable=False,
-        approved_independent=approved_count,
-        veto_reasons=tuple(veto_reasons),
+        FINAL_AWAITING,
+        False,
+        approved_count,
+        tuple(reasons),
     )
