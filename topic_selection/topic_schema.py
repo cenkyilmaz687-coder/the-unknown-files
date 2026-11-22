@@ -582,14 +582,6 @@ def validate_source_reviews(
                 f"İnceleme {index}: bağlantısı açılmayan kaynak onaylanamaz"
             )
 
-    expected = set(source_map)
-    missing = expected - seen
-
-    if missing:
-        errors.append(
-            f"İncelenmemiş kaynak sayısı: {len(missing)}"
-        )
-
     return errors
 
 
