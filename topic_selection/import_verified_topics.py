@@ -1,5 +1,5 @@
 
-"""Converts verified independent source candidates into topics.json.
+"""Converts verified source candidates into topics.json.
 
 Input : 07_AUTOMATION/data/verified_topics.json
 Output: topic_selection/data/topics.json
@@ -98,6 +98,7 @@ def convert_verified(items: list) -> tuple[list[dict], list[str]]:
             continue
 
         title = _first_str(item, ("title",)) or "Başlıksız"
+
         original_url = item.get("link", "")
         if not isinstance(original_url, str):
             original_url = ""
@@ -112,21 +113,63 @@ def convert_verified(items: list) -> tuple[list[dict], list[str]]:
 
         seen_ids.add(topic_id)
 
+        sources = []
+        seen_urls = set()
+
+        # 1. Orijinal RSS kaynağını aktar.
+        # RSS kaynağı bağımsız kaynak olarak değerlendirilmez.
+        if _valid_url(original_url):
+            original_url = original_url.strip()
+            normalized = normalize_url(original_url)
+
+            publisher = (
+                _first_str(item, ("source",))
+                or _host(original_url)
+            )
+
+            raw_status = item.get("link_status", "not_checked")
+
+            if isinstance(raw_status, str):
+                link_check = LINK_STATUS_MAP.get(
+                    raw_status, "unchecked"
+                )
+            else:
+                link_check = "unchecked"
+
+            rss_source = {
+                "url": original_url,
+                "publisher": publisher,
+                "claim_supported": f"RSS başlığı: {title}",
+                "link_check": link_check,
+            }
+
+            checked_at = item.get("checked_at")
+            if isinstance(checked_at, str) and checked_at.strip():
+                rss_source["link_checked_at"] = checked_at
+
+            sources.append(rss_source)
+            seen_urls.add(normalized)
+
+            if link_check == "unchecked":
+                warnings.append(
+                    f"{title[:50]}: RSS bağlantı durumu bilinmiyor"
+                )
+
+        # 2. Bağımsız kaynak adaylarını aktar.
         raw_sources = item.get("independent_sources", [])
+
         if not isinstance(raw_sources, list):
             raw_sources = []
             warnings.append(
                 f"{title[:50]}: independent_sources liste değil"
             )
 
-        sources = []
-        seen_urls = set()
-
         for source_index, source in enumerate(raw_sources, 1):
             if not isinstance(source, dict):
                 continue
 
             url = source.get("url", "")
+
             if not _valid_url(url):
                 warnings.append(
                     f"{title[:40]}: {source_index}. kaynağın URL'si geçersiz"
@@ -138,6 +181,7 @@ def convert_verified(items: list) -> tuple[list[dict], list[str]]:
 
             if normalized in seen_urls:
                 continue
+
             seen_urls.add(normalized)
 
             publisher = _first_str(
@@ -145,21 +189,24 @@ def convert_verified(items: list) -> tuple[list[dict], list[str]]:
             ) or _host(url)
 
             source_title = _first_str(source, ("title",))
-
-            # Bu metin kaynak iddiasının doğrulandığı anlamına gelmez.
-            # Gerçek iddia desteği editör tarafından incelenecektir.
             claim = _first_str(source, ("claim_supported",))
 
+            # Kaynak başlığı iddianın doğrulandığı anlamına gelmez.
+            # Editör incelemesi zorunludur.
             if len(claim) < MIN_CLAIM_LENGTH:
                 claim = (
-                    f"Editör incelemesi bekliyor. "
+                    "Editör incelemesi bekliyor. "
                     f"Kaynak başlığı: {source_title or title}"
                 )
 
             raw_status = source.get("link_status", "not_checked")
-            link_check = LINK_STATUS_MAP.get(
-                raw_status, "unchecked"
-            )
+
+            if isinstance(raw_status, str):
+                link_check = LINK_STATUS_MAP.get(
+                    raw_status, "unchecked"
+                )
+            else:
+                link_check = "unchecked"
 
             converted = {
                 "url": url,
@@ -174,9 +221,15 @@ def convert_verified(items: list) -> tuple[list[dict], list[str]]:
 
             sources.append(converted)
 
+            if link_check == "unchecked":
+                warnings.append(
+                    f"{title[:40]}: {publisher} kaynağının "
+                    "bağlantı durumu bilinmiyor"
+                )
+
         if not sources:
             warnings.append(
-                f"{title[:50]}: bağımsız kaynak adayı bulunamadı"
+                f"{title[:50]}: kaynak adayı bulunamadı"
             )
 
         topics.append({
@@ -261,6 +314,7 @@ def merge_extras(
 
     for topic_id, source in extras:
         topic = by_id[topic_id]
+
         existing = {
             normalize_url(item["url"])
             for item in topic["sources"]
@@ -310,6 +364,7 @@ def build_package(
         extra_text,
         {topic["id"] for topic in topics},
     )
+
     errors.extend(merge_extras(topics, extras))
 
     if errors:
@@ -340,16 +395,21 @@ def main(
 
     parser.add_argument(
         "--input",
-        default=str(REPO / "07_AUTOMATION" / "data" / "verified_topics.json"),
+        default=str(
+            REPO / "07_AUTOMATION" / "data" / "verified_topics.json"
+        ),
     )
+
     parser.add_argument(
         "--extras",
         default=str(HERE / "data" / "extra_sources.txt"),
     )
+
     parser.add_argument(
         "--output",
         default=str(HERE / "data" / "topics.json"),
     )
+
     parser.add_argument(
         "--check-links",
         action="store_true",
@@ -369,7 +429,10 @@ def main(
     items = raw.get("topics") if isinstance(raw, dict) else raw
 
     if not isinstance(items, list):
-        print("HATA: verified_topics.json içinde topics listesi bulunamadı")
+        print(
+            "HATA: verified_topics.json içinde "
+            "topics listesi bulunamadı"
+        )
         return 1
 
     extras_path = Path(args.extras)
@@ -396,6 +459,7 @@ def main(
     if errors:
         for error in errors:
             print("HATA:", error)
+
         print("topics.json yazılmadı.")
         return 1
 
@@ -403,17 +467,21 @@ def main(
     output.parent.mkdir(parents=True, exist_ok=True)
 
     temp = output.with_suffix(".tmp")
+
     temp.write_text(
         json.dumps(package, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+
     os.replace(temp, output)
 
     print(f"\n{len(package['topics'])} konu aktarıldı: {output}")
 
     total_sources = sum(
-        len(topic["sources"]) for topic in package["topics"]
+        len(topic["sources"])
+        for topic in package["topics"]
     )
+
     accessible_sources = sum(
         1
         for topic in package["topics"]
@@ -421,13 +489,14 @@ def main(
         if source["link_check"] == "ok"
     )
 
-    print(f"Toplam bağımsız kaynak adayı: {total_sources}")
+    print(f"Toplam kaynak adayı: {total_sources}")
     print(f"Erişilebilir kaynak: {accessible_sources}")
 
     try:
         criteria = load_criteria(
             HERE / "scoring_criteria.json"
         )
+
         loaded_topics = load_topics(output, criteria)
 
         print(
