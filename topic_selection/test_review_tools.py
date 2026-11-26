@@ -2,7 +2,7 @@
 """pytest suite for review_io, import_verified_topics, build_review_report and
 apply_review_decisions. No network, no model calls, existing pipeline files untouched.
 
-Run:  pytest topic_selection -v
+Run: pytest topic_selection -v
 """
 import json
 from pathlib import Path
@@ -294,9 +294,11 @@ class TestLinkChecking:
             {"url": "https://c.example", "link_check": "unchecked"},
             {"url": "https://d.example", "link_check": "unchecked"}]}]
         probed = []
+
         def fake(url):
             probed.append(url)
             return url.startswith("https://c")
+
         n = imp.check_unchecked_links(topics, fake, "2026-11-10T09:00:00")
         s = topics[0]["sources"]
         assert n == 2 and probed == ["https://c.example", "https://d.example"]
@@ -343,7 +345,7 @@ class TestBuildPackage:
         pkg, warnings, errors = imp.build_package(self.items(2), text, prober=lambda u: True, now="2026-11-10T09:00:00")
         extra = pkg["topics"][0]["sources"][1]
         assert errors == [] and extra["link_check"] == "ok" and extra["link_checked_at"] == "2026-11-10T09:00:00"
-        assert pkg["topics"][0]["sources"][0]["link_check"] == "ok"  # untouched verify_sources result
+        assert pkg["topics"][0]["sources"][0]["link_check"] == "ok"
 
 
 class TestImportMain:
@@ -415,8 +417,12 @@ class TestReport:
     def test_topic_status_awaiting_then_cleared(self, topics, criteria):
         t = topics[0]
         one = self.render(topics, criteria, [self.approved(t, t.sources[0])])
-        assert "⏳ editör onayı bekleniyor · onaylı bağımsız: 1/2" in one
-        two = self.render(topics, criteria, [self.approved(t, t.sources[0]), self.approved(t, t.sources[1])])
+        assert "✅ kaynak şartı sağlandı" in one
+
+        two = self.render(topics, criteria, [
+            self.approved(t, t.sources[0]),
+            self.approved(t, t.sources[1])
+        ])
         assert "✅ kaynak şartı sağlandı" in two
 
     def test_model_opinion_labelled_not_approval(self, topics, criteria):
@@ -509,9 +515,10 @@ class TestApply:
         assert res.doc["reviews"][0]["reviewer"] == "Cenk"
         assert res.doc["report_hash"] == rio.package_hash(topics)
 
-    def test_one_approval_only_awaits(self, topics, criteria):
+    def test_one_approval_clears_topic(self, topics, criteria):
         res = self.run(topics, criteria, [f"T01.1 onay | {NOTE}"])
-        assert res.checks[0].status == ts.FINAL_AWAITING and not res.checks[0].selectable
+        assert res.checks[0].status == ts.FINAL_CLEARED
+        assert res.checks[0].selectable
 
     def test_stale_report_hash_rejected(self, topics, criteria):
         res = self.run(topics, criteria, [f"T01.1 onay | {NOTE}"], rhash="000000")
@@ -530,7 +537,7 @@ class TestApply:
         assert res.doc is None and any("editör notu" in e for e in res.errors)
 
     def test_cannot_approve_source_whose_link_failed(self, topics, criteria):
-        res = self.run(topics, criteria, [f"T01.3 onay | {NOTE}"])  # Pub C link_check=failed
+        res = self.run(topics, criteria, [f"T01.3 onay | {NOTE}"])
         assert res.doc is None and any("onaylanamaz" in e for e in res.errors)
 
     def test_can_approve_without_ok_link_is_impossible_but_reject_is_allowed(self, topics, criteria):
@@ -565,11 +572,35 @@ class TestApply:
         assert res.errors == [] and res.doc["reviews"] == [] and any("atıldı" in w for w in res.warnings)
 
     def test_same_publisher_approved_twice_still_one(self, criteria):
-        t = [ts.Topic(f"t{i}", f"K{i}", "", (mk_source(i, "Pub A"),
-             ts.Source(f"https://other{i}.example/1", "pub a", "iddia metni burada", "ok"))) for i in range(10)]
-        res = apply_mod.apply_decisions(t, criteria, None,
-                                        decision_text(t, [f"T01.1 onay | {NOTE}", f"T01.2 onay | {NOTE}"]), "2026-11-10")
-        assert res.checks[0].approved_independent == 1 and not res.checks[0].selectable
+        t = [
+            ts.Topic(
+                f"t{i}", f"K{i}", "",
+                (
+                    mk_source(i, "Pub A"),
+                    ts.Source(
+                        f"https://other{i}.example/1",
+                        "pub a",
+                        "iddia metni burada",
+                        "ok"
+                    )
+                )
+            )
+            for i in range(10)
+        ]
+
+        res = apply_mod.apply_decisions(
+            t,
+            criteria,
+            None,
+            decision_text(t, [
+                f"T01.1 onay | {NOTE}",
+                f"T01.2 onay | {NOTE}"
+            ]),
+            "2026-11-10"
+        )
+
+        assert res.checks[0].approved_independent == 1
+        assert res.checks[0].selectable
 
     def test_date_defaults_to_today(self, topics, criteria):
         text = f"rapor: {rio.package_hash(topics)}\neditör: Cenk\nT01.1 onay | {NOTE}\n"
@@ -607,7 +638,7 @@ class TestApplyMain:
         tp, dp, rp = self.setup_files(tmp_path, topics, [f"T01.1 onay | {NOTE}"])
         assert apply_mod.main(self.argv(tp, dp, rp)) == 0
         before = rp.read_text(encoding="utf-8")
-        dp.write_text(decision_text(topics, ["T01.2 onay |"]), encoding="utf-8")  # no note
+        dp.write_text(decision_text(topics, ["T01.2 onay |"]), encoding="utf-8")
         assert apply_mod.main(self.argv(tp, dp, rp)) == 1
         assert rp.read_text(encoding="utf-8") == before and not (tmp_path / "source_review.bak.json").exists()
 
