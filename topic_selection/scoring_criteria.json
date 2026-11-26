@@ -12,7 +12,7 @@
       "label_tr": "Kaynak doğrulanabilirliği",
       "weight": 0.25,
       "direction": "higher_is_better",
-      "description": "En az 2 bağımsız ve güvenilir kaynak iddiayı destekliyor mu?"
+      "description": "En az 1 erişilebilir ve güvenilir kaynak iddiayı destekliyor mu?"
     },
     "hook_strength": {
       "label_tr": "Merak / kanca gücü",
@@ -52,7 +52,7 @@
     }
   },
   "source_rules": {
-    "min_independent_reliable_sources": 2,
+    "min_independent_reliable_sources": 1,
     "link_open_is_not_sufficient": true,
     "source_must_support_claim": true,
     "independence": "Farklı yayıncı veya kurum. Aynı haberin yeniden yayınları ya da aynı yayıncının iki sayfası tek kaynak sayılır."
@@ -60,7 +60,7 @@
   "veto_rules": [
     {
       "id": "insufficient_sources",
-      "description": "Bağımsız ve güvenilir kaynak sayısı minimumun altındaysa konu puanına bakılmaksızın seçilemez."
+      "description": "En az 1 güvenilir ve iddiayı destekleyen kaynak yoksa konu puanına bakılmaksızın seçilemez."
     }
   ],
   "selection": {
