@@ -6,8 +6,9 @@ Output: data/verified_topics.json
 Cache : data/source_search_cache.json
 
 GDELT and Bing are both searched for every topic.
-All search queries are attempted; results are deduplicated by publisher.
+Results are deduplicated by publisher.
 Up to 12 candidates are checked for link accessibility.
+Link checks and Bing redirects run concurrently.
 No candidate is automatically marked fact-verified.
 """
 from __future__ import annotations
@@ -19,6 +20,7 @@ import re
 import sys
 import time
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -32,11 +34,17 @@ OUTPUT = DATA / "verified_topics.json"
 CACHE_FILE = DATA / "source_search_cache.json"
 
 USER_AGENT = "THE-UNKNOWN-FILES-research-bot/3.0 (source discovery)"
-TIMEOUT = 18
+
+# Ağ yanıtı bekleme süresi
+TIMEOUT = 8
+
 MAX_CANDIDATES_PER_TOPIC = 12
 MAX_LINK_CHECKS_PER_TOPIC = 12
+MAX_WORKERS = 8
 MIN_MATCH_SCORE = 2
 CACHE_TTL_SECONDS = 24 * 60 * 60
+
+# GDELT istek aralığı korunuyor.
 GDELT_MIN_INTERVAL = 5.2
 _LAST_GDELT_CALL = 0.0
 
@@ -124,7 +132,6 @@ def cache_read(cache: dict, key: str) -> list[dict] | None:
 
 
 def cache_write(cache: dict, key: str, items: list[dict]) -> None:
-    # Empty results are not cached; temporary failures can be retried.
     if items:
         cache[key] = {"saved_at": now_iso(), "items": items}
 
@@ -361,9 +368,7 @@ def search_gdelt(title: str, summary: str, cache: dict) -> list[dict]:
     if len(terms) < 2:
         return []
 
-    queries = []
-    queries.append('"' + " ".join(terms[:3]) + '"')
-    queries.append(" ".join(terms[:5]))
+    queries = ['"' + " ".join(terms[:3]) + '"', " ".join(terms[:5])]
     if len(terms) >= 6:
         queries.append(" ".join(terms[2:8]))
 
@@ -372,7 +377,6 @@ def search_gdelt(title: str, summary: str, cache: dict) -> list[dict]:
 
     global _LAST_GDELT_CALL
 
-    # Important: do not stop after the first query returns results.
     for query in queries:
         wait = GDELT_MIN_INTERVAL - (
             time.monotonic() - _LAST_GDELT_CALL
@@ -437,9 +441,7 @@ def search_bing(title: str, summary: str, cache: dict) -> list[dict]:
         " ".join(terms[2:8]) if len(terms) >= 6 else " ".join(terms),
     ]
 
-    found = []
-    seen_urls = set()
-    unresolved = 0
+    raw_rows = []
 
     for query in queries:
         params = urlencode({
@@ -469,32 +471,45 @@ def search_bing(title: str, summary: str, cache: dict) -> list[dict]:
                     namespaces=namespaces,
                 ).strip()
 
-                if not raw_link or not heading:
-                    continue
-
-                resolved_url, resolution_status = resolve_bing_url(raw_link)
-                if not resolved_url:
-                    unresolved += 1
-                    continue
-
-                item = candidate(
-                    resolved_url,
-                    heading,
-                    source_label,
-                    "Bing News",
-                    title + " " + summary,
-                )
-
-                if item and item["url"] not in seen_urls:
-                    item["redirect_status"] = resolution_status
-                    seen_urls.add(item["url"])
-                    found.append(item)
+                if raw_link and heading:
+                    raw_rows.append((raw_link, heading, source_label))
 
         except (
             HTTPError, URLError, TimeoutError, OSError,
             ET.ParseError, ValueError,
         ):
             continue
+
+    # Bing yönlendirmelerini sırayla değil, eş zamanlı çöz.
+    def resolve_row(row):
+        raw_link, heading, source_label = row
+        resolved_url, resolution_status = resolve_bing_url(raw_link)
+        return resolved_url, resolution_status, heading, source_label
+
+    found = []
+    seen_urls = set()
+    unresolved = 0
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        resolved_rows = list(executor.map(resolve_row, raw_rows))
+
+    for resolved_url, resolution_status, heading, source_label in resolved_rows:
+        if not resolved_url:
+            unresolved += 1
+            continue
+
+        item = candidate(
+            resolved_url,
+            heading,
+            source_label,
+            "Bing News",
+            title + " " + summary,
+        )
+
+        if item and item["url"] not in seen_urls:
+            item["redirect_status"] = resolution_status
+            seen_urls.add(item["url"])
+            found.append(item)
 
     for item in found:
         item["unresolved_bing_redirects_in_search"] = unresolved
@@ -569,12 +584,12 @@ def process_topic(topic: dict, cache: dict) -> dict:
     original_url = str(topic.get("link", "")).strip()
     original_host = publisher_key(original_url)
 
-    # Always run both discovery providers.
+    # Her iki sağlayıcı da aranır.
     gdelt_candidates = search_gdelt(title, summary, cache)
     bing_candidates = search_bing(title, summary, cache)
     all_candidates = gdelt_candidates + bing_candidates
 
-    # Deduplicate by real publisher domain before checking links.
+    # Bağlantı kontrolünden önce yayıncı bazında tekilleştir.
     unique = {}
 
     for item in sorted(
@@ -602,9 +617,11 @@ def process_topic(topic: dict, cache: dict) -> dict:
             break
 
     sources = list(unique.values())
+    check_count = min(len(sources), MAX_LINK_CHECKS_PER_TOPIC)
 
-    # Check every retained candidate, not just the first six.
-    for index, item in enumerate(sources[:MAX_LINK_CHECKS_PER_TOPIC], 1):
+    # Kaynak bağlantılarını eş zamanlı kontrol et.
+    def check_source(index_and_item):
+        index, item = index_and_item
         state, http_status, final_url = check_link_details(item["url"])
 
         item["link_status"] = state
@@ -623,14 +640,43 @@ def process_topic(topic: dict, cache: dict) -> dict:
             item["domain"] = final_host
             item["publisher"] = final_host
 
+        return index, item
+
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
+        checked = list(executor.map(
+            check_source,
+            enumerate(sources[:MAX_LINK_CHECKS_PER_TOPIC], 1),
+        ))
+
+    for index, item in checked:
         print(
-            f"    Kaynak {index}/{min(len(sources), MAX_LINK_CHECKS_PER_TOPIC)}: "
+            f"    Kaynak {index}/{check_count}: "
             f"{item['publisher']} - {item['link_status']}",
             flush=True,
         )
-        time.sleep(0.15)
 
-    # Deduplicate again after redirects.
+    # Orijinal kaynağı da kontrol et.
+    original_meta = topic.get("original_source", {})
+    if not isinstance(original_meta, dict):
+        original_meta = {}
+    original_meta = dict(original_meta)
+
+    original_meta.update({
+        "url": original_url,
+        "domain": host_of(original_url),
+    })
+
+    if original_url:
+        state, http_status, final_url = check_link_details(original_url)
+        original_meta.update({
+            "link_status": state,
+            "http_status": http_status,
+            "checked_at": now_iso(),
+        })
+        if final_url:
+            original_meta["final_url"] = final_url
+
+    # Yönlendirme sonrası yayıncıları tekrar tekilleştir.
     final_unique = {}
 
     for item in sources:
@@ -652,7 +698,7 @@ def process_topic(topic: dict, cache: dict) -> dict:
         }
     ]
 
-    # Headline similarity is only a warning, not proof of syndication.
+    # Başlık benzerliği yalnızca uyarıdır; kanıt değildir.
     for index, item in enumerate(sources):
         overlaps = [
             _headline_overlap(item.get("title", ""), other.get("title", ""))
@@ -670,27 +716,6 @@ def process_topic(topic: dict, cache: dict) -> dict:
         )
 
     result = dict(topic)
-
-    original_meta = topic.get("original_source", {})
-    if not isinstance(original_meta, dict):
-        original_meta = {}
-
-    original_meta = dict(original_meta)
-    original_meta.update({
-        "url": original_url,
-        "domain": host_of(original_url),
-    })
-
-    if original_url:
-        state, http_status, final_url = check_link_details(original_url)
-        original_meta.update({
-            "link_status": state,
-            "http_status": http_status,
-            "checked_at": now_iso(),
-        })
-        if final_url:
-            original_meta["final_url"] = final_url
-
     result["original_source"] = original_meta
     result["link_status"] = original_meta.get("link_status", "not_checked")
     result["checked_at"] = original_meta.get("checked_at", now_iso())
