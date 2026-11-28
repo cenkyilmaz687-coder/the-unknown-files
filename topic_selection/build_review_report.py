@@ -1,3 +1,4 @@
+
 """Builds the human-readable source review report and decision templates.
 
 The report distinguishes link reachability from editorial approval.
@@ -121,6 +122,13 @@ def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
         "Bir bağlantının açık olması editör onayı anlamına gelmez ve tek başına "
         "konuyu seçilebilir yapmaz.",
         "",
+        "Bir kaynağın onaylanabilmesi için yayıncının güvenilirliği, "
+        "kaynağın bağımsızlığı ve içerikteki bilginin ilgili iddiayı "
+        "doğrudan desteklemesi editör tarafından kontrol edilmelidir.",
+        "Aynı yayıncının farklı sayfaları bağımsız kaynak olarak sayılamaz.",
+        "En az 1 güvenilir, bağımsız ve iddiayı doğrudan destekleyen "
+        "kaynağın editör tarafından onaylanması kaynak şartını karşılar.",
+        "",
         "---",
         "",
     ]
@@ -199,9 +207,13 @@ def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
     lines.extend([
         "## Karar ölçütü",
         "",
-        "Bir konu, gerekli sayıda bağımsız yayıncıdan editör tarafından "
-        "onaylanmış kaynak bulunmadan seçilebilir kabul edilmez.",
+        "Bir konu, en az 1 güvenilir, bağımsız ve iddiayı doğrudan "
+        "destekleyen kaynak editör tarafından onaylandığında seçilebilir.",
+        "Kaynağın bağlantısının açılması tek başına onay için yeterli değildir.",
+        "Editör onayından önce yayıncının güvenilirliği, kaynağın bağımsızlığı "
+        "ve iddiayı destekleyen içerik kontrol edilmelidir.",
         "Aynı yayıncının birden fazla sayfası bağımsız kaynak sayılmaz.",
+        "Editör notunda bu kontrollerin sonucu belirtilmelidir.",
         "Model görüşleri editör kararının yerine geçmez.",
         "",
     ])
@@ -214,7 +226,7 @@ def _minimum_sources(criteria):
             return int(criteria["source_rules"]["min_independent_reliable_sources"])
     except (KeyError, TypeError, ValueError):
         pass
-    return 2
+    return 1
 
 
 def _link_label(status):
@@ -237,6 +249,13 @@ def render_decisions_template(topics, reviews, report_hash, today=""):
         "# Her kaynak için: T01.1 onay | editör notu",
         "# Seçenekler: onay / ret / bekle",
         "# Onay veya ret kararında açıklayıcı editör notu zorunludur.",
+        "# Kaynak onayı verirken:",
+        "# 1. Yayıncının güvenilirliğini kontrol et.",
+        "# 2. Kaynağın diğer kaynaklardan bağımsız olduğunu kontrol et.",
+        "# 3. Kaynak içeriğinin videoda anlatılacak iddiayı doğrudan desteklediğini kontrol et.",
+        "# 4. Bu kontrollerin sonucunu editör notuna yaz.",
+        "# Sadece bağlantının açılması kaynak onayı için yeterli değildir.",
+        "# Aynı yayıncının farklı sayfalarını iki bağımsız kaynak olarak sayma.",
         "",
         "editör: ",
         f"tarih: {today}",
