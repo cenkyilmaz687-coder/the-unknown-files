@@ -35,7 +35,6 @@ CACHE_FILE = DATA / "source_search_cache.json"
 
 USER_AGENT = "THE-UNKNOWN-FILES-research-bot/3.0 (source discovery)"
 
-# Ağ yanıtı bekleme süresi
 TIMEOUT = 8
 
 MAX_CANDIDATES_PER_TOPIC = 12
@@ -44,7 +43,6 @@ MAX_WORKERS = 8
 MIN_MATCH_SCORE = 2
 CACHE_TTL_SECONDS = 24 * 60 * 60
 
-# GDELT istek aralığı korunuyor.
 GDELT_MIN_INTERVAL = 5.2
 _LAST_GDELT_CALL = 0.0
 
@@ -480,7 +478,6 @@ def search_bing(title: str, summary: str, cache: dict) -> list[dict]:
         ):
             continue
 
-    # Bing yönlendirmelerini sırayla değil, eş zamanlı çöz.
     def resolve_row(row):
         raw_link, heading, source_label = row
         resolved_url, resolution_status = resolve_bing_url(raw_link)
@@ -584,12 +581,10 @@ def process_topic(topic: dict, cache: dict) -> dict:
     original_url = str(topic.get("link", "")).strip()
     original_host = publisher_key(original_url)
 
-    # Her iki sağlayıcı da aranır.
     gdelt_candidates = search_gdelt(title, summary, cache)
     bing_candidates = search_bing(title, summary, cache)
     all_candidates = gdelt_candidates + bing_candidates
 
-    # Bağlantı kontrolünden önce yayıncı bazında tekilleştir.
     unique = {}
 
     for item in sorted(
@@ -619,7 +614,6 @@ def process_topic(topic: dict, cache: dict) -> dict:
     sources = list(unique.values())
     check_count = min(len(sources), MAX_LINK_CHECKS_PER_TOPIC)
 
-    # Kaynak bağlantılarını eş zamanlı kontrol et.
     def check_source(index_and_item):
         index, item = index_and_item
         state, http_status, final_url = check_link_details(item["url"])
@@ -655,7 +649,6 @@ def process_topic(topic: dict, cache: dict) -> dict:
             flush=True,
         )
 
-    # Orijinal kaynağı da kontrol et.
     original_meta = topic.get("original_source", {})
     if not isinstance(original_meta, dict):
         original_meta = {}
@@ -676,7 +669,6 @@ def process_topic(topic: dict, cache: dict) -> dict:
         if final_url:
             original_meta["final_url"] = final_url
 
-    # Yönlendirme sonrası yayıncıları tekrar tekilleştir.
     final_unique = {}
 
     for item in sources:
@@ -698,7 +690,6 @@ def process_topic(topic: dict, cache: dict) -> dict:
         }
     ]
 
-    # Başlık benzerliği yalnızca uyarıdır; kanıt değildir.
     for index, item in enumerate(sources):
         overlaps = [
             _headline_overlap(item.get("title", ""), other.get("title", ""))
@@ -729,17 +720,15 @@ def process_topic(topic: dict, cache: dict) -> dict:
         "not_confirmed_manual_editorial_review_required"
     )
 
-    if len(accessible) >= 2:
+    # Erişilebilir bağlantı adedi kaynak doğrulaması değildir.
+    # En az bir aday bulunması yalnızca editör incelemesine geçilebileceğini gösterir.
+    if accessible:
         result["source_verification_status"] = (
-            "two_or_more_accessible_source_candidates"
-        )
-    elif len(sources) >= 2:
-        result["source_verification_status"] = (
-            "candidates_found_manual_access_check_needed"
+            "one_or_more_accessible_source_candidates"
         )
     elif sources:
         result["source_verification_status"] = (
-            "only_one_independent_candidate"
+            "candidates_found_manual_access_check_needed"
         )
     else:
         result["source_verification_status"] = (
