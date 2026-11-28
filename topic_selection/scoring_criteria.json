@@ -9,55 +9,55 @@
   "criteria": {
     "source_verifiability": {
       "label_tr": "Kaynak kalitesi ve kanıt gücü",
-      "weight": 0.25,
+      "weight": 0.238095,
       "direction": "higher_is_better",
       "description": "En az bir güvenilir ve bağımsız kaynak temel iddiayı doğrudan destekliyor mu? Kaynağın kanıt gücü ve iddiayla ilişkisi."
     },
     "curiosity_hook": {
       "label_tr": "Merak ve tıklanma potansiyeli",
-      "weight": 0.20,
+      "weight": 0.190476,
       "direction": "higher_is_better",
       "description": "Konu güçlü bir merak uyandırıyor mu? İzleyicinin videoyu açmasını ve izlemeye devam etmesini sağlayacak bir soru veya gizem taşıyor mu?"
     },
     "storytelling_potential": {
       "label_tr": "Hikâye anlatımı potansiyeli",
-      "weight": 0.15,
+      "weight": 0.142857,
       "direction": "higher_is_better",
       "description": "Başlangıç, gelişme, dönüm noktası ve sonuç yapısıyla sürükleyici bir anlatı kurulabilir mi?"
     },
     "evergreen_potential": {
       "label_tr": "Evergreen potansiyeli",
-      "weight": 0.10,
+      "weight": 0.095238,
       "direction": "higher_is_better",
       "description": "Konu güncelliğini kısa sürede kaybetmeden uzun vadede izlenebilir mi?"
     },
     "audience_demand_competition": {
       "label_tr": "İzleyici talebi ve rakip performansı",
-      "weight": 0.10,
+      "weight": 0.095238,
       "direction": "higher_is_better",
       "description": "İzleyici ilgisine dair işaretler var mı? Rakiplerin performansı ve içerik yoğunluğu değerlendirildiğinde fırsat bulunuyor mu?"
     },
     "visualizability": {
       "label_tr": "Görsel üretim potansiyeli",
-      "weight": 0.10,
+      "weight": 0.095238,
       "direction": "higher_is_better",
       "description": "Konu harita, zaman çizelgesi, arşiv, canlandırma veya özgün görsellerle etkili biçimde anlatılabilir mi?"
     },
     "originality": {
       "label_tr": "Özgünlük ve farklılaşma",
-      "weight": 0.05,
+      "weight": 0.047619,
       "direction": "higher_is_better",
       "description": "Kanalın geçmiş içeriklerinden ve rakiplerin yaygın anlatımlarından farklı, özgün bir araştırma açısı sunuyor mu?"
     },
     "bilingual_fit": {
       "label_tr": "Türkçe ve İngilizce kitle uyumu",
-      "weight": 0.05,
+      "weight": 0.047619,
       "direction": "higher_is_better",
       "description": "Konu hem Türkçe hem İngilizce izleyici için anlaşılır, ilgi çekici ve kültürel açıdan uyarlanabilir mi?"
     },
     "risk": {
       "label_tr": "Risk",
-      "weight": 0.05,
+      "weight": 0.047619,
       "direction": "lower_is_better",
       "description": "Yanlış bilgi, hassasiyet, telif, itibar ve hukuki riskler. 1 düşük risk, 5 yüksek risk."
     }
