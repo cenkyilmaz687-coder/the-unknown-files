@@ -73,13 +73,11 @@ def _model_opinions(evaluations, topic, source):
             for assessment in assessments:
                 if not isinstance(assessment, dict):
                     continue
-                try:
-                    same_url = (
-                        ts.normalize_url(assessment.get("url", ""))
-                        == ts.normalize_url(source.url)
-                    )
-                except (TypeError, ValueError):
-                    same_url = False
+
+                same_url = (
+                    ts.normalize_url(assessment.get("url", ""))
+                    == ts.normalize_url(source.url)
+                )
                 if not same_url:
                     continue
 
@@ -91,7 +89,8 @@ def _model_opinions(evaluations, topic, source):
                 model_label = str(model_name).strip().capitalize()
                 reliable_text = "güvenilir ✔" if reliable else "güvenilir ✖"
                 support_text = (
-                    "iddiayı destekliyor ✔" if supports
+                    "iddiayı destekliyor ✔"
+                    if supports
                     else "iddiayı destekliyor ✖"
                 )
                 lines.append(
@@ -100,6 +99,29 @@ def _model_opinions(evaluations, topic, source):
                 )
 
     return lines
+
+
+def _minimum_sources(criteria):
+    return criteria.min_independent_reliable_sources
+
+
+def _link_label(status):
+    labels = {
+        "ok": "Açıldı (yalnızca erişim)",
+        "failed": "Açılamadı",
+        "unchecked": "Kontrol edilmedi",
+    }
+    return labels.get(status, str(status))
+
+
+def _source_status_label(check):
+    if check.status == ts.FINAL_CLEARED:
+        return "✅ KAYNAK ŞARTI SAĞLANDI — konu kaynak incelemesini geçti"
+
+    if check.status == ts.FINAL_VETO:
+        return "⛔ VETO — konu kaynak yetersizliği nedeniyle seçilemez"
+
+    return "⏳ BEKLEMEDE — kaynak incelemesi tamamlanmalı"
 
 
 def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
@@ -117,17 +139,19 @@ def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
         "## Önemli inceleme kuralı",
         "",
         "Bağlantının açılması yalnızca sayfaya erişilebildiğini gösterir; "
-        "kaynağın güvenilirlik veya iddia kanıtı değildir. "
-        "Bağlantının açılması, kaynağın güvenilir olduğunu **göstermez**.",
-        "Bir bağlantının açık olması editör onayı anlamına gelmez ve tek başına "
+        "kaynağın güvenilirliğini veya iddiayı kanıtladığını göstermez.",
+        "Bağlantının açılması editör onayı anlamına gelmez ve tek başına "
         "konuyu seçilebilir yapmaz.",
         "",
         "Bir kaynağın onaylanabilmesi için yayıncının güvenilirliği, "
         "kaynağın bağımsızlığı ve içerikteki bilginin ilgili iddiayı "
         "doğrudan desteklemesi editör tarafından kontrol edilmelidir.",
-        "Aynı yayıncının farklı sayfaları bağımsız kaynak olarak sayılamaz.",
+        "Aynı yayıncının farklı sayfaları veya aynı haberin yeniden "
+        "yayınları bağımsız kaynak olarak sayılamaz.",
+        "RSS başlığı veya arama sonucu tek başına iddia doğrulaması değildir.",
         "En az 1 güvenilir, bağımsız ve iddiayı doğrudan destekleyen "
         "kaynağın editör tarafından onaylanması kaynak şartını karşılar.",
+        "Model görüşleri editör onayının yerine geçmez.",
         "",
         "---",
         "",
@@ -135,6 +159,7 @@ def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
 
     for topic_index, topic in enumerate(topics, 1):
         topic_sources = list(topic.sources)
+
         lines.extend([
             f"## {topic_index}. {topic.title}",
             "",
@@ -144,20 +169,31 @@ def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
 
         if not topic_sources:
             lines.extend([
-                "⛔ veto — kaynağı yok; konu seçilemez.",
+                "⛔ VETO — konu için kaynak bulunmuyor; konu seçilemez.",
+                "",
+                "---",
                 "",
             ])
             continue
 
-        check = ts.final_source_check(topic, list(reviews or []), criteria)
-        if check.status == ts.FINAL_CLEARED:
-            lines.append("✅ kaynak şartı sağlandı")
-        else:
-            lines.append(
-                f"⏳ editör onayı bekleniyor · "
-                f"onaylı bağımsız: {check.approved_independent}/"
-                f"{_minimum_sources(criteria)}"
-            )
+        check = ts.final_source_check(
+            topic,
+            list(reviews or []),
+            criteria,
+        )
+
+        lines.append(_source_status_label(check))
+        lines.append(
+            f"- Editör onaylı bağımsız kaynak: "
+            f"{check.approved_independent}/{_minimum_sources(criteria)}"
+        )
+
+        if check.veto_reasons:
+            lines.extend([
+                "- Kaynak inceleme notları:",
+                *[f"  - {reason}" for reason in check.veto_reasons],
+            ])
+
         lines.append("")
 
         for source_index, source in enumerate(topic_sources, 1):
@@ -174,10 +210,13 @@ def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
             ])
 
             if source.link_check == "failed":
-                lines.append("- Not: bağlantı açılana kadar onaylanamaz")
+                lines.append(
+                    "- Not: bağlantı açılana kadar onaylanamaz"
+                )
 
             if review:
                 status = review.get("status")
+
                 if status == ts.STATUS_APPROVED:
                     lines.append(
                         f"- Editör kararı: ONAYLI — "
@@ -186,6 +225,7 @@ def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
                     )
                     if review.get("note"):
                         lines.append(f"- Editör notu: {review['note']}")
+
                 elif status == ts.STATUS_REJECTED:
                     lines.append(
                         f"- Editör kararı: REDDEDİLDİ — "
@@ -194,10 +234,11 @@ def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
                     )
                     if review.get("note"):
                         lines.append(f"- Editör notu: {review['note']}")
+
                 else:
-                    lines.append("📝 Editör kararı: BEKLİYOR")
+                    lines.append("- Editör kararı: BEKLİYOR")
             else:
-                lines.append("📝 Editör kararı: BEKLİYOR")
+                lines.append("- Editör kararı: BEKLİYOR")
 
             lines.extend(_model_opinions(evaluations, topic, source))
             lines.append("")
@@ -208,34 +249,20 @@ def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
         "## Karar ölçütü",
         "",
         "Bir konu, en az 1 güvenilir, bağımsız ve iddiayı doğrudan "
-        "destekleyen kaynak editör tarafından onaylandığında seçilebilir.",
+        "destekleyen kaynak editör tarafından onaylandığında kaynak "
+        "incelemesini geçer.",
         "Kaynağın bağlantısının açılması tek başına onay için yeterli değildir.",
-        "Editör onayından önce yayıncının güvenilirliği, kaynağın bağımsızlığı "
-        "ve iddiayı destekleyen içerik kontrol edilmelidir.",
+        "Editör onayından önce yayıncının güvenilirliği, kaynağın "
+        "bağımsızlığı ve iddiayı destekleyen içerik kontrol edilmelidir.",
         "Aynı yayıncının birden fazla sayfası bağımsız kaynak sayılmaz.",
         "Editör notunda bu kontrollerin sonucu belirtilmelidir.",
+        "Kaynak incelemesi bekleyen konular beklemede kalır.",
+        "Kaynak şartını karşılamayan ve incelemesi tamamlanan konular veto edilir.",
         "Model görüşleri editör kararının yerine geçmez.",
         "",
     ])
+
     return "\n".join(lines)
-
-
-def _minimum_sources(criteria):
-    try:
-        if isinstance(criteria, dict):
-            return int(criteria["source_rules"]["min_independent_reliable_sources"])
-    except (KeyError, TypeError, ValueError):
-        pass
-    return 1
-
-
-def _link_label(status):
-    labels = {
-        "ok": "Açıldı (yalnızca erişim)",
-        "failed": "Açılamadı",
-        "unchecked": "Kontrol edilmedi",
-    }
-    return labels.get(status, str(status))
 
 
 def render_decisions_template(topics, reviews, report_hash, today=""):
@@ -255,6 +282,7 @@ def render_decisions_template(topics, reviews, report_hash, today=""):
         "# 3. Kaynak içeriğinin videoda anlatılacak iddiayı doğrudan desteklediğini kontrol et.",
         "# 4. Bu kontrollerin sonucunu editör notuna yaz.",
         "# Sadece bağlantının açılması kaynak onayı için yeterli değildir.",
+        "# RSS başlığı veya arama sonucu tek başına kanıt değildir.",
         "# Aynı yayıncının farklı sayfalarını iki bağımsız kaynak olarak sayma.",
         "",
         "editör: ",
@@ -265,6 +293,7 @@ def render_decisions_template(topics, reviews, report_hash, today=""):
 
     for code, (topic_id, url) in codes.items():
         review = review_by_key.get((topic_id, url))
+
         if review and review.get("status") == ts.STATUS_APPROVED:
             status = "onay"
             note = review.get("note", "")
@@ -283,6 +312,7 @@ def render_decisions_template(topics, reviews, report_hash, today=""):
 def render_template_json(topics, report_hash):
     """Create a valid, all-pending source review document."""
     reviews = []
+
     for topic in topics:
         for source in topic.sources:
             reviews.append({
@@ -305,6 +335,7 @@ def render_template_json(topics, report_hash):
 def install_template(path, content, report_hash):
     """Create a missing template, keep an edited current one, or replace stale."""
     path = Path(path)
+
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
@@ -353,20 +384,17 @@ def main(argv=None):
         print(f"HATA: Konu paketi veya kriterler yüklenemedi: {exc}")
         return 1
 
-    expected_count = _expected_topic_count(criteria)
-    if len(topics) != expected_count:
-        print(
-            f"HATA: {len(topics)} konu bulundu; "
-            f"beklenen sayı {expected_count}."
-        )
-        return 1
+    # Keşfedilen konu sayısı değişken olabilir.
+    # Sabit expected_topic_count kontrolü özellikle uygulanmaz.
 
     reviews_doc = _read_json(reviews_path, default=None)
+
     if reviews_path.exists() and reviews_doc is None:
         print("HATA: Mevcut source_review.json okunamadı veya bozuk.")
         return 1
 
     reviews = []
+
     if reviews_doc is not None:
         if not isinstance(reviews_doc, dict):
             print("HATA: Mevcut source_review.json geçerli bir nesne değil.")
@@ -380,15 +408,25 @@ def main(argv=None):
             )
             return 1
 
-        errors = ts.validate_source_reviews(reviews_doc, criteria, topics)
+        errors = ts.validate_source_reviews(
+            reviews_doc,
+            criteria,
+            topics,
+        )
+
         if errors:
             for error in errors:
                 print("HATA:", error)
-            print("Geçersiz mevcut karar dosyası nedeniyle rapor oluşturulmadı.")
+            print(
+                "Geçersiz mevcut karar dosyası nedeniyle "
+                "rapor oluşturulmadı."
+            )
             return 1
+
         reviews = reviews_doc.get("reviews", [])
 
     evaluations = {}
+
     if evaluations_dir.exists():
         for path in sorted(evaluations_dir.glob("*.json")):
             data = _read_json(path)
@@ -396,23 +434,49 @@ def main(argv=None):
                 evaluations[path.stem] = data
 
     report_hash = rio.package_hash(topics)
-    report = render_report(topics, criteria, reviews, evaluations, args.today)
-    decisions = render_decisions_template(
-        topics, reviews, report_hash, args.today
+
+    report = render_report(
+        topics,
+        criteria,
+        reviews,
+        evaluations,
+        args.today,
     )
+
+    decisions = render_decisions_template(
+        topics,
+        reviews,
+        report_hash,
+        args.today,
+    )
+
     template = render_template_json(topics, report_hash)
 
-    template_errors = ts.validate_source_reviews(template, criteria, topics)
+    template_errors = ts.validate_source_reviews(
+        template,
+        criteria,
+        topics,
+    )
+
     if template_errors:
         for error in template_errors:
             print("HATA:", error)
         return 1
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "source_review_report.md").write_text(report, encoding="utf-8")
+
+    (out_dir / "source_review_report.md").write_text(
+        report,
+        encoding="utf-8",
+    )
 
     decision_path = out_dir / "review_decisions.txt"
-    state = install_template(decision_path, decisions, report_hash)
+    state = install_template(
+        decision_path,
+        decisions,
+        report_hash,
+    )
+
     print(f"Karar şablonu: {state} — {decision_path}")
 
     (out_dir / "source_review_template.json").write_text(
@@ -421,18 +485,13 @@ def main(argv=None):
     )
 
     print(f"Rapor oluşturuldu: {out_dir / 'source_review_report.md'}")
-    print(f"JSON şablonu oluşturuldu: {out_dir / 'source_review_template.json'}")
+    print(
+        "JSON şablonu oluşturuldu: "
+        f"{out_dir / 'source_review_template.json'}"
+    )
     print(f"Rapor kodu: {report_hash}")
+
     return 0
-
-
-def _expected_topic_count(criteria):
-    try:
-        if isinstance(criteria, dict):
-            return int(criteria["expected_topic_count"])
-    except (KeyError, TypeError, ValueError):
-        pass
-    return 10
 
 
 if __name__ == "__main__":
