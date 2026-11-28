@@ -1,9 +1,11 @@
+
 """Applies the editor's manual source decisions to source_review.json.
 
 Link reachability and editorial approval are kept separate:
-- A failed link cannot be approved.
+- A failed or unchecked link cannot be approved.
 - An accessible link is not automatically approved.
 - Every approval/rejection needs an editor and a meaningful note.
+- Decisions must belong to the current topic package.
 """
 from __future__ import annotations
 
@@ -29,6 +31,8 @@ DEFAULT_DECISIONS = HERE / "data" / "review_decisions.txt"
 DEFAULT_REVIEWS = REPORT_DIR / "source_review.json"
 CRITERIA_PATH = HERE / "scoring_criteria.json"
 
+MIN_EDITOR_NOTE_LENGTH = 10
+
 
 @dataclass
 class ApplyResult:
@@ -48,14 +52,22 @@ def _read_json(path: Path):
 
 def _source_for_code(topics, code: str):
     """Return the Topic and Source represented by a T01.2-style code."""
+    if not isinstance(code, str) or not code.startswith("T"):
+        return None, None
+
     try:
         topic_no, source_no = code[1:].split(".", 1)
         ti = int(topic_no) - 1
         si = int(source_no) - 1
+
+        if ti < 0 or si < 0:
+            return None, None
+
         topic = topics[ti]
         source = topic.sources[si]
         return topic, source
-    except (ValueError, IndexError):
+
+    except (ValueError, IndexError, TypeError):
         return None, None
 
 
@@ -78,83 +90,110 @@ def apply_decisions(
         return result
 
     current_hash = rio.package_hash(topics)
+
     if not parsed.report_hash:
         result.errors.append(
-            "'rapor:' satırı yok; kararların hangi konu raporuna ait olduğu doğrulanamadı."
+            "'rapor:' satırı yok; kararların hangi konu raporuna "
+            "ait olduğu doğrulanamadı."
         )
         return result
 
     if parsed.report_hash != current_hash:
         result.errors.append(
-            f"Karar dosyası eski bir rapora ait. Dosyadaki hash: "
-            f"{parsed.report_hash}; güncel hash: {current_hash}."
+            "Karar dosyası eski bir rapora ait. "
+            f"Dosyadaki hash: {parsed.report_hash}; "
+            f"güncel hash: {current_hash}."
         )
         return result
 
     editor = parsed.editor.strip()
     reviewed_on = parsed.reviewed_on.strip() or today
 
-    # An approval is never allowed for a source whose link check failed.
-    # A rejected decision is allowed even when the link failed.
+    # Validate every new decision before changing existing records.
     for decision in parsed.decisions:
         if decision.status == ts.STATUS_PENDING:
             continue
 
-        if not decision.note.strip():
+        if len(decision.note.strip()) < MIN_EDITOR_NOTE_LENGTH:
             result.errors.append(
-                f"Satır {decision.line}: {decision.code} için editör notu zorunludur."
+                f"Satır {decision.line}: {decision.code} için "
+                f"en az {MIN_EDITOR_NOTE_LENGTH} karakterlik "
+                "açıklayıcı editör notu zorunludur."
             )
             continue
 
         _, source = _source_for_code(topics, decision.code)
+
         if source is None:
             result.errors.append(
-                f"Satır {decision.line}: {decision.code} kaynak bilgisi bulunamadı."
+                f"Satır {decision.line}: {decision.code} kaynak "
+                "bilgisi bulunamadı."
             )
             continue
 
-        if decision.status == ts.STATUS_APPROVED and source.link_check == "failed":
+        if (
+            decision.status == ts.STATUS_APPROVED
+            and source.link_check != "ok"
+        ):
             result.errors.append(
                 f"Satır {decision.line}: {decision.code} onaylanamaz; "
-                "bağlantı kontrolü başarısız."
+                "bağlantı kontrolü 'ok' değil."
             )
 
     if result.errors:
         return result
 
     existing_reviews = []
+
     if existing is not None:
         if not isinstance(existing, dict):
-            result.errors.append("Mevcut source_review.json geçerli bir nesne değil.")
-            return result
-
-        raw_reviews = existing.get("reviews", [])
-        if not isinstance(raw_reviews, list):
             result.errors.append(
-                "Mevcut source_review.json içindeki reviews alanı liste olmalıdır."
+                "Mevcut source_review.json geçerli bir nesne değil."
             )
             return result
 
-        # First remove reviews that refer to topics/sources no longer in the
-        # current package. Validate the remaining records afterwards.
-        # This prevents obsolete reviews from blocking the current workflow.
-        kept_reviews, orphan_reviews = rio.split_orphans(raw_reviews, codes)
+        if existing.get("schema_version") != ts.SCHEMA_VERSION:
+            result.errors.append(
+                "Mevcut source_review.json schema_version geçersiz."
+            )
+            return result
+
+        raw_reviews = existing.get("reviews", [])
+
+        if not isinstance(raw_reviews, list):
+            result.errors.append(
+                "Mevcut source_review.json içindeki reviews "
+                "alanı liste olmalıdır."
+            )
+            return result
+
+        # Remove obsolete decisions that no longer belong to this package.
+        kept_reviews, orphan_reviews = rio.split_orphans(
+            raw_reviews,
+            codes,
+        )
 
         if orphan_reviews:
             result.warnings.append(
-                f"{len(orphan_reviews)} eski kaynak kararı güncel konu "
-                "paketinde bulunmadığı için atıldı."
+                f"{len(orphan_reviews)} eski kaynak kararı güncel "
+                "konu paketinde bulunmadığı için atıldı."
             )
 
         cleaned_existing = dict(existing)
         cleaned_existing["reviews"] = kept_reviews
 
         validation_errors = ts.validate_source_reviews(
-            cleaned_existing, criteria, topics
+            cleaned_existing,
+            criteria,
+            topics,
         )
+
         if validation_errors:
             result.errors.extend(
-                [f"Mevcut source_review.json: {e}" for e in validation_errors]
+                [
+                    f"Mevcut source_review.json: {error}"
+                    for error in validation_errors
+                ]
             )
             return result
 
@@ -184,7 +223,12 @@ def apply_decisions(
         "reviews": merged,
     }
 
-    validation_errors = ts.validate_source_reviews(doc, criteria, topics)
+    validation_errors = ts.validate_source_reviews(
+        doc,
+        criteria,
+        topics,
+    )
+
     if validation_errors:
         result.errors.extend(validation_errors)
         return result
@@ -193,13 +237,16 @@ def apply_decisions(
         ts.final_source_check(topic, merged, criteria)
         for topic in topics
     ]
+
     result.doc = doc
     return result
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Editör kararlarını source_review.json dosyasına uygular."
+        description=(
+            "Editör kararlarını source_review.json dosyasına uygular."
+        )
     )
     parser.add_argument("--topics", default=str(DEFAULT_TOPICS))
     parser.add_argument("--decisions", default=str(DEFAULT_DECISIONS))
@@ -217,8 +264,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         criteria = ts.load_criteria(criteria_path)
         topics = ts.load_topics(topics_path, criteria)
+
     except (ts.SchemaError, OSError, json.JSONDecodeError) as exc:
-        print(f"HATA: Konu paketi veya puanlama kriterleri yüklenemedi: {exc}")
+        print(
+            "HATA: Konu paketi veya puanlama kriterleri yüklenemedi: "
+            f"{exc}"
+        )
         return 1
 
     try:
@@ -228,8 +279,10 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     existing = None
+
     if reviews_path.exists():
         existing, error = _read_json(reviews_path)
+
         if error:
             print(f"HATA: {error}")
             return 1
@@ -248,14 +301,31 @@ def main(argv: list[str] | None = None) -> int:
     if result.errors:
         for error in result.errors:
             print("HATA:", error)
+
         print("Hata olduğu için source_review.json değiştirilmedi.")
         return 1
 
     for change in result.changes:
         print("DEĞİŞİKLİK:", change)
 
-    cleared = sum(1 for check in result.checks if check.selectable)
-    print(f"Konu özeti: {cleared}/{len(result.checks)} konu kaynak şartını sağlıyor.")
+    cleared = sum(
+        1 for check in result.checks if check.selectable
+    )
+
+    vetoed = sum(
+        1 for check in result.checks
+        if check.status == ts.FINAL_VETO
+    )
+
+    awaiting = sum(
+        1 for check in result.checks
+        if check.status == ts.FINAL_AWAITING
+    )
+
+    print(
+        f"Konu özeti: {cleared} kaynak şartını geçti, "
+        f"{awaiting} beklemede, {vetoed} veto."
+    )
 
     if args.dry_run:
         print("DRY-RUN: Dosyaya yazılmadı.")
@@ -263,30 +333,42 @@ def main(argv: list[str] | None = None) -> int:
 
     reviews_path.parent.mkdir(parents=True, exist_ok=True)
 
-    # Keep the previous valid file as a backup before replacing it.
+    # Keep the previous file as a backup before replacing it.
     if reviews_path.exists():
-        backup_path = reviews_path.with_name("source_review.bak.json")
+        backup_path = reviews_path.with_name(
+            "source_review.bak.json"
+        )
+
         try:
             backup_path.write_text(
                 reviews_path.read_text(encoding="utf-8"),
                 encoding="utf-8",
             )
+
         except OSError as exc:
             print(f"HATA: Yedek dosya oluşturulamadı: {exc}")
             return 1
 
     temp_path = reviews_path.with_suffix(".tmp")
+
     try:
         temp_path.write_text(
-            json.dumps(result.doc, ensure_ascii=False, indent=2) + "\n",
+            json.dumps(
+                result.doc,
+                ensure_ascii=False,
+                indent=2,
+            ) + "\n",
             encoding="utf-8",
         )
+
         os.replace(temp_path, reviews_path)
+
     except OSError as exc:
         try:
             temp_path.unlink(missing_ok=True)
         except OSError:
             pass
+
         print(f"HATA: source_review.json yazılamadı: {exc}")
         return 1
 
