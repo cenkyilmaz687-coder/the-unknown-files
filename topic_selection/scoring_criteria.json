@@ -5,66 +5,101 @@
     "min": 1,
     "max": 5
   },
-  "expected_topic_count": 10,
   "top_n": 3,
   "criteria": {
     "source_verifiability": {
-      "label_tr": "Kaynak doğrulanabilirliği",
+      "label_tr": "Kaynak kalitesi ve kanıt gücü",
       "weight": 0.25,
       "direction": "higher_is_better",
-      "description": "En az 1 erişilebilir ve güvenilir kaynak iddiayı destekliyor mu?"
+      "description": "En az bir güvenilir ve bağımsız kaynak temel iddiayı doğrudan destekliyor mu? Kaynağın kanıt gücü ve iddiayla ilişkisi."
     },
-    "hook_strength": {
-      "label_tr": "Merak / kanca gücü",
+    "curiosity_hook": {
+      "label_tr": "Merak ve tıklanma potansiyeli",
       "weight": 0.20,
       "direction": "higher_is_better",
-      "description": "İlk 3 saniyede izleyicinin ilgisini çeker mi?"
+      "description": "Konu güçlü bir merak uyandırıyor mu? İzleyicinin videoyu açmasını ve izlemeye devam etmesini sağlayacak bir soru veya gizem taşıyor mu?"
     },
-    "shorts_fit": {
-      "label_tr": "Shorts uygunluğu",
+    "storytelling_potential": {
+      "label_tr": "Hikâye anlatımı potansiyeli",
       "weight": 0.15,
       "direction": "higher_is_better",
-      "description": "45-60 saniyeye sığar mı, tek net fikir anlatılabilir mi?"
+      "description": "Başlangıç, gelişme, dönüm noktası ve sonuç yapısıyla sürükleyici bir anlatı kurulabilir mi?"
+    },
+    "evergreen_potential": {
+      "label_tr": "Evergreen potansiyeli",
+      "weight": 0.10,
+      "direction": "higher_is_better",
+      "description": "Konu güncelliğini kısa sürede kaybetmeden uzun vadede izlenebilir mi?"
+    },
+    "audience_demand_competition": {
+      "label_tr": "İzleyici talebi ve rakip performansı",
+      "weight": 0.10,
+      "direction": "higher_is_better",
+      "description": "İzleyici ilgisine dair işaretler var mı? Rakiplerin performansı ve içerik yoğunluğu değerlendirildiğinde fırsat bulunuyor mu?"
     },
     "visualizability": {
-      "label_tr": "Görselleştirilebilirlik",
-      "weight": 0.15,
+      "label_tr": "Görsel üretim potansiyeli",
+      "weight": 0.10,
       "direction": "higher_is_better",
-      "description": "Telifsiz veya üretilebilir görsel/video bulunabilir mi?"
+      "description": "Konu harita, zaman çizelgesi, arşiv, canlandırma veya özgün görsellerle etkili biçimde anlatılabilir mi?"
     },
     "originality": {
-      "label_tr": "Özgünlük / tazelik",
-      "weight": 0.10,
+      "label_tr": "Özgünlük ve farklılaşma",
+      "weight": 0.05,
       "direction": "higher_is_better",
-      "description": "Kanalda ve genel piyasada ne kadar az işlenmiş?"
+      "description": "Kanalın geçmiş içeriklerinden ve rakiplerin yaygın anlatımlarından farklı, özgün bir araştırma açısı sunuyor mu?"
     },
     "bilingual_fit": {
-      "label_tr": "Çift dil uyumu",
-      "weight": 0.10,
+      "label_tr": "Türkçe ve İngilizce kitle uyumu",
+      "weight": 0.05,
       "direction": "higher_is_better",
-      "description": "Türkçe ve İngilizce izleyicide eşit derecede işler mi?"
+      "description": "Konu hem Türkçe hem İngilizce izleyici için anlaşılır, ilgi çekici ve kültürel açıdan uyarlanabilir mi?"
     },
     "risk": {
-      "label_tr": "Risk (ters puan)",
+      "label_tr": "Risk",
       "weight": 0.05,
       "direction": "lower_is_better",
-      "description": "Hassaslık, iddia, telif ve itibar riski. 1 düşük, 5 yüksek risk."
+      "description": "Yanlış bilgi, hassasiyet, telif, itibar ve hukuki riskler. 1 düşük risk, 5 yüksek risk."
     }
+  },
+  "shorts_assessment": {
+    "enabled": true,
+    "separate_from_weighted_score": true,
+    "target_duration_seconds": {
+      "min": 45,
+      "max": 60
+    },
+    "description": "Shorts uygunluğu ana puana dahil edilmez. Ayrı olarak değerlendirilir ve etiketlenir."
   },
   "source_rules": {
     "min_independent_reliable_sources": 1,
     "link_open_is_not_sufficient": true,
     "source_must_support_claim": true,
-    "independence": "Farklı yayıncı veya kurum. Aynı haberin yeniden yayınları ya da aynı yayıncının iki sayfası tek kaynak sayılır."
+    "independence": "Aynı haberin yeniden yayınları, aynı yayıncının farklı sayfaları veya aynı haber ajansından alınan içerikler bağımsız kaynak sayılmaz. Yayıncıların sahiplik ve kaynak ilişkileri kontrol edilir.",
+    "rss_is_not_claim_verification": true,
+    "source_review_requires_human_approval": true,
+    "weak_or_unverified_claim_is_veto": true
   },
   "veto_rules": [
     {
       "id": "insufficient_sources",
-      "description": "En az 1 güvenilir ve iddiayı destekleyen kaynak yoksa konu puanına bakılmaksızın seçilemez."
+      "description": "En az bir güvenilir ve bağımsız kaynak temel iddiayı doğrudan desteklemiyorsa konu puanına bakılmaksızın seçilemez."
+    },
+    {
+      "id": "unsupported_claim",
+      "description": "Kaynağın yalnızca erişilebilir olması yeterli değildir. Temel iddia doğrulanamıyorsa konu seçilemez."
+    },
+    {
+      "id": "duplicate_or_repetitive",
+      "description": "Aynı veya çok benzer konu, geçmiş konu kayıtları ve aday havuzu kontrol edilerek tekrar seçime sokulmaz."
     }
   ],
   "selection": {
     "min_eligible_weighted_score": 3.5,
-    "disagreement_gap_threshold": 2
+    "disagreement_gap_threshold": 2,
+    "top_shortlist_n": 10,
+    "final_selection_n": 3,
+    "shortlist_rule": "Tüm keşfedilen adaylar değerlendirilir. Kaynak vetosunu geçen ve en az 3.5 puan alan adaylar arasından en fazla 10 konu seçilir. 10 uygun aday yoksa sayı zorla tamamlanmaz.",
+    "final_rule": "ChatGPT ve Claude değerlendirmeleri karşılaştırılır. En iyi 3 konu belirlenir. Üç uygun konu yoksa eksik sayı zayıf adaylarla tamamlanmaz. Kullanıcının nihai onayı olmadan konu kesinleştirilmez."
   }
 }
