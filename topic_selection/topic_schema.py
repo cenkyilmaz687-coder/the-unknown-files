@@ -57,7 +57,7 @@ class Criteria:
     min_eligible_score: float
     disagreement_gap_threshold: int
     top_n: int
-    expected_topic_count: int
+    expected_topic_count: int | None
     score_min: int
     score_max: int
 
@@ -198,6 +198,11 @@ def load_criteria(path) -> Criteria:
         "min_independent_reliable_sources",
     )
 
+    if min_sources != 1:
+        raise SchemaError(
+            "Bu projede en az 1 güvenilir ve bağımsız kaynak zorunludur"
+        )
+
     min_score = selection.get("min_eligible_weighted_score")
     if (
         not isinstance(min_score, (int, float))
@@ -215,11 +220,13 @@ def load_criteria(path) -> Criteria:
     ):
         raise SchemaError("disagreement_gap_threshold geçersiz")
 
-    top_n = _positive_int(doc.get("top_n"), "top_n")
-    expected_count = _positive_int(
-        doc.get("expected_topic_count"),
-        "expected_topic_count",
-    )
+    top_n = _positive_int(doc.get("top_n", 3), "top_n")
+
+    # Keşfedilen konu sayısı sınırsızdır.
+    # expected_topic_count yalnızca eski JSON dosyalarıyla uyumluluk için okunur.
+    expected_count = doc.get("expected_topic_count")
+    if expected_count is not None:
+        _positive_int(expected_count, "expected_topic_count")
 
     return Criteria(
         weights=weights,
@@ -229,7 +236,7 @@ def load_criteria(path) -> Criteria:
         min_eligible_score=float(min_score),
         disagreement_gap_threshold=disagreement,
         top_n=top_n,
-        expected_topic_count=expected_count,
+        expected_topic_count=None,
         score_min=score_min,
         score_max=score_max,
     )
@@ -245,12 +252,6 @@ def load_topics(path, criteria: Criteria) -> list[Topic]:
 
     if not isinstance(raw_topics, list):
         raise SchemaError("topics alanı liste olmalı")
-
-    if len(raw_topics) != criteria.expected_topic_count:
-        raise SchemaError(
-            f"{criteria.expected_topic_count} konu bekleniyordu, "
-            f"{len(raw_topics)} bulundu"
-        )
 
     topics = []
     seen_ids = set()
@@ -463,9 +464,9 @@ def validate_evaluation(
         errors.append("top3 liste olmalı")
         return errors
 
-    if len(top3) != criteria.top_n:
+    if len(top3) > criteria.top_n:
         errors.append(
-            f"top3 tam olarak {criteria.top_n} konu içermeli"
+            f"top3 en fazla {criteria.top_n} konu içermeli"
         )
 
     if any(not isinstance(item, str) for item in top3):
@@ -511,7 +512,7 @@ def validate_evaluation(
         elif topic_id not in evaluation_map:
             errors.append(f"top3 değerlendirilmemiş konu içeriyor: {topic_id}")
 
-    if len(expected_top) == criteria.top_n and top3 != expected_top:
+    if top3 != expected_top:
         errors.append(
             "top3, uygun konuların puan sıralamasıyla eşleşmiyor"
         )
@@ -595,10 +596,6 @@ def final_source_check(
         for source in topic.sources
     }
 
-    approved_publishers = set()
-    rejected = []
-    pending = []
-
     if not topic.sources:
         return SourceCheck(
             FINAL_VETO,
@@ -619,6 +616,10 @@ def final_source_check(
         url = normalize_url(review.get("url", ""))
         if url in source_map:
             review_map[url] = review
+
+    approved_publishers = set()
+    rejected = []
+    pending = []
 
     for url, source in source_map.items():
         review = review_map.get(url)
@@ -645,12 +646,17 @@ def final_source_check(
             )
             continue
 
-        approved_publishers.add(
-            source.publisher.strip().casefold()
-        )
+        note = review.get("note")
+        if not isinstance(note, str) or len(note.strip()) < 10:
+            rejected.append(
+                f"{source.publisher}: doğrulama gerekçesi yetersiz"
+            )
+            continue
+
+        approved_publishers.add(source.publisher.strip().casefold())
 
     approved_count = len(approved_publishers)
-    required = criteria.min_independent_reliable_sources
+    required = 1
 
     if approved_count >= required:
         return SourceCheck(
@@ -661,13 +667,19 @@ def final_source_check(
         )
 
     reasons = rejected + pending
+    if pending:
+        status = FINAL_AWAITING
+    else:
+        status = FINAL_VETO
+        reasons.append("Güvenilir ve bağımsız kaynak doğrulaması başarısız")
+
     reasons.append(
         "Bağımsız editör onaylı kaynak sayısı yetersiz: "
         f"{approved_count}/{required}"
     )
 
     return SourceCheck(
-        FINAL_AWAITING,
+        status,
         False,
         approved_count,
         tuple(reasons),
