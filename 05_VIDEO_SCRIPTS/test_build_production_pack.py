@@ -63,3 +63,15 @@ def test_bilingual_pack_and_owner_gate(tmp_path):
     assert (out / "script_tr.md").exists() and (out / "script_en.md").exists()
     assert packet["release_status"] == "owner_approval_pending"
     assert packet["languages"] == ["tr", "en"]
+
+def test_path_traversal_topic_id_rejected():
+    d = brief(); d["topic_id"] = "../outside"
+    assert any("safe folder name" in e for e in bp.validate_brief(d))
+
+
+def test_approved_rss_record_rejected_even_if_other_source_exists():
+    d = brief()
+    d["sources"].append({"url":"https://rss.example/item","publisher":"RSS","status":"approved",
+                         "source_type":"rss_discovery","independent":True,"direct_claim_support":True,
+                         "editor_note":"This must not be accepted as evidence"})
+    assert any("RSS discovery records cannot be approved" in e for e in bp.validate_brief(d))
