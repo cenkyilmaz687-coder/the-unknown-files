@@ -202,9 +202,21 @@ def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
             key = (topic.id, ts.normalize_url(source.url))
             review = review_by_key.get(key)
 
+            source_type_labels = {
+                "rss_discovery": "RSS keşif kaydı — kanıt değildir",
+                "independent_candidate": "Bağımsız kaynak adayı — editör incelemesi gerekli",
+                "unclassified": "SINIFLANDIRILMAMIŞ — kanıt olarak sayılamaz",
+            }
+            source_type = getattr(source, "source_type", "unclassified")
+            source_type_label = source_type_labels.get(
+                source_type,
+                "SINIFLANDIRILMAMIŞ — kanıt olarak sayılamaz",
+            )
+
             lines.extend([
                 f"### {code} · {source.publisher}",
                 "",
+                f"- Kaynak türü: {source_type_label}",
                 f"- Adres: {source.url}",
                 f"- Desteklediği iddia: {source.claim_supported}",
                 f"- Bağlantı kontrolü: {_link_label(source.link_check)}",
