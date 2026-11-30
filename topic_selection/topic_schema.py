@@ -20,6 +20,7 @@ STATUS_PENDING = "pending"
 STATUS_REJECTED = "rejected"
 
 VALID_LINK_CHECKS = {"ok", "failed", "unchecked"}
+VALID_SOURCE_TYPES = {"rss_discovery", "independent_candidate", "unclassified"}
 VALID_REVIEW_STATUSES = {
     STATUS_PENDING,
     STATUS_APPROVED,
@@ -38,6 +39,7 @@ class Source:
     claim_supported: str
     link_check: str
     link_checked_at: str | None = None
+    source_type: str = "unclassified"
 
 
 @dataclass(frozen=True)
@@ -328,6 +330,14 @@ def load_topics(path, criteria: Criteria) -> list[Topic]:
                     f"{topic_id}: link_checked_at metin olmalı"
                 )
 
+            raw_source_type = item.get("source_type", "unclassified")
+            source_type = (
+                raw_source_type
+                if isinstance(raw_source_type, str)
+                and raw_source_type in VALID_SOURCE_TYPES
+                else "unclassified"
+            )
+
             sources.append(
                 Source(
                     url=url,
@@ -335,6 +345,7 @@ def load_topics(path, criteria: Criteria) -> list[Topic]:
                     claim_supported=claim,
                     link_check=link_check,
                     link_checked_at=checked_at,
+                    source_type=source_type,
                 )
             )
 
@@ -578,6 +589,15 @@ def validate_source_reviews(
                 errors.append(f"İnceleme {index}: {field} gerekli")
 
         source = source_map[key]
+        if (
+            status == STATUS_APPROVED
+            and source.source_type != "independent_candidate"
+        ):
+            errors.append(
+                f"İnceleme {index}: {source.source_type} türündeki kaynak "
+                "bağımsız kanıt olarak onaylanamaz"
+            )
+
         if status == STATUS_APPROVED and source.link_check != "ok":
             errors.append(
                 f"İnceleme {index}: bağlantısı açılmayan kaynak onaylanamaz"
@@ -622,6 +642,18 @@ def final_source_check(
     pending = []
 
     for url, source in source_map.items():
+        if source.source_type != "independent_candidate":
+            if source.source_type == "rss_discovery":
+                rejected.append(
+                    f"{source.publisher}: RSS keşif kaydı bağımsız kanıt sayılmaz"
+                )
+            else:
+                rejected.append(
+                    f"{source.publisher}: kaynak türü sınıflandırılmamış; "
+                    "kanıt olarak sayılamaz"
+                )
+            continue
+
         review = review_map.get(url)
 
         if review is None:
