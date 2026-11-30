@@ -1,5 +1,5 @@
 from __future__ import annotations
-import argparse, json
+import argparse, json, hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -24,7 +24,9 @@ def validate_inputs(topics_doc,criteria_doc):
     for t in topics:
         if not isinstance(t,dict): raise ValueError("Her konu nesne olmalı")
         tid=t.get("id")
-        if not isinstance(tid,str) or not tid.strip() or tid in seen: raise ValueError("Konu ID boş olamaz ve tekrarlanamaz")
+        if not isinstance(tid,str) or not tid.strip(): raise ValueError("Konu ID boş olamaz")
+        tid=tid.strip()
+        if tid in seen: raise ValueError("Konu ID tekrarlanamaz: "+tid)
         seen.add(tid)
         if not isinstance(t.get("title"),str) or not t["title"].strip(): raise ValueError(f"{tid}: title gerekli")
         if not isinstance(t.get("sources",[]),list): raise ValueError(f"{tid}: sources liste olmalı")
@@ -45,6 +47,12 @@ def validate_inputs(topics_doc,criteria_doc):
 def rubric_notice(doc):
     return "RUBRIC STATUS: ALIGNED. The configured rubric exactly matches the owner's approved 7 criteria and weights: source 25%, hook 20%, Shorts fit 15%, visual potential 15%, originality 10%, bilingual fit 10%, risk 5%."
 
+def package_fingerprint(payload):
+    """Stable SHA-256 identity for the exact candidate list and rubric."""
+    identity={key:payload[key] for key in ("package_version","topics","criteria","rubric_status","topic_count")}
+    canonical=json.dumps(identity,ensure_ascii=False,sort_keys=True,separators=(",",":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
 def make_payload(topics,criteria_doc):
     cleaned=[]
     for t in topics:
@@ -53,9 +61,11 @@ def make_payload(topics,criteria_doc):
             sources.append({"url":s.get("url",""),"publisher":s.get("publisher",""),"claim_supported":s.get("claim_supported",""),
             "link_check":s.get("link_check","unchecked"),"source_type":s.get("source_type","unclassified"),
             "editorial_status":"pending_unless_human_review_record_proves_otherwise"})
-        cleaned.append({"id":t["id"],"title":t["title"],"summary":t.get("summary",""),"sources":sources})
-    return {"package_version":"1.0","topics":cleaned,"criteria":criteria_doc,"rubric_status":"aligned","topic_count":len(cleaned),
+        cleaned.append({"id":t["id"].strip(),"title":t["title"].strip(),"summary":t.get("summary",""),"sources":sources})
+    payload={"package_version":"1.0","topics":cleaned,"criteria":criteria_doc,"rubric_status":"aligned","topic_count":len(cleaned),
     "generated_at":datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    payload["package_hash"]=package_fingerprint(payload)
+    return payload
 
 def render_prompt(model,payload):
     criteria=payload["criteria"]["criteria"]
