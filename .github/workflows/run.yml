@@ -75,23 +75,25 @@ jobs:
       - name: Generate independent model evaluation packets
         run: python topic_selection/prepare_evaluation.py
 
-      - name: Compare ChatGPT and Claude evaluations when both are supplied
+      - name: Compare manually supplied ChatGPT and Claude evaluations
         shell: bash
         run: |
           set -euo pipefail
-          evaluation_dir="topic_selection/data/model_evaluations"
+          evaluation_dir="topic_selection/manual_evaluations"
+          package_file="$evaluation_dir/evaluation_package.json"
           chatgpt_file="$evaluation_dir/chatgpt_evaluation.json"
           claude_file="$evaluation_dir/claude_evaluation.json"
 
-          if [[ -f "$chatgpt_file" && -f "$claude_file" ]]; then
+          if [[ -f "$package_file" && -f "$chatgpt_file" && -f "$claude_file" ]]; then
             python topic_selection/compare_evaluations.py \
-              --package "$evaluation_dir/evaluation_package.json" \
+              --package "$package_file" \
               --chatgpt "$chatgpt_file" \
               --claude "$claude_file" \
               --out "$evaluation_dir/comparison"
           else
-            echo "Model comparison skipped: add both chatgpt_evaluation.json and claude_evaluation.json to $evaluation_dir."
-            echo "No model API is called. Manual evaluation and human approval remain required."
+            echo "Manual model comparison skipped: the pinned package and both model JSON files are required in $evaluation_dir."
+            echo "Use the exact same evaluation_package.json snapshot for ChatGPT and Claude."
+            echo "No paid API is called. Human source review and owner approval remain mandatory."
           fi
 
       - name: Generate research report
@@ -105,5 +107,6 @@ jobs:
           path: |
             07_AUTOMATION/data/
             topic_selection/data/
+            topic_selection/manual_evaluations/
           if-no-files-found: warn
           retention-days: 14
