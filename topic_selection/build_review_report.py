@@ -19,10 +19,12 @@ import topic_schema as ts
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 DATA_DIR = HERE / "data"
+RUNTIME_DIR = REPO / "07_AUTOMATION" / "data"
+REPORT_DIR = RUNTIME_DIR / "review_reports"
 DEFAULT_TOPICS = DATA_DIR / "topics.json"
-DEFAULT_REVIEWS = DATA_DIR / "source_review.json"
+DEFAULT_REVIEWS = REPORT_DIR / "source_review.json"
 DEFAULT_EVALUATIONS = DATA_DIR / "evaluations"
-DEFAULT_OUT = DATA_DIR / "review_reports"
+DEFAULT_OUT = REPORT_DIR
 CRITERIA_PATH = HERE / "scoring_criteria.json"
 
 
