@@ -39,10 +39,12 @@ def validate_inputs(topics_doc,criteria_doc):
 
 def rubric_notice(doc):
     keys=list(doc.get("criteria",{}))
-    return ("RUBRIC STATUS: NEEDS OWNER ALIGNMENT. Current repository has "+str(len(keys)))+" weighted criteria ("+", ".join(keys)+"). "
-    "The previously agreed project brief described a 7-part rubric: source verifiability 25%, hook 20%, Shorts fit 15%, visual potential 15%, originality 10%, bilingual fit 10%, risk 5%. "
-    "These are not the same criterion keys or weights. Do not silently replace, merge, normalize, or reinterpret either rubric. "
-    "Score every currently configured criterion individually and provide an unweighted diagnostic profile. Any weighted score is provisional and MUST NOT be used for final ranking until the owner resolves the rubric.")
+    return (
+        f"RUBRIC STATUS: NEEDS OWNER ALIGNMENT. Current repository has {len(keys)} weighted criteria ({', '.join(keys)}). "
+        "The previously agreed project brief described a 7-part rubric: source verifiability 25%, hook 20%, Shorts fit 15%, visual potential 15%, originality 10%, bilingual fit 10%, risk 5%. "
+        "These are not the same criterion keys or weights. Do not silently replace, merge, normalize, or reinterpret either rubric. "
+        "Score every currently configured criterion individually and provide an unweighted diagnostic profile. Any weighted score is provisional and MUST NOT be used for final ranking until the owner resolves the rubric."
+    )
 
 def make_payload(topics,criteria_doc):
     cleaned=[]
