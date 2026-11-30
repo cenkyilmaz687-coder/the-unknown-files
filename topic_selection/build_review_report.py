@@ -116,10 +116,10 @@ def _link_label(status):
 
 def _source_status_label(check):
     if check.status == ts.FINAL_CLEARED:
-        return "✅ KAYNAK ŞARTI SAĞLANDI — konu kaynak incelemesini geçti"
+        return "✅ kaynak şartı sağlandı — konu kaynak incelemesini geçti"
 
     if check.status == ts.FINAL_VETO:
-        return "⛔ VETO — konu kaynak yetersizliği nedeniyle seçilemez"
+        return "⛔ veto — konu kaynak yetersizliği nedeniyle seçilemez"
 
     return "⏳ BEKLEMEDE — kaynak incelemesi tamamlanmalı"
 
@@ -138,8 +138,9 @@ def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
         "",
         "## Önemli inceleme kuralı",
         "",
-        "Bağlantının açılması yalnızca sayfaya erişilebildiğini gösterir; "
-        "kaynağın güvenilirliğini veya iddiayı kanıtladığını göstermez.",
+        "Bağlantının açılması yalnızca sayfaya erişimi gösterir; "
+        "güvenilirlik veya iddia kanıtı değildir.",
+        "Kaynağın güvenilirliğini veya iddiayı doğruladığını **göstermez**.",
         "Bağlantının açılması editör onayı anlamına gelmez ve tek başına "
         "konuyu seçilebilir yapmaz.",
         "",
@@ -169,7 +170,7 @@ def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
 
         if not topic_sources:
             lines.extend([
-                "⛔ VETO — konu için kaynak bulunmuyor; konu seçilemez.",
+                "⛔ veto — konu için kaynağı yok; konu seçilemez.",
                 "",
                 "---",
                 "",
@@ -236,9 +237,9 @@ def render_report(topics, criteria, reviews=(), evaluations=None, today=""):
                         lines.append(f"- Editör notu: {review['note']}")
 
                 else:
-                    lines.append("- Editör kararı: BEKLİYOR")
+                    lines.append("📝 Editör kararı: BEKLİYOR")
             else:
-                lines.append("- Editör kararı: BEKLİYOR")
+                lines.append("📝 Editör kararı: BEKLİYOR")
 
             lines.extend(_model_opinions(evaluations, topic, source))
             lines.append("")
