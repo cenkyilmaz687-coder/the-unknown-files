@@ -30,12 +30,14 @@ def mk_source(
     pub,
     link="ok",
     claim="Konunun temel iddiasını destekler",
+    source_type="independent_candidate",
 ):
     return ts.Source(
         f"https://{pub.lower().replace(' ', '')}.example/t{i}",
         pub,
         claim,
         link,
+        source_type=source_type,
     )
 
 
@@ -70,6 +72,7 @@ def topics_json(topics):
                         "publisher": source.publisher,
                         "claim_supported": source.claim_supported,
                         "link_check": source.link_check,
+                        "source_type": source.source_type,
                     }
                     for source in topic.sources
                 ],
@@ -1605,6 +1608,7 @@ class TestApply:
                         "pub a",
                         "iddia metni burada",
                         "ok",
+                        source_type="independent_candidate",
                     ),
                 ),
             )
@@ -1837,3 +1841,158 @@ class TestApplyMain:
                 reviews_path,
             )
         ) == 1
+
+
+# ====================================================== source type security
+
+class TestSourceTypeSecurity:
+
+    def test_loader_preserves_rss_source_type(self, tmp_path, criteria):
+        document = {
+            "schema_version": ts.SCHEMA_VERSION,
+            "topics": [{
+                "id": "rss1",
+                "title": "RSS konu",
+                "summary": "",
+                "sources": [{
+                    "url": "https://rss.example/story",
+                    "publisher": "RSS Publisher",
+                    "claim_supported": "RSS keşif kaydıdır, kanıt değildir",
+                    "link_check": "ok",
+                    "source_type": "rss_discovery",
+                }],
+            }],
+        }
+        path = tmp_path / "topics.json"
+        path.write_text(json.dumps(document), encoding="utf-8")
+
+        loaded = ts.load_topics(path, criteria)
+
+        assert loaded[0].sources[0].source_type == "rss_discovery"
+
+    def test_missing_source_type_defaults_to_unclassified(self, tmp_path, criteria):
+        document = {
+            "schema_version": ts.SCHEMA_VERSION,
+            "topics": [{
+                "id": "legacy1",
+                "title": "Eski kayıt",
+                "summary": "",
+                "sources": [{
+                    "url": "https://legacy.example/story",
+                    "publisher": "Legacy Publisher",
+                    "claim_supported": "Eski kaynak türü alanı bulunmuyor",
+                    "link_check": "ok",
+                }],
+            }],
+        }
+        path = tmp_path / "topics.json"
+        path.write_text(json.dumps(document), encoding="utf-8")
+
+        loaded = ts.load_topics(path, criteria)
+
+        assert loaded[0].sources[0].source_type == "unclassified"
+
+    def test_approved_rss_review_is_rejected(self, topics, criteria):
+        rss = ts.Source(
+            "https://rss-only.example/story",
+            "RSS Publisher",
+            "RSS kaydı temel iddiayı tek başına doğrulamaz",
+            "ok",
+            source_type="rss_discovery",
+        )
+        topic = ts.Topic("rss-topic", "RSS konu", "", (rss,))
+        review_doc = {
+            "reviews": [{
+                "topic_id": topic.id,
+                "url": rss.url,
+                "status": "approved",
+                "reviewer": "Cenk",
+                "reviewed_at": "2026-11-30",
+                "note": "Editör notu yeterince uzun",
+            }],
+        }
+
+        errors = ts.validate_source_reviews(review_doc, criteria, [topic])
+
+        assert any("bağımsız kanıt olarak onaylanamaz" in e for e in errors)
+
+    def test_final_check_never_counts_rss_as_independent(self, criteria):
+        rss = ts.Source(
+            "https://rss-only.example/story",
+            "RSS Publisher",
+            "RSS kaydı temel iddiayı tek başına doğrulamaz",
+            "ok",
+            source_type="rss_discovery",
+        )
+        topic = ts.Topic("rss-topic", "RSS konu", "", (rss,))
+        review = {
+            "topic_id": topic.id,
+            "url": rss.url,
+            "status": "approved",
+            "reviewer": "Cenk",
+            "reviewed_at": "2026-11-30",
+            "note": "Editör notu yeterince uzun",
+        }
+
+        check = ts.final_source_check(topic, [review], criteria)
+
+        assert not check.selectable
+        assert check.approved_independent == 0
+        assert check.status == ts.FINAL_VETO
+
+    def test_apply_rejects_rss_approval(self, criteria):
+        rss = ts.Source(
+            "https://rss-only.example/story",
+            "RSS Publisher",
+            "RSS kaydı temel iddiayı tek başına doğrulamaz",
+            "ok",
+            source_type="rss_discovery",
+        )
+        topic = ts.Topic("rss-topic", "RSS konu", "", (rss,))
+        decision = decision_text(
+            [topic],
+            [f"T01.1 onay | {NOTE}"],
+        )
+
+        result = apply_mod.apply_decisions(
+            [topic], criteria, None, decision, "2026-11-30"
+        )
+
+        assert result.doc is None
+        assert any("rss_discovery" in error for error in result.errors)
+
+    def test_independent_candidate_can_be_approved(self, criteria):
+        source = ts.Source(
+            "https://independent.example/story",
+            "Independent Publisher",
+            "Kaynağın temel iddiayı destekleyen açıklaması",
+            "ok",
+            source_type="independent_candidate",
+        )
+        topic = ts.Topic("ind-topic", "Bağımsız konu", "", (source,))
+        decision = decision_text(
+            [topic],
+            [f"T01.1 onay | {NOTE}"],
+        )
+
+        result = apply_mod.apply_decisions(
+            [topic], criteria, None, decision, "2026-11-30"
+        )
+
+        assert result.errors == []
+        assert result.doc is not None
+        assert result.checks[0].selectable
+
+    def test_report_labels_rss_as_discovery_not_evidence(self, criteria):
+        source = ts.Source(
+            "https://rss-only.example/story",
+            "RSS Publisher",
+            "RSS kaydı temel iddiayı tek başına doğrulamaz",
+            "ok",
+            source_type="rss_discovery",
+        )
+        topic = ts.Topic("rss-topic", "RSS konu", "", (source,))
+
+        report = report_mod.render_report([topic], criteria)
+
+        assert "RSS keşif kaydı — kanıt değildir" in report
