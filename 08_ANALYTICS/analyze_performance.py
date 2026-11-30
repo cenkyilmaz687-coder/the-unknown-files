@@ -149,7 +149,7 @@ def render_report(summary: dict) -> str:
         "- A single report is descriptive; do not claim a trend without comparable dated snapshots.",
         "- Do not change the content strategy based on one video alone.", ""
     ])
-    return "\\n".join(lines)
+    return "\n".join(lines)
 
 
 def main(argv=None):
@@ -160,7 +160,7 @@ def main(argv=None):
     try:
         report = render_report(summarize(load_rows(args.input)))
     except (OSError, AnalyticsError) as exc:
-        parser.exit(1, f"Analytics report blocked: {exc}\\n")
+        parser.exit(1, f"Analytics report blocked: {exc}\n")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(report, encoding="utf-8")
     print(f"Performance report written: {args.out}")
