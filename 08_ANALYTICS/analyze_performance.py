@@ -77,8 +77,12 @@ def summarize(rows: list[dict]) -> dict:
     summaries = []
     for (channel, language), items in sorted(groups.items()):
         views = sum(r["views_28d"] or 0 for r in items)
-        subs = sum(r["subscribers_gained"] or 0 for r in items)
+        subscriber_values = [r["subscribers_gained"] for r in items if r["subscribers_gained"] is not None]
+        subs = sum(subscriber_values) if subscriber_values else None
+        interaction_fields = ("likes", "comments", "shares")
+        has_interaction_data = any(r[field] is not None for r in items for field in interaction_fields)
         interactions = sum((r["likes"] or 0) + (r["comments"] or 0) + (r["shares"] or 0) for r in items)
+        engagement_rate = (interactions / views * 100) if views and has_interaction_data else None
 
         retention_rows = [r for r in items if r["avg_view_percentage"] is not None]
         retention_views = sum(r["views_28d"] or 0 for r in retention_rows)
@@ -92,15 +96,18 @@ def summarize(rows: list[dict]) -> dict:
 
         viewed_values = [r["viewed_vs_swiped_away_pct"] for r in items if r["viewed_vs_swiped_away_pct"] is not None]
         avg_viewed = sum(viewed_values) / len(viewed_values) if viewed_values else None
-        impressions = sum(r["impressions"] or 0 for r in items)
-        ctr_num = sum((r["impressions_ctr_pct"] or 0) * (r["impressions"] or 0) for r in items)
-        weighted_ctr = ctr_num / impressions if impressions else None
+        impression_rows = [r for r in items if r["impressions"] is not None]
+        impressions = sum(r["impressions"] for r in impression_rows) if impression_rows else None
+        ctr_rows = [r for r in items if r["impressions"] is not None and r["impressions_ctr_pct"] is not None]
+        ctr_impressions = sum(r["impressions"] for r in ctr_rows)
+        ctr_num = sum(r["impressions_ctr_pct"] * r["impressions"] for r in ctr_rows)
+        weighted_ctr = ctr_num / ctr_impressions if ctr_impressions else None
 
         summaries.append({
             "channel": channel, "language": language, "videos": len(items),
             "views_28d": views, "subscribers_gained": subs,
-            "subscribers_per_1000_views": (subs / views * 1000) if views else None,
-            "engagement_rate_pct": (interactions / views * 100) if views else None,
+            "subscribers_per_1000_views": (subs / views * 1000) if views and subs is not None else None,
+            "engagement_rate_pct": engagement_rate,
             "weighted_avg_view_percentage": weighted_retention,
             "weighted_30s_retention_pct": weighted_30s,
             "avg_viewed_vs_swiped_away_pct": avg_viewed,
@@ -125,9 +132,9 @@ def render_report(summary: dict) -> str:
     for g in summary["groups"]:
         lines.append("| {channel} | {language} | {videos} | {views} | {subs} | {conv} | {ret} | {ret30} | {impressions} | {ctr} | {viewed} | {eng} |".format(
             channel=g["channel"], language=g["language"], videos=g["videos"],
-            views=int(g["views_28d"]), subs=int(g["subscribers_gained"]),
+            views=int(g["views_28d"]), subs=("—" if g["subscribers_gained"] is None else int(g["subscribers_gained"])),
             conv=fmt(g["subscribers_per_1000_views"]), ret=fmt(g["weighted_avg_view_percentage"], "%"),
-            ret30=fmt(g["weighted_30s_retention_pct"], "%"), impressions=int(g["impressions"]),
+            ret30=fmt(g["weighted_30s_retention_pct"], "%"), impressions=("—" if g["impressions"] is None else int(g["impressions"])),
             ctr=fmt(g["weighted_impressions_ctr_pct"], "%"),
             viewed=fmt(g["avg_viewed_vs_swiped_away_pct"], "%"), eng=fmt(g["engagement_rate_pct"], "%")))
     lines.extend(["", "## Video-level detail", "", "| Video ID | Channel | Language | Title | 24h views | 7d views | 28d views | Avg view duration (s) | Avg viewed | 30s retention | CTR | Viewed vs swiped | Subscribers |", "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|"])
