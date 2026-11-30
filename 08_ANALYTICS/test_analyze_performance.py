@@ -120,3 +120,14 @@ def test_missing_subscribers_impressions_and_engagement_remain_unknown():
     assert g["impressions"] is None
     assert g["weighted_impressions_ctr_pct"] is None
     assert g["engagement_rate_pct"] is None
+
+def test_blank_csv_cells_are_rejected_with_clear_error(tmp_path):
+    p = tmp_path / "blank.csv"
+    row = sample(); row["channel"] = ""
+    write_csv(p, [row])
+    try:
+        ap.load_rows(p)
+    except ap.AnalyticsError as e:
+        assert "channel and title are required" in str(e)
+    else:
+        raise AssertionError("blank channel must fail")
