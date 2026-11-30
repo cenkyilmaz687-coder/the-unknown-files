@@ -29,6 +29,7 @@ def validate(doc,expected_model,topic_ids,criteria):
         count=row.get("independent_source_count")
         if not isinstance(count,int) or isinstance(count,bool) or count<0: raise ValueError(f"{tid}: independent_source_count geçersiz")
         if row.get("fact_status") not in {"supported","partially_supported","disputed","unverified"}: raise ValueError(f"{tid}: fact_status geçersiz")
+        if count == 0 and row["source_veto"] is not True: raise ValueError(f"{tid}: doğrulanmış bağımsız kaynak sayısı 0 ise source_veto=true olmalı")
         found[tid]=row
     if set(found)!=set(topic_ids): raise ValueError("Her konu için tam bir değerlendirme gerekli")
     return found
@@ -51,13 +52,13 @@ def compare(package,chatgpt,claude):
     for topic in topics:
         tid=topic["id"]; x=a[tid]; y=b[tid]
         gaps={k:abs(x["scores"][k]["score"]-y["scores"][k]["score"]) for k in criteria}
-        veto=x["source_veto"] or y["source_veto"]
+        veto=x["source_veto"] or y["source_veto"] or x["independent_source_count"] < 1 or y["independent_source_count"] < 1
         results.append({
             "topic_id":tid,"title":topic.get("title",""),
             "chatgpt_diagnostic_average":oriented_average(x,criteria),
             "claude_diagnostic_average":oriented_average(y,criteria),
             "shorts_fit":{"chatgpt":x["shorts_fit"],"claude":y["shorts_fit"]},
-            "source_veto":{"chatgpt":x["source_veto"],"claude":y["source_veto"],"blocked":veto},
+            "source_veto":{"chatgpt":x["source_veto"],"claude":y["source_veto"],"blocked":veto,"reason":"At least one model vetoed or reported zero substantiated independent sources"},
             "independent_source_count":{"chatgpt":x["independent_source_count"],"claude":y["independent_source_count"]},
             "fact_status":{"chatgpt":x["fact_status"],"claude":y["fact_status"]},
             "criterion_gaps":gaps,
