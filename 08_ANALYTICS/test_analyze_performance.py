@@ -40,7 +40,7 @@ def test_subscriber_conversion_engagement_ctr_and_30s_retention():
 
 def test_missing_required_column_rejected(tmp_path):
     p = tmp_path / "bad.csv"
-    p.write_text("video_id,title\nv1,Title", encoding="utf-8")
+    p.write_text("video_id,title\\nv1,Title", encoding="utf-8")
     try:
         ap.load_rows(p)
     except ap.AnalyticsError as e:
@@ -98,3 +98,13 @@ def test_report_does_not_claim_trends():
            "views_24h":None,"views_7d":None,"avg_view_duration_seconds":None}
     report = ap.render_report(ap.summarize([row]))
     assert "do not claim a trend" in report
+
+
+def test_missing_retention_is_not_reported_as_zero():
+    row = {"channel":"TR","language":"tr","views_28d":100,"impressions":None,"impressions_ctr_pct":None,
+           "retention_30s_pct":None,"subscribers_gained":1,"likes":0,"comments":0,"shares":0,
+           "avg_view_percentage":None,"viewed_vs_swiped_away_pct":None,"video_id":"v1","title":"Title",
+           "views_24h":None,"views_7d":None,"avg_view_duration_seconds":None}
+    g = ap.summarize([row])["groups"][0]
+    assert g["weighted_avg_view_percentage"] is None
+    assert g["weighted_30s_retention_pct"] is None
