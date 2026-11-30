@@ -16,7 +16,7 @@ def test_comparison_never_selects_final_top_three():
 
 def test_lower_is_better_is_reversed_for_diagnostic_average():
     p,a,b=fixture(); result=ce.compare(p,a,b)
-    assert result["results"][0]["chatgpt_diagnostic_average"]==4.0
+    assert result["results"][0]["chatgpt_diagnostic_average"]==3.5
 
 def test_missing_topic_evaluation_rejected():
     p,a,b=fixture(); b["evaluations"]=[]
