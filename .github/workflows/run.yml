@@ -11,13 +11,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: the-unknown-files-automation
+  group: the-unknown-files-automation-v2
   cancel-in-progress: false
 
 jobs:
   automation:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repository
