@@ -34,7 +34,7 @@ Nihai render için manifest içinde source_review_status=approved, owner_topic_a
 Render çıktısı:
 - 1080×1920 dikey video
 - 30 FPS
-- H.264 High Profile, Level 4.1
+- H.264 High Profile, Level 4.1, veryfast encoder preset
 - AAC ses
 - SRT altyazı videoya işlenmiş
 - Türkçe ve İngilizce ayrı MP4

@@ -132,7 +132,7 @@ def build_command(doc: dict, base_dir: Path, lang: str, output: Path, ffmpeg: st
     subtitle_path = ffmpeg_escape(base_dir / doc["subtitles"][lang])
     filters.append(f"[base]subtitles='{subtitle_path}':force_style='FontName=Arial,FontSize=18,Outline=2,Shadow=1,MarginV=140'[vout]")
     cmd.extend(["-filter_complex", ";".join(filters), "-map", "[vout]", "-map", f"{audio_index}:a:0",
-                "-c:v", "libx264", "-profile:v", "high", "-level:v", "4.1", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
+                "-c:v", "libx264", "-profile:v", "high", "-level:v", "4.1", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
                 "-c:a", "aac", "-b:a", "192k", "-t", str(sum(float(s["duration_sec"]) for s in scenes)),
                 "-movflags", "+faststart", str(output)])
     return cmd
