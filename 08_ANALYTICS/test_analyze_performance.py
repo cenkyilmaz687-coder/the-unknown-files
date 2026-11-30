@@ -40,7 +40,7 @@ def test_subscriber_conversion_engagement_ctr_and_30s_retention():
 
 def test_missing_required_column_rejected(tmp_path):
     p = tmp_path / "bad.csv"
-    p.write_text("video_id,title\\nv1,Title", encoding="utf-8")
+    p.write_text("video_id,title\nv1,Title", encoding="utf-8")
     try:
         ap.load_rows(p)
     except ap.AnalyticsError as e:
