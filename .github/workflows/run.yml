@@ -3,6 +3,9 @@ name: THE UNKNOWN FILES Automation
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -44,6 +47,15 @@ jobs:
 
       - name: Run source verification
         run: python 07_AUTOMATION/verify_sources.py
+
+      - name: Import verified topics for editorial review
+        run: python topic_selection/import_verified_topics.py
+
+      - name: Build human source review report
+        run: python topic_selection/build_review_report.py
+
+      - name: Validate editor decision workflow (dry run)
+        run: python topic_selection/apply_review_decisions.py --dry-run
 
       - name: Generate research report
         run: python 07_AUTOMATION/research_report.py
