@@ -3,11 +3,13 @@ import compare_evaluations as ce
 def fixture(topic_count=1):
     weights={"source_verifiability":0.25,"curiosity_hook":0.20,"shorts_fit":0.15,"visual_potential":0.15,"originality":0.10,"bilingual_fit":0.10,"risk":0.05}
     criteria={k:{"weight":w,"direction":"lower_is_better" if k=="risk" else "higher_is_better"} for k,w in weights.items()}
-    package={"topics":[{"id":"T1","title":"Mystery"}],"criteria":{"criteria":criteria,"selection":{"disagreement_gap_threshold":2}}}
+    topics=[{"id":f"T{i+1}","title":f"Mystery {i+1}"} for i in range(topic_count)]
+    package={"package_version":"1.0","topics":topics,"topic_count":topic_count,"criteria":{"criteria":criteria,"selection":{"disagreement_gap_threshold":2}},"rubric_status":"aligned"}
+    package["package_hash"]=ce.package_fingerprint(package)
     def model(name,veto=False):
         scores={k:{"score":3,"reason":"evidence based"} for k in weights}
-        return {"model":name,"package_version":"1.0","rubric_status":"aligned","evaluations":[{
-        "topic_id":"T1","scores":scores,"source_veto":veto,"independent_source_count":1,"fact_status":"partially_supported"}]}
+        rows=[{"topic_id":topic["id"],"scores":scores,"source_veto":veto,"independent_source_count":1,"fact_status":"partially_supported"} for topic in topics]
+        return {"model":name,"package_version":"1.0","package_hash":package["package_hash"],"rubric_status":"aligned","evaluations":rows}
     return package,model("chatgpt"),model("claude",True)
 
 def test_comparison_never_selects_final_top_three():
