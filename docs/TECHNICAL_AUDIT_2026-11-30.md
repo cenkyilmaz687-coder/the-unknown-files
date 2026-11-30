@@ -3,18 +3,17 @@ Tarih: 2026-11-30
 
 ## 1. Son doğrulanmış otomasyon
 
-[Run #58](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46365026200) — **başarılı**.
+[Run #69](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46366785887) — **başarılı**.
 
-- 126/126 otomatik test geçti.
+- 144/144 otomatik test geçti.
 - Workflow'un 16 ana adımının tamamı başarılı.
-- Kaynak doğrulama, konu aktarımı, insan editör raporu, karar dry-run, model paketleri, araştırma raporu ve artifact yüklemesi başarılı.
-- Artifact: the-unknown-files-research, 90,145 bayt.
-- [Run #58 sonuçları](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46365026200).
+- Kaynak doğrulama, konu aktarımı, insan editör raporu, karar dry-run, model değerlendirme paketi, araştırma raporu ve artifact yüklemesi başarılı.
+- Artifact: the-unknown-files-research, 90,111 bayt.
+- Sonraki her commit için aynı otomatik iş akışı yeniden çalışır.
 
 ## 2. Puanlama standardı — UYUMLANDI
 
-topic_selection/scoring_criteria.json, kanal standartlarında onaylanmış yedi kriterle aynı hâle getirildi:
-
+Onaylanmış yedi kriter:
 | Kriter | Ağırlık |
 |---|---:|
 | Kaynak doğrulanabilirliği | %25 |
@@ -25,68 +24,70 @@ topic_selection/scoring_criteria.json, kanal standartlarında onaylanmış yedi 
 | Çift dil uyumu | %10 |
 | Risk (ters puan) | %5 |
 
-- Puan aralığı 1–5.
-- Ağırlıklı uygunluk eşiği 3,5 (dahil).
-- En az bir güvenilir, bağımsız ve temel iddiayı doğrudan destekleyen kaynak zorunlu; kaynak vetosu puandan bağımsızdır.
-- En fazla 10 uygun aday kısa listeye alınır; eksik sayı zayıf adaylarla doldurulmaz.
-- Model karşılaştırması artık aligned durumunu kullanır. Yine de model karşılaştırıcısı otomatik olarak ilk üçü seçmez; insan kaynak incelemesi ve proje sahibinin nihai kararı zorunludur.
+Puan aralığı 1–5, uygunluk eşiği 3,5 (dahil). Kaynak vetosu puandan bağımsızdır. En fazla 10 aday kısa listeye alınır; liste zayıf adaylarla doldurulmaz. Model karşılaştırıcısı otomatik ilk üç seçmez.
 
-Güncellenen dosyalar: scoring_criteria.json, prepare_evaluation.py, compare_evaluations.py, ilgili test dosyaları ve MODEL_EVALUATION_GUIDE.md.
+## 3. Araştırma paketi
 
-## 3. Güncel araştırma arşivi
-
-Run #58 artifact'indeki araştırma paketi:
-
+Run #69 artifact'indeki güncel veri:
 - 18 konu.
 - 109 kaynak kaydı.
-- 91 bağımsız kaynak adayı (henüz editörce doğrulanmış değildir).
-- 18 RSS keşif kaydı (kanıt değildir).
-- 81 bağlantı erişilebilir, 27 bağlantı başarısız, 1 bağlantı kontrol edilmemiş.
-- 18 konudan 17'sinde en az bir bağımsız kaynak adayı kaydı var; 1 konu yalnızca RSS keşif kaydı içeriyor.
+- 91 bağımsız kaynak adayı (henüz editörce doğrulanmış değil).
+- 18 RSS keşif kaydı (kanıt değil).
+- 81 bağlantı erişilebilir, 27 başarısız, 1 kontrol edilmemiş.
+- 17 konuda en az bir bağımsız kaynak adayı kaydı; 1 konu yalnızca RSS kaydı içeriyor.
 
-**Kritik ayrım:** independent_candidate doğrulanmış kaynak demek değildir; yalnızca editör inceleme adayıdır. Bağlantının açılması iddiayı doğrulamaz. Yayıncı güvenilirliği, kaynak bağımsızlığı ve temel iddiayı doğrudan destekleme durumu insan editör tarafından kontrol edilmelidir. Hiçbir konu otomatik olarak onaylanmış sayılmaz.
+Bağlantının açılması iddiayı doğrulamaz. independent_candidate yalnızca inceleme adayıdır. Yayıncı güvenilirliği, bağımsızlık ve temel iddiayı doğrudan destekleme durumu insan editör tarafından kontrol edilmelidir. Hiçbir konu onaylanmış sayılmaz.
 
-## 4. İki model için değerlendirme paketi
+## 4. İki model değerlendirme paketi
 
-Run #58 artifact'inde evaluation_package.json, CHATGPT_EVALUATION_PROMPT.md ve CLAUDE_EVALUATION_PROMPT.md dosyaları bulunuyor.
+Run #69 artifact'inde aynı 18 konu ve 109 kaynak kaydı için:
+- evaluation_package.json
+- CHATGPT_EVALUATION_PROMPT.md
+- CLAUDE_EVALUATION_PROMPT.md
 
-Dosyalar aynı 18 konu ve 109 kaynak kaydını iki modele de verir. Paket doğrulandı; ZIP bütünlüğü sağlam ve rubric aligned.
+Ayrıca bunları içeren ayrı dosya hazırlandı: the-unknown-files-independent-evaluation.zip. ZIP bütünlüğü kontrol edildi ve rubric aligned.
 
-Ayrıca üç dosya ve kısa kullanım talimatını içeren ayrı paket hazırlandı: the-unknown-files-independent-evaluation.zip.
+ChatGPT ve Claude'un gerçek bağımsız değerlendirmeleri henüz alınmadı. Claude oturumunda ayrı değerlendirme çalıştırılmalı; çalıştırılmamış bir model değerlendirmesi yapılmış gibi raporlanamaz.
 
-ChatGPT ve Claude'un gerçek bağımsız değerlendirmeleri henüz alınmadı. Claude hesabı/oturumu üzerinden manuel değerlendirme gerekiyor; Claude çalıştırılmış gibi raporlanamaz.
+## 5. Yeni üretim ve analiz araçları
 
-## 5. Üretim hattında kalan işler
+### Bilingual üretim paketi
+05_VIDEO_SCRIPTS/build_production_pack.py:
+- İnsan editör kaynak onayı yoksa üretim paketini durdurur.
+- En az bir bağımsız ve doğrudan iddiayı destekleyen editör onaylı kaynak ister.
+- RSS keşif kaydını kanıt olarak kabul etmez.
+- Türkçe ve İngilizce senaryo dosyaları, sahne planı CSV'si, onaylı kaynak listesi ve kalite kontrol listesi üretir.
+- 45–60 saniyelik, kesintisiz sahne zaman çizelgesi ve lisans bilgisi ister.
+- Proje sahibinin nihai onayı olmadan release durumunu owner_approval_pending tutar.
 
-Araştırma ve editör karar altyapısı mevcut; fakat uçtan uca video üretim hattı henüz tamamlanmadı:
+Bu araç henüz seslendirme üretmez, altyazıyı senkronize etmez ve video render etmez. Bunlar sonraki aşamalardır.
 
-1. Senaryo üretimi ve iddia-kaynak eşleştirmesi.
-2. Türkçe ve İngilizce kültürel uyarlama.
-3. İki dilde seslendirme ve telaffuz kontrolü.
-4. Altyazı üretimi ve senkron kontrolü.
-5. Görsel/harita/sahne planı ve lisans kayıtları.
-6. Video montajı ve teknik kalite kontrolü.
-7. YouTube Studio verileriyle performans raporlama.
+### YouTube performans raporu
+08_ANALYTICS/analyze_performance.py:
+- 24 saat / 7 gün / 28 gün görüntülenme.
+- Gösterim ve CTR.
+- Shorts izlemeyi seçme / kaydırma.
+- İlk 30 saniye tutma.
+- Ortalama görüntüleme süresi ve izlenme yüzdesi.
+- Abone dönüşümü ve etkileşim oranı.
+- Türkiye ve Global kanallarını ayrı gruplar.
 
-Yayın yüklemesi manuel kalacak. Proje sahibinin açık onayı olmadan otomatik yayınlama yapılmayacak.
+Eksik veri sıfır olarak gösterilmez. Shorts ortalama izlenme yüzdesi döngü nedeniyle %100'ü aşabilir. Araç şu anda YouTube hesabına doğrudan bağlanmaz; YouTube Studio CSV içe aktarma kullanır.
 
 ## 6. Depo gizliliği — MANUEL İŞLEM GEREKLİ
 
-GitHub API kontrolünde depo görünürlüğü public olarak görünüyor. Projenin önceki gizlilik hedefiyle çelişiyor. Mevcut bağlı GitHub işlemleri depo görünürlüğünü değiştirme yetkisi sunmuyor.
+GitHub API kontrolünde depo görünürlüğü public. Önceki proje hedefi private depo idi. Mevcut GitHub bağlantısı görünürlük değiştirme yetkisi sunmuyor.
 
-GitHub'da depo sahibi hesabıyla:
-Settings → General → Danger Zone → Change repository visibility → Make private
-adımları uygulanmalı. Bu işlem tamamlanana kadar depoya gizli bilgi, erişim anahtarı veya kişisel veri eklenmemeli.
+Depo sahibi GitHub'da Settings → General → Danger Zone → Change repository visibility → Make private yolunu kullanmalı. Tamamlanana kadar gizli bilgi, erişim anahtarı veya kişisel veri depoya eklenmemeli.
 
-## 7. Kalan işlem sırası
+## 7. Kalan işler
 
 1. Depoyu private yap.
-2. Değerlendirme paketini ChatGPT ve Claude'da ayrı ayrı çalıştır.
-3. İki JSON çıktısını karşılaştırma aracından geçir.
-4. İnsan editör kaynak incelemelerini tamamla.
-5. Senaryo, ses, altyazı, görsel ve montaj hattını kurup uçtan uca test et.
-6. İlk üç konu için proje sahibinin nihai onayını al.
-7. İlk Türkçe ve İngilizce Shorts çiftini üret; yayın öncesi kalite kontrolünden geçir.
-8. Yayın sonrası performans ölçümünü başlat.
+2. Değerlendirme paketini ChatGPT ve Claude'da ayrı çalıştırıp iki JSON çıktısını karşılaştır.
+3. İnsan editör kaynak incelemesini ve konu onaylarını tamamla.
+4. Senaryo üretiminden sonra Türkçe/İngilizce seslendirme, altyazı, görsel üretim, montaj ve yayın öncesi kalite kontrol hattını kur.
+5. İlk Türkçe ve İngilizce Shorts çiftini üretip uçtan uca dene.
+6. YouTube Studio CSV verileriyle ilk performans raporunu oluştur; canlı analitik entegrasyonu daha sonra bağla.
+7. İlk üç konu ve yayın için proje sahibinin nihai onayını al.
 
-**Yayın güvenliği:** Model görüşleri editör onayı değildir. Kaynak onayı ve proje sahibinin açık onayı olmadan konu kesinleştirilmez ve video yayımlanmaz.
+Yayın yüklemesi manuel kalacak. İnsan editör ve proje sahibi onayı olmadan konu kesinleştirilmez, içerik yayımlanmaz.
