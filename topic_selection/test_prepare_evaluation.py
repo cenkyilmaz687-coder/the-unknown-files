@@ -51,3 +51,26 @@ def test_weights_must_sum_to_one(tmp_path):
     try: pe.validate_inputs(json.loads(tp.read_text()),json.loads(cp.read_text()))
     except ValueError as e: assert "kararlaştırılmış ağırlık" in str(e)
     else: raise AssertionError("invalid weights must fail")
+
+
+def test_dynamic_topic_counts_5_18_25_30(tmp_path):
+    tp,cp=setup_files(tmp_path)
+    original=json.loads(tp.read_text(encoding="utf-8"))
+    for count in (5,18,25,30):
+        topics=[]
+        for i in range(count):
+            topic=dict(original["topics"][0])
+            topic["id"]=f"TOPIC_{i+1:03d}"
+            topic["title"]=f"Dynamic topic {i+1}"
+            topics.append(topic)
+        tp.write_text(json.dumps({"schema_version":"1.0","topics":topics}),encoding="utf-8")
+        out=tmp_path/f"out_{count}"
+        assert pe.build(tp,cp,out)==count
+        package=json.loads((out/"evaluation_package.json").read_text(encoding="utf-8"))
+        assert package["topic_count"]==count
+        assert len(package["topics"])==count
+        assert len(package["package_hash"])==64
+        for prompt_name in pe.OUTPUTS.values():
+            prompt=(out/prompt_name).read_text(encoding="utf-8")
+            assert "Never assume 18 or another fixed count" in prompt
+            assert package["package_hash"] not in prompt
