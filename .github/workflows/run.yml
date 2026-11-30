@@ -75,6 +75,25 @@ jobs:
       - name: Generate independent model evaluation packets
         run: python topic_selection/prepare_evaluation.py
 
+      - name: Compare ChatGPT and Claude evaluations when both are supplied
+        shell: bash
+        run: |
+          set -euo pipefail
+          evaluation_dir="topic_selection/data/model_evaluations"
+          chatgpt_file="$evaluation_dir/chatgpt_evaluation.json"
+          claude_file="$evaluation_dir/claude_evaluation.json"
+
+          if [[ -f "$chatgpt_file" && -f "$claude_file" ]]; then
+            python topic_selection/compare_evaluations.py \
+              --package "$evaluation_dir/evaluation_package.json" \
+              --chatgpt "$chatgpt_file" \
+              --claude "$claude_file" \
+              --out "$evaluation_dir/comparison"
+          else
+            echo "Model comparison skipped: add both chatgpt_evaluation.json and claude_evaluation.json to $evaluation_dir."
+            echo "No model API is called. Manual evaluation and human approval remain required."
+          fi
+
       - name: Generate research report
         run: python 07_AUTOMATION/research_report.py
 
