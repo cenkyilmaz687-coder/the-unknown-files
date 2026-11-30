@@ -27,7 +27,7 @@ RUNTIME_DIR = REPO / "07_AUTOMATION" / "data"
 REPORT_DIR = RUNTIME_DIR / "review_reports"
 
 DEFAULT_TOPICS = HERE / "data" / "topics.json"
-DEFAULT_DECISIONS = HERE / "data" / "review_decisions.txt"
+DEFAULT_DECISIONS = REPORT_DIR / "review_decisions.txt"
 DEFAULT_REVIEWS = REPORT_DIR / "source_review.json"
 CRITERIA_PATH = HERE / "scoring_criteria.json"
 
