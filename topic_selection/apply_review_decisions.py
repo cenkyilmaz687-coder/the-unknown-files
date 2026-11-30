@@ -152,7 +152,14 @@ def apply_decisions(
             )
             return result
 
-        if existing.get("schema_version") != ts.SCHEMA_VERSION:
+        # Older review files may contain only a "reviews" field.
+        # Accept a missing version for backward compatibility,
+        # but reject an explicitly unsupported version.
+        existing_version = existing.get("schema_version")
+        if (
+            existing_version is not None
+            and existing_version != ts.SCHEMA_VERSION
+        ):
             result.errors.append(
                 "Mevcut source_review.json schema_version geçersiz."
             )
