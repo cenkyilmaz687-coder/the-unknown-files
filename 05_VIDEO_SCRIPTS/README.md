@@ -8,7 +8,7 @@ Bütün videoların aynı profesyonel araştırma ve anlatım standartlarında h
 1. Video başlığı
 2. İçerik kategorisi
 3. Hedef dil
-4. Video süresi
+4. Hedef süre
 5. İlk 2 saniyelik giriş
 6. Ana anlatım
 7. Araştırma bulguları
@@ -16,21 +16,24 @@ Bütün videoların aynı profesyonel araştırma ve anlatım standartlarında h
 9. Kapanış cümlesi
 
 ### 3. Shorts standartları
-- Hedef süre 45–90 saniye.
-- İlk saniyelerde güçlü merak unsuru.
+- Hedef süre 45–60 saniye.
+- İlk 2 saniyede güçlü merak unsuru.
 - Gereksiz giriş kullanılmayacak.
 - Anlatım doğal ve akıcı olacak.
+- Türkçe ve İngilizce sürümler kelimesi kelimesine çevrilmeyecek; hedef kitleye uyarlanacak.
 - Görseller anlatılan konuyla uyumlu olacak.
-- Altyazılar okunabilir olacak.
+- Altyazılar okunabilir ve sesle senkron olacak.
 
 ### 4. Kaynak sistemi
-Her senaryoda kaynak bağlantıları bulunacak.
-Gerçekler, iddialar ve teoriler ayrılacak.
+Her senaryoda kaynak bağlantıları ve ilgili iddialar eşleştirilecek.
+Gerçekler, iddialar, teoriler ve bilinmeyenler birbirinden ayrılacak.
 Kaynağı doğrulanamayan bilgiler kesin gerçek gibi anlatılmayacak.
+Bağlantının açılması tek başına doğrulama sayılmayacak.
+İnsan editör kaynak onayı olmadan senaryo yayın aşamasına geçmeyecek.
 
 ### 5. Seslendirme
 Türkçe ve İngilizce seslendirmeler doğal olmalı.
-Telaffuz ve vurgu kontrol edilmeli.
+Telaffuz, vurgu, tempo, ses seviyesi ve gürültü kontrol edilmeli.
 Ücretsiz seslendirme araçları öncelikli değerlendirilecek.
 
 ### 6. Görsel planı
@@ -40,15 +43,18 @@ Her sahne için:
 - Ses efekti
 - Geçiş
 - Tahmini süre
+- Görsel kaynağı ve lisans bilgisi
 
 belirlenecek.
 
 ### 7. Yayın kontrolü
-- Bilgi doğruluğu
-- Kaynak kontrolü
-- Telif kontrolü
+- Bilgi doğruluğu ve iddia-kaynak eşleşmesi
+- İnsan editör kaynak onayı
+- Telif ve lisans kontrolü
 - Ses kalitesi
-- Altyazı kontrolü
+- Altyazı yazımı ve senkronu
 - Görsel uyumu
+- Türkçe/İngilizce dil kalitesi
+- Proje sahibinin nihai onayı
 
-Yayın öncesi proje sahibi onayı zorunludur.
+Yayın öncesi proje sahibi onayı zorunludur. Otomatik yayınlama yapılmayacak.
