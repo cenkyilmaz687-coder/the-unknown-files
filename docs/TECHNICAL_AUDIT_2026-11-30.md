@@ -1,59 +1,74 @@
 # THE UNKNOWN FILES — Teknik Denetim
 Tarih: 2026-11-30
-Workflow: [Run #41](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46336349090)
-Commit: `d38e2ce3a1614a3abaf20ee4357c6d574118c002`
 
-## 1. Otomasyon durumu
+## 1. Son tamamlanmış otomasyon
 
-Run #41 başarıyla tamamlandı. Workflow içindeki 17 adımın tamamı başarılıdır. Test sonucu: **116 passed in 0.28s**.
+[Run #41](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46336349090) başarıyla tamamlandı: 17/17 adım başarılı, 116 test geçti.
 
-Araştırma çıktısı:
-- Keşfedilen konu: 18
-- Kaynak kayıtları: 87
-- En az bir erişilebilir kaynak adayı bulunan konu: 14
-- Manuel erişim kontrolü gereken konu: 2
-- Bağımsız kaynak adayı bulunamayan konu: 2
+- 18 konu keşfedildi ve editör incelemesine aktarıldı.
+- 87 kaynak kaydı üretildi.
+- 14 konuda en az bir erişilebilir kaynak adayı bulundu.
+- 2 konu manuel erişim kontrolü gerektiriyor.
+- 2 konuda bağımsız kaynak adayı bulunamadı.
 
-Bu sayılar kaynakların güvenilir veya iddiayı doğruladığı anlamına gelmez. Kaynakların sahipliği, sendikasyon ilişkisi ve temel iddiayı doğrudan destekleyip desteklemediği editör tarafından incelenmelidir.
+Erişilebilir bağlantı, kaynak güvenilirliği veya iddianın doğrulanması demek değildir. Kaynakların doğrudan iddiayı desteklemesi ve birbirinden bağımsızlığı insan editör tarafından kontrol edilmelidir. Henüz onaylanmış kaynak veya kesinleşmiş konu yoktur.
 
-## 2. Editör inceleme durumu
+## 2. Sonraki otomasyon denemesi
 
-Workflow, 18 konu için kaynak inceleme raporu ve karar şablonu oluşturdu. Şablondaki bütün kaynak kararları `bekle` durumundadır. Henüz editör tarafından onaylanmış kaynak yoktur. Bu nedenle kaynak vetosunu geçmiş konu veya yayınlanabilir konu ilan edilmemiştir.
+[Run #42](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46337334453) son kontrolde source verification adımında uzun süre çalışır durumda kaldı. Önceki adımlar ve 116 test başarılıydı; bu çalıştırmanın son adımları tamamlanmış olarak doğrulanamadı.
 
-Araştırma arşivi: [Run #41 artifact](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46336349090/artifacts/15340232136)
+Bunu önlemek için workflow'a:
+- Kaynak arama önbelleğini sonraki çalıştırmalarda geri yükleme,
+- Kaynak doğrulama adımına 20 dakikalık süre sınırı
+eklendi.
 
-## 3. Puanlama kriteri uyumsuzluğu — seçimden önce çözülmeli
+En yeni workflow commit'i: `6804dec8e5bd9c4104ccddd3572facf88576798e`.
+[Run #50](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46337933591) bu commit ile kuyruğa alındı.
 
-Projenin daha önce onaylanan puanlama çerçevesi:
-- Kaynak doğrulanabilirliği: %25
-- Merak / hook: %20
-- Shorts uyumu (45–60 saniye): %15
-- Görsel potansiyel: %15
-- Özgünlük: %10
-- Türkçe/İngilizce uyumu: %10
-- Risk: %5 (ters puan)
+## 3. Bağımsız model değerlendirme sistemi eklendi
 
-Mevcut `topic_selection/scoring_criteria.json` ise 9 kriter kullanıyor: kaynak, hook, hikâye anlatımı, evergreen, izleyici talebi/rakip, görselleştirilebilirlik, özgünlük, iki dil uyumu ve risk. Shorts uygunluğu ayrı değerlendirme olarak tutulmuş; ağırlık dağılımı da önceki onaylı 7 kriterle aynı değil.
+Aşağıdaki dosyalar GitHub'a eklendi:
 
-Bu fark sessizce düzeltilmemeli veya yeni ağırlıklar onaysız kabul edilmemelidir. Mevcut kriter dosyası değiştirilmeden önce puanlama çerçevesi eski onaylı sürüme göre hizalanmalıdır. Bu nedenle bu denetimde konu puanlaması ve ilk üç seçimi yapılmadı.
+- `topic_selection/prepare_evaluation.py`: aynı konu/kaynak paketinden ChatGPT ve Claude için ayrı promptlar ve ortak JSON veri paketi üretir.
+- `topic_selection/test_prepare_evaluation.py`: paket üretim, kriter, ID ve RSS keşif kaydı testleri.
+- `topic_selection/compare_evaluations.py`: iki modelin JSON çıktısını doğrular; eksik/tekrarlı konu, kriter, puan ve kaynak veto kontrolleri yapar.
+- `topic_selection/test_compare_evaluations.py`: karşılaştırma ve veto güvenlik testleri.
+- `docs/MODEL_EVALUATION_GUIDE.md`: modelleri ayrı çalıştırma ve sonuçları karşılaştırma talimatı.
 
-## 4. Model değerlendirme entegrasyonu
+Karşılaştırma aracı:
+- Her iki modelden tüm konu ID'leri için değerlendirme ister.
+- 1–5 aralığı ve bütün kriter anahtarlarını doğrular.
+- Bağımsız kaynak sayısı sıfırsa veto zorunlu tutar.
+- Modellerden biri veto verirse konuyu engelli olarak işaretler.
+- Nihai sıralama ve ilk üç seçimini her koşulda kapalı tutar.
 
-Repo içinde `topic_selection/topic_schema.py` ve kaynak inceleme araçları mevcut. Ancak `topic_selection` dizininde bağımsız ChatGPT/Claude değerlendirme paketlerini üreten ve iki modelin sonuçlarını karşılaştıran `prepare_evaluation.py` / `select_common_topics.py` dosyaları bulunmuyor.
+Claude henüz çalıştırılmadı. Bu araçlar Claude değerlendirmesinin yapıldığı anlamına gelmez; Claude'un gerçek çıktısı ayrıca alınmalıdır.
 
-Claude değerlendirmesi bu workflow'da çalıştırılmadı. ChatGPT ve Claude'un bağımsız değerlendirme yaptığı iddia edilemez. Claude çıktısı manuel olarak sağlanana kadar karşılaştırma tamamlanmış sayılmaz.
+## 4. Puanlama kriteri uyumsuzluğu
+
+Mevcut `topic_selection/scoring_criteria.json` dokuz kriter kullanıyor. Daha önce kabul edilen proje çerçevesi ise yedi kriterdi:
+- Kaynak doğrulanabilirliği %25
+- Merak / hook %20
+- Shorts uyumu %15
+- Görsel potansiyel %15
+- Özgünlük %10
+- Türkçe/İngilizce uyumu %10
+- Risk %5 (ters puan)
+
+Mevcut dosya bu yapıyla aynı değil. Ağırlıklar ve kriterler kullanıcı onayı olmadan değiştirilmedi. Model paketleri bu nedenle `needs_owner_alignment` durumuyla üretilir; ağırlıklı sıralama ve ilk üç seçimi yasaktır.
 
 ## 5. İçerik üretimi ve kalite
 
-Bu workflow araştırma, keşif, kaynak adayı bulma ve editör inceleme hazırlığı yapıyor. Senaryo, ses, altyazı, görsel, telif ve nihai video kalite kontrolünü; yayın sonrası izlenme süresi, ilk 30 saniye tutma, CTR ve abone dönüşümünü henüz otomatik yürütmüyor. Bunlar ayrı üretim ve analiz aşamalarıdır.
+Mevcut otomasyon araştırma, keşif, kaynak adayı bulma ve editör incelemesine hazırlık yapıyor. Senaryo, ses, altyazı, görsel, telif ve nihai video kalite kontrolü ile yayın sonrası izlenme süresi, ilk 30 saniye tutma, CTR ve abone dönüşümü henüz otomatik üretim/analiz hattına bağlanmadı.
 
 ## 6. Sonraki teknik sıra
 
-1. Onaylı puanlama kriterlerini mevcut JSON ile hizala; ağırlıkları kullanıcı onayı olmadan değiştirme.
-2. Araştırma arşivinden ChatGPT ve Claude için aynı konu/kaynak verisini içeren ayrı değerlendirme paketleri üret.
-3. Her modelin değerlendirme JSON'unu şemaya göre doğrula.
-4. İki modelin puanlarını, sıralamalarını ve görüş ayrılıklarını karşılaştır.
-5. Kaynak vetosu ve editör onayı tamamlanmadan ilk üçü kesinleştirme.
-6. Kullanıcının nihai onayından sonra senaryo ve üretim hattına geç.
+1. Run #50'nin tamamlanmasını ve yeni testleri doğrula.
+2. Run artifact'inde model değerlendirme paketinin gerçekten üretildiğini kontrol et.
+3. ChatGPT ve Claude değerlendirmelerini ayrı ayrı al; model kimliklerini ve JSON çıktılarının bütünlüğünü doğrula.
+4. Karşılaştırma aracını iki gerçek model çıktısıyla test et.
+5. Onaylı puanlama kriterlerini proje sahibiyle hizala; onay olmadan ağırlık değiştirme.
+6. İnsan editör kaynak kontrollerini tamamlasın; veto ve belirsizlikleri çözsün.
+7. Ancak bunlardan sonra üç aday için proje sahibinin nihai onayını al.
 
-**Yayın güvenliği:** Kullanıcının açık onayı olmadan hiçbir içerik yayımlanmaz.
+**Yayın güvenliği:** Proje sahibinin açık onayı olmadan hiçbir içerik yayımlanmaz.
