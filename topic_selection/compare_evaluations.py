@@ -1,16 +1,17 @@
 from __future__ import annotations
-import argparse, json
+import argparse, json, hashlib
 from pathlib import Path
 
 def load(path):
     with Path(path).open("r",encoding="utf-8") as f: return json.load(f)
 
-def validate(doc,expected_model,topic_ids,criteria):
+def validate(doc,expected_model,topic_ids,criteria,expected_package_hash):
     if not isinstance(doc,dict) or doc.get("package_version")!="1.0": raise ValueError(f"{expected_model}: package_version geçersiz")
     if doc.get("model")!=expected_model: raise ValueError(f"Model etiketi {expected_model} olmalı")
     if doc.get("rubric_status")!="aligned": raise ValueError("Rubric status aligned olmalı")
     rows=doc.get("evaluations")
     if not isinstance(rows,list): raise ValueError("evaluations liste olmalı")
+    if len(rows)!=len(topic_ids): raise ValueError(f"{expected_model}: değerlendirme sayısı paket konu sayısıyla eşleşmiyor")
     found={}
     for row in rows:
         if not isinstance(row,dict): raise ValueError("Evaluation nesnesi geçersiz")
@@ -48,12 +49,36 @@ def oriented_average(row,criteria):
         raise ValueError("Kriter ağırlıklarının toplamı sıfırdan büyük olmalı")
     return round(weighted_total/total_weight,3)
 
+def package_fingerprint(package):
+    identity={key:package[key] for key in ("package_version","topics","criteria","rubric_status","topic_count")}
+    canonical=json.dumps(identity,ensure_ascii=False,sort_keys=True,separators=(",",":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
 def compare(package,chatgpt,claude):
-    topics=package.get("topics",[])
-    topic_ids=[t["id"] for t in topics]
-    criteria=package["criteria"]["criteria"]
-    a=validate(chatgpt,"chatgpt",topic_ids,criteria)
-    b=validate(claude,"claude",topic_ids,criteria)
+    if not isinstance(package,dict) or package.get("package_version")!="1.0":
+        raise ValueError("evaluation_package.json package_version geçersiz")
+    topics=package.get("topics")
+    if not isinstance(topics,list) or not topics:
+        raise ValueError("Paket boş olmayan topics listesi içermeli")
+    topic_ids=[]
+    for topic in topics:
+        if not isinstance(topic,dict) or not isinstance(topic.get("id"),str) or not topic["id"].strip():
+            raise ValueError("Paket içinde geçersiz konu veya topic_id var")
+        topic_ids.append(topic["id"].strip())
+    if len(set(topic_ids))!=len(topic_ids):
+        raise ValueError("Paket içinde tekrarlanan topic_id var")
+    if package.get("topic_count")!=len(topic_ids):
+        raise ValueError("topic_count, topics listesindeki gerçek konu sayısıyla eşleşmiyor")
+    if package.get("rubric_status")!="aligned":
+        raise ValueError("Paket rubric_status aligned olmalı")
+    criteria=package.get("criteria",{}).get("criteria")
+    if not isinstance(criteria,dict) or not criteria:
+        raise ValueError("Paket kriterleri eksik")
+    expected_hash=package_fingerprint(package)
+    if package.get("package_hash")!=expected_hash:
+        raise ValueError("evaluation_package.json package_hash doğrulaması başarısız")
+    a=validate(chatgpt,"chatgpt",topic_ids,criteria,expected_hash)
+    b=validate(claude,"claude",topic_ids,criteria,expected_hash)
     threshold=package["criteria"].get("selection",{}).get("disagreement_gap_threshold",2)
     results=[]
     for topic in topics:
