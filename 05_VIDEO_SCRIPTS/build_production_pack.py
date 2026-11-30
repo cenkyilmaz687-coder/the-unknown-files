@@ -33,6 +33,8 @@ def validate_brief(doc: dict) -> list[str]:
     if not isinstance(sources, list) or not sources:
         errors.append("At least one editor-approved source is required")
     else:
+        if any(not isinstance(s, dict) for s in sources):
+            errors.append("Every source record must be an object")
         if any(isinstance(s, dict) and s.get("status") == "approved" and s.get("source_type") == "rss_discovery" for s in sources):
             errors.append("RSS discovery records cannot be approved as evidence")
         qualifying = [
