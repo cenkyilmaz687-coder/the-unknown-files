@@ -1,11 +1,11 @@
 import compare_evaluations as ce
 
 def fixture():
-    keys={"source_verifiability","curiosity_hook","shorts_fit","visual_potential","originality","bilingual_fit","risk"}
-    criteria={k:{"direction":"lower_is_better" if k=="risk" else "higher_is_better"} for k in keys}
+    weights={"source_verifiability":0.25,"curiosity_hook":0.20,"shorts_fit":0.15,"visual_potential":0.15,"originality":0.10,"bilingual_fit":0.10,"risk":0.05}
+    criteria={k:{"weight":w,"direction":"lower_is_better" if k=="risk" else "higher_is_better"} for k,w in weights.items()}
     package={"topics":[{"id":"T1","title":"Mystery"}],"criteria":{"criteria":criteria,"selection":{"disagreement_gap_threshold":2}}}
     def model(name,veto=False):
-        scores={k:{"score":3,"reason":"evidence based"} for k in keys}
+        scores={k:{"score":3,"reason":"evidence based"} for k in weights}
         return {"model":name,"package_version":"1.0","rubric_status":"aligned","evaluations":[{
         "topic_id":"T1","scores":scores,"source_veto":veto,"independent_source_count":1,"fact_status":"partially_supported"}]}
     return package,model("chatgpt"),model("claude",True)
@@ -17,10 +17,16 @@ def test_comparison_never_selects_final_top_three():
     assert result["final_top_three_selected"] is False
     assert result["results"][0]["source_veto"]["blocked"] is True
 
-def test_lower_is_better_is_reversed_for_diagnostic_average():
+def test_weighted_average_uses_configured_weights_and_orients_risk():
     p,a,b=fixture(); a["evaluations"][0]["scores"]["risk"]["score"]=5
     result=ce.compare(p,a,b)
-    assert result["results"][0]["chatgpt_diagnostic_average"]==2.714
+    assert result["results"][0]["chatgpt_diagnostic_average"]==2.9
+
+def test_weighted_average_reflects_criterion_weight():
+    p,a,b=fixture()
+    a["evaluations"][0]["scores"]["source_verifiability"]["score"]=5
+    result=ce.compare(p,a,b)
+    assert result["results"][0]["chatgpt_diagnostic_average"]==3.5
 
 def test_missing_topic_evaluation_rejected():
     p,a,b=fixture(); b["evaluations"]=[]

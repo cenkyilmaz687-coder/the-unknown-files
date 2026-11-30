@@ -33,11 +33,20 @@ def validate(doc,expected_model,topic_ids,criteria):
     return found
 
 def oriented_average(row,criteria):
-    values=[]
+    """Return a weighted diagnostic score, orienting lower-is-better criteria."""
+    weighted_total=0.0
+    total_weight=0.0
     for key,item in criteria.items():
+        weight=item.get("weight")
+        if not isinstance(weight,(int,float)) or isinstance(weight,bool) or weight<0:
+            raise ValueError(f"{key}: kriter ağırlığı geçersiz")
         score=row["scores"][key]["score"]
-        values.append(6-score if item["direction"]=="lower_is_better" else score)
-    return round(sum(values)/len(values),3)
+        effective_score=6-score if item["direction"]=="lower_is_better" else score
+        weighted_total += effective_score*weight
+        total_weight += weight
+    if total_weight <= 0:
+        raise ValueError("Kriter ağırlıklarının toplamı sıfırdan büyük olmalı")
+    return round(weighted_total/total_weight,3)
 
 def compare(package,chatgpt,claude):
     topics=package.get("topics",[])
@@ -67,8 +76,8 @@ def compare(package,chatgpt,claude):
     "mandatory_next_step":"Complete human source review and owner approval. Model opinions are not editorial approval."}
 
 def render_markdown(doc):
-    lines=["# THE UNKNOWN FILES — Model Comparison (Diagnostic Only)","","Rubric aligned to the approved seven criteria. This report does not rank topics or select a top three.","",
-    "| Topic ID | ChatGPT avg | Claude avg | ChatGPT veto | Claude veto | Disagreement | Status |",
+    lines=["# THE UNKNOWN FILES — Model Comparison (Diagnostic Only)","","Rubric aligned to the approved seven criteria. Diagnostic averages are weighted using the configured rubric and risk is direction-adjusted. This report does not rank topics or select a top three.","",
+    "| Topic ID | ChatGPT weighted avg | Claude weighted avg | ChatGPT veto | Claude veto | Disagreement | Status |",
     "|---|---:|---:|---|---|---|---|"]
     for r in doc["results"]:
         lines.append("| "+r["topic_id"]+" | "+str(r["chatgpt_diagnostic_average"])+" | "+str(r["claude_diagnostic_average"])+" | "+
