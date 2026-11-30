@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
 
 ALLOWED_LICENSES = {"original", "public_domain", "cc0", "cc_by", "licensed_paid", "ai_generated"}
@@ -21,6 +22,9 @@ def validate_brief(doc: dict) -> list[str]:
     for field in ("topic_id", "title", "category"):
         if not isinstance(doc.get(field), str) or not doc[field].strip():
             errors.append(f"{field} is required")
+    topic_id = doc.get("topic_id")
+    if isinstance(topic_id, str) and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", topic_id):
+        errors.append("topic_id must be a safe folder name (letters, numbers, dot, underscore or hyphen only)")
 
     if doc.get("source_review_status") != "approved":
         errors.append("Human source review must be approved before production packaging")
@@ -29,6 +33,8 @@ def validate_brief(doc: dict) -> list[str]:
     if not isinstance(sources, list) or not sources:
         errors.append("At least one editor-approved source is required")
     else:
+        if any(isinstance(s, dict) and s.get("status") == "approved" and s.get("source_type") == "rss_discovery" for s in sources):
+            errors.append("RSS discovery records cannot be approved as evidence")
         qualifying = [
             s for s in sources
             if isinstance(s, dict)
@@ -127,7 +133,7 @@ def build_pack(input_path: Path, output_dir: Path) -> Path:
 
     references = ["# Approved source register", ""]
     for i, source in enumerate(doc["sources"], 1):
-        if source.get("status") == "approved":
+        if source.get("status") == "approved" and source.get("source_type") == "independent_candidate" and source.get("independent") is True and source.get("direct_claim_support") is True:
             references.extend([f"{i}. {source.get('publisher','Unknown publisher')}", f"   URL: {source['url']}", f"   Editor note: {source['editor_note']}", ""])
     (out / "approved_sources.md").write_text("\n".join(references), encoding="utf-8")
 
