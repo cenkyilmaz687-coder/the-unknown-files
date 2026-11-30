@@ -75,6 +75,11 @@ jobs:
       - name: Generate independent model evaluation packets
         run: python topic_selection/prepare_evaluation.py
 
+      - name: Pin generated evaluation package for manual model reviews
+        run: |
+          mkdir -p topic_selection/manual_evaluations
+          cp topic_selection/data/model_evaluations/evaluation_package.json topic_selection/manual_evaluations/evaluation_package.json
+
       - name: Compare manually supplied ChatGPT and Claude evaluations
         shell: bash
         run: |
