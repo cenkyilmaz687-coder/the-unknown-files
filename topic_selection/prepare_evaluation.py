@@ -88,6 +88,8 @@ You are an independent editorial research analyst, not the owner. You cannot app
 8. Separate verified facts, disputed interpretations, hypotheses, and unknowns.
 9. The seven configured criteria and weights are authoritative; score each criterion separately.
 10. Return strict JSON only, with exactly one evaluation per topic and every configured criterion key.
+11. The candidate count is dynamic; evaluate every topic in the package exactly once. Never assume 18 or another fixed count.
+12. Copy package_hash exactly from evaluation_package.json; never calculate or invent it.
 
 ## Rubric
 """+rubric_notice(payload["criteria"])+"""
@@ -108,6 +110,7 @@ For lower_is_better criteria, a higher raw score means MORE risk / worse outcome
 
 ## Required JSON shape
 {
+  "package_hash": "COPY EXACT HASH FROM evaluation_package.json",
   "model": """+json.dumps(model.lower())+""",
   "package_version": "1.0",
   "rubric_status": "aligned",
