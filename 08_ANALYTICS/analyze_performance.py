@@ -43,15 +43,17 @@ def load_rows(path: Path) -> list[dict]:
         rows = []
         seen = set()
         for row_number, raw in enumerate(reader, 2):
-            if not raw.get("video_id", "").strip():
+            video_id = (raw.get("video_id") or "").strip()
+            if not video_id:
                 raise AnalyticsError(f"Row {row_number}: video_id is required")
-            if raw["video_id"] in seen:
-                raise AnalyticsError(f"Row {row_number}: duplicate video_id {raw['video_id']}")
-            seen.add(raw["video_id"])
+            if video_id in seen:
+                raise AnalyticsError(f"Row {row_number}: duplicate video_id {video_id}")
+            seen.add(video_id)
             row = dict(raw)
-            row["channel"] = raw.get("channel", "").strip()
-            row["language"] = raw.get("language", "").strip().lower()
-            row["title"] = raw.get("title", "").strip()
+            row["video_id"] = video_id
+            row["channel"] = (raw.get("channel") or "").strip()
+            row["language"] = (raw.get("language") or "").strip().lower()
+            row["title"] = (raw.get("title") or "").strip()
             if not row["channel"] or not row["title"]:
                 raise AnalyticsError(f"Row {row_number}: channel and title are required")
             if row["language"] not in {"tr", "en"}:
