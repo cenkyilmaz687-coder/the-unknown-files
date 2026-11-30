@@ -29,3 +29,11 @@ def test_invalid_score_rejected():
     try: ce.compare(p,a,b)
     except ValueError as e: assert "1-5 tam sayı" in str(e)
     else: raise AssertionError("out of range score must fail")
+
+def test_zero_independent_sources_requires_veto():
+    p,a,b=fixture()
+    a["evaluations"][0]["independent_source_count"]=0
+    a["evaluations"][0]["source_veto"]=False
+    try: ce.compare(p,a,b)
+    except ValueError as e: assert "source_veto=true" in str(e)
+    else: raise AssertionError("zero sources must require veto")
