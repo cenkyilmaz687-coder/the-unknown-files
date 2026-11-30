@@ -1,4 +1,3 @@
-
 name: THE UNKNOWN FILES Automation
 
 on:
@@ -56,6 +55,9 @@ jobs:
 
       - name: Validate editor decision workflow (dry run)
         run: python topic_selection/apply_review_decisions.py --dry-run
+
+      - name: Generate independent model evaluation packets
+        run: python topic_selection/prepare_evaluation.py
 
       - name: Generate research report
         run: python 07_AUTOMATION/research_report.py
