@@ -58,6 +58,8 @@ def load_rows(path: Path) -> list[dict]:
                 raise AnalyticsError(f"Row {row_number}: language must be tr or en")
             for field in NUMERIC:
                 row[field] = parse_number(raw.get(field), field, row_number)
+            if row["views_28d"] is None:
+                raise AnalyticsError(f"Row {row_number}: views_28d is required")
             for pct in ("viewed_vs_swiped_away_pct", "impressions_ctr_pct", "retention_30s_pct"):
                 if row[pct] is not None and row[pct] > 100:
                     raise AnalyticsError(f"Row {row_number}: {pct} cannot exceed 100")
@@ -77,15 +79,23 @@ def summarize(rows: list[dict]) -> dict:
         views = sum(r["views_28d"] or 0 for r in items)
         subs = sum(r["subscribers_gained"] or 0 for r in items)
         interactions = sum((r["likes"] or 0) + (r["comments"] or 0) + (r["shares"] or 0) for r in items)
-        weighted_retention_num = sum((r["avg_view_percentage"] or 0) * (r["views_28d"] or 0) for r in items)
-        weighted_retention = weighted_retention_num / views if views else None
-        weighted_30s_num = sum((r["retention_30s_pct"] or 0) * (r["views_28d"] or 0) for r in items)
-        weighted_30s = weighted_30s_num / views if views else None
+
+        retention_rows = [r for r in items if r["avg_view_percentage"] is not None]
+        retention_views = sum(r["views_28d"] or 0 for r in retention_rows)
+        weighted_retention_num = sum(r["avg_view_percentage"] * (r["views_28d"] or 0) for r in retention_rows)
+        weighted_retention = weighted_retention_num / retention_views if retention_views else None
+
+        retention_30_rows = [r for r in items if r["retention_30s_pct"] is not None]
+        retention_30_views = sum(r["views_28d"] or 0 for r in retention_30_rows)
+        weighted_30s_num = sum(r["retention_30s_pct"] * (r["views_28d"] or 0) for r in retention_30_rows)
+        weighted_30s = weighted_30s_num / retention_30_views if retention_30_views else None
+
         viewed_values = [r["viewed_vs_swiped_away_pct"] for r in items if r["viewed_vs_swiped_away_pct"] is not None]
         avg_viewed = sum(viewed_values) / len(viewed_values) if viewed_values else None
         impressions = sum(r["impressions"] or 0 for r in items)
         ctr_num = sum((r["impressions_ctr_pct"] or 0) * (r["impressions"] or 0) for r in items)
         weighted_ctr = ctr_num / impressions if impressions else None
+
         summaries.append({
             "channel": channel, "language": language, "videos": len(items),
             "views_28d": views, "subscribers_gained": subs,
@@ -139,7 +149,7 @@ def render_report(summary: dict) -> str:
         "- A single report is descriptive; do not claim a trend without comparable dated snapshots.",
         "- Do not change the content strategy based on one video alone.", ""
     ])
-    return "\n".join(lines)
+    return "\\n".join(lines)
 
 
 def main(argv=None):
@@ -150,7 +160,7 @@ def main(argv=None):
     try:
         report = render_report(summarize(load_rows(args.input)))
     except (OSError, AnalyticsError) as exc:
-        parser.exit(1, f"Analytics report blocked: {exc}\n")
+        parser.exit(1, f"Analytics report blocked: {exc}\\n")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(report, encoding="utf-8")
     print(f"Performance report written: {args.out}")
