@@ -1,0 +1,179 @@
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+ALLOWED_LICENSES = {"original", "public_domain", "cc0", "cc_by", "licensed_paid", "ai_generated"}
+LANGS = ("tr", "en")
+
+
+class RenderError(ValueError):
+    pass
+
+
+def probe_duration(audio_path: Path, ffprobe: str = "ffprobe") -> float:
+    result = subprocess.run(
+        [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(audio_path)],
+        check=True, capture_output=True, text=True,
+    )
+    try:
+        return float(result.stdout.strip())
+    except ValueError as exc:
+        raise RenderError(f"Could not read audio duration: {audio_path}") from exc
+
+
+def safe_file(base_dir: Path, value) -> Path | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    base = base_dir.resolve()
+    candidate = (base_dir / value).resolve()
+    if candidate != base and base not in candidate.parents:
+        return None
+    return candidate
+
+
+def validate_manifest(doc: dict, base_dir: Path, preview: bool = False, duration_probe=probe_duration) -> list[str]:
+    errors = []
+    if not isinstance(doc, dict):
+        return ["Render manifest must be a JSON object"]
+    topic_id = doc.get("topic_id")
+    if not isinstance(topic_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", topic_id):
+        errors.append("topic_id must be a safe folder name")
+    if doc.get("source_review_status") != "approved":
+        errors.append("Human source review must be approved before rendering")
+    if doc.get("owner_topic_approval") is not True:
+        errors.append("Owner topic approval is required before rendering")
+    source_register = safe_file(base_dir, doc.get("approved_sources_file"))
+    if source_register is None or not source_register.is_file() or not source_register.read_text(encoding="utf-8").strip():
+        errors.append("Approved source register file is missing, empty or outside the manifest folder")
+    if not isinstance(doc.get("owner_video_approval", False), bool):
+        errors.append("owner_video_approval must be boolean")
+    if not preview and doc.get("owner_video_approval") is not True:
+        errors.append("Final render requires owner_video_approval=true; use preview mode for an unapproved draft")
+
+    scenes = doc.get("scenes")
+    if not isinstance(scenes, list) or not scenes:
+        errors.append("At least one scene is required")
+        scenes = []
+    total_scene_duration = 0.0
+    for index, scene in enumerate(scenes, 1):
+        if not isinstance(scene, dict):
+            errors.append(f"Scene {index} must be an object")
+            continue
+        duration = scene.get("duration_sec")
+        if not isinstance(duration, (int, float)) or isinstance(duration, bool) or duration <= 0:
+            errors.append(f"Scene {index} duration_sec must be positive")
+        else:
+            total_scene_duration += float(duration)
+        image = safe_file(base_dir, scene.get("image"))
+        if image is None or not image.is_file():
+            errors.append(f"Scene {index} image file is missing or outside the manifest folder")
+        if not isinstance(scene.get("asset_source"), str) or not scene["asset_source"].strip():
+            errors.append(f"Scene {index} asset_source is required")
+        if scene.get("asset_license") not in ALLOWED_LICENSES:
+            errors.append(f"Scene {index} asset_license is missing or not approved")
+    if scenes and not 45 <= total_scene_duration <= 60:
+        errors.append("Total scene duration must be between 45 and 60 seconds")
+
+    audio = doc.get("audio")
+    subtitles = doc.get("subtitles")
+    voice_licenses = doc.get("voice_licenses")
+    if not isinstance(audio, dict) or not isinstance(subtitles, dict) or not isinstance(voice_licenses, dict):
+        errors.append("audio, subtitles and voice_licenses objects are required")
+        return errors
+
+    for lang in LANGS:
+        audio_name = safe_file(base_dir, audio.get(lang))
+        subtitle_name = safe_file(base_dir, subtitles.get(lang))
+        license_doc = voice_licenses.get(lang)
+        if audio_name is None or not audio_name.is_file():
+            errors.append(f"{lang}: voiceover audio file is missing or outside the manifest folder")
+        if subtitle_name is None or not subtitle_name.is_file():
+            errors.append(f"{lang}: subtitle SRT file is missing or outside the manifest folder")
+        elif not re.search(r"\d{2}:\d{2}:\d{2},\d{3}\s+-->\s+\d{2}:\d{2}:\d{2},\d{3}", subtitle_name.read_text(encoding="utf-8-sig")):
+            errors.append(f"{lang}: subtitle file does not contain a valid SRT timecode")
+        if not isinstance(license_doc, dict) or not all(isinstance(license_doc.get(k), str) and license_doc[k].strip() for k in ("provider", "license")):
+            errors.append(f"{lang}: voice provider and commercial-use license must be recorded")
+        if audio_name is not None and audio_name.is_file():
+            try:
+                duration = duration_probe(audio_name)
+                if abs(duration - total_scene_duration) > 0.75:
+                    errors.append(f"{lang}: audio duration {duration:.2f}s does not match scene timeline {total_scene_duration:.2f}s")
+            except (OSError, subprocess.SubprocessError, RenderError) as exc:
+                errors.append(f"{lang}: audio duration check failed: {exc}")
+    return errors
+
+
+def ffmpeg_escape(path: Path) -> str:
+    value = str(path.resolve()).replace("\\", "/")
+    return value.replace(":", r"\:").replace("'", r"\'").replace(",", r"\,")
+
+
+def build_command(doc: dict, base_dir: Path, lang: str, output: Path, ffmpeg: str = "ffmpeg") -> list[str]:
+    scenes = doc["scenes"]
+    cmd = [ffmpeg, "-hide_banner", "-y"]
+    for scene in scenes:
+        cmd.extend(["-loop", "1", "-t", str(scene["duration_sec"]), "-i", str((base_dir / scene["image"]).resolve())])
+    audio_index = len(scenes)
+    cmd.extend(["-i", str((base_dir / doc["audio"][lang]).resolve())])
+
+    filters = []
+    video_labels = []
+    for index, scene in enumerate(scenes):
+        label = f"v{index}"
+        duration = float(scene["duration_sec"])
+        filters.append(f"[{index}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p,trim=duration={duration},setpts=PTS-STARTPTS[{label}]")
+        video_labels.append(f"[{label}]")
+    filters.append("".join(video_labels) + f"concat=n={len(scenes)}:v=1:a=0[base]")
+    subtitle_path = ffmpeg_escape(base_dir / doc["subtitles"][lang])
+    filters.append(f"[base]subtitles='{subtitle_path}':force_style='FontName=Arial,FontSize=18,Outline=2,Shadow=1,MarginV=140'[vout]")
+    cmd.extend(["-filter_complex", ";".join(filters), "-map", "[vout]", "-map", f"{audio_index}:a:0",
+                "-c:v", "libx264", "-profile:v", "high", "-level:v", "4.1", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
+                "-c:a", "aac", "-b:a", "192k", "-t", str(sum(float(s["duration_sec"]) for s in scenes)),
+                "-movflags", "+faststart", str(output)])
+    return cmd
+
+
+def render(manifest_path: Path, output_dir: Path, preview: bool = False, ffmpeg: str = "ffmpeg", ffprobe: str = "ffprobe") -> list[Path]:
+    doc = json.loads(manifest_path.read_text(encoding="utf-8"))
+    base_dir = manifest_path.parent
+    errors = validate_manifest(doc, base_dir, preview=preview, duration_probe=lambda p: probe_duration(p, ffprobe))
+    if errors:
+        raise RenderError("\n".join(errors))
+    if not shutil.which(ffmpeg):
+        raise RenderError(f"ffmpeg executable not found: {ffmpeg}")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    suffix = "_PREVIEW" if preview or not doc.get("owner_video_approval") else ""
+    outputs = []
+    for lang in LANGS:
+        output = output_dir / f"{lang.upper()}{suffix}.mp4"
+        cmd = build_command(doc, base_dir, lang, output, ffmpeg)
+        subprocess.run(cmd, check=True)
+        outputs.append(output)
+    return outputs
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Render source-approved bilingual 45–60 second Shorts with FFmpeg")
+    parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--out", type=Path, default=Path("rendered_videos"))
+    parser.add_argument("--preview", action="store_true", help="Render preview files without owner video approval")
+    parser.add_argument("--ffmpeg", default="ffmpeg")
+    parser.add_argument("--ffprobe", default="ffprobe")
+    args = parser.parse_args(argv)
+    try:
+        outputs = render(args.manifest, args.out, args.preview, args.ffmpeg, args.ffprobe)
+    except (OSError, json.JSONDecodeError, RenderError, subprocess.CalledProcessError) as exc:
+        parser.exit(1, f"Render blocked: {exc}\n")
+    for output in outputs:
+        print(f"Rendered: {output}")
+    print("No upload or publishing action is performed.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

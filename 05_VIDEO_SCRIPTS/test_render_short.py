@@ -1,0 +1,98 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+import render_short as rs
+
+
+def manifest():
+    return {
+        "topic_id":"T001", "source_review_status":"approved", "owner_topic_approval":True,
+        "owner_video_approval":False, "approved_sources_file":"approved_sources.md",
+        "scenes":[
+            {"image":"a.png","duration_sec":25,"asset_source":"Original image","asset_license":"original"},
+            {"image":"b.png","duration_sec":25,"asset_source":"Licensed image","asset_license":"cc_by"}
+        ],
+        "audio":{"tr":"tr.wav","en":"en.wav"},
+        "subtitles":{"tr":"tr.srt","en":"en.srt"},
+        "voice_licenses":{"tr":{"provider":"Local recording","license":"Owner recording rights"},"en":{"provider":"Licensed TTS","license":"Commercial use permitted"}}
+    }
+
+
+def make_files(tmp_path):
+    for name in ("a.png","b.png","tr.wav","en.wav"):
+        (tmp_path/name).write_bytes(b"test")
+    srt="""1
+00:00:00,000 --> 00:00:02,000
+Caption
+"""
+    (tmp_path/"tr.srt").write_text(srt,encoding="utf-8")
+    (tmp_path/"en.srt").write_text(srt,encoding="utf-8")
+    (tmp_path/"approved_sources.md").write_text("Approved independent source register",encoding="utf-8")
+
+
+def test_valid_manifest_passes_with_probe(tmp_path):
+    make_files(tmp_path)
+    assert rs.validate_manifest(manifest(),tmp_path,preview=True,duration_probe=lambda p:50)==[]
+
+
+def test_final_render_requires_owner_video_approval(tmp_path):
+    make_files(tmp_path)
+    errors=rs.validate_manifest(manifest(),tmp_path,preview=False,duration_probe=lambda p:50)
+    assert any("owner_video_approval=true" in e for e in errors)
+
+
+def test_preview_can_render_before_video_approval(tmp_path):
+    make_files(tmp_path)
+    errors=rs.validate_manifest(manifest(),tmp_path,preview=True,duration_probe=lambda p:50)
+    assert not any("owner_video_approval" in e for e in errors)
+
+
+def test_scene_duration_outside_shorts_range_rejected(tmp_path):
+    make_files(tmp_path); d=manifest(); d["scenes"][1]["duration_sec"]=10
+    errors=rs.validate_manifest(d,tmp_path,preview=True,duration_probe=lambda p:35)
+    assert any("between 45 and 60" in e for e in errors)
+
+
+def test_audio_duration_must_match_scene_timeline(tmp_path):
+    make_files(tmp_path)
+    errors=rs.validate_manifest(manifest(),tmp_path,preview=True,duration_probe=lambda p:42)
+    assert any("does not match scene timeline" in e for e in errors)
+
+
+def test_voice_license_record_required(tmp_path):
+    make_files(tmp_path); d=manifest(); d["voice_licenses"]["tr"]={"provider":"Piper"}
+    errors=rs.validate_manifest(d,tmp_path,preview=True,duration_probe=lambda p:50)
+    assert any("commercial-use license" in e for e in errors)
+
+
+def test_srt_timecode_required(tmp_path):
+    make_files(tmp_path); (tmp_path/"tr.srt").write_text("not an srt",encoding="utf-8")
+    errors=rs.validate_manifest(manifest(),tmp_path,preview=True,duration_probe=lambda p:50)
+    assert any("valid SRT timecode" in e for e in errors)
+
+
+def test_ffmpeg_command_has_vertical_output_and_language_subtitles(tmp_path):
+    d=manifest(); cmd=rs.build_command(d,tmp_path,"tr",tmp_path/"TR_PREVIEW.mp4")
+    joined=" ".join(cmd)
+    assert "1080:1920" in joined
+    assert "tr.srt" in joined
+    assert "libx264" in joined
+    assert "TR_PREVIEW.mp4" in joined
+
+
+def test_owner_topic_approval_required_even_for_preview(tmp_path):
+    make_files(tmp_path); d=manifest(); d["owner_topic_approval"] = False
+    errors=rs.validate_manifest(d,tmp_path,preview=True,duration_probe=lambda p:50)
+    assert any("Owner topic approval" in e for e in errors)
+
+
+def test_approved_source_register_required(tmp_path):
+    make_files(tmp_path); (tmp_path/"approved_sources.md").write_text("",encoding="utf-8")
+    errors=rs.validate_manifest(manifest(),tmp_path,preview=True,duration_probe=lambda p:50)
+    assert any("source register file is missing, empty" in e for e in errors)
+
+
+def test_scene_path_traversal_rejected(tmp_path):
+    make_files(tmp_path); d=manifest(); d["scenes"][0]["image"] = "../outside.png"
+    errors=rs.validate_manifest(d,tmp_path,preview=True,duration_probe=lambda p:50)
+    assert any("outside the manifest folder" in e for e in errors)

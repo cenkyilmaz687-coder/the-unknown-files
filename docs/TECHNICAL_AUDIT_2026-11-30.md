@@ -1,101 +1,42 @@
 # THE UNKNOWN FILES — Teknik Denetim
-Tarih: 2026-11-30
+Tarih: 30 Kasım 2026
 
-## 1. Son doğrulanmış otomasyon
+## Son doğrulanmış otomasyon
+[Run #77](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46367393462) başarılı: 148/148 test geçti ve workflow'un 16 ana adımı tamamlandı.
 
-[Run #72](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46367123191) — **başarılı**.
+## Puanlama standardı
+Onaylı yedi kriter: kaynak doğrulanabilirliği %25, merak ve ilk kanca %20, Shorts uyumu %15, görsel potansiyel %15, özgünlük %10, çift dil uyumu %10, risk %5. Shorts hedefi 45–60 saniyedir. Uygunluk eşiği 3,5 (dahil). Kaynak vetosu puandan bağımsızdır. Model karşılaştırması otomatik ilk üçü seçmez.
 
-- 146/146 otomatik test geçti.
-- Workflow'un 16 ana adımının tamamı başarılı.
-- Kaynak doğrulama, konu aktarımı, insan editör raporu, karar dry-run, model değerlendirme paketi, araştırma raporu ve artifact yüklemesi başarılı.
-- Artifact: the-unknown-files-research, 90,118 bayt.
+## Araştırma verisi
+Son başarılı araştırma paketinde 18 konu ve 109 kaynak kaydı bulunuyor: 91 bağımsız kaynak adayı, 18 RSS keşif kaydı. Bağlantı durumu 81 erişilebilir, 27 başarısız, 1 kontrol edilmemiş. Bağımsız aday kaydı editör onayı değildir; iddianın doğrudan desteklenmesi ve yayıncı bağımsızlığı insan tarafından kontrol edilmelidir.
 
-## 2. Puanlama standardı — UYUMLANDI
+## İki model değerlendirme paketi
+Aynı 18 konu ve kaynak kayıtlarını içeren evaluation_package.json ile ayrı ChatGPT ve Claude prompt dosyaları üretildi. Ayrı indirme paketi hazırlandı: the-unknown-files-independent-evaluation.zip. ChatGPT ve Claude'un gerçek değerlendirmeleri henüz alınmadı. Claude hesabında ayrıca çalıştırılmalı.
 
-Onaylanmış yedi kriter:
-| Kriter | Ağırlık |
-|---|---:|
-| Kaynak doğrulanabilirliği | %25 |
-| Merak ve ilk kanca | %20 |
-| Shorts uyumu (45–60 saniye) | %15 |
-| Görsel potansiyel | %15 |
-| Özgünlük | %10 |
-| Çift dil uyumu | %10 |
-| Risk (ters puan) | %5 |
+## Üretim altyapısı
+- build_production_pack.py: editör onaylı kaynakları, Türkçe/İngilizce senaryoları, sahne planını, kaynak listesini ve QC kontrolünü paketler.
+- render_short.py: FFmpeg ile 45–60 saniyelik, 1080×1920, 30 FPS, H.264/AAC Türkçe ve İngilizce videolar üretir; SRT altyazıyı videoya işler.
+- Render; konu onayı, editör kaynak onayı, kaynak kayıt dosyası, lisanslı görseller, iki dilde ses ve SRT ister. Final render için video onayı da zorunludur. Önizleme yalnızca video onayı adımını atlar.
+- Gerçek FFmpeg entegrasyon testi sentetik test görseli ve sesle yerel ortamda tamamlandı: iki adet 50 saniyelik dikey MP4 üretildi; 1080×1920, H.264 High Level 4.1, AAC ve 30 FPS doğrulandı.
+- Bu araçlar seslendirme üretmez; ses dosyaları ve SRT altyazılar önceden hazırlanmalıdır. Otomatik YouTube yükleme yapılmaz.
 
-Puan aralığı 1–5, uygunluk eşiği 3,5 (dahil). Kaynak vetosu puandan bağımsızdır. En fazla 10 aday kısa listeye alınır; liste zayıf adaylarla doldurulmaz. Model karşılaştırıcısı otomatik ilk üç seçmez.
+## Analitik
+analyze_performance.py YouTube Studio CSV'sinden 24 saat/7 gün/28 gün görüntülenme, CTR, Shorts izlemeyi seçme/kaydırma, ilk 30 saniye tutma, ortalama izlenme, abone dönüşümü ve etkileşim raporu üretir. Canlı kanal bağlantısı henüz yoktur. Eksik veri sıfır olarak gösterilmez; Shorts ortalama izlenme yüzdesi %100'ü aşabilir.
 
-## 3. Araştırma paketi
+## Lisans ve araç seçimi
+Shotcut ücretsiz/açık kaynak masaüstü düzenleyici adayıdır. Whisper MIT lisanslı çok dilli konuşma tanıma adayıdır. Piper TTS'de motor lisansı ile her ses modelinin lisansı ayrıdır; ticari izin model kartı ve eğitim zincirinden doğrulanmadan kullanılmayacaktır.
 
-Run #72 artifact'indeki güncel veri:
-- 18 konu.
-- 109 kaynak kaydı.
-- 91 bağımsız kaynak adayı (henüz editörce doğrulanmış değil).
-- 18 RSS keşif kaydı (kanıt değil).
-- 81 bağlantı erişilebilir, 27 başarısız, 1 kontrol edilmemiş.
-- 17 konuda en az bir bağımsız kaynak adayı kaydı; 1 konu yalnızca RSS kaydı içeriyor.
+## Depo gizliliği
+GitHub deposu hâlâ public görünüyor. Bağlı GitHub işlemleri görünürlük değiştiremiyor. Depo sahibi Settings → General → Danger Zone → Change repository visibility → Make private adımlarını uygulamalı. Tamamlanana kadar gizli bilgi veya erişim anahtarı eklenmemeli.
 
-Bağlantının açılması iddiayı doğrulamaz. independent_candidate yalnızca inceleme adayıdır. Yayıncı güvenilirliği, bağımsızlık ve temel iddiayı doğrudan destekleme durumu insan editör tarafından kontrol edilmelidir. Hiçbir konu onaylanmış sayılmaz.
-
-## 4. İki model değerlendirme paketi
-
-Run #72 artifact'inde aynı 18 konu ve 109 kaynak kaydı için:
-- evaluation_package.json
-- CHATGPT_EVALUATION_PROMPT.md
-- CLAUDE_EVALUATION_PROMPT.md
-
-Ayrıca bunları içeren ayrı dosya hazırlandı: the-unknown-files-independent-evaluation.zip. ZIP bütünlüğü kontrol edildi ve rubric aligned.
-
-ChatGPT ve Claude'un gerçek bağımsız değerlendirmeleri henüz alınmadı. Claude oturumunda ayrı değerlendirme çalıştırılmalı; çalıştırılmamış bir model değerlendirmesi yapılmış gibi raporlanamaz.
-
-## 5. Yeni üretim ve analiz araçları
-
-### Bilingual üretim paketi
-05_VIDEO_SCRIPTS/build_production_pack.py:
-- İnsan editör kaynak onayı yoksa üretim paketini durdurur.
-- En az bir bağımsız ve doğrudan iddiayı destekleyen editör onaylı kaynak ister.
-- RSS keşif kaydını kanıt olarak kabul etmez; bozuk kaynak kayıtlarını reddeder.
-- Konu kimliğini güvenli klasör adı olarak doğrular.
-- Türkçe ve İngilizce senaryo dosyaları, sahne planı CSV'si, onaylı kaynak listesi ve kalite kontrol listesi üretir.
-- 45–60 saniyelik, kesintisiz sahne zaman çizelgesi ve lisans bilgisi ister.
-- Proje sahibinin nihai onayı olmadan release durumunu owner_approval_pending tutar.
-
-Bu araç henüz seslendirme üretmez, altyazıyı senkronize etmez ve video render etmez.
-
-### YouTube performans raporu
-08_ANALYTICS/analyze_performance.py:
-- 24 saat / 7 gün / 28 gün görüntülenme.
-- Gösterim ve CTR.
-- Shorts izlemeyi seçme / kaydırma.
-- İlk 30 saniye tutma.
-- Ortalama görüntüleme süresi ve izlenme yüzdesi.
-- Abone dönüşümü ve etkileşim oranı.
-- Türkiye ve Global kanallarını ayrı gruplar.
-
-Eksik veri sıfır olarak gösterilmez. Shorts ortalama izlenme yüzdesi döngü nedeniyle %100'ü aşabilir. Araç şu anda YouTube hesabına doğrudan bağlanmaz; YouTube Studio CSV içe aktarma kullanır.
-
-## 6. Ücretsiz üretim araçları — lisans kontrolü
-
-- Shotcut ücretsiz ve açık kaynaklıdır; SRT, VTT, ASS ve SSA altyazı formatlarını içe aktarabilir. Video montajı için ilk masaüstü adayıdır.
-- Whisper açık kaynak MIT lisanslıdır ve çok dilli ses tanıma sağlar; Türkçe sesin İngilizce altyazı taslağına dönüştürülmesi için değerlendirilebilir.
-- Piper yerel TTS motorudur; ancak motor lisansı ile her ses modelinin lisansı farklıdır. Türkçe ve İngilizce ses modelleri için model kartı ve tüm eğitim zinciri ticari kullanıma izin vermeden kanal üretiminde kullanılmayacak.
-
-Üretim araçlarının son seçimi, gerçek ses kalitesi ve ticari lisans kontrolü tamamlandıktan sonra yapılacaktır.
-
-## 7. Depo gizliliği — MANUEL İŞLEM GEREKLİ
-
-GitHub API kontrolünde depo görünürlüğü public. Önceki proje hedefi private depo idi. Mevcut GitHub bağlantısı görünürlük değiştirme yetkisi sunmuyor.
-
-Depo sahibi GitHub'da Settings → General → Danger Zone → Change repository visibility → Make private yolunu kullanmalı. Tamamlanana kadar gizli bilgi, erişim anahtarı veya kişisel veri depoya eklenmemeli.
-
-## 8. Kalan işler
-
+## Kalan işler
 1. Depoyu private yap.
-2. Değerlendirme paketini ChatGPT ve Claude'da ayrı çalıştırıp iki JSON çıktısını karşılaştır.
-3. İnsan editör kaynak incelemesini ve konu onaylarını tamamla.
-4. Senaryo üretiminden sonra Türkçe/İngilizce seslendirme, altyazı, görsel üretim, montaj ve yayın öncesi kalite kontrol hattını kur.
-5. İlk Türkçe ve İngilizce Shorts çiftini üretip uçtan uca dene.
-6. YouTube Studio CSV verileriyle ilk performans raporunu oluştur; canlı analitik entegrasyonunu daha sonra bağla.
-7. İlk üç konu ve yayın için proje sahibinin nihai onayını al.
+2. ChatGPT ve Claude değerlendirmelerini ayrı çalıştırıp karşılaştır.
+3. İnsan editör kaynak onaylarını ve proje sahibinin konu onayını tamamla.
+4. Ticari lisansı doğrulanmış Türkçe/İngilizce sesleri seç ve seslendirmeleri üret.
+5. Altyazı SRT'lerini üretip senkron kontrolü yap.
+6. Gerçek lisanslı görsellerle ilk Türkçe ve İngilizce Shorts çiftini render et.
+7. Yayın öncesi kalite kontrolü ve proje sahibi video onayı.
+8. YouTube Studio CSV verisi veya canlı analitik entegrasyonuyla performans takibi.
 
-Yayın yüklemesi manuel kalacak. İnsan editör ve proje sahibi onayı olmadan konu kesinleştirilmez, içerik yayımlanmaz.
+İnsan editör ve proje sahibi onayı olmadan konu kesinleştirilmez ve video yayımlanmaz. Yükleme manuel kalır.

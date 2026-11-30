@@ -1,0 +1,39 @@
+{
+  "topic_id": "REPLACE_WITH_APPROVED_TOPIC_ID",
+  "source_review_status": "pending",
+  "owner_topic_approval": false,
+  "owner_video_approval": false,
+  "approved_sources_file": "approved_sources.md",
+  "scenes": [
+    {
+      "image": "scene_01.png",
+      "duration_sec": 25,
+      "asset_source": "Record the actual asset URL and attribution",
+      "asset_license": "original"
+    },
+    {
+      "image": "scene_02.png",
+      "duration_sec": 25,
+      "asset_source": "Record the actual asset URL and attribution",
+      "asset_license": "public_domain"
+    }
+  ],
+  "audio": {
+    "tr": "voiceover_tr.wav",
+    "en": "voiceover_en.wav"
+  },
+  "subtitles": {
+    "tr": "captions_tr.srt",
+    "en": "captions_en.srt"
+  },
+  "voice_licenses": {
+    "tr": {
+      "provider": "Record the voice provider or self-recording",
+      "license": "Record the commercial-use permission and license reference"
+    },
+    "en": {
+      "provider": "Record the voice provider or self-recording",
+      "license": "Record the commercial-use permission and license reference"
+    }
+  }
+}
