@@ -75,3 +75,7 @@ def test_approved_rss_record_rejected_even_if_other_source_exists():
                          "source_type":"rss_discovery","independent":True,"direct_claim_support":True,
                          "editor_note":"This must not be accepted as evidence"})
     assert any("RSS discovery records cannot be approved" in e for e in bp.validate_brief(d))
+
+def test_invalid_source_record_rejected_without_crashing():
+    d = brief(); d["sources"].append(None)
+    assert any("Every source record" in e for e in bp.validate_brief(d))
