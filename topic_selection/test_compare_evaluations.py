@@ -33,7 +33,7 @@ def test_weighted_average_reflects_criterion_weight():
 def test_missing_topic_evaluation_rejected():
     p,a,b=fixture(); b["evaluations"]=[]
     try: ce.compare(p,a,b)
-    except ValueError as e: assert "tam bir değerlendirme" in str(e)
+    except ValueError as e: assert "değerlendirme sayısı" in str(e)
     else: raise AssertionError("missing evaluation must fail")
 
 def test_invalid_score_rejected():
