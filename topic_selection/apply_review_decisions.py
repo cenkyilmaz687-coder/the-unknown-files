@@ -133,6 +133,16 @@ def apply_decisions(
 
         if (
             decision.status == ts.STATUS_APPROVED
+            and source.source_type != "independent_candidate"
+        ):
+            result.errors.append(
+                f"Satır {decision.line}: {decision.code} onaylanamaz; "
+                f"kaynak türü '{source.source_type}' bağımsız kanıt değildir."
+            )
+            continue
+
+        if (
+            decision.status == ts.STATUS_APPROVED
             and source.link_check != "ok"
         ):
             result.errors.append(
