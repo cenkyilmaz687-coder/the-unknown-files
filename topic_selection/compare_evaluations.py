@@ -7,6 +7,7 @@ def load(path):
 
 def validate(doc,expected_model,topic_ids,criteria,expected_package_hash):
     if not isinstance(doc,dict) or doc.get("package_version")!="1.0": raise ValueError(f"{expected_model}: package_version geçersiz")
+    if doc.get("package_hash")!=expected_package_hash: raise ValueError(f"{expected_model}: package_hash farklı; aynı konu paketi değerlendirilmemiş")
     if doc.get("model")!=expected_model: raise ValueError(f"Model etiketi {expected_model} olmalı")
     if doc.get("rubric_status")!="aligned": raise ValueError("Rubric status aligned olmalı")
     rows=doc.get("evaluations")
