@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: the-unknown-files-automation-v2
+  group: the-unknown-files-automation-v3
   cancel-in-progress: false
 
 jobs:
