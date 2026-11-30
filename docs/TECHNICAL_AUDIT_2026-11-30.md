@@ -1,74 +1,57 @@
 # THE UNKNOWN FILES — Teknik Denetim
 Tarih: 2026-11-30
 
-## 1. Son tamamlanmış otomasyon
+## 1. Önceki hata ve düzeltme zinciri
 
-[Run #41](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46336349090) başarıyla tamamlandı: 17/17 adım başarılı, 116 test geçti.
+- [Run #38](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46334691148) ve [Run #39](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46334724213) test paketini ve kaynak aktarım adımlarını geçti; editör karar dry-run adımında başarısız oldu.
+- Hata nedeni: karar şablonu `07_AUTOMATION/data/review_reports/review_decisions.txt` konumuna üretilirken uygulama `topic_selection/data/review_decisions.txt` konumunu okuyordu.
+- `topic_selection/apply_review_decisions.py` içindeki varsayılan karar yolu rapor dizinine taşındı. Düzeltme commit'i: `ac801dfd2ef90f1109f46de9e93598aa8e2131ee`.
+- [Run #40](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46335093686), [Run #41](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46336349090) ve [Run #42](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46337334453) başarılı tamamlandı.
+- Kaynak doğrulama süresini sınırlamak ve sonraki çalıştırmalarda arama önbelleğini kullanmak için workflow'a 20 dakikalık kaynak doğrulama sınırı ve cache adımı eklendi.
 
-- 18 konu keşfedildi ve editör incelemesine aktarıldı.
-- 87 kaynak kaydı üretildi.
-- 14 konuda en az bir erişilebilir kaynak adayı bulundu.
-- 2 konu manuel erişim kontrolü gerektiriyor.
-- 2 konuda bağımsız kaynak adayı bulunamadı.
+## 2. Güncel doğrulanmış otomasyon
 
-Erişilebilir bağlantı, kaynak güvenilirliği veya iddianın doğrulanması demek değildir. Kaynakların doğrudan iddiayı desteklemesi ve birbirinden bağımsızlığı insan editör tarafından kontrol edilmelidir. Henüz onaylanmış kaynak veya kesinleşmiş konu yoktur.
+[Run #52](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46337975316) — **başarılı**.
 
-## 2. Sonraki otomasyon denemesi
+- 125/125 test geçti.
+- Workflow'un 20/20 adımı başarılı tamamlandı.
+- Kaynak doğrulama, konu aktarımı, insan editör raporu, karar dry-run, bağımsız model paketleri, araştırma raporu ve artifact yüklemesi başarılı.
+- Artifact: `the-unknown-files-research`, 95,711 bayt, 14 gün saklama.
+- Artifact bağlantısı: [Run #52 artifact](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46337975316/artifacts/15340553547).
 
-[Run #42](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46337334453) son kontrolde source verification adımında uzun süre çalışır durumda kaldı. Önceki adımlar ve 116 test başarılıydı; bu çalıştırmanın son adımları tamamlanmış olarak doğrulanamadı.
+## 3. Bu çalıştırmanın araştırma ve editör inceleme özeti
 
-Bunu önlemek için workflow'a:
-- Kaynak arama önbelleğini sonraki çalıştırmalarda geri yükleme,
-- Kaynak doğrulama adımına 20 dakikalık süre sınırı
-eklendi.
+- 18 konu editör incelemesine aktarıldı.
+- 116 kaynak kaydı var: 98 bağımsız kaynak adayı kaydı ve 18 RSS keşif kaydı.
+- 87 bağlantı erişilebilir, 28 bağlantı başarısız, 1 bağlantı kontrol edilmemiş.
+- 17 konuda en az bir bağımsız kaynak adayı kaydı var; 1 konu yalnızca RSS keşif kaydı içeriyor.
+- 116 kaynağın tamamı `pending`; editör adı/kararı girilmemiş ve karar şablonundaki tüm satırlar `bekle` durumunda.
 
-En yeni workflow commit'i: `6804dec8e5bd9c4104ccddd3572facf88576798e`.
-[Run #50](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46337933591) bu commit ile kuyruğa alındı.
+**Kritik ayrım:** `independent_candidate` doğrulanmış veya editörce bağımsız bulunmuş kaynak demek değildir; yalnızca inceleme adayıdır. Bağlantının açılması iddiayı doğrulamaz. RSS kaydı kanıt değildir. Yayıncı güvenilirliği, kaynakların birbirinden bağımsızlığı ve temel iddiayı doğrudan desteklemeleri insan editör tarafından kontrol edilmelidir. Hiçbir kaynak onaylanmış veya konu kesinleşmiş sayılmamıştır.
 
-## 3. Bağımsız model değerlendirme sistemi eklendi
+## 4. ChatGPT ve Claude bağımsız değerlendirme paketleri
 
-Aşağıdaki dosyalar GitHub'a eklendi:
+Run #52 artifact'inde aşağıdaki üç dosya üretildi:
 
-- `topic_selection/prepare_evaluation.py`: aynı konu/kaynak paketinden ChatGPT ve Claude için ayrı promptlar ve ortak JSON veri paketi üretir.
-- `topic_selection/test_prepare_evaluation.py`: paket üretim, kriter, ID ve RSS keşif kaydı testleri.
-- `topic_selection/compare_evaluations.py`: iki modelin JSON çıktısını doğrular; eksik/tekrarlı konu, kriter, puan ve kaynak veto kontrolleri yapar.
-- `topic_selection/test_compare_evaluations.py`: karşılaştırma ve veto güvenlik testleri.
-- `docs/MODEL_EVALUATION_GUIDE.md`: modelleri ayrı çalıştırma ve sonuçları karşılaştırma talimatı.
+- `topic_selection/data/model_evaluations/evaluation_package.json`
+- `topic_selection/data/model_evaluations/CHATGPT_EVALUATION_PROMPT.md`
+- `topic_selection/data/model_evaluations/CLAUDE_EVALUATION_PROMPT.md`
 
-Karşılaştırma aracı:
-- Her iki modelden tüm konu ID'leri için değerlendirme ister.
-- 1–5 aralığı ve bütün kriter anahtarlarını doğrular.
-- Bağımsız kaynak sayısı sıfırsa veto zorunlu tutar.
-- Modellerden biri veto verirse konuyu engelli olarak işaretler.
-- Nihai sıralama ve ilk üç seçimini her koşulda kapalı tutar.
+Ortak paket aynı 18 konu ve 116 kaynak kaydını iki modele de verir; model talimatları ayrı tutulur. İki gerçek model değerlendirmesi henüz çalıştırılmış değildir. Çıktılar daha sonra `chatgpt_evaluation.json` ve `claude_evaluation.json` olarak ayrı saklanmalı ve `compare_evaluations.py` ile doğrulanmalıdır.
 
-Claude henüz çalıştırılmadı. Bu araçlar Claude değerlendirmesinin yapıldığı anlamına gelmez; Claude'un gerçek çıktısı ayrıca alınmalıdır.
+## 5. Puanlama kriteri uyumsuzluğu — sıralama kilidi
 
-## 4. Puanlama kriteri uyumsuzluğu
+Depodaki `scoring_criteria.json` dokuz kriter kullanıyor. Önceden konuşulan çerçeve ise yedi kriterdi: kaynak doğrulanabilirliği %25, hook %20, Shorts uyumu %15, görsel potansiyel %15, özgünlük %10, çift dil uyumu %10 ve risk %5 (ters puan).
 
-Mevcut `topic_selection/scoring_criteria.json` dokuz kriter kullanıyor. Daha önce kabul edilen proje çerçevesi ise yedi kriterdi:
-- Kaynak doğrulanabilirliği %25
-- Merak / hook %20
-- Shorts uyumu %15
-- Görsel potansiyel %15
-- Özgünlük %10
-- Türkçe/İngilizce uyumu %10
-- Risk %5 (ters puan)
+Bu iki rubrik aynı değildir. Ağırlıklar kullanıcı onayı olmadan değiştirilmedi. Model paketleri `needs_owner_alignment` durumunda üretildi; ağırlıklı sıralama ve nihai ilk üç seçimi kapalıdır. Modellerin görüşleri kaynak onayı veya editör kararı değildir.
 
-Mevcut dosya bu yapıyla aynı değil. Ağırlıklar ve kriterler kullanıcı onayı olmadan değiştirilmedi. Model paketleri bu nedenle `needs_owner_alignment` durumuyla üretilir; ağırlıklı sıralama ve ilk üç seçimi yasaktır.
+## 6. Sonraki işlem sırası
 
-## 5. İçerik üretimi ve kalite
+1. Aynı `evaluation_package.json` dosyasını ve yalnızca kendisine ait promptu ayrı ChatGPT ve Claude oturumlarına ver.
+2. İki modelin JSON çıktılarını birbirinden ayrı sakla.
+3. İki çıktıyı karşılaştırma aracıyla doğrula; veto ve kriter uyuşmazlıklarını incele.
+4. Rubrik uyumsuzluğunu kullanıcı kararıyla çöz; onay gelmeden puan ağırlıklarını değiştirme.
+5. İnsan editör kaynak kontrollerini ve karar kayıtlarını tamamlasın.
+6. Nihai üç konu için son kararı kullanıcı versin.
 
-Mevcut otomasyon araştırma, keşif, kaynak adayı bulma ve editör incelemesine hazırlık yapıyor. Senaryo, ses, altyazı, görsel, telif ve nihai video kalite kontrolü ile yayın sonrası izlenme süresi, ilk 30 saniye tutma, CTR ve abone dönüşümü henüz otomatik üretim/analiz hattına bağlanmadı.
-
-## 6. Sonraki teknik sıra
-
-1. Run #50'nin tamamlanmasını ve yeni testleri doğrula.
-2. Run artifact'inde model değerlendirme paketinin gerçekten üretildiğini kontrol et.
-3. ChatGPT ve Claude değerlendirmelerini ayrı ayrı al; model kimliklerini ve JSON çıktılarının bütünlüğünü doğrula.
-4. Karşılaştırma aracını iki gerçek model çıktısıyla test et.
-5. Onaylı puanlama kriterlerini proje sahibiyle hizala; onay olmadan ağırlık değiştirme.
-6. İnsan editör kaynak kontrollerini tamamlasın; veto ve belirsizlikleri çözsün.
-7. Ancak bunlardan sonra üç aday için proje sahibinin nihai onayını al.
-
-**Yayın güvenliği:** Proje sahibinin açık onayı olmadan hiçbir içerik yayımlanmaz.
+**Yayın güvenliği:** İnsan editör onayı ve kullanıcının açık nihai onayı olmadan hiçbir konu kesinleştirilmez ve hiçbir içerik yayımlanmaz.
