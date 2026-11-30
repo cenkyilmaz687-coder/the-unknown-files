@@ -8,6 +8,10 @@ DEFAULT_TOPICS=HERE/"data"/"topics.json"
 DEFAULT_CRITERIA=HERE/"scoring_criteria.json"
 DEFAULT_OUT=HERE/"data"/"model_evaluations"
 OUTPUTS={"chatgpt":"CHATGPT_EVALUATION_PROMPT.md","claude":"CLAUDE_EVALUATION_PROMPT.md"}
+EXPECTED_WEIGHTS={
+    "source_verifiability":0.25,"curiosity_hook":0.20,"shorts_fit":0.15,
+    "visual_potential":0.15,"originality":0.10,"bilingual_fit":0.10,"risk":0.05
+}
 
 def read_json(path):
     with Path(path).open("r",encoding="utf-8") as f: return json.load(f)
@@ -26,25 +30,20 @@ def validate_inputs(topics_doc,criteria_doc):
         if not isinstance(t.get("sources",[]),list): raise ValueError(f"{tid}: sources liste olmalı")
     if not isinstance(criteria_doc,dict) or criteria_doc.get("schema_version")!="1.0": raise ValueError("criteria schema_version 1.0 olmalı")
     criteria=criteria_doc.get("criteria")
-    if not isinstance(criteria,dict) or not criteria: raise ValueError("Kriter listesi boş")
+    if not isinstance(criteria,dict) or set(criteria)!=set(EXPECTED_WEIGHTS): raise ValueError("Kriterler, kararlaştırılmış 7 kriterle birebir eşleşmeli")
     total=0.0
     for key,item in criteria.items():
         if not isinstance(item,dict): raise ValueError(f"{key}: kriter nesnesi geçersiz")
         w=item.get("weight")
-        if not isinstance(w,(int,float)) or isinstance(w,bool) or w<0: raise ValueError(f"{key}: ağırlık geçersiz")
+        if not isinstance(w,(int,float)) or isinstance(w,bool) or abs(w-EXPECTED_WEIGHTS[key])>0.000001: raise ValueError(f"{key}: kararlaştırılmış ağırlık {EXPECTED_WEIGHTS[key]} olmalı")
         if item.get("direction") not in {"higher_is_better","lower_is_better"}: raise ValueError(f"{key}: direction geçersiz")
         total+=w
     if abs(total-1.0)>0.0001: raise ValueError("Kriter ağırlıklarının toplamı 1.0 olmalı")
+    if criteria["risk"]["direction"]!="lower_is_better": raise ValueError("Risk kriteri lower_is_better olmalı")
     return topics,criteria
 
 def rubric_notice(doc):
-    keys=list(doc.get("criteria",{}))
-    return (
-        f"RUBRIC STATUS: NEEDS OWNER ALIGNMENT. Current repository has {len(keys)} weighted criteria ({', '.join(keys)}). "
-        "The previously agreed project brief described a 7-part rubric: source verifiability 25%, hook 20%, Shorts fit 15%, visual potential 15%, originality 10%, bilingual fit 10%, risk 5%. "
-        "These are not the same criterion keys or weights. Do not silently replace, merge, normalize, or reinterpret either rubric. "
-        "Score every currently configured criterion individually and provide an unweighted diagnostic profile. Any weighted score is provisional and MUST NOT be used for final ranking until the owner resolves the rubric."
-    )
+    return "RUBRIC STATUS: ALIGNED. The configured rubric exactly matches the owner's approved 7 criteria and weights: source 25%, hook 20%, Shorts fit 15%, visual potential 15%, originality 10%, bilingual fit 10%, risk 5%."
 
 def make_payload(topics,criteria_doc):
     cleaned=[]
@@ -55,7 +54,7 @@ def make_payload(topics,criteria_doc):
             "link_check":s.get("link_check","unchecked"),"source_type":s.get("source_type","unclassified"),
             "editorial_status":"pending_unless_human_review_record_proves_otherwise"})
         cleaned.append({"id":t["id"],"title":t["title"],"summary":t.get("summary",""),"sources":sources})
-    return {"package_version":"1.0","topics":cleaned,"criteria":criteria_doc,"rubric_status":"needs_owner_alignment","topic_count":len(cleaned),
+    return {"package_version":"1.0","topics":cleaned,"criteria":criteria_doc,"rubric_status":"aligned","topic_count":len(cleaned),
     "generated_at":datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
 def render_prompt(model,payload):
@@ -77,10 +76,10 @@ You are an independent editorial research analyst, not the owner. You cannot app
 6. Do not invent sources, URLs, facts, audience metrics, or view counts. State evidence gaps.
 7. Set source_veto=true unless at least one reliable independent source directly supports the core claim.
 8. Separate verified facts, disputed interpretations, hypotheses, and unknowns.
-9. Do not rank or select a final top three while rubric_status is needs_owner_alignment.
+9. The seven configured criteria and weights are authoritative; score each criterion separately.
 10. Return strict JSON only, with exactly one evaluation per topic and every configured criterion key.
 
-## Rubric notice
+## Rubric
 """+rubric_notice(payload["criteria"])+"""
 
 ## Configured criteria (1–5)
@@ -88,12 +87,10 @@ You are an independent editorial research analyst, not the owner. You cannot app
 
 For lower_is_better criteria, a higher raw score means MORE risk / worse outcome. Do not reverse raw scores.
 
-## Additional assessments
-- shorts_fit: 1–5 for a 45–60 second short; separate from weighted criteria.
-- hook_strength, original_angle: concise text.
-- fact_status: supported, partially_supported, disputed, or unverified.
+## Additional fields
 - source_veto: boolean; source_veto_reason: explanation.
 - independent_source_count: only substantiated independent, directly claim-supporting sources; use 0 if uncertain.
+- fact_status: supported, partially_supported, disputed, or unverified.
 - source_notes: publisher, independence, direct support, limitations for each source.
 - risk_notes: misinformation, legal, copyright, privacy, sensitivity, reputation.
 - tr_short_adaptation and en_short_adaptation: cultural framing notes, not scripts.
@@ -103,17 +100,14 @@ For lower_is_better criteria, a higher raw score means MORE risk / worse outcome
 {
   "model": """+json.dumps(model.lower())+""",
   "package_version": "1.0",
-  "rubric_status": "needs_owner_alignment",
+  "rubric_status": "aligned",
   "evaluations": [{
     "topic_id": "exact topic ID",
     "scores": {"""+keys+"""},
-    "shorts_fit": 1,
-    "hook_strength": "...",
-    "original_angle": "...",
-    "fact_status": "unverified",
     "source_veto": true,
     "source_veto_reason": "...",
     "independent_source_count": 0,
+    "fact_status": "unverified",
     "source_notes": ["..."],
     "risk_notes": ["..."],
     "tr_short_adaptation": "...",
@@ -125,7 +119,7 @@ For lower_is_better criteria, a higher raw score means MORE risk / worse outcome
   "recommended_follow_up_research": ["..."]
 }
 
-The complete shared candidate list and source records are in sibling file evaluation_package.json. Do not produce weighted final rankings or a final top three.
+The complete shared candidate list and source records are in sibling file evaluation_package.json. Do not select or rank final topics; human source review and owner approval remain mandatory.
 """
 
 def build(topics_path=DEFAULT_TOPICS,criteria_path=DEFAULT_CRITERIA,out_dir=DEFAULT_OUT):
@@ -136,7 +130,7 @@ def build(topics_path=DEFAULT_TOPICS,criteria_path=DEFAULT_CRITERIA,out_dir=DEFA
     for model,name in OUTPUTS.items():
         (out_dir/name).write_text(render_prompt(model,payload),encoding="utf-8")
     print(f"Model evaluation packets generated: {len(topics)} topics")
-    print("Rubric status: needs_owner_alignment; weighted ranking is provisional")
+    print("Rubric status: aligned to approved 7 criteria; source/editor approval still required")
     return len(topics)
 
 def main(argv=None):
