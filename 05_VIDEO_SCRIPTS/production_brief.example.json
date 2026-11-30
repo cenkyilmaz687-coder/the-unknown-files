@@ -1,0 +1,50 @@
+{
+  "topic_id": "REPLACE_WITH_APPROVED_TOPIC_ID",
+  "title": "REPLACE_WITH_APPROVED_TITLE",
+  "category": "REPLACE_WITH_CATEGORY",
+  "source_review_status": "pending",
+  "owner_topic_approval": false,
+  "sources": [
+    {
+      "url": "REPLACE_WITH_REAL_SOURCE_URL",
+      "publisher": "REPLACE_WITH_PUBLISHER",
+      "status": "pending",
+      "source_type": "independent_candidate",
+      "independent": false,
+      "direct_claim_support": false,
+      "editor_note": "Complete only after a human editor verifies this source."
+    }
+  ],
+  "scripts": {
+    "tr": {
+      "title": "Türkçe başlık",
+      "hook": "Türkçe ilk iki saniyelik giriş.",
+      "body": "İnsan editörün onayladığı iddialara dayalı Türkçe ana anlatım.",
+      "closing": "Türkçe kapanış sorusu."
+    },
+    "en": {
+      "title": "English title",
+      "hook": "English opening hook.",
+      "body": "An English adaptation written naturally for the global audience.",
+      "closing": "English closing question."
+    }
+  },
+  "scenes": [
+    {
+      "start_sec": 0,
+      "end_sec": 10,
+      "visual_description": "Describe the original or properly licensed opening visual.",
+      "on_screen_text": "Optional screen text",
+      "asset_source": "Record the real asset source and attribution details.",
+      "asset_license": "original"
+    },
+    {
+      "start_sec": 10,
+      "end_sec": 50,
+      "visual_description": "Describe the evidence scene without implying fabricated proof.",
+      "on_screen_text": "Optional screen text",
+      "asset_source": "Record the real asset source and attribution details.",
+      "asset_license": "public_domain"
+    }
+  ]
+}

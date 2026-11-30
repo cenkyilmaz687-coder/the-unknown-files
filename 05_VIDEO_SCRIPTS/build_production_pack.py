@@ -1,0 +1,184 @@
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+ALLOWED_LICENSES = {"original", "public_domain", "cc0", "cc_by", "licensed_paid", "ai_generated"}
+LANGUAGES = {"tr": "Türkçe", "en": "English"}
+
+
+class ProductionPackError(ValueError):
+    pass
+
+
+def validate_brief(doc: dict) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(doc, dict):
+        return ["Production brief must be a JSON object"]
+
+    for field in ("topic_id", "title", "category"):
+        if not isinstance(doc.get(field), str) or not doc[field].strip():
+            errors.append(f"{field} is required")
+
+    if doc.get("source_review_status") != "approved":
+        errors.append("Human source review must be approved before production packaging")
+
+    sources = doc.get("sources")
+    if not isinstance(sources, list) or not sources:
+        errors.append("At least one editor-approved source is required")
+    else:
+        qualifying = [
+            s for s in sources
+            if isinstance(s, dict)
+            and s.get("status") == "approved"
+            and s.get("source_type") == "independent_candidate"
+            and s.get("independent") is True
+            and s.get("direct_claim_support") is True
+            and isinstance(s.get("editor_note"), str)
+            and len(s["editor_note"].strip()) >= 10
+            and isinstance(s.get("url"), str)
+            and s["url"].startswith(("https://", "http://"))
+        ]
+        if not qualifying:
+            errors.append("No source satisfies editor approval, independence, direct claim support and note requirements")
+
+    if "owner_topic_approval" in doc and not isinstance(doc["owner_topic_approval"], bool):
+        errors.append("owner_topic_approval must be boolean")
+
+    scripts = doc.get("scripts")
+    if not isinstance(scripts, dict):
+        errors.append("scripts object is required")
+    else:
+        for lang in LANGUAGES:
+            item = scripts.get(lang)
+            if not isinstance(item, dict):
+                errors.append(f"{lang} script object is required")
+                continue
+            for field in ("hook", "body", "closing"):
+                if not isinstance(item.get(field), str) or not item[field].strip():
+                    errors.append(f"{lang}.{field} is required")
+
+    scenes = doc.get("scenes")
+    if not isinstance(scenes, list) or not scenes:
+        errors.append("At least one scene is required")
+    else:
+        previous_end = 0
+        for i, scene in enumerate(scenes, 1):
+            if not isinstance(scene, dict):
+                errors.append(f"scene {i} must be an object")
+                continue
+            start, end = scene.get("start_sec"), scene.get("end_sec")
+            if not isinstance(start, (int, float)) or not isinstance(end, (int, float)) or end <= start:
+                errors.append(f"scene {i} has invalid time range")
+                continue
+            if start < 0 or end > 60:
+                errors.append(f"scene {i} must fit within the 60-second Shorts limit")
+            if start != previous_end:
+                errors.append(f"scene {i} timeline must connect exactly to the previous scene")
+            previous_end = end
+            if not isinstance(scene.get("visual_description"), str) or not scene["visual_description"].strip():
+                errors.append(f"scene {i} visual_description is required")
+            if scene.get("asset_license") not in ALLOWED_LICENSES:
+                errors.append(f"scene {i} asset_license is missing or not approved")
+            if not isinstance(scene.get("asset_source"), str) or not scene["asset_source"].strip():
+                errors.append(f"scene {i} asset_source is required")
+        if scenes and isinstance(scenes[-1], dict):
+            last_end = scenes[-1].get("end_sec")
+            if isinstance(last_end, (int, float)) and not 45 <= last_end <= 60:
+                errors.append("Shorts timeline must finish between 45 and 60 seconds")
+
+    return errors
+
+
+def render_script(doc: dict, lang: str) -> str:
+    script = doc["scripts"][lang]
+    title = script.get("title") or doc["title"]
+    return "\n".join([
+        f"# {title}", "",
+        f"Topic ID: {doc['topic_id']}",
+        f"Language: {LANGUAGES[lang]}",
+        "Target: 45–60 seconds", "",
+        "## Hook", script["hook"].strip(), "",
+        "## Main narration", script["body"].strip(), "",
+        "## Closing", script["closing"].strip(), "",
+        "## Editorial reminder",
+        "Verify every factual sentence against the approved source notes before recording.", "",
+    ])
+
+
+def build_pack(input_path: Path, output_dir: Path) -> Path:
+    doc = json.loads(input_path.read_text(encoding="utf-8"))
+    errors = validate_brief(doc)
+    if errors:
+        raise ProductionPackError("\n".join(errors))
+
+    out = output_dir / doc["topic_id"]
+    out.mkdir(parents=True, exist_ok=True)
+    for lang in LANGUAGES:
+        (out / f"script_{lang}.md").write_text(render_script(doc, lang), encoding="utf-8")
+
+    with (out / "scene_plan.csv").open("w", encoding="utf-8-sig", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=["scene", "start_sec", "end_sec", "visual_description", "on_screen_text", "asset_source", "asset_license"])
+        writer.writeheader()
+        for i, scene in enumerate(doc["scenes"], 1):
+            writer.writerow({"scene": i, **{k: scene.get(k, "") for k in writer.fieldnames if k != "scene"}})
+
+    references = ["# Approved source register", ""]
+    for i, source in enumerate(doc["sources"], 1):
+        if source.get("status") == "approved":
+            references.extend([f"{i}. {source.get('publisher','Unknown publisher')}", f"   URL: {source['url']}", f"   Editor note: {source['editor_note']}", ""])
+    (out / "approved_sources.md").write_text("\n".join(references), encoding="utf-8")
+
+    checklist = """# Production quality checklist
+
+- [ ] Factual claims rechecked against approved sources
+- [ ] Turkish script reviewed for natural narration
+- [ ] English script culturally adapted, not mechanically translated
+- [ ] Turkish voiceover recorded and pronunciation checked
+- [ ] English voiceover recorded and pronunciation checked
+- [ ] Captions created and synchronized separately for each language
+- [ ] Every visual asset checked against its recorded license/source
+- [ ] Visuals match the narration and do not imply fabricated evidence
+- [ ] Audio levels, noise, pacing and transitions checked
+- [ ] Final 45–60 second duration confirmed
+- [ ] Owner's final approval recorded
+- [ ] Manual upload completed by the owner
+
+No automatic publishing is performed by this tool.
+"""
+    (out / "quality_checklist.md").write_text(checklist, encoding="utf-8")
+
+    packet = {
+        "topic_id": doc["topic_id"],
+        "title": doc["title"],
+        "category": doc["category"],
+        "source_review_status": doc["source_review_status"],
+        "owner_topic_approval": bool(doc.get("owner_topic_approval", False)),
+        "release_status": "owner_approval_pending" if not doc.get("owner_topic_approval") else "production_quality_checks_pending",
+        "languages": ["tr", "en"],
+        "target_duration_seconds": [45, 60],
+        "scene_count": len(doc["scenes"]),
+        "files": ["script_tr.md", "script_en.md", "scene_plan.csv", "approved_sources.md", "quality_checklist.md"],
+    }
+    (out / "production_packet.json").write_text(json.dumps(packet, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return out
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Build a bilingual, source-gated Shorts production pack")
+    parser.add_argument("--input", type=Path, required=True)
+    parser.add_argument("--out", type=Path, default=Path("production_output"))
+    args = parser.parse_args(argv)
+    try:
+        out = build_pack(args.input, args.out)
+    except (OSError, json.JSONDecodeError, ProductionPackError) as exc:
+        parser.exit(1, f"Production pack blocked: {exc}\n")
+    print(f"Production pack created: {out}")
+    print("Release remains blocked until owner approval and all production checks are complete.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

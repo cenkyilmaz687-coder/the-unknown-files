@@ -37,15 +37,7 @@ Telaffuz, vurgu, tempo, ses seviyesi ve gürültü kontrol edilmeli.
 Ücretsiz seslendirme araçları öncelikli değerlendirilecek.
 
 ### 6. Görsel planı
-Her sahne için:
-- Görsel açıklaması
-- Ekran yazısı
-- Ses efekti
-- Geçiş
-- Tahmini süre
-- Görsel kaynağı ve lisans bilgisi
-
-belirlenecek.
+Her sahne için görsel açıklaması, ekran yazısı, ses efekti, geçiş, tahmini süre, gerçek görsel kaynağı ve lisans bilgisi belirlenecek.
 
 ### 7. Yayın kontrolü
 - Bilgi doğruluğu ve iddia-kaynak eşleşmesi
@@ -56,5 +48,13 @@ belirlenecek.
 - Görsel uyumu
 - Türkçe/İngilizce dil kalitesi
 - Proje sahibinin nihai onayı
+
+### 8. Üretim paketi oluşturma
+Kaynakları insan editör tarafından onaylanmış bir konu için bilingual production brief doldurulur. Örnek şablon: production_brief.example.json. Şablondaki pending değerler gerçek bir içerik için onay anlamına gelmez.
+
+Komut:
+python 05_VIDEO_SCRIPTS/build_production_pack.py --input path/to/approved_brief.json
+
+Araç, Türkçe ve İngilizce senaryo dosyalarını, sahne planı CSV'sini, onaylı kaynak listesini ve kalite kontrol listesini üretir. Kaynak incelemesi onaylanmamışsa veya sahne/lisans bilgileri eksikse paketi üretmeyi reddeder. Bu araç seslendirme, altyazı senkronu veya video render işlemi yapmaz; bunlar sonraki üretim aşamalarıdır.
 
 Yayın öncesi proje sahibi onayı zorunludur. Otomatik yayınlama yapılmayacak.
