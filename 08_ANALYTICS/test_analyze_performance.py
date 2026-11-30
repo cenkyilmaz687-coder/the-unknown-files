@@ -108,3 +108,15 @@ def test_missing_retention_is_not_reported_as_zero():
     g = ap.summarize([row])["groups"][0]
     assert g["weighted_avg_view_percentage"] is None
     assert g["weighted_30s_retention_pct"] is None
+
+def test_missing_subscribers_impressions_and_engagement_remain_unknown():
+    row = {"channel":"TR","language":"tr","views_28d":100,"impressions":None,"impressions_ctr_pct":None,
+           "retention_30s_pct":None,"subscribers_gained":None,"likes":None,"comments":None,"shares":None,
+           "avg_view_percentage":None,"viewed_vs_swiped_away_pct":None,"video_id":"v1","title":"Title",
+           "views_24h":None,"views_7d":None,"avg_view_duration_seconds":None}
+    g = ap.summarize([row])["groups"][0]
+    assert g["subscribers_gained"] is None
+    assert g["subscribers_per_1000_views"] is None
+    assert g["impressions"] is None
+    assert g["weighted_impressions_ctr_pct"] is None
+    assert g["engagement_rate_pct"] is None
