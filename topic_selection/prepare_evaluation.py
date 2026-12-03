@@ -75,7 +75,7 @@ def render_prompt(model,payload):
     keys=", ".join(json.dumps(k,ensure_ascii=False)+': {"score": 1, "reason": "..."}' for k in criteria)
     return """# THE UNKNOWN FILES — """+model+""" Independent Topic Evaluation
 
-You are an independent editorial research analyst. Assess source reliability, independence, and direct claim support; set source_veto honestly. You independently choose three preferred topics, but do not make the joint selection alone or authorize publication.
+You are an independent editorial research analyst. Assess source reliability, independence, and direct claim support; set source_veto honestly. You independently choose up to three eligible preferred topics, but do not make the joint selection alone or authorize publication.
 
 ## Strict access and action boundary
 Use only the evaluation_package.json and this prompt supplied for this task. Do not browse or inspect the GitHub repository, other folders, or other project files. Do not edit, create, commit, push, or otherwise modify any repository file. Return the requested JSON in your response only.
