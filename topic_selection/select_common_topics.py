@@ -10,7 +10,7 @@ BLOCKED_FACT_STATUSES = {"disputed", "unverified"}
 
 
 def select_common(package: dict, chatgpt: dict, claude: dict) -> dict:
-    """Select the shared top-N only when both independent reviews agree."""
+    """Prioritize shared independent preferences, then fill by mean score from jointly eligible topics."""
     compared = comparison.compare(package, chatgpt, claude)
     rules = package.get("criteria", {}).get("selection", {})
     minimum_score = rules.get("min_eligible_weighted_score", 3.5)
