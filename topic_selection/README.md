@@ -1,26 +1,33 @@
 # THE UNKNOWN FILES - Topic Selection
 
-This folder contains the candidate screening, model evaluation, source assessment, and common topic selection workflow.
+This folder contains candidate screening, independent model evaluation, and consensus selection.
 
-## Dynamic candidate count
+## Agreed decision flow
 
-- Discovery can produce any number of candidates.
-- A stable pool_hash binds the exact first-pass candidate pool.
-- ChatGPT selects at most 10 topics. Fewer than 10 are allowed; the shortlist is never padded.
-- A stable SHA-256 package_hash binds the exact shortlisted topics and rubric.
-- ChatGPT and Claude must evaluate the same package snapshot.
-- Every package topic must have exactly one evaluation, matched by topic_id.
+1. Discovery creates the candidate pool. ChatGPT reviews it and selects at most 10 topics. Fewer than 10 are allowed; never pad the list.
+2. The exact selected 10-topic snapshot is frozen into one evaluation package with a package hash.
+3. ChatGPT and Claude receive the exact same package and evaluate all topics independently. Neither model sees the other's preferences before submitting.
+4. ChatGPT independently names its preferred top three. Claude independently names its preferred top three. Each choice must pass its own source and eligibility checks.
+5. The consensus selector prioritizes topics present in both independent top-three lists. If fewer than three overlap, it fills remaining places from candidates that pass both models' eligibility checks, ranked by the mean of both weighted scores. Any source veto, zero substantiated independent sources, blocked fact status, or material score disagreement excludes a candidate.
+6. If fewer than three topics qualify, the system returns fewer than three. It never pads.
+7. The project owner chooses which completed video to publish.
+
+## Claude scope
+
+Claude is an independent evaluator only. Its handoff contains only:
+- `evaluation_package.json`
+- `CLAUDE_EVALUATION_PROMPT.md`
+
+Claude returns `claude_evaluation.json` in its response. It must not inspect, edit, create, commit, or push any other project file. Do not grant it a broader working role. The handoff files are the only material it needs for this task.
+
+## Technical integrity
+
+- A stable pool hash binds the exact discovery pool; a package hash binds the exact shortlisted topics and rubric.
+- Both model evaluations must carry the exact same package hash.
+- Every package topic must have exactly one evaluation.
+- Each model must provide exactly three distinct preferred topic IDs from that package.
 - Missing, extra, duplicate, unknown, or mismatched records are rejected.
-
-## Workflow
-
-1. Run python topic_selection/prepare_shortlist.py.
-2. Use the generated candidate_pool.json and CHATGPT_SHORTLIST_PROMPT.md in ChatGPT.
-3. Save the response as chatgpt_shortlist.json and validate/apply it with python topic_selection/apply_shortlist.py.
-4. Run python topic_selection/prepare_evaluation.py against the generated shortlisted_topics.json.
-5. Give the exact package and Claude prompt to Claude. The GitHub workflow creates CLAUDE_HANDOFF.zip.
-6. Once both model JSON files are present, compare_evaluations.py validates them and select_common_topics.py generates the common top three.
-
-Source discovery and link reachability are automated, but a reachable URL is not proof. ChatGPT and Claude independently assess claim support and source independence. The user does not need to approve sources one by one.
-
-The project owner chooses which completed video to publish.
+- RSS and link reachability are discovery/check signals, not proof of claim support.
+- One reliable independent source directly supporting the core claim is the minimum.
+- The minimum eligible weighted score is 3.5; risk is reverse-oriented.
+- The final selection is based on both models, not a ChatGPT-only decision.
