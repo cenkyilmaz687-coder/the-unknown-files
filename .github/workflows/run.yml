@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: the-unknown-files-automation-v3
+  group: the-unknown-files-automation-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
