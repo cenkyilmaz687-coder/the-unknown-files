@@ -93,7 +93,7 @@ Use only the evaluation_package.json and this prompt supplied for this task. Do 
 10. Return strict JSON only, with exactly one evaluation per topic and every configured criterion key.
 11. The candidate count is dynamic; evaluate every topic in the package exactly once. Never assume 18 or another fixed count.
 12. Copy package_hash exactly from evaluation_package.json; never calculate or invent it.
-13. After evaluating all candidates, independently choose exactly 3 preferred topic IDs from this same package. Do not see or infer the other model's choices. Choose only topics with no source veto, at least one substantiated independent source, and weighted score at or above 3.5.
+13. After evaluating all candidates, independently choose up to 3 preferred topic IDs from this same package, in rank order. Choose as many as qualify; if fewer than 3 qualify, do not pad. A choice must have no source veto, at least one substantiated independent source, an allowed fact_status, and weighted score at or above 3.5. Do not see or infer the other model's choices.
 
 ## Rubric
 """+rubric_notice(payload["criteria"])+"""
@@ -118,7 +118,7 @@ For lower_is_better criteria, a higher raw score means MORE risk / worse outcome
   "model": """+json.dumps(model.lower())+""",
   "package_version": "1.0",
   "rubric_status": "aligned",
-  "preferred_top_three": ["topic_id_1", "topic_id_2", "topic_id_3"],
+  "preferred_top_three": ["up to 3 eligible topic IDs, ranked"],
   "evaluations": [{
     "topic_id": "exact topic ID",
     "scores": {"""+keys+"""},
@@ -137,7 +137,7 @@ For lower_is_better criteria, a higher raw score means MORE risk / worse outcome
   "recommended_follow_up_research": ["..."]
 }
 
-The complete shared candidate list and source records are in sibling file evaluation_package.json. Independently choose exactly three preferred topic IDs from the evaluated package and list them in preferred_top_three, in rank order. Do not ask for or inspect the other model's choices. The automated consensus stage prioritizes shared choices, then uses both models' weighted evaluations to resolve remaining places. Never include vetoed or ineligible topics. The project owner chooses which completed video to publish.
+The complete shared candidate list and source records are in sibling file evaluation_package.json. Independently choose up to three eligible topic IDs from the evaluated package and list them in preferred_top_three, in rank order. If fewer than three topics qualify, return fewer; if none qualify, return an empty list. Do not ask for or inspect the other model's choices. The automated consensus stage prioritizes shared choices, then uses both models' weighted evaluations to resolve remaining places. Never include vetoed or ineligible topics. The project owner chooses which completed video to publish.
 """
 
 def build(topics_path=DEFAULT_TOPICS,criteria_path=DEFAULT_CRITERIA,out_dir=DEFAULT_OUT):
