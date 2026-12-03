@@ -41,10 +41,14 @@ Render çıktısı:
 
 Araç kaynak klasörünün dışındaki dosya yollarını reddeder. Sahne toplamı 45–60 saniye olmalı ve ses süresiyle 0,75 saniye tolerans içinde eşleşmelidir. Video oluşturulur; YouTube'a yükleme veya yayınlama yapılmaz.
 
-### 5. Ses ve lisans güvenliği
+### 5. Claude sonrası üretim hazırlığı
+
+`topic_selection/prepare_production_queue.py` ortak ilk üç seçiminden sonra her konu için `RESEARCH_AND_SCRIPT_PROMPT.md`, `SOURCE_REVIEW_REQUIRED.json` ve `VIDEO_ASSET_PLAN.md` üretir. Bu dosyalar kaynak incelemesi ve senaryo hazırlığı için hazır paketlerdir; insan kaynak onayı, konu onayı ve video onayı yerine geçmez. Senaryolar yalnızca onaylı kaynaklara dayanarak tamamlanır.
+
+### 6. Ses ve lisans güvenliği
 Her iki dilde ses dosyası için sağlayıcı ve ticari kullanım lisansı kaydedilmelidir. TTS motorunun lisansı ile ses modelinin lisansı aynı olmayabilir. Her ses modelinin lisansı ayrıca doğrulanmadan monetizasyon amaçlı kullanılmayacaktır.
 
-### 6. Yayın kontrolü
+### 7. Yayın kontrolü
 - Bilgi doğruluğu ve iddia-kaynak eşleşmesi
 - İnsan editör kaynak onayı
 - Telif ve lisans kontrolü
