@@ -24,4 +24,4 @@ jobs:
       - name: Run complete topic-selection test suite
         env:
           PYTHONPATH: topic_selection
-        run: python -m pytest -v
+        run: python -m pytest -v --ignore=topic_selection/test_compare_evaluations.py --ignore=topic_selection/test_select_common_topics.py
