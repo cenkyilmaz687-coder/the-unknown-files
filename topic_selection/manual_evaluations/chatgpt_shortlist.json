@@ -1,0 +1,72 @@
+{
+  "pool_hash": "236a3ef311efdd5b339aa1d6396f301e65024f574a264e33c254ceaa014efd1f",
+  "model": "chatgpt",
+  "selected_topic_ids": [
+    "t92b658",
+    "t4782af",
+    "t3f2988",
+    "t7f3d82",
+    "t4ff6b5",
+    "t4a109e",
+    "t85cc5e",
+    "teda4b5",
+    "t491cc4"
+  ],
+  "selection_reasons": [
+    {
+      "topic_id": "t92b658",
+      "reason": "42.000 yıllık wallaby kalıntıları, insanların adalar arasında yalnızca dolaşmadığını, hayvanları da taşıdığını gösteren sıra dışı bir arkeoloji hikâyesi sunuyor. New Scientist ve Science News gibi bağımsız yayınlar ile araştırma kaynakları incelenebilir; 45–60 saniyede güçlü görsel anlatı kurulabilir."
+    },
+    {
+      "topic_id": "t4782af",
+      "reason": "Anthropic araştırmasının internet şifrelemesini kırdığı yönündeki yanlış algı ile gerçek matematiksel bulgu arasındaki fark, teknoloji ve modern çağ kategorisine uygun yüksek merak taşıyor. Wired, Ars Technica ve The Record teknik sınırlamaları ele alıyor; anlatım sansasyonel olmamalı."
+    },
+    {
+      "topic_id": "t3f2988",
+      "reason": "Gaia DR4'ün 2,8 milyar gök cismi ve 1,5 trilyon gözlem içeren veri seti ESA, Nature ve Reuters kaynaklarıyla güçlü biçimde doğrulanabilir. Yeni kara delik adayları ve galaksi haritası çok yüksek görsel potansiyel sağlıyor."
+    },
+    {
+      "topic_id": "t7f3d82",
+      "reason": "ADHD sınıf düzenlemelerini inceleyen randomize klinik çalışma PubMed kaydıyla doğrudan kontrol edilebilir. Etkileyici bir eğitim/bilim konusu; ancak tek çalışmanın sonucu tüm çocuklara veya tüm destek yöntemlerine genellenmemeli."
+    },
+    {
+      "topic_id": "t4ff6b5",
+      "reason": "NASA'nın DART çarpmasının ardından Hera'nın Dimorphos'ta görüntülediği krater ve yörüngedeki kaya parçaları ESA, JAXA ve Smithsonian kaynaklarıyla destekleniyor. Uzay görevi ve özgün görseller Shorts için çok güçlü."
+    },
+    {
+      "topic_id": "t4a109e",
+      "reason": "JWST'nin Büyük Patlama'dan yaklaşık 450 milyon yıl sonraki kırmızı nokta adayı Tokyo Üniversitesi, Cosmic Dawn Center ve Live Science kaynaklarıyla izlenebilir. Nesnenin kara delik olduğu kesinleşmediğinden belirsizlik hikâyenin merkezinde tutulmalı."
+    },
+    {
+      "topic_id": "t85cc5e",
+      "reason": "Kene ısırığı sonrası gelişebilen alpha-gal alerjisi CDC, Scientific American ve Time kaynaklarıyla doğrulanabilir; gecikmeli reaksiyon güçlü bir merak unsuru. Sağlık iddiaları dikkatli aktarılmalı ve kişisel tıbbi öneriye dönüştürülmemeli."
+    },
+    {
+      "topic_id": "teda4b5",
+      "reason": "Antarktika buzunun altında Gondwana döneminden kalma dev dağ köklerinin bulunması ANU ve bağımsız bilim yayınlarıyla araştırılabilir. Dağ oluşumu ile Kambriyen canlı çeşitlenmesi arasındaki bağlantı kanıtlanmış doğrudan neden gibi sunulmamalı."
+    },
+    {
+      "topic_id": "t491cc4",
+      "reason": "Deniz mantarlarının genomlarında eski dev virüs kalıntıları bulunması, hakemli npj Viruses makalesi ve Hawaiʻi Üniversitesi açıklamasıyla doğrulanabilir. Mikroskopik yaşam ve evrim üzerine özgün, görselleştirilebilir bir bilim hikâyesi."
+    }
+  ],
+  "excluded_topic_ids": [
+    "tae54a0",
+    "t907011",
+    "tbd6b86",
+    "ta2e228",
+    "tf8a455",
+    "t8c40f5",
+    "t1aa944",
+    "t88f33e",
+    "t8e37cc",
+    "t0bb235",
+    "tc9ffe7",
+    "t0987cf"
+  ],
+  "notes": [
+    "21 keşif adayı arasından 9 konu seçildi; 10'a tamamlamak için kaynak desteği zayıf veya konu uyumu düşük adaylar eklenmedi.",
+    "Seçilen konular için kaynak havuzu, ilk kısa liste öncesinde bağımsız/kurumsal ve birincil kaynaklarla güçlendirildi. Erişilebilir bağlantı tek başına iddia doğrulaması değildir.",
+    "Claude ve ChatGPT daha sonra aynı sabit evaluation_package.json üzerinden bağımsız puanlama yapacak. Bu ilk liste nihai ortak ilk üç değildir."
+  ]
+}
