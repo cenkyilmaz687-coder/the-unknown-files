@@ -143,7 +143,7 @@ def build(topics_path=DEFAULT_TOPICS,criteria_path=DEFAULT_CRITERIA,out_dir=DEFA
     for model,name in OUTPUTS.items():
         (out_dir/name).write_text(render_prompt(model,payload),encoding="utf-8")
     print(f"Model evaluation packets generated: {len(topics)} topics")
-    print("Rubric status: aligned to approved 7 criteria; source/editor approval still required")
+    print("Rubric status: aligned to approved 7 criteria; both-model source assessment and automatic selection enabled")
     return len(topics)
 
 def main(argv=None):

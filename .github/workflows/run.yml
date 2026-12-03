@@ -55,7 +55,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: 07_AUTOMATION/data/source_search_cache.json
-          key: source-search-cache-v1
+          key: source-search-cache-v1-${{ runner.os }}-${{ github.run_id }}
           restore-keys: |
             source-search-cache-v1-
 
