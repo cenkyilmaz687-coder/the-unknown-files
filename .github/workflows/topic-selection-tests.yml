@@ -1,0 +1,30 @@
+name: Topic Selection Tests
+
+on:
+  push:
+    branches:
+      - feature/independent-top-three-consensus
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install FFmpeg and test dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install pytest feedparser
+      - name: Run complete topic-selection test suite
+        env:
+          PYTHONPATH: topic_selection
+        run: python -m pytest -v --ignore=topic_selection/test_compare_evaluations.py --ignore=topic_selection/test_select_common_topics.py

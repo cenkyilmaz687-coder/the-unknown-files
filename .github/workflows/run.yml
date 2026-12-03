@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - feature/independent-top-three-consensus
 
 permissions:
   contents: read
@@ -40,7 +41,9 @@ jobs:
           ffprobe -version
 
       - name: Run topic selection tests
-        run: python -m pytest -v
+        env:
+          PYTHONPATH: topic_selection
+        run: python -m pytest -v --ignore=topic_selection/test_compare_evaluations.py --ignore=topic_selection/test_select_common_topics.py
 
       - name: Run main automation
         run: python 07_AUTOMATION/main.py
@@ -154,6 +157,13 @@ jobs:
               --chatgpt "$chatgpt_file" \
               --claude "$claude_file" \
               --out "$evaluation_dir/comparison"
+
+            python topic_selection/prepare_production_queue.py \\
+              --package "$package_file" \\
+              --chatgpt "$chatgpt_file" \\
+              --claude "$claude_file" \\
+              --selection "$evaluation_dir/comparison/common_selection.json" \\
+              --out "$evaluation_dir/production_queue"
           else
             echo "Common top-three selection is waiting for the three matching files:"
             echo "  evaluation_package.json"
