@@ -55,9 +55,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: 07_AUTOMATION/data/source_search_cache.json
-          key: source-search-cache-v1-${{ runner.os }}-${{ github.run_id }}
+          key: source-search-cache-v1
           restore-keys: |
-            source-search-cache-v1-${{ runner.os }}-
+            source-search-cache-v1-
 
       - name: Run source verification
         timeout-minutes: 20
@@ -75,12 +75,34 @@ jobs:
       - name: Generate independent model evaluation packets
         run: python topic_selection/prepare_evaluation.py
 
-      - name: Pin generated evaluation package for manual model reviews
+      - name: Preserve the exact model-evaluation package
+        shell: bash
         run: |
-          mkdir -p topic_selection/manual_evaluations
-          cp topic_selection/data/model_evaluations/evaluation_package.json topic_selection/manual_evaluations/evaluation_package.json
+          set -euo pipefail
+          evaluation_dir="topic_selection/manual_evaluations"
+          mkdir -p "$evaluation_dir"
+          package_file="$evaluation_dir/evaluation_package.json"
 
-      - name: Compare manually supplied ChatGPT and Claude evaluations
+          # Never replace a package already committed with its model JSON files.
+          # This prevents a new discovery run from silently invalidating Claude's
+          # evaluation of the previous, exact candidate snapshot.
+          if [[ ! -f "$package_file" ]]; then
+            cp topic_selection/data/model_evaluations/evaluation_package.json "$package_file"
+            cp topic_selection/data/model_evaluations/CHATGPT_EVALUATION_PROMPT.md "$evaluation_dir/"
+            cp topic_selection/data/model_evaluations/CLAUDE_EVALUATION_PROMPT.md "$evaluation_dir/"
+            echo "Pinned a new evaluation package and matching prompts."
+          else
+            echo "Using the committed, pinned evaluation package."
+          fi
+
+          if [[ -f "$package_file" && -f "$evaluation_dir/CLAUDE_EVALUATION_PROMPT.md" ]]; then
+            (cd "$evaluation_dir" && zip -q -j -FS CLAUDE_HANDOFF.zip evaluation_package.json CLAUDE_EVALUATION_PROMPT.md)
+            echo "Claude handoff ZIP prepared."
+          else
+            echo "Claude handoff ZIP skipped: pinned package or matching Claude prompt is missing."
+          fi
+
+      - name: Compare ChatGPT and Claude evaluations and select common top three
         shell: bash
         run: |
           set -euo pipefail
@@ -95,10 +117,19 @@ jobs:
               --chatgpt "$chatgpt_file" \
               --claude "$claude_file" \
               --out "$evaluation_dir/comparison"
+
+            python topic_selection/select_common_topics.py \
+              --package "$package_file" \
+              --chatgpt "$chatgpt_file" \
+              --claude "$claude_file" \
+              --out "$evaluation_dir/comparison"
           else
-            echo "Manual model comparison skipped: the pinned package and both model JSON files are required in $evaluation_dir."
-            echo "Use the exact same evaluation_package.json snapshot for ChatGPT and Claude."
-            echo "No paid API is called. Human source review and owner approval remain mandatory."
+            echo "Common top-three selection is waiting for the three matching files:"
+            echo "  evaluation_package.json"
+            echo "  chatgpt_evaluation.json"
+            echo "  claude_evaluation.json"
+            echo "Upload the exact package and both model JSON files to topic_selection/manual_evaluations."
+            echo "Claude evaluation itself remains a manual, no-API step."
           fi
 
       - name: Generate research report
