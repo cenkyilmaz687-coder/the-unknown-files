@@ -11,9 +11,8 @@ def validate(doc,expected_model,topic_ids,criteria,expected_package_hash):
     if doc.get("model")!=expected_model: raise ValueError(f"Model etiketi {expected_model} olmalı")
     if doc.get("rubric_status")!="aligned": raise ValueError("Rubric status aligned olmalı")
     preferred=doc.get("preferred_top_three")
-    expected_preferred_count=min(3,len(topic_ids))
-    if not isinstance(preferred,list) or len(preferred)!=expected_preferred_count or len(set(preferred))!=expected_preferred_count:
-        raise ValueError(f"{expected_model}: preferred_top_three tam olarak {expected_preferred_count} farklı topic_id içermeli")
+    if not isinstance(preferred,list) or len(preferred)>3 or len(set(preferred))!=len(preferred):
+        raise ValueError(f"{expected_model}: preferred_top_three en fazla 3 farklı topic_id içermeli")
     if any(not isinstance(tid,str) or tid not in topic_ids for tid in preferred):
         raise ValueError(f"{expected_model}: preferred_top_three bilinmeyen topic_id içeriyor")
     rows=doc.get("evaluations")
@@ -38,10 +37,16 @@ def validate(doc,expected_model,topic_ids,criteria,expected_package_hash):
         if count == 0 and row["source_veto"] is not True: raise ValueError(f"{tid}: doğrulanmış bağımsız kaynak sayısı 0 ise source_veto=true olmalı")
         found[tid]=row
     if set(found)!=set(topic_ids): raise ValueError("Her konu için tam bir değerlendirme gerekli")
+    eligible_ids=[]
+    for tid,row in found.items():
+        if not row.get("source_veto") and row.get("independent_source_count",0)>=1 and row.get("fact_status") not in {"disputed","unverified"} and oriented_average(row,criteria)>=3.5:
+            eligible_ids.append(tid)
+    expected_preferred_count=min(3,len(eligible_ids))
+    if len(preferred)!=expected_preferred_count:
+        raise ValueError(f"{expected_model}: uygun konu sayısına göre preferred_top_three tam olarak {expected_preferred_count} seçim içermeli")
     for tid in preferred:
-        row=found[tid]
-        if row.get("source_veto") or row.get("independent_source_count",0)<1 or row.get("fact_status") in {"disputed","unverified"}:
-            raise ValueError(f"{expected_model}: veto/uygunsuz olgu durumundaki konu ilk üçe alınamaz: {tid}")
+        if tid not in eligible_ids:
+            raise ValueError(f"{expected_model}: veto/uygunsuz/düşük puanlı konu ilk üçe alınamaz: {tid}")
     return found
 
 def oriented_average(row,criteria):
