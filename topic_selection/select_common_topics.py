@@ -70,8 +70,18 @@ def select_common(package: dict, chatgpt: dict, claude: dict) -> dict:
             eligible.append(item)
 
     eligible.sort(key=lambda item: (-item["consensus_score"], item["topic_id"]))
-    selected = eligible[:top_n]
-    not_selected = eligible[top_n:]
+    eligible_by_id = {item["topic_id"]: item for item in eligible}
+    chatgpt_choices = compared["preferred_top_three"]["chatgpt"]
+    claude_choices = compared["preferred_top_three"]["claude"]
+    shared = [topic_id for topic_id in chatgpt_choices if topic_id in set(claude_choices)]
+    selected_ids = [topic_id for topic_id in shared if topic_id in eligible_by_id]
+    for item in eligible:
+        if len(selected_ids) >= top_n:
+            break
+        if item["topic_id"] not in selected_ids:
+            selected_ids.append(item["topic_id"])
+    selected = [eligible_by_id[topic_id] for topic_id in selected_ids]
+    not_selected = [item for item in eligible if item["topic_id"] not in selected_ids]
 
     if len(selected) == top_n:
         status = "top_three_selected"
@@ -94,7 +104,10 @@ def select_common(package: dict, chatgpt: dict, claude: dict) -> dict:
             "minimum_independent_sources_per_model": 1,
             "material_disagreement_blocks_automatic_selection": True,
             "blocked_fact_statuses": sorted(BLOCKED_FACT_STATUSES),
-            "ranking": "Mean of the two independently weighted scores; ties broken by topic_id.",
+            "ranking": "Prioritize topics independently selected by both models; fill remaining places by mean of both weighted scores; ties broken by topic_id.",
+            "chatgpt_independent_top_three": chatgpt_choices,
+            "claude_independent_top_three": claude_choices,
+            "shared_first_choices": shared,
         },
         "selected_topics": selected,
         "eligible_but_below_cutoff": not_selected,
@@ -105,7 +118,7 @@ def select_common(package: dict, chatgpt: dict, claude: dict) -> dict:
             "selected": len(selected),
             "deferred": len(deferred),
         },
-        "owner_role": "The selected three are the joint ChatGPT/Claude shortlist; the project owner retains final publication approval.",
+        "owner_role": "ChatGPT and Claude each independently selected three topics. Shared selections are prioritized; remaining places use the mean of both models weighted scores after all veto and eligibility checks. The project owner retains final publication approval.",
     }
 
 
