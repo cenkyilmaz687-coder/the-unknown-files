@@ -25,7 +25,7 @@ Claude returns `claude_evaluation.json` in its response. It must not inspect, ed
 - A stable pool hash binds the exact discovery pool; a package hash binds the exact shortlisted topics and rubric.
 - Both model evaluations must carry the exact same package hash.
 - Every package topic must have exactly one evaluation.
-- Each model must provide exactly three distinct preferred topic IDs from that package.
+- Each model must provide up to three distinct preferred topic IDs, matching the number of eligible topics (never padding).
 - Missing, extra, duplicate, unknown, or mismatched records are rejected.
 - RSS and link reachability are discovery/check signals, not proof of claim support.
 - One reliable independent source directly supporting the core claim is the minimum.
