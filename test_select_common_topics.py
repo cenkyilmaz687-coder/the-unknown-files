@@ -110,5 +110,6 @@ def test_both_models_must_meet_score_threshold():
     package, chatgpt, claude = fixture(4)
     for criterion in WEIGHTS:
         claude["evaluations"][0]["scores"][criterion]["score"] = 2
+    claude["preferred_top_three"] = ["T2", "T3", "T4"]
     result = sc.select_common(package, chatgpt, claude)
     assert "T1" not in [x["topic_id"] for x in result["selected_topics"]]
