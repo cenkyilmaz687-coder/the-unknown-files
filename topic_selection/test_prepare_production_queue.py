@@ -16,7 +16,6 @@ def fixture():
 
 def test_builds_source_gated_queue_and_prompts(tmp_path):
     package, chatgpt, claude, selection = fixture()
-    queue = pq.build_files(*(tmp_path / name for name in ("package.json","chatgpt.json","claude.json","selection.json")), tmp_path / "out") if False else None
     paths = [tmp_path / name for name in ("package.json","chatgpt.json","claude.json","selection.json")]
     for path, data in zip(paths, (package,chatgpt,claude,selection)):
         path.write_text(json.dumps(data), encoding="utf-8")
