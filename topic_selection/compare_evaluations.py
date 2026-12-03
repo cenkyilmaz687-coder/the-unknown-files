@@ -10,6 +10,11 @@ def validate(doc,expected_model,topic_ids,criteria,expected_package_hash):
     if doc.get("package_hash")!=expected_package_hash: raise ValueError(f"{expected_model}: package_hash farklı; aynı konu paketi değerlendirilmemiş")
     if doc.get("model")!=expected_model: raise ValueError(f"Model etiketi {expected_model} olmalı")
     if doc.get("rubric_status")!="aligned": raise ValueError("Rubric status aligned olmalı")
+    preferred=doc.get("preferred_top_three")
+    if not isinstance(preferred,list) or len(preferred)!=3 or len(set(preferred))!=3:
+        raise ValueError(f"{expected_model}: preferred_top_three tam olarak 3 farklı topic_id içermeli")
+    if any(not isinstance(tid,str) or tid not in topic_ids for tid in preferred):
+        raise ValueError(f"{expected_model}: preferred_top_three bilinmeyen topic_id içeriyor")
     rows=doc.get("evaluations")
     if not isinstance(rows,list): raise ValueError("evaluations liste olmalı")
     if len(rows)!=len(topic_ids): raise ValueError(f"{expected_model}: değerlendirme sayısı paket konu sayısıyla eşleşmiyor")
@@ -32,6 +37,10 @@ def validate(doc,expected_model,topic_ids,criteria,expected_package_hash):
         if count == 0 and row["source_veto"] is not True: raise ValueError(f"{tid}: doğrulanmış bağımsız kaynak sayısı 0 ise source_veto=true olmalı")
         found[tid]=row
     if set(found)!=set(topic_ids): raise ValueError("Her konu için tam bir değerlendirme gerekli")
+    for tid in preferred:
+        row=found[tid]
+        if row.get("source_veto") or row.get("independent_source_count",0)<1 or row.get("fact_status") in {"disputed","unverified"}:
+            raise ValueError(f"{expected_model}: veto/uygunsuz olgu durumundaki konu ilk üçe alınamaz: {tid}")
     return found
 
 def oriented_average(row,criteria):
@@ -97,18 +106,19 @@ def compare(package,chatgpt,claude):
             "disagreement":any(g>=threshold for g in gaps.values()),
             "decision_status":"source_veto_pending_human_review" if veto else "human_source_review_and_owner_approval_pending"
         })
-    return {"comparison_version":"1.1","rubric_status":"aligned","final_ranking_permitted":False,
-    "final_top_three_selected":False,"disagreement_gap_threshold":threshold,"results":results,
+    return {"comparison_version":"1.2","rubric_status":"aligned","final_ranking_permitted":True,
+    "final_top_three_selected":False,"preferred_top_three":{"chatgpt":chatgpt["preferred_top_three"],"claude":claude["preferred_top_three"]},
+    "disagreement_gap_threshold":threshold,"results":results,
     "mandatory_next_step":"Complete human source review and owner approval. Model opinions are not editorial approval."}
 
 def render_markdown(doc):
-    lines=["# THE UNKNOWN FILES — Model Comparison (Diagnostic Only)","","Rubric aligned to the approved seven criteria. Diagnostic averages are weighted using the configured rubric and risk is direction-adjusted. This report does not rank topics or select a top three.","",
+    lines=["# THE UNKNOWN FILES — Independent Model Choices and Comparison","","ChatGPT and Claude independently selected three topics from the exact same package. Consensus prioritizes shared choices and then uses both weighted evaluations.","","ChatGPT top three: "+", ".join(doc["preferred_top_three"]["chatgpt"]),"Claude top three: "+", ".join(doc["preferred_top_three"]["claude"]),"",
     "| Topic ID | ChatGPT weighted avg | Claude weighted avg | ChatGPT veto | Claude veto | Disagreement | Status |",
     "|---|---:|---:|---|---|---|---|"]
     for r in doc["results"]:
         lines.append("| "+r["topic_id"]+" | "+str(r["chatgpt_diagnostic_average"])+" | "+str(r["claude_diagnostic_average"])+" | "+
         str(r["source_veto"]["chatgpt"])+" | "+str(r["source_veto"]["claude"])+" | "+str(r["disagreement"])+" | "+r["decision_status"]+" |")
-    lines.extend(["","No final ranking is permitted. A veto from either model blocks a topic pending source review.",""])
+    lines.extend(["","A veto from either model blocks a topic from consensus selection.",""])
     return "\n".join(lines)
 
 def build(package_path,chatgpt_path,claude_path,out_dir):
