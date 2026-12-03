@@ -60,7 +60,7 @@ def make_payload(topics,criteria_doc):
         for s in t.get("sources",[]):
             sources.append({"url":s.get("url",""),"publisher":s.get("publisher",""),"claim_supported":s.get("claim_supported",""),
             "link_check":s.get("link_check","unchecked"),"source_type":s.get("source_type","unclassified"),
-            "editorial_status":"pending_unless_human_review_record_proves_otherwise"})
+            "editorial_status":"pending_independent_model_evaluation"})
         cleaned.append({"id":t["id"].strip(),"title":t["title"].strip(),"summary":t.get("summary",""),"sources":sources})
     payload={"package_version":"1.0","topics":cleaned,"criteria":criteria_doc,"rubric_status":"aligned","topic_count":len(cleaned),
     "generated_at":datetime.now(timezone.utc).isoformat(timespec="seconds")}
@@ -75,7 +75,7 @@ def render_prompt(model,payload):
     keys=", ".join(json.dumps(k,ensure_ascii=False)+': {"score": 1, "reason": "..."}' for k in criteria)
     return """# THE UNKNOWN FILES — """+model+""" Independent Topic Evaluation
 
-You are an independent editorial research analyst, not the owner. You cannot approve sources, clear a veto, select final topics, or authorize publication.
+You are an independent editorial research analyst. Assess source reliability, independence, and direct claim support; set source_veto honestly. You do not make the joint selection alone or authorize publication.
 
 ## Mandatory rules
 1. Evaluate every topic in evaluation_package.json; do not omit or invent candidates.
@@ -132,7 +132,7 @@ For lower_is_better criteria, a higher raw score means MORE risk / worse outcome
   "recommended_follow_up_research": ["..."]
 }
 
-The complete shared candidate list and source records are in sibling file evaluation_package.json. Do not select or rank final topics; human source review and owner approval remain mandatory.
+The complete shared candidate list and source records are in sibling file evaluation_package.json. Do not select or rank final topics. The automated comparison combines your evaluation with the other model's JSON. The project owner chooses which completed video to publish.
 """
 
 def build(topics_path=DEFAULT_TOPICS,criteria_path=DEFAULT_CRITERIA,out_dir=DEFAULT_OUT):

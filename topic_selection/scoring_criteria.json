@@ -52,7 +52,7 @@
     "source_must_support_claim": true,
     "independence": "Aynı haberin yeniden yayınları, aynı yayıncının farklı sayfaları veya aynı haber ajansından alınan içerikler bağımsız kaynak sayılmaz. Yayıncı sahipliği, sendikasyon ve ortak kaynak ilişkileri kontrol edilir.",
     "rss_is_not_claim_verification": true,
-    "source_review_requires_human_approval": true,
+    "source_review_requires_human_approval": false,
     "weak_or_unverified_claim_is_veto": true
   },
   "veto_rules": [
@@ -66,6 +66,6 @@
     "top_shortlist_n": 10,
     "final_selection_n": 3,
     "shortlist_rule": "Kaynak vetosunu geçen ve en az 3.5 puan alan adaylardan en fazla 10 konu kısa listeye alınır. Uygun aday sayısı 10'dan azsa liste doldurulmaz.",
-    "final_rule": "ChatGPT ve Claude değerlendirmeleri karşılaştırılır. Kaynak ve editör kontrolleri tamamlanmadan seçim kesinleşmez. Kullanıcının nihai onayı zorunludur."
+    "final_rule": "ChatGPT ve Claude değerlendirmeleri aynı paket üzerinden bağımsız yapılır. Kaynak vetosu, bağımsız kaynak sayısı, puan eşiği ve kriter anlaşmazlığı otomatik karşılaştırılır. Ortak ilk üç otomatik belirlenir; kullanıcı yalnızca hangi tamamlanmış videonun yayımlanacağına karar verir."
   }
 }

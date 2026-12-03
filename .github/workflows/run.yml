@@ -66,10 +66,10 @@ jobs:
       - name: Import verified topics for editorial review
         run: python topic_selection/import_verified_topics.py
 
-      - name: Build human source review report
+      - name: Build optional source-review diagnostic report
         run: python topic_selection/build_review_report.py
 
-      - name: Validate editor decision workflow (dry run)
+      - name: Validate optional source-review tooling (dry run)
         run: python topic_selection/apply_review_decisions.py --dry-run
 
       - name: Generate independent model evaluation packets

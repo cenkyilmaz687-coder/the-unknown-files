@@ -18,6 +18,6 @@ This folder contains the topic evaluation, source review, and selection system.
 2. Share the generated package and the corresponding model prompt with ChatGPT and Claude.
 3. Keep the exact generated `evaluation_package.json` snapshot alongside both model evaluation JSON files in `manual_evaluations/`.
 4. Run `python topic_selection/compare_evaluations.py --package ... --chatgpt ... --claude ...`.
-5. Complete human source review. Model scores never approve sources or select final topics.
+5. The comparison automatically applies both models' source vetoes, independent-source counts, weighted scores, and disagreement rules, then selects the common top three.
 
-Project owner approval is required before publishing.
+The project owner chooses which completed video to publish. Source-by-source approval is not a user task; both models' source assessments are combined by the automated selection step.
