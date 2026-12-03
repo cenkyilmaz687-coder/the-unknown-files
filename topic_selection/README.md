@@ -5,7 +5,7 @@ This folder contains candidate screening, independent model evaluation, and cons
 ## Agreed decision flow
 
 1. Discovery creates the candidate pool. ChatGPT reviews it and selects at most 10 topics. Fewer than 10 are allowed; never pad the list.
-2. The exact selected 10-topic snapshot is frozen into one evaluation package with a package hash.
+2. The exact selected shortlist (up to 10 topics) is frozen into one evaluation package with a package hash.
 3. ChatGPT and Claude receive the exact same package and evaluate all topics independently. Neither model sees the other's preferences before submitting.
 4. ChatGPT independently names its preferred top three. Claude independently names its preferred top three. Each choice must pass its own source and eligibility checks.
 5. The consensus selector prioritizes topics present in both independent top-three lists. If fewer than three overlap, it fills remaining places from candidates that pass both models' eligibility checks, ranked by the mean of both weighted scores. Any source veto, zero substantiated independent sources, blocked fact status, or material score disagreement excludes a candidate.
