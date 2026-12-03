@@ -1,23 +1,26 @@
 # THE UNKNOWN FILES - Topic Selection
 
-This folder contains the topic evaluation, source review, and selection system.
+This folder contains the candidate screening, model evaluation, source assessment, and common topic selection workflow.
 
 ## Dynamic candidate count
 
-- Candidate count is determined by the current `topics.json` file; there is no fixed 18-topic limit.
-- Each generated `evaluation_package.json` records its actual `topic_count`.
-- A stable SHA-256 `package_hash` binds the exact candidate list and rubric.
-- ChatGPT and Claude must evaluate the same package snapshot and return the exact `package_hash`.
-- Every package topic must have exactly one evaluation, matched by `topic_id`.
-- Missing, extra, duplicate, unknown, or mismatched topic records are rejected.
-- The tests cover packages containing 5, 18, 25, and 30 topics.
+- Discovery can produce any number of candidates.
+- A stable pool_hash binds the exact first-pass candidate pool.
+- ChatGPT selects at most 10 topics. Fewer than 10 are allowed; the shortlist is never padded.
+- A stable SHA-256 package_hash binds the exact shortlisted topics and rubric.
+- ChatGPT and Claude must evaluate the same package snapshot.
+- Every package topic must have exactly one evaluation, matched by topic_id.
+- Missing, extra, duplicate, unknown, or mismatched records are rejected.
 
 ## Workflow
 
-1. Run `python topic_selection/prepare_evaluation.py`.
-2. Share the generated package and the corresponding model prompt with ChatGPT and Claude.
-3. Keep the exact generated `evaluation_package.json` snapshot alongside both model evaluation JSON files in `manual_evaluations/`.
-4. Run `python topic_selection/compare_evaluations.py --package ... --chatgpt ... --claude ...`.
-5. The comparison automatically applies both models' source vetoes, independent-source counts, weighted scores, and disagreement rules, then selects the common top three.
+1. Run python topic_selection/prepare_shortlist.py.
+2. Use the generated candidate_pool.json and CHATGPT_SHORTLIST_PROMPT.md in ChatGPT.
+3. Save the response as chatgpt_shortlist.json and validate/apply it with python topic_selection/apply_shortlist.py.
+4. Run python topic_selection/prepare_evaluation.py against the generated shortlisted_topics.json.
+5. Give the exact package and Claude prompt to Claude. The GitHub workflow creates CLAUDE_HANDOFF.zip.
+6. Once both model JSON files are present, compare_evaluations.py validates them and select_common_topics.py generates the common top three.
 
-The project owner chooses which completed video to publish. Source-by-source approval is not a user task; both models' source assessments are combined by the automated selection step.
+Source discovery and link reachability are automated, but a reachable URL is not proof. ChatGPT and Claude independently assess claim support and source independence. The user does not need to approve sources one by one.
+
+The project owner chooses which completed video to publish.
