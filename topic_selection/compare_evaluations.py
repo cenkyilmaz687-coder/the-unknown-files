@@ -11,8 +11,9 @@ def validate(doc,expected_model,topic_ids,criteria,expected_package_hash):
     if doc.get("model")!=expected_model: raise ValueError(f"Model etiketi {expected_model} olmalı")
     if doc.get("rubric_status")!="aligned": raise ValueError("Rubric status aligned olmalı")
     preferred=doc.get("preferred_top_three")
-    if not isinstance(preferred,list) or len(preferred)!=3 or len(set(preferred))!=3:
-        raise ValueError(f"{expected_model}: preferred_top_three tam olarak 3 farklı topic_id içermeli")
+    expected_preferred_count=min(3,len(topic_ids))
+    if not isinstance(preferred,list) or len(preferred)!=expected_preferred_count or len(set(preferred))!=expected_preferred_count:
+        raise ValueError(f"{expected_model}: preferred_top_three tam olarak {expected_preferred_count} farklı topic_id içermeli")
     if any(not isinstance(tid,str) or tid not in topic_ids for tid in preferred):
         raise ValueError(f"{expected_model}: preferred_top_three bilinmeyen topic_id içeriyor")
     rows=doc.get("evaluations")
@@ -106,7 +107,7 @@ def compare(package,chatgpt,claude):
             "disagreement":any(g>=threshold for g in gaps.values()),
             "decision_status":"source_veto_pending_human_review" if veto else "human_source_review_and_owner_approval_pending"
         })
-    return {"comparison_version":"1.2","rubric_status":"aligned","final_ranking_permitted":True,
+    return {"comparison_version":"1.2","rubric_status":"aligned","final_ranking_permitted":False,
     "final_top_three_selected":False,"preferred_top_three":{"chatgpt":chatgpt["preferred_top_three"],"claude":claude["preferred_top_three"]},
     "disagreement_gap_threshold":threshold,"results":results,
     "mandatory_next_step":"Complete human source review and owner approval. Model opinions are not editorial approval."}
