@@ -118,7 +118,7 @@ def compare(package,chatgpt,claude):
     "mandatory_next_step":"Complete human source review and owner approval. Model opinions are not editorial approval."}
 
 def render_markdown(doc):
-    lines=["# THE UNKNOWN FILES — Independent Model Choices and Comparison","","ChatGPT and Claude independently selected three topics from the exact same package. Consensus prioritizes shared choices and then uses both weighted evaluations.","","ChatGPT top three: "+", ".join(doc["preferred_top_three"]["chatgpt"]),"Claude top three: "+", ".join(doc["preferred_top_three"]["claude"]),"",
+    lines=["# THE UNKNOWN FILES — Independent Model Choices and Comparison","","ChatGPT and Claude independently selected up to three eligible topics from the exact same package. Consensus prioritizes shared choices and then uses both weighted evaluations.","","ChatGPT top three: "+", ".join(doc["preferred_top_three"]["chatgpt"]),"Claude top three: "+", ".join(doc["preferred_top_three"]["claude"]),"",
     "| Topic ID | ChatGPT weighted avg | Claude weighted avg | ChatGPT veto | Claude veto | Disagreement | Status |",
     "|---|---:|---:|---|---|---|---|"]
     for r in doc["results"]:
