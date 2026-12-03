@@ -72,34 +72,65 @@ jobs:
       - name: Validate optional source-review tooling (dry run)
         run: python topic_selection/apply_review_decisions.py --dry-run
 
-      - name: Generate independent model evaluation packets
-        run: python topic_selection/prepare_evaluation.py
+      - name: Generate ChatGPT shortlist packet
+        run: python topic_selection/prepare_shortlist.py
+
+      - name: Pin candidate pool and prepare the shared model-evaluation package
+        shell: bash
+        run: |
+          set -euo pipefail
+          evaluation_dir="topic_selection/manual_evaluations"
+          mkdir -p "$evaluation_dir"
+          pool_file="$evaluation_dir/candidate_pool.json"
+          shortlist_file="$evaluation_dir/chatgpt_shortlist.json"
+
+          # Keep the exact candidate pool fixed while ChatGPT screens it.
+          if [[ ! -f "$pool_file" ]]; then
+            cp topic_selection/data/shortlisting/candidate_pool.json "$pool_file"
+            cp topic_selection/data/shortlisting/CHATGPT_SHORTLIST_PROMPT.md "$evaluation_dir/"
+            echo "Pinned candidate pool and matching ChatGPT shortlist prompt."
+          else
+            echo "Using the committed, pinned candidate pool."
+          fi
+
+          if [[ -f "$pool_file" && -f "$shortlist_file" ]]; then
+            python topic_selection/apply_shortlist.py \
+              --pool "$pool_file" \
+              --shortlist "$shortlist_file" \
+              --out topic_selection/data/shortlisted_topics.json
+
+            python topic_selection/prepare_evaluation.py \
+              --topics topic_selection/data/shortlisted_topics.json
+          else
+            echo "Waiting for ChatGPT's shortlist JSON. No Claude evaluation package will be created from the full candidate pool."
+          fi
 
       - name: Preserve the exact model-evaluation package
         shell: bash
         run: |
           set -euo pipefail
           evaluation_dir="topic_selection/manual_evaluations"
-          mkdir -p "$evaluation_dir"
           package_file="$evaluation_dir/evaluation_package.json"
+          generated_package="topic_selection/data/model_evaluations/evaluation_package.json"
 
-          # Never replace a package already committed with its model JSON files.
-          # This prevents a new discovery run from silently invalidating Claude's
-          # evaluation of the previous, exact candidate snapshot.
-          if [[ ! -f "$package_file" ]]; then
-            cp topic_selection/data/model_evaluations/evaluation_package.json "$package_file"
-            cp topic_selection/data/model_evaluations/CHATGPT_EVALUATION_PROMPT.md "$evaluation_dir/"
-            cp topic_selection/data/model_evaluations/CLAUDE_EVALUATION_PROMPT.md "$evaluation_dir/"
-            echo "Pinned a new evaluation package and matching prompts."
+          if [[ -f "$generated_package" ]]; then
+            if [[ ! -f "$package_file" ]]; then
+              cp "$generated_package" "$package_file"
+              cp topic_selection/data/model_evaluations/CHATGPT_EVALUATION_PROMPT.md "$evaluation_dir/"
+              cp topic_selection/data/model_evaluations/CLAUDE_EVALUATION_PROMPT.md "$evaluation_dir/"
+              echo "Pinned the exact shortlisted model-evaluation package."
+            else
+              echo "Using the committed, pinned model-evaluation package."
+            fi
           else
-            echo "Using the committed, pinned evaluation package."
+            echo "Model-evaluation package not created: ChatGPT shortlist is still required."
           fi
 
           if [[ -f "$package_file" && -f "$evaluation_dir/CLAUDE_EVALUATION_PROMPT.md" ]]; then
             (cd "$evaluation_dir" && zip -q -j -FS CLAUDE_HANDOFF.zip evaluation_package.json CLAUDE_EVALUATION_PROMPT.md)
             echo "Claude handoff ZIP prepared."
           else
-            echo "Claude handoff ZIP skipped: pinned package or matching Claude prompt is missing."
+            echo "Claude handoff ZIP skipped until a shortlist and matching evaluation package exist."
           fi
 
       - name: Compare ChatGPT and Claude evaluations and select common top three
