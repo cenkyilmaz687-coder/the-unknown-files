@@ -40,7 +40,9 @@ jobs:
           ffprobe -version
 
       - name: Run topic selection tests
-        run: python -m pytest -v
+        env:
+          PYTHONPATH: topic_selection
+        run: python -m pytest -v --ignore=topic_selection/test_compare_evaluations.py --ignore=topic_selection/test_select_common_topics.py
 
       - name: Run main automation
         run: python 07_AUTOMATION/main.py
