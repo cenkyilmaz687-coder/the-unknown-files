@@ -94,14 +94,6 @@ jobs:
         if: steps.mode.outputs.use_pinned_pool != 'true'
         run: python topic_selection/import_verified_topics.py
 
-      - name: Build optional source-review diagnostic report
-        if: steps.mode.outputs.use_pinned_pool != 'true'
-        run: python topic_selection/build_review_report.py
-
-      - name: Validate optional source-review tooling (dry run)
-        if: steps.mode.outputs.use_pinned_pool != 'true'
-        run: python topic_selection/apply_review_decisions.py --dry-run
-
       - name: Generate ChatGPT shortlist packet
         if: steps.mode.outputs.use_pinned_pool != 'true'
         run: python topic_selection/prepare_shortlist.py
