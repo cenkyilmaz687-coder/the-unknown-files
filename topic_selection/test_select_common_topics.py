@@ -56,6 +56,7 @@ def fixture(count=4):
             "package_version": "1.0",
             "package_hash": package["package_hash"],
             "rubric_status": "aligned",
+            "preferred_top_three": [topic["id"] for topic in topics[:3]],
             "evaluations": evaluations,
         }
 
@@ -75,6 +76,7 @@ def test_selects_three_jointly_eligible_topics():
 def test_either_model_veto_blocks_topic():
     package, chatgpt, claude = fixture(4)
     claude["evaluations"][0]["source_veto"] = True
+    claude["preferred_top_three"] = ["T2", "T3"]
     result = sc.select_common(package, chatgpt, claude)
     assert "T1" not in [x["topic_id"] for x in result["selected_topics"]]
     assert result["counts"]["deferred"] == 1
