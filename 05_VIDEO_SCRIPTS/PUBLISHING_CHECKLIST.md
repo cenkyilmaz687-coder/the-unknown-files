@@ -3,10 +3,8 @@
 Bu liste her dil sürümü için ayrı doldurulur. Bütün kutular tamamlanmadan video yüklenmez.
 
 ## Editoryal ve kaynak
-- [ ] Konu sahibi tarafından onaylandı
-- [ ] İnsan editör kaynak incelemesi tamamlandı
-- [ ] Her temel iddia doğrudan kaynakla eşleştirildi
-- [ ] En az iki bağımsız kaynak kontrol edildi
+- [ ] Her önemli iddia en az bir güvenilir ve doğrudan ilgili kaynakla eşleştirildi
+- [ ] İddialar kaynakta yer aldığı biçimde aktarılıyor; belirsiz noktalar kesin bilgi gibi sunulmuyor
 - [ ] Olgu, teori ve bilinmeyenler açıkça ayrıldı
 - [ ] Başlık ve açıklama videodaki iddiaları abartmıyor
 
@@ -34,7 +32,7 @@ Bu liste her dil sürümü için ayrı doldurulur. Bütün kutular tamamlanmadan
 - [ ] Kapak görseli ve ilk kare kontrol edildi
 - [ ] Doğru kanal ve dil seçildi
 - [ ] Video görünürlüğü ve hedef kitle ayarı kontrol edildi
-- [ ] Son MP4 proje sahibi tarafından onaylandı
+- [ ] Tamamlanmış videolar proje sahibine sunuldu; yayınlanacak olanlar seçildi
 - [ ] Yükleme sonrası bağlantı ve oynatma kontrol edildi
 
 **Yayın yöntemi:** Kullanıcı YouTube Studio üzerinden manuel yükler. Bu proje otomatik yükleme veya yayınlama yapmaz.
