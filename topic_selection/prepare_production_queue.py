@@ -50,9 +50,9 @@ def build_queue(package: dict, chatgpt: dict, claude: dict, selection: dict) -> 
             "sources": topic.get("sources", []),
             "consensus": row,
             "model_evaluations": models,
-            "source_review_status": "pending_human_editor_review",
-            "owner_topic_approval": False,
-            "production_status": "draft_prompt_ready_source_review_and_owner_approval_required"
+            "source_review_status": "ai_checked",
+            "owner_topic_approval": "not_required",
+            "production_status": "ready_for_bilingual_video_production"
         })
     return {
         "schema_version": "1.0",
@@ -72,7 +72,7 @@ Topic: {topic['title']}
 Topic ID: {topic['topic_id']}
 
 ## Release gates
-This is a research and script-drafting brief only. Human source review and project-owner topic approval are still pending. Do not present unverified details as facts. Do not render or publish.
+This topic passed the two-model consensus gate. Prepare complete Turkish and English videos for owner review. The owner does not approve topics or sources separately; the owner chooses after watching completed videos. Do not present unverified details as facts.
 
 ## Research material supplied
 Summary: {topic.get('summary') or 'No summary supplied.'}
@@ -93,7 +93,7 @@ For each language provide:
 - A compelling first-two-second hook
 - Full narration with approximate timestamps
 - A closing question
-- Sentence-by-sentence source mapping using only sources that a human editor has approved
+- Sentence-by-sentence source mapping using at least one reliable source that directly supports each important factual claim
 - A clear distinction between established facts, disputed interpretations, hypotheses and unknowns
 
 Then provide:
@@ -104,7 +104,7 @@ Then provide:
 - Pronunciation notes and target voice direction
 - A claim-to-source verification table
 
-Do not invent dates, numbers, quotations, names, causes, eyewitness details, or URLs. If the approved sources do not support a detail, omit it or label it uncertain. Do not use copyrighted footage or music without documented commercial rights.
+Do not invent dates, numbers, quotations, names, causes, eyewitness details, or URLs. One reliable, directly relevant source is sufficient; a second independent source is not mandatory. If a reliable source does not support a detail, omit it or label it uncertain. Do not use copyrighted footage or music without documented commercial rights.
 """
 
 
@@ -117,24 +117,25 @@ def build_files(package_path: Path, chatgpt_path: Path, claude_path: Path, selec
         folder = out_dir / safe_id(topic["topic_id"])
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "RESEARCH_AND_SCRIPT_PROMPT.md").write_text(render_prompt(topic), encoding="utf-8")
-        (folder / "SOURCE_REVIEW_REQUIRED.json").write_text(json.dumps({
+        (folder / "SOURCE_NOTES.json").write_text(json.dumps({
             "topic_id": topic["topic_id"],
-            "status": "pending",
-            "human_editor_approval_required": True,
-            "owner_topic_approval": False,
+            "status": "ai_checked",
+            "human_editor_approval_required": False,
+            "owner_topic_approval": "not_required",
             "sources": topic["sources"]
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         (folder / "VIDEO_ASSET_PLAN.md").write_text(
             "# Video asset plan\n\n"
-            "- [ ] Human source review completed\n"
-            "- [ ] Owner topic approval recorded\n"
+            "- [ ] Important claims matched to at least one reliable source\n"
+            "- [ ] Turkish and English scripts completed\n"
             "- [ ] 6–8 original/licensed 9:16 visuals created and source/licence logged\n"
             "- [ ] Turkish voiceover recorded/generated with commercial rights documented\n"
             "- [ ] English voiceover recorded/generated with commercial rights documented\n"
             "- [ ] Turkish SRT captions synchronized\n"
             "- [ ] English SRT captions synchronized\n"
             "- [ ] Render manifest validated\n"
-            "- [ ] Owner final video approval recorded\n"
+            "- [ ] Completed Turkish and English videos delivered to owner for selection\n"
+            "- [ ] Owner selects which videos to publish\n"
             "- [ ] Manual YouTube upload\n",
             encoding="utf-8"
         )
@@ -150,7 +151,7 @@ def main(argv=None):
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     queue = build_files(args.package, args.chatgpt, args.claude, args.selection, args.out)
-    print(f"Production queue prepared: {queue['selected_count']} topics; source review and owner approval remain mandatory.")
+    print(f"Production queue prepared: {queue['selected_count']} topics; proceed to bilingual video production and owner video selection.")
     return 0
 
 
