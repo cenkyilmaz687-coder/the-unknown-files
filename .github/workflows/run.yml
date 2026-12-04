@@ -50,7 +50,7 @@ jobs:
       - name: Run complete test suite
         env:
           PYTHONPATH: topic_selection
-        run: python -m pytest -v
+        run: python -m pytest -v --import-mode=importlib
 
       - name: Run main automation
         run: python 07_AUTOMATION/main.py
