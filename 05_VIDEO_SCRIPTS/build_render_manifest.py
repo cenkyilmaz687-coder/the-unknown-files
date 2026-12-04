@@ -29,7 +29,7 @@ def build(input_path: Path, output_path: Path) -> dict:
     if not isinstance(doc, dict):
         raise ManifestBuildError("Scene asset register must be a JSON object")
     topic_id = doc.get("topic_id")
-    if not isinstance(topic_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", topic_id):
+    if not isinstance(topic_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", topic_id) or "REPLACE_WITH" in topic_id:
         raise ManifestBuildError("topic_id must be a safe folder name")
 
     source_register = doc.get("approved_sources_file", "approved_sources.md")
