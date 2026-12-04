@@ -112,8 +112,8 @@ def validate_manifest(doc: dict, base_dir: Path, preview: bool = False, duration
             errors.append(f"{lang}: subtitle SRT file is missing or outside the manifest folder")
         elif not re.search(r"\d{2}:\d{2}:\d{2},\d{3}\s+-->\s+\d{2}:\d{2}:\d{2},\d{3}", subtitle_name.read_text(encoding="utf-8-sig")):
             errors.append(f"{lang}: subtitle file does not contain a valid SRT timecode")
-        if not isinstance(license_doc, dict) or not all(isinstance(license_doc.get(k), str) and license_doc[k].strip() and "REPLACE_WITH" not in license_doc[k] for k in ("provider", "license", "license_url")):
-            errors.append(f"{lang}: voice provider, license and license URL must be real records, not placeholders")
+        if not isinstance(license_doc, dict) or not all(isinstance(license_doc.get(k), str) and license_doc[k].strip() and "REPLACE_WITH" not in license_doc[k] for k in ("provider", "license", "license_url", "attribution")):
+            errors.append(f"{lang}: voice provider, license URL and attribution must be real records, not placeholders")
         elif not license_doc["license_url"].startswith(("https://", "http://", "internal:")):
             errors.append(f"{lang}: voice license URL must be a real URL or internal rights record")
         if isinstance(license_doc, dict) and license_doc.get("commercial_use_allowed") is not True:
