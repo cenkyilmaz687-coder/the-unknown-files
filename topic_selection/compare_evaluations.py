@@ -34,7 +34,7 @@ def validate(doc,expected_model,topic_ids,criteria,expected_package_hash):
         count=row.get("independent_source_count")
         if not isinstance(count,int) or isinstance(count,bool) or count<0: raise ValueError(f"{tid}: independent_source_count geçersiz")
         if row.get("fact_status") not in {"supported","partially_supported","disputed","unverified"}: raise ValueError(f"{tid}: fact_status geçersiz")
-        if count == 0 and row["source_veto"] is not True: raise ValueError(f"{tid}: doğrulanmış bağımsız kaynak sayısı 0 ise source_veto=true olmalı")
+        if count == 0 and row["source_veto"] is not True: raise ValueError(f"{tid}: doğrulanmış güvenilir kaynak sayısı 0 ise source_veto=true olmalı")
         found[tid]=row
     if set(found)!=set(topic_ids): raise ValueError("Her konu için tam bir değerlendirme gerekli")
     eligible_ids=[]
@@ -105,17 +105,17 @@ def compare(package,chatgpt,claude):
             "topic_id":tid,"title":topic.get("title",""),
             "chatgpt_diagnostic_average":oriented_average(x,criteria),
             "claude_diagnostic_average":oriented_average(y,criteria),
-            "source_veto":{"chatgpt":x["source_veto"],"claude":y["source_veto"],"blocked":veto,"reason":"At least one model vetoed or reported zero substantiated independent sources"},
+            "source_veto":{"chatgpt":x["source_veto"],"claude":y["source_veto"],"blocked":veto,"reason":"At least one model vetoed or reported zero substantiated reliable sources"},
             "independent_source_count":{"chatgpt":x["independent_source_count"],"claude":y["independent_source_count"]},
             "fact_status":{"chatgpt":x["fact_status"],"claude":y["fact_status"]},
             "criterion_gaps":gaps,
             "disagreement":any(g>=threshold for g in gaps.values()),
-            "decision_status":"source_veto_pending_human_review" if veto else "human_source_review_and_owner_approval_pending"
+            "decision_status":"source_vetoed" if veto else "ready_for_automatic_production"
         })
     return {"comparison_version":"1.2","rubric_status":"aligned","final_ranking_permitted":False,
     "final_top_three_selected":False,"preferred_top_three":{"chatgpt":chatgpt["preferred_top_three"],"claude":claude["preferred_top_three"]},
     "disagreement_gap_threshold":threshold,"results":results,
-    "mandatory_next_step":"Complete human source review and owner approval. Model opinions are not editorial approval."}
+    "mandatory_next_step":"Prepare selected topics for bilingual video production. The owner reviews completed videos and chooses which to publish."}
 
 def render_markdown(doc):
     lines=["# THE UNKNOWN FILES — Independent Model Choices and Comparison","","ChatGPT and Claude independently selected up to three eligible topics from the exact same package. Consensus prioritizes shared choices and then uses both weighted evaluations.","","ChatGPT top three: "+", ".join(doc["preferred_top_three"]["chatgpt"]),"Claude top three: "+", ".join(doc["preferred_top_three"]["claude"]),"",
@@ -134,7 +134,7 @@ def build(package_path,chatgpt_path,claude_path,out_dir):
     (out/"model_comparison.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (out/"model_comparison.md").write_text(render_markdown(result),encoding="utf-8")
     print(f"Validated independent model evaluations: {len(result['results'])} topics")
-    print("Final ranking: BLOCKED pending human source approval and owner approval")
+    print("Eligible topics proceed to automatic production preparation")
     return result
 
 def main(argv=None):
