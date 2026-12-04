@@ -1,0 +1,29 @@
+# Python and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+ENV/
+
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+
+# Downloaded voice models and generated media
+*.onnx
+*.wav
+*.mp4
+
+# Generated research/cache data (preserved in workflow artifacts)
+07_AUTOMATION/data/
+topic_selection/data/
+
+# Local/editor files
+*.log
+.DS_Store
