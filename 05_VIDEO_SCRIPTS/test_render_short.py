@@ -14,7 +14,7 @@ def manifest():
         ],
         "audio":{"tr":"tr.wav","en":"en.wav"},
         "subtitles":{"tr":"tr.srt","en":"en.srt"},
-        "voice_licenses":{"tr":{"provider":"Local recording","license":"Owner recording rights","license_url":"internal:owner-recording-rights","commercial_use_allowed":True},"en":{"provider":"Licensed TTS","license":"Commercial use permitted","license_url":"https://example.org/voice-license","commercial_use_allowed":True}}
+        "voice_licenses":{"tr":{"provider":"Local recording","license":"Owner recording rights","license_url":"internal:owner-recording-rights","attribution":"Owner voice","commercial_use_allowed":True},"en":{"provider":"Licensed TTS","license":"Commercial use permitted","license_url":"https://example.org/voice-license","attribution":"Licensed voice provider","commercial_use_allowed":True}}
     }
 
 
