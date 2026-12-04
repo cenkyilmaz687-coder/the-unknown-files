@@ -10,7 +10,10 @@ def brief():
     return {
         "topic_id": "T001", "title": "The mystery", "category": "science",
         "source_review_status": "approved", "owner_topic_approval": False,
-        "sources": [{"url": "https://example.org/source", "publisher": "Example", "status": "approved", "source_type": "independent_candidate", "independent": True, "direct_claim_support": True, "editor_note": "Editor checked direct support"}],
+        "sources": [
+            {"url": "https://example.org/source", "publisher": "Example", "status": "approved", "source_type": "independent_candidate", "independent": True, "direct_claim_support": True, "editor_note": "Editor checked direct support"},
+            {"url": "https://science.example.net/report", "publisher": "Science Example", "status": "approved", "source_type": "independent_candidate", "independent": True, "direct_claim_support": True, "editor_note": "Independent editor verified claim"}
+        ],
         "scripts": {
             "tr": {"hook": "Bu olay neden yaşandı?", "body": "Araştırmanın Türkçe anlatımı.", "closing": "Sizce neden?"},
             "en": {"hook": "Why did this happen?", "body": "The English narration of the research.", "closing": "What do you think?"}
@@ -37,7 +40,7 @@ def test_rss_cannot_be_approved_as_independent_evidence():
 
 
 def test_missing_direct_claim_support_blocks_pack():
-    d = brief(); d["sources"][0]["direct_claim_support"] = False
+    d = brief(); [source.update({"direct_claim_support": False}) for source in d["sources"]]
     assert any("No source satisfies" in e for e in bp.validate_brief(d))
 
 
@@ -61,6 +64,8 @@ def test_bilingual_pack_and_owner_gate(tmp_path):
     out = bp.build_pack(path, tmp_path / "out")
     packet = json.loads((out / "production_packet.json").read_text(encoding="utf-8"))
     assert (out / "script_tr.md").exists() and (out / "script_en.md").exists()
+    assert (out / "narration_tr.txt").exists() and (out / "narration_en.txt").exists()
+    assert (out / "visual_prompts.md").exists()
     assert packet["release_status"] == "owner_approval_pending"
     assert packet["languages"] == ["tr", "en"]
 
