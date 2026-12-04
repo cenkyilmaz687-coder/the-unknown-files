@@ -46,8 +46,14 @@ def validate_manifest(doc: dict, base_dir: Path, preview: bool = False, duration
     if not isinstance(topic_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", topic_id):
         errors.append("topic_id must be a safe folder name")
     source_register = safe_file(base_dir, doc.get("approved_sources_file"))
-    if source_register is None or not source_register.is_file() or not source_register.read_text(encoding="utf-8").strip():
-        errors.append("Approved source register file is missing, empty or outside the manifest folder")
+    if source_register is None or not source_register.is_file():
+        errors.append("Approved source register file is missing or outside the manifest folder")
+    else:
+        source_text = source_register.read_text(encoding="utf-8")
+        if not source_text.strip() or not re.search(r"https?://\\S+", source_text):
+            errors.append("Approved source register must contain at least one real source URL")
+        if "REPLACE_WITH" in source_text:
+            errors.append("Approved source register still contains template placeholders")
     if not isinstance(doc.get("owner_video_approval", False), bool):
         errors.append("owner_video_approval must be boolean")
 
@@ -72,15 +78,18 @@ def validate_manifest(doc: dict, base_dir: Path, preview: bool = False, duration
             errors.append(f"Scene {index} asset_source is required")
         elif not scene["asset_source"].startswith(("https://", "http://", "original:", "ai_generated:")):
             errors.append(f"Scene {index} asset_source must be a real URL or an explicit original:/ai_generated: record")
-        if not isinstance(scene.get("asset_creator"), str) or not scene["asset_creator"].strip():
-            errors.append(f"Scene {index} asset_creator is required")
+        elif "REPLACE_WITH" in scene["asset_source"]:
+            errors.append(f"Scene {index} asset_source still contains a template placeholder")
+        if not isinstance(scene.get("asset_creator"), str) or not scene["asset_creator"].strip() or "REPLACE_WITH" in scene.get("asset_creator", ""):
+            errors.append(f"Scene {index} asset_creator is missing or still a template placeholder")
         if scene.get("asset_license") not in ALLOWED_LICENSES:
             errors.append(f"Scene {index} asset_license is missing or not approved")
         license_url = scene.get("asset_license_url")
-        if not isinstance(license_url, str) or not license_url.strip() or not license_url.startswith(("https://", "http://", "internal:")):
-            errors.append(f"Scene {index} asset_license_url or internal rights record is required")
-        if not isinstance(scene.get("asset_attribution"), str) or not scene["asset_attribution"].strip():
-            errors.append(f"Scene {index} asset_attribution is required")
+        if not isinstance(license_url, str) or not license_url.strip() or not license_url.startswith(("https://", "http://", "internal:")) or "REPLACE_WITH" in license_url:
+            errors.append(f"Scene {index} asset_license_url or internal rights record is missing or a placeholder")
+        attribution = scene.get("asset_attribution")
+        if not isinstance(attribution, str) or not attribution.strip() or "REPLACE_WITH" in attribution:
+            errors.append(f"Scene {index} asset_attribution is missing or a placeholder")
         if scene.get("commercial_use_allowed") is not True:
             errors.append(f"Scene {index} commercial-use permission must be explicitly true")
     if scenes and not 45 <= total_scene_duration <= 60:
@@ -103,8 +112,8 @@ def validate_manifest(doc: dict, base_dir: Path, preview: bool = False, duration
             errors.append(f"{lang}: subtitle SRT file is missing or outside the manifest folder")
         elif not re.search(r"\d{2}:\d{2}:\d{2},\d{3}\s+-->\s+\d{2}:\d{2}:\d{2},\d{3}", subtitle_name.read_text(encoding="utf-8-sig")):
             errors.append(f"{lang}: subtitle file does not contain a valid SRT timecode")
-        if not isinstance(license_doc, dict) or not all(isinstance(license_doc.get(k), str) and license_doc[k].strip() for k in ("provider", "license", "license_url")):
-            errors.append(f"{lang}: voice provider, license and license URL must be recorded")
+        if not isinstance(license_doc, dict) or not all(isinstance(license_doc.get(k), str) and license_doc[k].strip() and "REPLACE_WITH" not in license_doc[k] for k in ("provider", "license", "license_url")):
+            errors.append(f"{lang}: voice provider, license and license URL must be real records, not placeholders")
         elif not license_doc["license_url"].startswith(("https://", "http://", "internal:")):
             errors.append(f"{lang}: voice license URL must be a real URL or internal rights record")
         if isinstance(license_doc, dict) and license_doc.get("commercial_use_allowed") is not True:
