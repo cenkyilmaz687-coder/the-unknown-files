@@ -27,7 +27,7 @@ Caption
 """
     (tmp_path/"tr.srt").write_text(srt,encoding="utf-8")
     (tmp_path/"en.srt").write_text(srt,encoding="utf-8")
-    (tmp_path/"approved_sources.md").write_text("Approved independent source register",encoding="utf-8")
+    (tmp_path/"approved_sources.md").write_text("Approved source register\\nhttps://example.org/source",encoding="utf-8")
 
 
 def test_valid_manifest_passes_with_probe(tmp_path):
@@ -140,3 +140,27 @@ def test_check_only_cli_stops_on_validation_errors(tmp_path, monkeypatch):
         assert exc.code == 1
     else:
         raise AssertionError("Preflight must fail for invalid rights")
+
+
+
+def test_placeholder_visual_rights_are_rejected(tmp_path):
+    make_files(tmp_path)
+    doc = manifest()
+    doc["scenes"][0]["asset_creator"] = "REPLACE_WITH_CREATOR"
+    errors = rs.validate_manifest(doc, tmp_path, preview=True, duration_probe=lambda p: 50)
+    assert any("asset_creator is missing or still a template placeholder" in error for error in errors)
+
+
+def test_source_register_requires_real_url(tmp_path):
+    make_files(tmp_path)
+    (tmp_path / "approved_sources.md").write_text("No source URL recorded", encoding="utf-8")
+    errors = rs.validate_manifest(manifest(), tmp_path, preview=True, duration_probe=lambda p: 50)
+    assert any("at least one real source URL" in error for error in errors)
+
+
+def test_voice_license_placeholders_are_rejected(tmp_path):
+    make_files(tmp_path)
+    doc = manifest()
+    doc["voice_licenses"]["en"]["license_url"] = "https://REPLACE_WITH_LICENSE"
+    errors = rs.validate_manifest(doc, tmp_path, preview=True, duration_probe=lambda p: 50)
+    assert any("not placeholders" in error for error in errors)
