@@ -5,6 +5,7 @@ import csv
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlparse
 
 ALLOWED_LICENSES = {"original", "public_domain", "cc0", "cc_by", "licensed_paid", "ai_generated"}
 LANGUAGES = {"tr": "Türkçe", "en": "English"}
@@ -49,8 +50,9 @@ def validate_brief(doc: dict) -> list[str]:
             and isinstance(s.get("url"), str)
             and s["url"].startswith(("https://", "http://"))
         ]
-        if not qualifying:
-            errors.append("No source satisfies editor approval, independence, direct claim support and note requirements")
+        qualifying_domains = {urlparse(s["url"]).hostname.lower().removeprefix("www.") for s in qualifying if urlparse(s["url"]).hostname}
+        if len(qualifying_domains) < 2:
+            errors.append("No source satisfies the minimum of two distinct independent domains with editor approval and direct claim support")
 
     if "owner_topic_approval" in doc and not isinstance(doc["owner_topic_approval"], bool):
         errors.append("owner_topic_approval must be boolean")
@@ -142,6 +144,17 @@ def build_pack(input_path: Path, output_dir: Path) -> Path:
             references.extend([f"{i}. {source.get('publisher','Unknown publisher')}", f"   URL: {source['url']}", f"   Editor note: {source['editor_note']}", ""])
     (out / "approved_sources.md").write_text("\n".join(references), encoding="utf-8")
 
+    visual_prompts = ["# Visual generation prompts", "", "All images are illustrative unless the source is an authentic, licensed original. Never fabricate documentary evidence.", ""]
+    for i, scene in enumerate(doc["scenes"], 1):
+        visual_prompts.extend([
+            f"## Scene {i} ({scene['start_sec']}–{scene['end_sec']}s)",
+            scene["visual_description"].strip(),
+            "Style: cinematic documentary, vertical 9:16 composition, realistic lighting, clear focal subject, no embedded text or logos.",
+            "Avoid: fake archival photos, fabricated documents, false scientific imagery, watermarks, copied copyrighted characters or identifiable real-person likenesses without rights.",
+            "",
+        ])
+    (out / "visual_prompts.md").write_text("\n".join(visual_prompts), encoding="utf-8")
+
     checklist = """# Production quality checklist
 
 - [ ] Factual claims rechecked against approved sources
@@ -171,7 +184,7 @@ No automatic publishing is performed by this tool.
         "languages": ["tr", "en"],
         "target_duration_seconds": [45, 60],
         "scene_count": len(doc["scenes"]),
-        "files": ["script_tr.md", "script_en.md", "narration_tr.txt", "narration_en.txt", "scene_plan.csv", "approved_sources.md", "quality_checklist.md"],
+        "files": ["script_tr.md", "script_en.md", "narration_tr.txt", "narration_en.txt", "scene_plan.csv", "approved_sources.md", "visual_prompts.md", "quality_checklist.md"],
     }
     (out / "production_packet.json").write_text(json.dumps(packet, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return out
