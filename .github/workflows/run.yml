@@ -188,6 +188,21 @@ jobs:
             echo "Claude evaluation remains a manual, no-API step."
           fi
 
+      - name: Build bilingual production packs for committed consensus briefs
+        shell: bash
+        run: |
+          set -euo pipefail
+          queue_file="topic_selection/manual_evaluations/production_queue/production_queue.json"
+          brief_dir="05_VIDEO_SCRIPTS/production_briefs"
+          if [[ -f "$queue_file" ]]; then
+            python 05_VIDEO_SCRIPTS/build_selected_production_packs.py \
+              --queue "$queue_file" \
+              --brief-dir "$brief_dir" \
+              --out 05_VIDEO_SCRIPTS/production_output
+          else
+            echo "No two-model consensus queue yet; bilingual production packs are waiting for model evaluations."
+          fi
+
       - name: Generate research report
         if: steps.mode.outputs.use_pinned_pool != 'true'
         run: python 07_AUTOMATION/research_report.py
@@ -201,5 +216,6 @@ jobs:
             07_AUTOMATION/data/
             topic_selection/data/
             topic_selection/manual_evaluations/
+            05_VIDEO_SCRIPTS/production_output/
           if-no-files-found: warn
           retention-days: 14
