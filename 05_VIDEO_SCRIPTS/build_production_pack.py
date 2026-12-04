@@ -108,7 +108,7 @@ def render_script(doc: dict, lang: str) -> str:
         "## Main narration", script["body"].strip(), "",
         "## Closing", script["closing"].strip(), "",
         "## Editorial reminder",
-        "Verify every factual sentence against the approved source notes before recording.", "",
+        "Verify every factual sentence against the recorded reliable source notes before recording.", "",
     ])
 
 
@@ -132,7 +132,7 @@ def build_pack(input_path: Path, output_dir: Path) -> Path:
         for i, scene in enumerate(doc["scenes"], 1):
             writer.writerow({"scene": i, **{k: scene.get(k, "") for k in writer.fieldnames if k != "scene"}})
 
-    references = ["# Approved source register", ""]
+    references = ["# Source register", ""]
     for i, source in enumerate(doc["sources"], 1):
         if source.get("status") in {"ai_checked", "approved"} and source.get("direct_claim_support") is True:
             references.extend([f"{i}. {source.get('publisher','Unknown publisher')}", f"   URL: {source['url']}", f"   Editor note: {source['editor_note']}", ""])
