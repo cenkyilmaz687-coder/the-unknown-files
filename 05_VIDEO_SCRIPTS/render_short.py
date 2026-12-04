@@ -108,10 +108,14 @@ def validate_manifest(doc: dict, base_dir: Path, preview: bool = False, duration
         license_doc = voice_licenses.get(lang)
         if audio_name is None or not audio_name.is_file():
             errors.append(f"{lang}: voiceover audio file is missing or outside the manifest folder")
-        if subtitle_name is None or not subtitle_name.is_file():
-            errors.append(f"{lang}: subtitle SRT file is missing or outside the manifest folder")
-        elif not re.search(r"\d{2}:\d{2}:\d{2},\d{3}\s+-->\s+\d{2}:\d{2}:\d{2},\d{3}", subtitle_name.read_text(encoding="utf-8-sig")):
-            errors.append(f"{lang}: subtitle file does not contain a valid SRT timecode")
+        subtitle_value = subtitles.get(lang)
+        if lang == "tr" and not subtitle_value:
+            errors.append("tr: English subtitle SRT is required for the Turkish video")
+        elif subtitle_value:
+            if subtitle_name is None or not subtitle_name.is_file():
+                errors.append(f"{lang}: subtitle SRT file is missing or outside the manifest folder")
+            elif not re.search(r"\d{2}:\d{2}:\d{2},\d{3}\s+-->\s+\d{2}:\d{2}:\d{2},\d{3}", subtitle_name.read_text(encoding="utf-8-sig")):
+                errors.append(f"{lang}: subtitle file does not contain a valid SRT timecode")
         if not isinstance(license_doc, dict) or not all(isinstance(license_doc.get(k), str) and license_doc[k].strip() and "REPLACE_WITH" not in license_doc[k] for k in ("provider", "license", "license_url", "attribution")):
             errors.append(f"{lang}: voice provider, license URL and attribution must be real records, not placeholders")
         elif not license_doc["license_url"].startswith(("https://", "http://", "internal:")):
@@ -149,9 +153,13 @@ def build_command(doc: dict, base_dir: Path, lang: str, output: Path, ffmpeg: st
         filters.append(f"[{index}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p,trim=duration={duration},setpts=PTS-STARTPTS[{label}]")
         video_labels.append(f"[{label}]")
     filters.append("".join(video_labels) + f"concat=n={len(scenes)}:v=1:a=0[base]")
-    subtitle_path = ffmpeg_escape(base_dir / doc["subtitles"][lang])
-    filters.append(f"[base]subtitles='{subtitle_path}':force_style='FontName=Arial,FontSize=18,Outline=2,Shadow=1,MarginV=140'[vout]")
-    cmd.extend(["-filter_complex", ";".join(filters), "-map", "[vout]", "-map", f"{audio_index}:a:0",
+    subtitle_value = doc.get("subtitles", {}).get(lang)
+    video_map = "[base]"
+    if subtitle_value:
+        subtitle_path = ffmpeg_escape(base_dir / subtitle_value)
+        filters.append(f"[base]subtitles='{subtitle_path}':force_style='FontName=Arial,FontSize=18,Outline=2,Shadow=1,MarginV=140'[vout]")
+        video_map = "[vout]"
+    cmd.extend(["-filter_complex", ";".join(filters), "-map", video_map, "-map", f"{audio_index}:a:0",
                 "-c:v", "libx264", "-profile:v", "high", "-level:v", "4.1", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
                 "-c:a", "aac", "-b:a", "192k", "-t", str(sum(float(s["duration_sec"]) for s in scenes)),
                 "-movflags", "+faststart", str(output)])
