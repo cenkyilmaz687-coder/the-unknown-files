@@ -19,7 +19,7 @@
 - Actual Piper model files must be installed locally; each model's license must permit commercial use.
 - Voice text must be reviewed and each generated voice track listened to.
 - Automatically generated caption text and timings must be listened to and proofread against the actual speech; speech recognition can mishear proper nouns, numbers and technical terms.
-- Visual assets must be created or obtained, with real source and license details. Visual prompts are generated, but assets are not downloaded automatically.
+- Visual assets must be created or obtained, with real source, creator, exact license URL, attribution and explicit commercial-use permission. The renderer now rejects incomplete visual and voice rights records. Visual prompts are generated, but assets are not downloaded automatically.
 - Both complete MP4s are rendered and delivered to the owner. The owner watches and selects which videos to publish.
 - YouTube upload remains manual.
 
