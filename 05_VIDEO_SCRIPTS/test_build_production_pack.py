@@ -9,10 +9,9 @@ import build_production_pack as bp
 def brief():
     return {
         "topic_id": "T001", "title": "The mystery", "category": "science",
-        "source_review_status": "approved", "owner_topic_approval": False,
+        "source_review_status": "ai_checked", "owner_topic_approval": "not_required",
         "sources": [
-            {"url": "https://example.org/source", "publisher": "Example", "status": "approved", "source_type": "independent_candidate", "independent": True, "direct_claim_support": True, "editor_note": "Editor checked direct support"},
-            {"url": "https://science.example.net/report", "publisher": "Science Example", "status": "approved", "source_type": "independent_candidate", "independent": True, "direct_claim_support": True, "editor_note": "Independent editor verified claim"}
+            {"url": "https://example.org/source", "publisher": "Example", "status": "ai_checked", "source_type": "reliable_source", "direct_claim_support": True, "verification_note": "Directly supports the key factual claim"}
         ],
         "scripts": {
             "tr": {"hook": "Bu olay neden yaşandı?", "body": "Araştırmanın Türkçe anlatımı.", "closing": "Sizce neden?"},
@@ -29,14 +28,18 @@ def test_valid_brief_passes():
     assert bp.validate_brief(brief()) == []
 
 
-def test_unapproved_sources_block_pack():
+def test_pending_ai_source_check_blocks_pack():
     d = brief(); d["source_review_status"] = "pending"
-    assert any("Human source review" in e for e in bp.validate_brief(d))
+    assert any("AI source verification" in e for e in bp.validate_brief(d))
 
 
-def test_rss_cannot_be_approved_as_independent_evidence():
+def test_one_reliable_source_is_enough():
+    assert bp.validate_brief(brief()) == []
+
+
+def test_rss_discovery_is_not_evidence():
     d = brief(); d["sources"][0]["source_type"] = "rss_discovery"
-    assert any("No source satisfies" in e for e in bp.validate_brief(d))
+    assert any("At least one reliable source directly" in e for e in bp.validate_brief(d))
 
 
 def test_missing_direct_claim_support_blocks_pack():
@@ -66,7 +69,7 @@ def test_bilingual_pack_and_owner_gate(tmp_path):
     assert (out / "script_tr.md").exists() and (out / "script_en.md").exists()
     assert (out / "narration_tr.txt").exists() and (out / "narration_en.txt").exists()
     assert (out / "visual_prompts.md").exists()
-    assert packet["release_status"] == "owner_approval_pending"
+    assert packet["release_status"] == "production_quality_checks_pending_owner_video_selection_after_render"
     assert packet["languages"] == ["tr", "en"]
 
 def test_path_traversal_topic_id_rejected():
@@ -74,12 +77,12 @@ def test_path_traversal_topic_id_rejected():
     assert any("safe folder name" in e for e in bp.validate_brief(d))
 
 
-def test_approved_rss_record_rejected_even_if_other_source_exists():
+def test_rss_record_does_not_count_as_reliable_source_even_if_other_source_exists():
     d = brief()
     d["sources"].append({"url":"https://rss.example/item","publisher":"RSS","status":"approved",
                          "source_type":"rss_discovery","independent":True,"direct_claim_support":True,
                          "editor_note":"This must not be accepted as evidence"})
-    assert any("RSS discovery records cannot be approved" in e for e in bp.validate_brief(d))
+    assert bp.validate_brief(d) == []
 
 def test_invalid_source_record_rejected_without_crashing():
     d = brief(); d["sources"].append(None)
