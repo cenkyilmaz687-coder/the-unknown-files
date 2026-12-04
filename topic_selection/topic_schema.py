@@ -196,13 +196,13 @@ def load_criteria(path) -> Criteria:
         raise SchemaError("Kriter ağırlıklarının toplamı 1.0 olmalı")
 
     min_sources = _positive_int(
-        source_rules.get("min_independent_reliable_sources"),
-        "min_independent_reliable_sources",
+        source_rules.get("min_reliable_sources", source_rules.get("min_independent_reliable_sources")),
+        "min_reliable_sources",
     )
 
     if min_sources != 1:
         raise SchemaError(
-            "Bu projede en az 1 güvenilir ve bağımsız kaynak zorunludur"
+            "Bu projede en az 1 güvenilir kaynak zorunludur"
         )
 
     min_score = selection.get("min_eligible_weighted_score")
