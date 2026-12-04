@@ -20,7 +20,7 @@
       "text": "PASTE_THE_APPROVED_ENGLISH_NARRATION",
       "provider": "Piper en_US-ljspeech-high",
       "model_license": "Public Domain (LJ Speech dataset)",
-      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/high/MODEL_CARD",
+      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/high/MODEL_CARD",
       "attribution": "LJ Speech Dataset; public-domain dataset",
       "commercial_use_allowed": true
     }
