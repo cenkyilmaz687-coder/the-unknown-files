@@ -70,8 +70,19 @@ def validate_manifest(doc: dict, base_dir: Path, preview: bool = False, duration
             errors.append(f"Scene {index} image file is missing or outside the manifest folder")
         if not isinstance(scene.get("asset_source"), str) or not scene["asset_source"].strip():
             errors.append(f"Scene {index} asset_source is required")
+        elif not scene["asset_source"].startswith(("https://", "http://", "original:", "ai_generated:")):
+            errors.append(f"Scene {index} asset_source must be a real URL or an explicit original:/ai_generated: record")
+        if not isinstance(scene.get("asset_creator"), str) or not scene["asset_creator"].strip():
+            errors.append(f"Scene {index} asset_creator is required")
         if scene.get("asset_license") not in ALLOWED_LICENSES:
             errors.append(f"Scene {index} asset_license is missing or not approved")
+        license_url = scene.get("asset_license_url")
+        if not isinstance(license_url, str) or not license_url.strip() or not license_url.startswith(("https://", "http://", "internal:")):
+            errors.append(f"Scene {index} asset_license_url or internal rights record is required")
+        if not isinstance(scene.get("asset_attribution"), str) or not scene["asset_attribution"].strip():
+            errors.append(f"Scene {index} asset_attribution is required")
+        if scene.get("commercial_use_allowed") is not True:
+            errors.append(f"Scene {index} commercial-use permission must be explicitly true")
     if scenes and not 45 <= total_scene_duration <= 60:
         errors.append("Total scene duration must be between 45 and 60 seconds")
 
@@ -92,8 +103,12 @@ def validate_manifest(doc: dict, base_dir: Path, preview: bool = False, duration
             errors.append(f"{lang}: subtitle SRT file is missing or outside the manifest folder")
         elif not re.search(r"\d{2}:\d{2}:\d{2},\d{3}\s+-->\s+\d{2}:\d{2}:\d{2},\d{3}", subtitle_name.read_text(encoding="utf-8-sig")):
             errors.append(f"{lang}: subtitle file does not contain a valid SRT timecode")
-        if not isinstance(license_doc, dict) or not all(isinstance(license_doc.get(k), str) and license_doc[k].strip() for k in ("provider", "license")):
-            errors.append(f"{lang}: voice provider and commercial-use license must be recorded")
+        if not isinstance(license_doc, dict) or not all(isinstance(license_doc.get(k), str) and license_doc[k].strip() for k in ("provider", "license", "license_url")):
+            errors.append(f"{lang}: voice provider, license and license URL must be recorded")
+        elif not license_doc["license_url"].startswith(("https://", "http://", "internal:")):
+            errors.append(f"{lang}: voice license URL must be a real URL or internal rights record")
+        if isinstance(license_doc, dict) and license_doc.get("commercial_use_allowed") is not True:
+            errors.append(f"{lang}: voice commercial-use permission must be explicitly true")
         if audio_name is not None and audio_name.is_file():
             try:
                 duration = duration_probe(audio_name)
