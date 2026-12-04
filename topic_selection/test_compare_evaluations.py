@@ -22,7 +22,7 @@ def test_comparison_never_selects_final_top_three():
     assert result["results"][0]["source_veto"]["blocked"] is True
 
 def test_weighted_average_uses_configured_weights_and_orients_risk():
-    p,a,b=fixture(); a["evaluations"][0]["scores"]["risk"]["score"]=5
+    p,a,b=fixture(); a["evaluations"][0]["scores"]["risk"]["score"]=5; a["preferred_top_three"]=[]
     result=ce.compare(p,a,b)
     assert result["results"][0]["chatgpt_diagnostic_average"]==2.9
 
