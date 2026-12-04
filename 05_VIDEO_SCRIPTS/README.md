@@ -27,8 +27,15 @@ python 05_VIDEO_SCRIPTS/generate_voiceovers.py --input voiceover_input.json --ou
 
 The adapter creates separate Turkish and English WAV files plus a hash-and-license manifest. It calls a local Piper executable; it does not send scripts to a cloud API. Both tracks must be 45–60 seconds. If a model's commercial rights cannot be confirmed, this step stops.
 
-## 3. Prepare synchronized captions
-Create a JSON file with manually reviewed start/end timings for both languages using `CAPTION_TIMINGS.example.json` as the schema. Caption timings must be checked against the final spoken audio.
+## 3. Generate and review synchronized captions
+After both final voice tracks exist, generate draft captions locally with faster-whisper (CPU mode works; the first run downloads the selected model):
+
+```bash
+python -m pip install faster-whisper
+python 05_VIDEO_SCRIPTS/transcribe_captions.py --tr-audio audio/voiceover_tr.wav --en-audio audio/voiceover_en.wav --out captions --model small --device cpu --compute-type int8
+```
+
+This creates `captions_tr.srt`, `captions_en.srt` and a transcription manifest containing audio hashes. The tool uses speech recognition on the actual final audio, so timing is generated from speech rather than guessed manually. Automatic recognition can mishear names, numbers and technical terms: listen to both tracks and correct every SRT before rendering. The manual timing-based `prepare_captions.py` path remains available.
 
 ```bash
 python 05_VIDEO_SCRIPTS/prepare_captions.py --input caption_timings.json --out captions
