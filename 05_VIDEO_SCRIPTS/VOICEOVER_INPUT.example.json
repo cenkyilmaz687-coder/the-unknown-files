@@ -1,23 +1,28 @@
 {
-  "topic_id": "REPLACE_WITH_APPROVED_TOPIC_ID",
+  "topic_id": "REPLACE_WITH_TOPIC_ID",
   "voices": {
     "tr": {
-      "text": "Paste the approved Turkish narration here.",
-      "model": "models/tr_voice.onnx",
-      "provider": "Piper",
-      "model_license": "RECORD_THE_EXACT_MODEL_LICENSE",
-      "license_url": "https://REPLACE_WITH_MODEL_LICENSE_URL",
-      "commercial_use_allowed": false,
-      "attribution": "RECORD_REQUIRED_ATTRIBUTION"
+      "engine": "freyatts",
+      "model_id": "freyavoice/freya-tts",
+      "device": "cpu",
+      "text": "PASTE_THE_APPROVED_TURKISH_NARRATION",
+      "provider": "FreyaTTS-small",
+      "model_license": "Apache-2.0",
+      "license_url": "https://github.com/freyavoiceai/FreyaTTS/blob/main/LICENSE",
+      "attribution": "FreyaTTS-small by FreyaVoice; synthetic voice disclosure where appropriate",
+      "commercial_use_allowed": true
     },
     "en": {
-      "text": "Paste the approved English narration here.",
-      "model": "models/en_voice.onnx",
-      "provider": "Piper",
-      "model_license": "RECORD_THE_EXACT_MODEL_LICENSE",
-      "license_url": "https://REPLACE_WITH_MODEL_LICENSE_URL",
-      "commercial_use_allowed": false,
-      "attribution": "RECORD_REQUIRED_ATTRIBUTION"
+      "engine": "piper",
+      "model": "models/en_US-ljspeech-high.onnx",
+      "model_config": "models/en_US-ljspeech-high.onnx.json",
+      "model_card": "models/MODEL_CARD",
+      "text": "PASTE_THE_APPROVED_ENGLISH_NARRATION",
+      "provider": "Piper en_US-ljspeech-high",
+      "model_license": "Public Domain (LJ Speech dataset)",
+      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/high/MODEL_CARD",
+      "attribution": "LJ Speech Dataset; public-domain dataset",
+      "commercial_use_allowed": true
     }
   }
 }
