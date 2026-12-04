@@ -16,7 +16,17 @@ python 05_VIDEO_SCRIPTS/build_production_pack.py --input approved_brief.json --o
 
 Outputs include `script_tr.md`, `script_en.md`, `narration_tr.txt`, `narration_en.txt`, a scene-plan CSV, approved source register and quality checklist.
 
-## 2. Generate voiceovers locally (optional Piper adapter)
+## 2. Build packs only for two-model consensus topics
+
+Place each completed bilingual production brief at `05_VIDEO_SCRIPTS/production_briefs/<topic_id>.json`. The automation workflow checks that the topic is in the current ChatGPT+Claude consensus queue before building its production pack. You can also run it locally:
+
+```bash
+python 05_VIDEO_SCRIPTS/build_selected_production_packs.py --queue topic_selection/manual_evaluations/production_queue/production_queue.json --brief-dir 05_VIDEO_SCRIPTS/production_briefs --out 05_VIDEO_SCRIPTS/production_output
+```
+
+A brief outside the consensus queue is rejected. Generated packs are saved as workflow artifacts.
+
+## 3. Generate voiceovers locally (optional Piper adapter)
 Install Piper and FFprobe on the production computer. Download only voice models whose exact model license permits the intended commercial use. Model licenses differ; do not assume the Piper engine license covers each voice model.
 
 Copy `VOICEOVER_INPUT.example.json` to a working folder, add the actual model files, paste the approved narration text, and record the model's exact license URL and attribution. Set `commercial_use_allowed` to `true` only after verifying the model's license.
@@ -27,7 +37,7 @@ python 05_VIDEO_SCRIPTS/generate_voiceovers.py --input voiceover_input.json --ou
 
 The adapter creates separate Turkish and English WAV files plus a hash-and-license manifest. It calls a local Piper executable; it does not send scripts to a cloud API. Both tracks must be 45–60 seconds. If a model's commercial rights cannot be confirmed, this step stops.
 
-## 3. Generate and review synchronized captions
+## 4. Generate and review synchronized captions
 After both final voice tracks exist, generate draft captions locally with faster-whisper (CPU mode works; the first run downloads the selected model):
 
 ```bash
@@ -43,10 +53,10 @@ python 05_VIDEO_SCRIPTS/prepare_captions.py --input caption_timings.json --out c
 
 This writes `captions_tr.srt` and `captions_en.srt`. Timing generation is not automatic speech recognition; a human must synchronize and proofread the captions.
 
-## 4. Prepare visual assets
+## 5. Prepare visual assets
 Use the production queue's `VIDEO_ASSET_PLAN.md` as the scene brief. For every image/video, record the exact source URL, creator, license, attribution, and download date. Keep assets in the same working folder as the render manifest. AI-generated visuals must not be presented as authentic archival evidence. The renderer blocks missing files, missing license/source records and paths outside the manifest folder.
 
-## 5. Render and verify both MP4s
+## 6. Render and verify both MP4s
 Copy `render_manifest.example.json` to the asset folder. Point it to the approved source register, scene images, voice WAVs and SRTs. Record each voice model's commercial-use license.
 
 Preview:
@@ -63,5 +73,5 @@ python 05_VIDEO_SCRIPTS/render_short.py --manifest work/render_manifest.json --o
 
 After rendering, FFprobe checks both outputs for H.264 High / Level 4.1, AAC, 1080×1920, 30 FPS, yuv420p and 45–60 seconds. A failed check blocks successful completion.
 
-## 6. Final quality and manual upload
+## 7. Final quality and manual upload
 Deliver both complete MP4s to the owner. The owner watches them and selects which versions to publish. Use `PUBLISHING_CHECKLIST.md` to verify factual accuracy, rights, audio, captions, mobile readability, title, description and channel before manual upload. Upload manually in YouTube Studio. No publishing API is used.
