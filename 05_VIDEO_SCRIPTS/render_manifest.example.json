@@ -5,14 +5,22 @@
     {
       "image": "scene_01.png",
       "duration_sec": 25,
-      "asset_source": "Record the actual asset URL and attribution",
-      "asset_license": "original"
+      "asset_source": "ai_generated:record-provider-and-model",
+      "asset_creator": "Record AI provider/model or original creator",
+      "asset_license": "ai_generated",
+      "asset_license_url": "internal:record-provider-model-and-commercial-terms",
+      "asset_attribution": "Record required attribution or 'No attribution required' with evidence",
+      "commercial_use_allowed": true
     },
     {
       "image": "scene_02.png",
       "duration_sec": 25,
-      "asset_source": "Record the actual asset URL and attribution",
-      "asset_license": "public_domain"
+      "asset_source": "https://REPLACE_WITH_REAL_ASSET_URL",
+      "asset_creator": "REPLACE_WITH_CREATOR_OR_RIGHTSHOLDER",
+      "asset_license": "cc_by",
+      "asset_license_url": "https://REPLACE_WITH_EXACT_LICENSE_URL",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION",
+      "commercial_use_allowed": true
     }
   ],
   "audio": {
@@ -25,12 +33,16 @@
   },
   "voice_licenses": {
     "tr": {
-      "provider": "Record the voice provider or self-recording",
-      "license": "Record the commercial-use permission and license reference"
+      "provider": "Record exact provider/model",
+      "license": "Record exact commercial license",
+      "license_url": "https://REPLACE_WITH_LICENSE_URL_OR_INTERNAL_RECORD",
+      "commercial_use_allowed": true
     },
     "en": {
-      "provider": "Record the voice provider or self-recording",
-      "license": "Record the commercial-use permission and license reference"
+      "provider": "Record exact provider/model",
+      "license": "Record exact commercial license",
+      "license_url": "https://REPLACE_WITH_LICENSE_URL_OR_INTERNAL_RECORD",
+      "commercial_use_allowed": true
     }
   }
 }
