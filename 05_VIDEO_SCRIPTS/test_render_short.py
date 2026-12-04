@@ -114,3 +114,29 @@ def test_scene_path_traversal_rejected(tmp_path):
     make_files(tmp_path); d=manifest(); d["scenes"][0]["image"] = "../outside.png"
     errors=rs.validate_manifest(d,tmp_path,preview=True,duration_probe=lambda p:50)
     assert any("outside the manifest folder" in e for e in errors)
+
+
+
+def test_check_only_cli_validates_without_rendering(tmp_path, monkeypatch, capsys):
+    import json
+    manifest_path = tmp_path / "render_manifest.json"
+    manifest_path.write_text(json.dumps(manifest()), encoding="utf-8")
+    monkeypatch.setattr(rs, "validate_manifest", lambda *args, **kwargs: [])
+    result = rs.main(["--manifest", str(manifest_path), "--check-only"])
+    assert result == 0
+    output = capsys.readouterr().out
+    assert "Preflight passed" in output
+    assert "No video was rendered" in output
+
+
+def test_check_only_cli_stops_on_validation_errors(tmp_path, monkeypatch):
+    import json
+    manifest_path = tmp_path / "render_manifest.json"
+    manifest_path.write_text(json.dumps(manifest()), encoding="utf-8")
+    monkeypatch.setattr(rs, "validate_manifest", lambda *args, **kwargs: ["missing asset rights"])
+    try:
+        rs.main(["--manifest", str(manifest_path), "--check-only"])
+    except SystemExit as exc:
+        assert exc.code == 1
+    else:
+        raise AssertionError("Preflight must fail for invalid rights")
