@@ -26,7 +26,30 @@ python 05_VIDEO_SCRIPTS/build_selected_production_packs.py --queue topic_selecti
 
 A brief outside the consensus queue is rejected. Generated packs are saved inside the `production_briefs/<topic_id>/` folders and included in the automation artifact. Add the real scene images, `scene_assets.json` and `voiceover_input.json` to that folder before running the separate render workflow.
 
-## 3. Generate bilingual voiceovers locally\n\nThe current candidate pair is FreyaTTS-small for Turkish and Piper `en_US-ljspeech-high` for English. FreyaTTS-small is published under Apache-2.0; the English LJ Speech voice's model card identifies the source dataset as public domain. Piper voice licensing is model-specific: never use Lessac-derived voices without a separate rights review.\n\nInstall FreyaTTS from its official repository and its listed requirements, install Piper CLI, and download the pinned English voice model files with the project's setup script:\n\n```bash\ngit clone https://github.com/freyavoiceai/FreyaTTS.git FreyaTTS\npython -m pip install -r FreyaTTS/requirements.txt\npython -m pip install piper-tts\npython 05_VIDEO_SCRIPTS/download_voice_models.py --out models\n```\n\nDownload the English model files from the official `rhasspy/piper-voices` repository. Copy `VOICEOVER_INPUT.example.json`, paste the final narration texts and run:\n\n```bash\npython 05_VIDEO_SCRIPTS/generate_mixed_voiceovers.py --input voiceover_input.json --out audio --freyatts-path FreyaTTS\n```\n\nBoth tracks must be 45–60 seconds. The script records model licenses and hashes. Model license metadata is not a substitute for checking the exact model card and training chain.\n\nThe older all-Piper adapter remains available only for models whose exact commercial-use rights have been confirmed. See [VOICE_MODEL_LICENSING.md](VOICE_MODEL_LICENSING.md) for the current model evidence and excluded voice families.\n\n## 5. Generate and review synchronized captions
+## 3. Generate bilingual voiceovers locally
+
+The current candidate pair is FreyaTTS-small for Turkish and Piper `en_US-ljspeech-high` for English. FreyaTTS-small is published under Apache-2.0; the English LJ Speech voice's model card identifies the source dataset as public domain. Piper voice licensing is model-specific: never use Lessac-derived voices without a separate rights review.
+
+Install FreyaTTS from its official repository and its listed requirements, install Piper CLI, and download the pinned English voice model files with the project's setup script:
+
+```bash
+git clone https://github.com/freyavoiceai/FreyaTTS.git FreyaTTS
+python -m pip install -r FreyaTTS/requirements.txt
+python -m pip install piper-tts
+python 05_VIDEO_SCRIPTS/download_voice_models.py --out models
+```
+
+Download the English model files from the official `rhasspy/piper-voices` repository. Copy `VOICEOVER_INPUT.example.json`, paste the final narration texts and run:
+
+```bash
+python 05_VIDEO_SCRIPTS/generate_mixed_voiceovers.py --input voiceover_input.json --out audio --freyatts-path FreyaTTS
+```
+
+Both tracks must be 45–60 seconds. The script records model licenses and hashes. Model license metadata is not a substitute for checking the exact model card and training chain.
+
+The older all-Piper adapter remains available only for models whose exact commercial-use rights have been confirmed. See [VOICE_MODEL_LICENSING.md](VOICE_MODEL_LICENSING.md) for the current model evidence and excluded voice families.
+
+## 5. Generate and review synchronized captions
 Install Piper and FFprobe on the production computer. Download only voice models whose exact model license permits the intended commercial use. Model licenses differ; do not assume the Piper engine license covers each voice model.
 
 Copy `VOICEOVER_INPUT.example.json` to a working folder, add the actual model files, paste the approved narration text, and record the model's exact license URL and attribution. Set `commercial_use_allowed` to `true` only after verifying the model's license.
