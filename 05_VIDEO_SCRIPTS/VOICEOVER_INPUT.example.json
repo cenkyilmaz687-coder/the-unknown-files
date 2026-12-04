@@ -1,0 +1,23 @@
+{
+  "topic_id": "REPLACE_WITH_APPROVED_TOPIC_ID",
+  "voices": {
+    "tr": {
+      "text": "Paste the approved Turkish narration here.",
+      "model": "models/tr_voice.onnx",
+      "provider": "Piper",
+      "model_license": "RECORD_THE_EXACT_MODEL_LICENSE",
+      "license_url": "https://REPLACE_WITH_MODEL_LICENSE_URL",
+      "commercial_use_allowed": false,
+      "attribution": "RECORD_REQUIRED_ATTRIBUTION"
+    },
+    "en": {
+      "text": "Paste the approved English narration here.",
+      "model": "models/en_voice.onnx",
+      "provider": "Piper",
+      "model_license": "RECORD_THE_EXACT_MODEL_LICENSE",
+      "license_url": "https://REPLACE_WITH_MODEL_LICENSE_URL",
+      "commercial_use_allowed": false,
+      "attribution": "RECORD_REQUIRED_ATTRIBUTION"
+    }
+  }
+}
