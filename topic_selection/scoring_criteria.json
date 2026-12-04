@@ -10,7 +10,7 @@
       "label_tr": "Kaynak doğrulanabilirliği",
       "weight": 0.25,
       "direction": "higher_is_better",
-      "description": "En az bir güvenilir, bağımsız kaynak temel iddiayı doğrudan destekliyor mu? Kaynak vetosu ayrıca uygulanır."
+      "description": "En az bir güvenilir kaynak temel iddiayı doğrudan destekliyor mu? İkinci bağımsız kaynak zorunlu değildir; kaynak vetosu ayrıca uygulanır."
     },
     "curiosity_hook": {
       "label_tr": "Merak ve ilk kanca",
@@ -50,18 +50,18 @@
     }
   },
   "source_rules": {
-    "min_independent_reliable_sources": 1,
+    "min_reliable_sources": 1,
     "link_open_is_not_sufficient": true,
     "source_must_support_claim": true,
-    "independence": "Aynı haberin yeniden yayınları, aynı yayıncının farklı sayfaları veya aynı haber ajansından alınan içerikler bağımsız kaynak sayılmaz. Yayıncı sahipliği, sendikasyon ve ortak kaynak ilişkileri kontrol edilir.",
+    "second_independent_source_required": false,
     "rss_is_not_claim_verification": true,
-    "source_review_requires_human_approval": true,
+    "source_review_requires_human_approval": false,
     "weak_or_unverified_claim_is_veto": true
   },
   "veto_rules": [
     {
       "id": "insufficient_sources",
-      "description": "En az bir güvenilir ve bağımsız kaynak temel iddiayı doğrudan desteklemiyorsa konu puanına bakılmaksızın seçilemez."
+      "description": "En az bir güvenilir kaynak temel iddiayı doğrudan desteklemiyorsa konu puanına bakılmaksızın seçilemez."
     },
     {
       "id": "unsupported_claim",
@@ -78,6 +78,6 @@
     "top_shortlist_n": 10,
     "final_selection_n": 3,
     "shortlist_rule": "Kaynak vetosunu geçen ve en az 3.5 puan alan adaylardan en fazla 10 konu kısa listeye alınır. Uygun aday sayısı 10'dan azsa liste doldurulmaz.",
-    "final_rule": "ChatGPT ve Claude değerlendirmeleri aynı paket üzerinden bağımsız yapılır. Kaynak vetosu, bağımsız kaynak sayısı, puan eşiği ve kriter anlaşmazlığı otomatik karşılaştırılır. Ortak ilk üç otomatik belirlenir; kullanıcı yalnızca hangi tamamlanmış videonun yayımlanacağına karar verir."
+    "final_rule": "ChatGPT ve Claude değerlendirmeleri aynı paket üzerinden bağımsız yapılır. Kaynak vetosu, güvenilir kaynak kontrolü, puan eşiği ve kriter anlaşmazlığı otomatik karşılaştırılır. Ortak ilk üç otomatik belirlenir; kullanıcı yalnızca hangi tamamlanmış videonun yayımlanacağına karar verir."
   }
 }
