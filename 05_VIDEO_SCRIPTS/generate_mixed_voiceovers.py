@@ -52,12 +52,23 @@ def validate_input(doc: dict, base_dir: Path) -> list[str]:
             if voice.get("model_id") != "freyavoice/freya-tts":
                 errors.append("tr: model_id must be the reviewed FreyaTTS-small model")
         else:
+            if voice.get("model") != "models/en_US-ljspeech-high.onnx":
+                errors.append("en: only the reviewed en_US-ljspeech-high voice is allowed by this preset")
+            if voice.get("model_license") != "Public Domain (LJ Speech dataset)":
+                errors.append("en: model_license must match the reviewed public-domain LJ Speech model card")
+            expected_card_url = "https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/high/MODEL_CARD"
+            if voice.get("license_url") != expected_card_url:
+                errors.append("en: license_url must point to the pinned v1.0.0 model card")
             model = inside(base_dir, voice.get("model"))
             card = inside(base_dir, voice.get("model_card"))
             config = inside(base_dir, voice.get("model_config"))
             for label, path in (("model", model), ("model_card", card), ("model_config", config)):
                 if path is None or not path.is_file():
                     errors.append(f"en: {label} file is missing or outside the input folder")
+            if card is not None and card.is_file():
+                card_text = card.read_text(encoding="utf-8", errors="replace").lower()
+                if "public domain" not in card_text or "ljspeech" not in card_text:
+                    errors.append("en: downloaded MODEL_CARD does not confirm the LJ Speech public-domain source")
     return errors
 
 
