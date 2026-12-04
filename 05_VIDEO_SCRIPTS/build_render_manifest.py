@@ -37,7 +37,7 @@ def build(input_path: Path, output_path: Path) -> dict:
     if source_path is None or not source_path.is_file():
         raise ManifestBuildError("Approved source register is missing or outside the topic folder")
     source_text = source_path.read_text(encoding="utf-8")
-    if not re.search(r"https?://\\S+", source_text) or "REPLACE_WITH" in source_text:
+    if not re.search(r"https?://\S+", source_text) or "REPLACE_WITH" in source_text:
         raise ManifestBuildError("Approved source register must contain real source URLs, not placeholders")
 
     scenes = doc.get("scenes")
