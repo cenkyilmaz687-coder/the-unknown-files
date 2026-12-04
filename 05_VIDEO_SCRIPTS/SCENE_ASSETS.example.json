@@ -1,0 +1,28 @@
+{
+  "topic_id": "REPLACE_WITH_CONSENSUS_TOPIC_ID",
+  "approved_sources_file": "approved_sources.md",
+  "scenes": [
+    {
+      "image": "assets/scene_01.png",
+      "start_sec": 0,
+      "end_sec": 10,
+      "asset_source": "ai_generated:provider-and-model",
+      "asset_creator": "Record the actual generator",
+      "asset_license": "ai_generated",
+      "asset_license_url": "internal:record-model-and-commercial-terms",
+      "asset_attribution": "Record required attribution",
+      "commercial_use_allowed": true
+    },
+    {
+      "image": "assets/scene_02.png",
+      "start_sec": 10,
+      "end_sec": 50,
+      "asset_source": "https://REPLACE_WITH_REAL_IMAGE_URL",
+      "asset_creator": "REPLACE_WITH_CREATOR",
+      "asset_license": "cc_by",
+      "asset_license_url": "https://REPLACE_WITH_EXACT_LICENSE_URL",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION",
+      "commercial_use_allowed": true
+    }
+  ]
+}
