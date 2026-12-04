@@ -9,7 +9,8 @@ THE UNKNOWN FILES is an AI-assisted, human-approved YouTube Shorts research and 
 - Candidate discovery, source-candidate search, evaluation, and consensus tooling: implemented.
 - ChatGPT candidate shortlist and evaluation package: prepared for the current cycle.
 - Independent Claude evaluation: **the only pending model stage**.
-- Human source approval, owner topic approval, and final video approval: deliberately remain mandatory after model consensus.
+- One reliable, directly relevant source is sufficient for each key claim; a second independent source is not mandatory.
+- Separate human source approval and topic approval gates: removed. The owner only reviews completed videos and selects which to publish.
 - Automatic YouTube upload or publishing: **disabled**. The owner uploads approved videos manually.
 
 The project never treats an RSS item, search result, accessible URL, or model score as editorial proof.
@@ -68,22 +69,22 @@ The main GitHub Actions workflow installs FFmpeg, runs the complete tests, then 
 4. The exact package hash binds the shared topic set and rubric.
 5. ChatGPT and Claude evaluate the same package independently.
 6. The consensus tools validate both evaluations, apply vetoes and thresholds, and select up to three eligible topics. They do not pad the list.
-7. A human editor checks source reliability, ownership, independence, and direct support for each factual claim.
-8. The owner approves the topic. Scripts, storyboard, voice, captions and licensed visuals are prepared.
-9. The owner reviews the final preview and explicitly approves the final render.
-10. The owner manually uploads the approved MP4.
+7. The production workflow checks that at least one reliable source directly supports each important factual claim; unsupported details are omitted or labelled uncertain.
+8. After the two-model consensus selects up to three topics, Turkish and English scripts, storyboard, voice, captions and licensed visuals are prepared automatically where technically possible.
+9. Both complete videos are rendered and delivered to the owner. The owner watches them and chooses which to publish; there is no separate source or topic approval step.
+10. The owner manually uploads the selected MP4s.
 
 Detailed sequence: [Post-Claude execution runbook](docs/POST_CLAUDE_EXECUTION_RUNBOOK.md).
 
 ## Build a bilingual production pack
 
-Only after a topic has passed human source review and topic approval, complete a copy of `05_VIDEO_SCRIPTS/production_brief.example.json` with real source notes, approved scripts and licensed asset records.
+For each topic selected by model consensus, complete a copy of `05_VIDEO_SCRIPTS/production_brief.example.json` with real source notes, approved scripts and licensed asset records.
 
 ```bash
 python 05_VIDEO_SCRIPTS/build_production_pack.py --input path/to/approved_brief.json --out production_output
 ```
 
-This creates Turkish and English scripts and narration text, scene-plan CSV, approved-source register, visual-generation prompts, quality checklist and packet metadata. It requires at least two editor-approved independent source domains and blocks incomplete or unapproved source records.
+This creates Turkish and English scripts and narration text, scene-plan CSV, approved-source register, visual-generation prompts, quality checklist and packet metadata. It requires at least one AI-checked reliable source that directly supports a key claim. A second independent source and separate human source approval are not required.
 
 ## Render a preview
 
@@ -93,7 +94,7 @@ Prepare a render manifest from `05_VIDEO_SCRIPTS/render_manifest.example.json`. 
 python 05_VIDEO_SCRIPTS/render_short.py --manifest path/to/render_manifest.json --out rendered_videos --preview
 ```
 
-The preview still requires human source approval and owner topic approval. Final render additionally requires `owner_video_approval=true`. Use `generate_voiceovers.py` with locally installed Piper and individually licensed models to create Turkish/English WAVs; use `prepare_captions.py` to create SRT files from human-reviewed timings. FFprobe verifies each output (1080×1920, 30 FPS, H.264/AAC, 45–60 sec). Complete `05_VIDEO_SCRIPTS/PUBLISHING_CHECKLIST.md` and upload manually. No upload is performed.
+Render both complete language versions before asking the owner to decide. No pre-production source or topic approval is required. Use `generate_voiceovers.py` with locally installed Piper and individually licensed models to create Turkish/English WAVs; use `prepare_captions.py` to create SRT files from human-reviewed timings. FFprobe verifies each output (1080×1920, 30 FPS, H.264/AAC, 45–60 sec). Complete `05_VIDEO_SCRIPTS/PUBLISHING_CHECKLIST.md` and upload manually. No upload is performed.
 
 ## Analyze channel performance
 
@@ -108,8 +109,8 @@ Türkiye and Global results are summarized separately. The tool does not invent 
 ## Non-negotiable safeguards
 
 - Never invent Claude results or consensus.
-- Never treat a model score or link check as human source approval.
+- Never invent sources or factual claims; one reliable source must directly support each important claim.
 - Never use unlicensed or unclear-rights assets, music, or voices.
 - Never present AI-generated imagery as authentic documentary evidence.
 - Never publish automatically.
-- Keep the owner as the final release authority.
+- The owner only makes the publication choice after watching completed videos.
