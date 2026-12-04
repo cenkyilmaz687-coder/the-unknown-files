@@ -17,6 +17,7 @@ def safe_id(value: str) -> str:
 
 
 def build_queue(package: dict, chatgpt: dict, claude: dict, selection: dict) -> dict:
+    """Queue eligible consensus topics; one reliable source per key claim is enough."""
     expected_hash = package.get("package_hash")
     if not expected_hash or chatgpt.get("package_hash") != expected_hash or claude.get("package_hash") != expected_hash:
         raise ValueError("All model files must match the exact evaluation package hash")
@@ -42,7 +43,7 @@ def build_queue(package: dict, chatgpt: dict, claude: dict, selection: dict) -> 
         if any(value is None for value in models.values()):
             raise ValueError(f"Missing model evaluation for {tid}")
         if any(value.get("source_veto") is not False or value.get("independent_source_count", 0) < 1 for value in models.values()):
-            raise ValueError(f"Source veto or insufficient independent sources for {tid}")
+            raise ValueError(f"Source veto or no substantiated reliable source for {tid}")
         queue.append({
             "topic_id": tid,
             "title": topic.get("title", ""),
