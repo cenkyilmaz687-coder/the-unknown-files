@@ -24,8 +24,8 @@ def test_builds_source_gated_queue_and_prompts(tmp_path):
     assert result["selected_count"] == 1
     assert (folder / "RESEARCH_AND_SCRIPT_PROMPT.md").is_file()
     assert (folder / "SOURCE_REVIEW_REQUIRED.json").is_file()
-    assert "pending_human_editor_review" in (tmp_path / "out" / "production_queue.json").read_text()
-    assert "Do not render or publish" in (folder / "RESEARCH_AND_SCRIPT_PROMPT.md").read_text()
+    assert "ai_checked" in (tmp_path / "out" / "production_queue.json").read_text()
+    assert "owner does not approve topics or sources separately" in (folder / "RESEARCH_AND_SCRIPT_PROMPT.md").read_text()
 
 
 def test_rejects_package_hash_mismatch():
