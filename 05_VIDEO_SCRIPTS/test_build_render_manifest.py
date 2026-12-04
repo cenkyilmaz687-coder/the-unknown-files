@@ -84,3 +84,18 @@ def test_rejects_unconfirmed_asset_commercial_use(tmp_path):
         assert "commercial-use permission" in str(exc)
     else:
         raise AssertionError("Unconfirmed commercial use must be blocked")
+
+
+def test_rejects_unreplaced_topic_id(tmp_path):
+    source_register(tmp_path)
+    (tmp_path / "a.png").write_bytes(b"x")
+    input_path = tmp_path / "scene_assets.json"
+    input_path.write_text(json.dumps({"topic_id": "REPLACE_WITH_TOPIC_ID", "scenes": [
+        scene("a.png", 0, 50)
+    ]}), encoding="utf-8")
+    try:
+        builder.build(input_path, tmp_path / "render_manifest.json")
+    except builder.ManifestBuildError as exc:
+        assert "safe folder name" in str(exc)
+    else:
+        raise AssertionError("Topic placeholder must be rejected")
