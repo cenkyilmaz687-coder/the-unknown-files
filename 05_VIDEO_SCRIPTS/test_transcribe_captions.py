@@ -61,3 +61,24 @@ def test_write_srt_uses_sequential_numbering(tmp_path):
     content = output.read_text(encoding="utf-8")
     assert content.startswith("1\n")
     assert "\n\n2\n" in content
+
+def test_transcribe_one_can_translate_turkish_audio_to_english_subtitles(tmp_path):
+    audio = tmp_path / "voice_tr.wav"
+    audio.write_bytes(b"x" * 2048)
+    output = tmp_path / "captions_en.srt"
+
+    class TranslationModel(FakeModel):
+        def transcribe(self, audio_path, **kwargs):
+            self.kwargs = kwargs
+            return super().transcribe(audio_path, **kwargs)
+
+    model = TranslationModel()
+    record = tc.transcribe_one(
+        audio, output, "tr", model, task="translate", subtitle_language="en"
+    )
+    assert model.kwargs["language"] == "tr"
+    assert model.kwargs["task"] == "translate"
+    assert record["source_language"] == "tr"
+    assert record["subtitle_language"] == "en"
+    assert record["task"] == "translate"
+    assert output.is_file()
