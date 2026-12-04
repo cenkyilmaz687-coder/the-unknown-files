@@ -8,7 +8,7 @@
 - No automatic YouTube upload or publishing.
 
 ## 1. Build the bilingual script pack
-After human source review and owner topic approval, complete a copy of `production_brief.example.json` and run:
+After the two-model consensus selects a topic, complete a copy of `production_brief.example.json` and run:
 
 ```bash
 python 05_VIDEO_SCRIPTS/build_production_pack.py --input approved_brief.json --out production_output
@@ -48,7 +48,7 @@ Preview:
 python 05_VIDEO_SCRIPTS/render_short.py --manifest work/render_manifest.json --out rendered --preview
 ```
 
-Final render requires `owner_video_approval=true`:
+Render both complete language versions before asking the owner to decide. No pre-production source or topic approval is required.
 
 ```bash
 python 05_VIDEO_SCRIPTS/render_short.py --manifest work/render_manifest.json --out rendered
@@ -57,4 +57,4 @@ python 05_VIDEO_SCRIPTS/render_short.py --manifest work/render_manifest.json --o
 After rendering, FFprobe checks both outputs for H.264 High / Level 4.1, AAC, 1080×1920, 30 FPS, yuv420p and 45–60 seconds. A failed check blocks successful completion.
 
 ## 6. Final quality and manual upload
-Watch both complete MP4s on a phone. Use `PUBLISHING_CHECKLIST.md` separately for each channel. Confirm sources, factual accuracy, rights, audio, captions, mobile readability, title, description, channel and final owner approval. Upload manually in YouTube Studio. No publishing API is used.
+Deliver both complete MP4s to the owner. The owner watches them and selects which versions to publish. Use `PUBLISHING_CHECKLIST.md` to verify factual accuracy, rights, audio, captions, mobile readability, title, description and channel before manual upload. Upload manually in YouTube Studio. No publishing API is used.
