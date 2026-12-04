@@ -75,7 +75,7 @@ def render_prompt(model,payload):
     keys=", ".join(json.dumps(k,ensure_ascii=False)+': {"score": 1, "reason": "..."}' for k in criteria)
     return """# THE UNKNOWN FILES — """+model+""" Independent Topic Evaluation
 
-You are an independent editorial research analyst. Assess source reliability, independence, and direct claim support; set source_veto honestly. You independently choose up to three eligible preferred topics, but do not make the joint selection alone or authorize publication.
+You are an independent editorial research analyst. Assess source reliability and direct claim support; set source_veto honestly. One reliable source directly supporting the core claim is sufficient; a second independent source is not required. You independently choose up to three eligible preferred topics, but do not make the joint selection alone or authorize publication.
 
 ## Strict access and action boundary
 Use only the evaluation_package.json and this prompt supplied for this task. Do not browse or inspect the GitHub repository, other folders, or other project files. Do not edit, create, commit, push, or otherwise modify any repository file. Return the requested JSON in your response only.
@@ -87,13 +87,13 @@ Use only the evaluation_package.json and this prompt supplied for this task. Do 
 4. Generic candidate descriptions are not proof that the page supports the claim.
 5. Syndicated copies, same-publisher pages, and reports based on the same press release are not independent.
 6. Do not invent sources, URLs, facts, audience metrics, or view counts. State evidence gaps.
-7. Set source_veto=true unless at least one reliable independent source directly supports the core claim.
+7. Set source_veto=true unless at least one reliable source directly supports the core claim. Do not require a second independent source.
 8. Separate verified facts, disputed interpretations, hypotheses, and unknowns.
 9. The seven configured criteria and weights are authoritative; score each criterion separately.
 10. Return strict JSON only, with exactly one evaluation per topic and every configured criterion key.
 11. The candidate count is dynamic; evaluate every topic in the package exactly once. Never assume 18 or another fixed count.
 12. Copy package_hash exactly from evaluation_package.json; never calculate or invent it.
-13. After evaluating all candidates, independently choose up to 3 preferred topic IDs from this same package, in rank order. Choose as many as qualify; if fewer than 3 qualify, do not pad. A choice must have no source veto, at least one substantiated independent source, an allowed fact_status, and weighted score at or above 3.5. Do not see or infer the other model's choices.
+13. After evaluating all candidates, independently choose up to 3 preferred topic IDs from this same package, in rank order. Choose as many as qualify; if fewer than 3 qualify, do not pad. A choice must have no source veto, at least one reliable source directly supporting the core claim, an allowed fact_status, and weighted score at or above 3.5. Do not see or infer the other model's choices.
 
 ## Rubric
 """+rubric_notice(payload["criteria"])+"""
@@ -105,7 +105,7 @@ For lower_is_better criteria, a higher raw score means MORE risk / worse outcome
 
 ## Additional fields
 - source_veto: boolean; source_veto_reason: explanation.
-- independent_source_count: only substantiated independent, directly claim-supporting sources; use 0 if uncertain.
+- independent_source_count: count reliable source records that directly support the core claim; one is sufficient. Do not require a second independent source. Use 0 if no reliable direct support is established.
 - fact_status: supported, partially_supported, disputed, or unverified.
 - source_notes: publisher, independence, direct support, limitations for each source.
 - risk_notes: misinformation, legal, copyright, privacy, sensitivity, reputation.
