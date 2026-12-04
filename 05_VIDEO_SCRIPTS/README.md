@@ -57,7 +57,7 @@ This writes `captions_tr.srt` and `captions_en.srt`. Timing generation is not au
 Use the production queue's `VIDEO_ASSET_PLAN.md` as the scene brief. For every image/video, record the exact source URL, creator, license, attribution, and download date. Keep assets in the same working folder as the render manifest. AI-generated visuals must not be presented as authentic archival evidence. The renderer blocks missing files, missing license/source records and paths outside the manifest folder.
 
 ## 7. Render and verify both MP4s
-Copy `render_manifest.example.json` to the asset folder. Point it to the approved source register, scene images, voice WAVs and SRTs. Record each voice model's commercial-use license, license URL and explicit `commercial_use_allowed: true`. Every visual must record its exact source, creator, license URL, attribution and explicit commercial-use permission. `original:` and `ai_generated:` sources require an internal creation/rights record; a blank or guessed license is rejected.
+Create `scene_assets.json` from `SCENE_ASSETS.example.json`, record every scene's actual image path, timing, creator, source, exact license URL, attribution and explicit commercial-use permission. Then build the render manifest automatically with `python 05_VIDEO_SCRIPTS/build_render_manifest.py --input scene_assets.json --out render_manifest.json`. `original:` and `ai_generated:` sources require an internal creation/rights record; a blank, guessed or placeholder license is rejected. The voice license fields are filled automatically from the generated voice manifest.
 
 Ön kontrol (video oluşturmadan):
 
