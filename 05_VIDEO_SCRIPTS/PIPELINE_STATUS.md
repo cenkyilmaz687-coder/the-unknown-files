@@ -7,6 +7,7 @@
 - Scene-level visual prompt generation (visual_prompts.md).
 - Local Piper adapter with per-model commercial-use/license metadata (generate_voiceovers.py).
 - Turkish and English SRT creation from human-reviewed timing data (prepare_captions.py).
+- Optional local faster-whisper transcription of the final Turkish and English voice tracks into timed SRT drafts (transcribe_captions.py); human proofreading remains mandatory.
 - Render manifest validation and path containment.
 - FFmpeg MP4 rendering for both language tracks.
 - Post-render FFprobe verification of dimensions, codecs, profile, frame rate, pixel format and duration.
@@ -17,7 +18,7 @@
 - No separate human source approval or owner topic approval is required.
 - Actual Piper model files must be installed locally; each model's license must permit commercial use.
 - Voice text must be reviewed and each generated voice track listened to.
-- Caption timings must be reviewed against the actual speech; the SRT generator does not perform speech recognition.
+- Automatically generated caption text and timings must be listened to and proofread against the actual speech; speech recognition can mishear proper nouns, numbers and technical terms.
 - Visual assets must be created or obtained, with real source and license details. Visual prompts are generated, but assets are not downloaded automatically.
 - Both complete MP4s are rendered and delivered to the owner. The owner watches and selects which videos to publish.
 - YouTube upload remains manual.
