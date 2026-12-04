@@ -44,12 +44,12 @@ Global kanal İngilizce ses ve gerektiğinde Türkçe altyazı kullanacaktır.
 
 ### 7. Araştırma ve doğrulama
 - Her önemli iddia güvenilir kaynaklarla kontrol edilecek.
-- Temel iddia için en az bir güvenilir ve bağımsız kaynak doğrudan destek sağlamalıdır.
+- Her önemli iddiayı doğrudan destekleyen en az bir güvenilir kaynak bulunmalıdır; ikinci bağımsız kaynak zorunlu değildir.
 - Önemli iddialar kaynaklarla eşleştirilecek.
 - Gerçek, iddia ve teori birbirinden ayrılacak.
 - Kaynak bağlantıları ve editör notları arşivlenecek.
 - Belirsiz bilgiler kesin gerçek gibi sunulmayacak.
-- İnsan editör onayı zorunludur.
+- Ayrı insan kaynak veya konu onayı istenmez; AI kaynak kontrolü geçtikten sonra proje sahibi yalnızca tamamlanmış videoları izleyerek yayın seçimini yapar.
 
 ### 8. İzleyici bağlılığı
 - İlk 2 saniyede merak oluşturulacak.

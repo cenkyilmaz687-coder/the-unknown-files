@@ -14,7 +14,7 @@ Claude's current task is limited to the independent editorial evaluation of the 
 ## Evaluation responsibilities
 - Evaluate every supplied topic exactly once.
 - Apply the seven agreed criteria and weights exactly.
-- Verify source reliability, independence, and direct support for the core claim.
+- Assess source reliability and whether at least one source directly supports the core claim. A second independent source is not mandatory.
 - Treat RSS records and accessible links as discovery/reachability only, not evidence.
 - Apply source vetoes conservatively and distinguish supported facts, partial support, disputed claims, hypotheses, and unknowns.
 - Independently return up to three eligible preferred topic IDs; do not pad.
@@ -23,7 +23,7 @@ Claude's current task is limited to the independent editorial evaluation of the 
 ## Project roles
 - ChatGPT: research orchestration, shortlist, independent evaluation, scripts, production preparation, and quality control.
 - Claude: independent second-opinion evaluation for this stage only.
-- Project owner: final editorial, source, topic, video, and publication approval.
+- Project owner: watches completed videos and chooses which to publish. There is no separate source or topic approval step.
 
 ## Safety and cost
 - Do not use paid APIs or incur costs.

@@ -52,3 +52,18 @@ Claude değerlendirmesi:
 Son karar:
 Onaylayan:
 Gerekçe:
+
+
+### Güncel üretim kararları — 04.12.2026
+
+Karar 007:
+Her önemli iddia için en az bir güvenilir ve iddiayı doğrudan destekleyen kaynak yeterlidir. İkinci bağımsız kaynak zorunlu değildir.
+
+Karar 008:
+Ayrı insan kaynak onayı ve ayrı konu onayı kaldırıldı. Proje sahibi yalnızca tamamlanmış videoları izledikten sonra yayınlanacak olanları seçer.
+
+Karar 009:
+Türkiye kanalı Türkçe seslendirme ve İngilizce altyazı kullanır. Global kanal İngilizce seslendirme kullanır; Türkçe altyazı isteğe bağlıdır ve varsayılan olarak üretilmez.
+
+Karar 010:
+ChatGPT araştırma, teknik otomasyon, senaryo ve kalite kontrolünü yürütür. Claude yalnızca aynı değerlendirme paketinde bağımsız konu değerlendirmesi yapar; repo erişimi veya teknik değişiklik yapmaz.

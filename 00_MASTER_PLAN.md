@@ -23,17 +23,17 @@ uluslararası bir YouTube markası oluşturmak.
 Proje sahibi: Cenk
 
 ChatGPT:
-Strateji, araştırma, senaryo ve kalite kontrol.
+Proje koordinasyonu, araştırma, senaryo, teknik otomasyon ve kalite kontrol.
 
 Claude:
-Teknik geliştirme, otomasyon ve bağımsız denetim.
+Yalnızca hazır değerlendirme paketinde bağımsız konu değerlendirmesi. Claude'ın repo erişimi veya teknik değişiklik yetkisi yoktur.
 
 ### Çalışma kuralları
 - Öncelik ücretsiz araçlar.
 - Özgün içerik üretilecek.
-- Bilgiler güvenilir kaynaklarla doğrulanacak.
+- Her önemli iddiayı doğrudan destekleyen en az bir güvenilir kaynak bulunacak; ikinci bağımsız kaynak zorunlu değil.
 - Telif haklarına dikkat edilecek.
-- Yayın öncesinde insan onayı alınacak.
+- Ayrı insan kaynak/konu onayı yok; proje sahibi tamamlanmış videoları izleyip hangilerini yayınlayacağını seçer.
 - Ücretli işlemler için proje sahibinin onayı gerekecek.
 
 ### Ana hedef
