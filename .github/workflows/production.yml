@@ -19,7 +19,7 @@ jobs:
   render:
     runs-on: ubuntu-latest
     env:
-      TOPIC_ID: $TOPIC_ID
+      TOPIC_ID: ${{ inputs.topic_id }}
     timeout-minutes: 90
     steps:
       - name: Validate topic ID
