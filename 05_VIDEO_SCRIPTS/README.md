@@ -26,7 +26,7 @@ python 05_VIDEO_SCRIPTS/build_selected_production_packs.py --queue topic_selecti
 
 A brief outside the consensus queue is rejected. Generated packs are saved as workflow artifacts.
 
-## 3. Generate voiceovers locally (optional Piper adapter)
+## 3. Generate bilingual voiceovers locally\n\nThe current candidate pair is FreyaTTS-small for Turkish and Piper `en_US-ljspeech-high` for English. FreyaTTS-small is published under Apache-2.0; the English LJ Speech voice's model card identifies the source dataset as public domain. Piper voice licensing is model-specific: never use Lessac-derived voices without a separate rights review.\n\nInstall FreyaTTS from its official repository and its listed requirements, install Piper CLI, and place the English ONNX model, its JSON config and its exact MODEL_CARD in the input folder:\n\n```bash\ngit clone https://github.com/freyavoiceai/FreyaTTS.git FreyaTTS\npython -m pip install -r FreyaTTS/requirements.txt\npython -m pip install piper-tts\n```\n\nDownload the English model files from the official `rhasspy/piper-voices` repository. Copy `VOICEOVER_INPUT.example.json`, paste the final narration texts and run:\n\n```bash\npython 05_VIDEO_SCRIPTS/generate_mixed_voiceovers.py --input voiceover_input.json --out audio --freyatts-path FreyaTTS\n```\n\nBoth tracks must be 45–60 seconds. The script records model licenses and hashes. Model license metadata is not a substitute for checking the exact model card and training chain.\n\nThe older all-Piper adapter remains available only for models whose exact commercial-use rights have been confirmed.\n\n## 5. Generate and review synchronized captions
 Install Piper and FFprobe on the production computer. Download only voice models whose exact model license permits the intended commercial use. Model licenses differ; do not assume the Piper engine license covers each voice model.
 
 Copy `VOICEOVER_INPUT.example.json` to a working folder, add the actual model files, paste the approved narration text, and record the model's exact license URL and attribution. Set `commercial_use_allowed` to `true` only after verifying the model's license.
@@ -53,10 +53,10 @@ python 05_VIDEO_SCRIPTS/prepare_captions.py --input caption_timings.json --out c
 
 This writes `captions_tr.srt` and `captions_en.srt`. Timing generation is not automatic speech recognition; a human must synchronize and proofread the captions.
 
-## 5. Prepare visual assets
+## 6. Prepare visual assets
 Use the production queue's `VIDEO_ASSET_PLAN.md` as the scene brief. For every image/video, record the exact source URL, creator, license, attribution, and download date. Keep assets in the same working folder as the render manifest. AI-generated visuals must not be presented as authentic archival evidence. The renderer blocks missing files, missing license/source records and paths outside the manifest folder.
 
-## 6. Render and verify both MP4s
+## 7. Render and verify both MP4s
 Copy `render_manifest.example.json` to the asset folder. Point it to the approved source register, scene images, voice WAVs and SRTs. Record each voice model's commercial-use license, license URL and explicit `commercial_use_allowed: true`. Every visual must record its exact source, creator, license URL, attribution and explicit commercial-use permission. `original:` and `ai_generated:` sources require an internal creation/rights record; a blank or guessed license is rejected.
 
 Ön kontrol (video oluşturmadan):
@@ -81,5 +81,5 @@ python 05_VIDEO_SCRIPTS/render_short.py --manifest work/render_manifest.json --o
 
 After rendering, FFprobe checks both outputs for H.264 High / Level 4.1, AAC, 1080×1920, 30 FPS, yuv420p and 45–60 seconds. A failed check blocks successful completion.
 
-## 7. Final quality and manual upload
+## 8. Final quality and manual upload
 Deliver both complete MP4s to the owner. The owner watches them and selects which versions to publish. Use `PUBLISHING_CHECKLIST.md` to verify factual accuracy, rights, audio, captions, mobile readability, title, description and channel before manual upload. Upload manually in YouTube Studio. No publishing API is used.
