@@ -2,7 +2,7 @@
 
 **Her sırrın bir hikâyesi vardır. / Every mystery has a story.**
 
-THE UNKNOWN FILES is an AI-assisted, human-approved YouTube Shorts research and production project. It operates separate Turkish and global-English publishing tracks.
+THE UNKNOWN FILES is an AI-assisted YouTube Shorts research and production project. It operates separate Turkish and global-English publishing tracks.
 
 ## Project status
 
@@ -13,7 +13,7 @@ THE UNKNOWN FILES is an AI-assisted, human-approved YouTube Shorts research and 
 - Separate human source approval and topic approval gates: removed. The owner only reviews completed videos and selects which to publish.
 - Automatic YouTube upload or publishing: **disabled**. The owner uploads approved videos manually.
 
-The project never treats an RSS item, search result, accessible URL, or model score as editorial proof.
+The project never treats an RSS item, search result, accessible URL, or model score as proof by itself. Each important factual claim needs at least one reliable source that directly supports it.
 
 ## Channel format
 
@@ -64,7 +64,7 @@ The main GitHub Actions workflow installs FFmpeg, runs the complete tests, then 
 ## Research and evaluation flow
 
 1. RSS feeds discover possible topics. These are unverified leads only.
-2. Source search discovers candidate publications and checks URL reachability. It does not verify claims or editorial independence.
+2. Source search discovers candidate publications and checks URL reachability. ChatGPT then checks whether at least one reliable source directly supports each key claim; a second independent source is not mandatory.
 3. Candidate pool and ChatGPT shortlist are pinned for one evaluation cycle.
 4. The exact package hash binds the shared topic set and rubric.
 5. ChatGPT and Claude evaluate the same package independently.
@@ -78,7 +78,7 @@ Detailed sequence: [Post-Claude execution runbook](docs/POST_CLAUDE_EXECUTION_RU
 
 ## Build a bilingual production pack
 
-For each topic selected by model consensus, complete a copy of `05_VIDEO_SCRIPTS/production_brief.example.json` with real source notes, approved scripts and licensed asset records.
+For each topic selected by model consensus, complete a copy of `05_VIDEO_SCRIPTS/production_brief.example.json` with real source notes, drafted scripts and licensed asset records.
 
 ```bash
 python 05_VIDEO_SCRIPTS/build_production_pack.py --input path/to/approved_brief.json --out production_output
