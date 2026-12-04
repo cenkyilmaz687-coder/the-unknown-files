@@ -39,6 +39,7 @@ def validate_brief(doc: dict) -> list[str]:
             s for s in sources
             if isinstance(s, dict)
             and s.get("status") in {"ai_checked", "approved"}
+            and s.get("source_type") != "rss_discovery"
             and s.get("direct_claim_support") is True
             and isinstance(s.get("url"), str)
             and s["url"].startswith(("https://", "http://"))
