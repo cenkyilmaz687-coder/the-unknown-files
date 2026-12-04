@@ -9,12 +9,12 @@ def manifest():
         "topic_id":"T001", "source_review_status":"ai_checked", "owner_topic_approval":"not_required",
         "owner_video_approval":False, "approved_sources_file":"approved_sources.md",
         "scenes":[
-            {"image":"a.png","duration_sec":25,"asset_source":"Original image","asset_license":"original"},
-            {"image":"b.png","duration_sec":25,"asset_source":"Licensed image","asset_license":"cc_by"}
+            {"image":"a.png","duration_sec":25,"asset_source":"original:THE UNKNOWN FILES","asset_creator":"THE UNKNOWN FILES","asset_license":"original","asset_license_url":"internal:original-creation-record","asset_attribution":"Original project visual","commercial_use_allowed":True},
+            {"image":"b.png","duration_sec":25,"asset_source":"https://example.org/image","asset_creator":"Example creator","asset_license":"cc_by","asset_license_url":"https://creativecommons.org/licenses/by/4.0/","asset_attribution":"Example creator / CC BY 4.0","commercial_use_allowed":True}
         ],
         "audio":{"tr":"tr.wav","en":"en.wav"},
         "subtitles":{"tr":"tr.srt","en":"en.srt"},
-        "voice_licenses":{"tr":{"provider":"Local recording","license":"Owner recording rights"},"en":{"provider":"Licensed TTS","license":"Commercial use permitted"}}
+        "voice_licenses":{"tr":{"provider":"Local recording","license":"Owner recording rights","license_url":"internal:owner-recording-rights","commercial_use_allowed":True},"en":{"provider":"Licensed TTS","license":"Commercial use permitted","license_url":"https://example.org/voice-license","commercial_use_allowed":True}}
     }
 
 
@@ -62,7 +62,25 @@ def test_audio_duration_must_match_scene_timeline(tmp_path):
 def test_voice_license_record_required(tmp_path):
     make_files(tmp_path); d=manifest(); d["voice_licenses"]["tr"]={"provider":"Piper"}
     errors=rs.validate_manifest(d,tmp_path,preview=True,duration_probe=lambda p:50)
-    assert any("commercial-use license" in e for e in errors)
+    assert any("voice provider, license and license URL" in e for e in errors)
+
+
+def test_visual_commercial_rights_are_mandatory(tmp_path):
+    make_files(tmp_path); d=manifest(); d["scenes"][0]["commercial_use_allowed"] = False
+    errors=rs.validate_manifest(d,tmp_path,preview=True,duration_probe=lambda p:50)
+    assert any("commercial-use permission" in e for e in errors)
+
+
+def test_visual_creator_and_license_url_are_mandatory(tmp_path):
+    make_files(tmp_path); d=manifest(); d["scenes"][1]["asset_license_url"] = ""
+    errors=rs.validate_manifest(d,tmp_path,preview=True,duration_probe=lambda p:50)
+    assert any("asset_license_url" in e for e in errors)
+
+
+def test_voice_commercial_rights_must_be_explicit(tmp_path):
+    make_files(tmp_path); d=manifest(); d["voice_licenses"]["en"]["commercial_use_allowed"] = False
+    errors=rs.validate_manifest(d,tmp_path,preview=True,duration_probe=lambda p:50)
+    assert any("voice commercial-use permission" in e for e in errors)
 
 
 def test_srt_timecode_required(tmp_path):
