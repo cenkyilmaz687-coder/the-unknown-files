@@ -5,7 +5,7 @@
 - At least one AI-checked reliable source directly supporting a key claim; no second independent source requirement.
 - Plain narration text export for both languages.
 - Scene-level visual prompt generation (visual_prompts.md).
-- Local Piper adapter with per-model commercial-use/license metadata (generate_voiceovers.py).
+- Mixed Turkish FreyaTTS-small / English Piper LJ Speech high adapter with per-model commercial-use/license metadata (generate_mixed_voiceovers.py); legacy Piper-only adapter retained for individually cleared voices.
 - Turkish and English SRT creation from human-reviewed timing data (prepare_captions.py).
 - Optional local faster-whisper transcription of the final Turkish and English voice tracks into timed SRT drafts (transcribe_captions.py); human proofreading remains mandatory.
 - Render manifest validation and path containment.
