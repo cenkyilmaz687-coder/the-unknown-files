@@ -61,7 +61,7 @@ def split_long_text(text: str, start: float, end: float, limit: int = 84) -> lis
 def normalize_segments(segments: Iterable, max_duration: float = 60.0) -> list[dict]:
     output: list[dict] = []
     for index, segment in enumerate(segments, 1):
-        text = re.sub(r"\\s+", " ", str(getattr(segment, "text", "")).strip())
+        text = re.sub(r"\s+", " ", str(getattr(segment, "text", "")).strip())
         try:
             start = float(segment.start)
             end = float(segment.end)
