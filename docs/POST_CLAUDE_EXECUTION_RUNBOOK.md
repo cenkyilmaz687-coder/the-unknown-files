@@ -40,22 +40,13 @@ Beklenen çıktılar:
 - `topic_selection/manual_evaluations/production_queue/production_queue.json`
 - Her seçilen konu klasöründe `RESEARCH_AND_SCRIPT_PROMPT.md`, `SOURCE_REVIEW_REQUIRED.json` ve `VIDEO_ASSET_PLAN.md`
 
-## 3. İnsan kaynak incelemesi
+## 3. Otomatik kaynak kontrolü
 
-Model değerlendirmeleri kaynak onayı değildir. Seçilen her konu için:
-- Yayıncı güvenilirliği kontrol edilir.
-- Kaynağın diğer kaynaklardan gerçekten bağımsız olup olmadığı kontrol edilir.
-- Kaynak metninin senaryoda kullanılacak iddiayı doğrudan desteklediği kontrol edilir.
-- Erişilebilir bağlantı tek başına kanıt kabul edilmez.
-- RSS keşif kaydı kanıt kabul edilmez.
-- En az bir güvenilir, bağımsız ve iddiayı doğrudan destekleyen kaynak insan editör tarafından onaylanır.
-- Editör notu ve inceleme tarihi kaydedilir.
-
-Kaynak incelemesi geçmeyen konu üretime alınmaz.
+Her önemli iddia için en az bir güvenilir ve doğrudan ilgili kaynak bulunur. İkinci bağımsız kaynak zorunlu değildir. RSS keşif kaydı tek başına kanıt sayılmaz. Kaynak içeriği iddiayı desteklemiyorsa iddia çıkarılır veya belirsiz olarak ifade edilir. Kaynak kontrolü araştırma aşamasında ChatGPT tarafından yapılır; ayrı insan editör onayı istenmez.
 
 ## 4. Senaryo ve üretim
 
-Kaynak incelemesinden sonra her konu için:
+Ortak ilk üç belirlendikten sonra her konu için:
 1. Türkçe 45–60 saniyelik özgün anlatım hazırlanır.
 2. İngilizce 45–60 saniyelik, global izleyiciye uyarlanmış anlatım hazırlanır.
 3. Her iddia onaylı kaynağa eşleştirilir.
@@ -68,17 +59,16 @@ Kaynak incelemesinden sonra her konu için:
 ## 5. Yayın kapısı
 
 Nihai render için üç ayrı koşul korunur:
-- İnsan kaynak incelemesi onaylı.
-- Proje sahibinin konu onayı verilmiş.
-- Proje sahibinin son video onayı verilmiş.
+- Türkçe ve İngilizce tamamlanmış videolar teknik kontrolden geçirilir ve proje sahibine sunulur.
+- Proje sahibi videoları izleyerek hangilerinin yayınlanacağını seçer. Öncesinde ayrı kaynak veya konu onayı istenmez.
 
 Türkçe ve İngilizce MP4 ayrı üretilir. YouTube'a otomatik yükleme yapılmaz; son yükleme manuel olarak proje sahibi tarafından gerçekleştirilir.
 
 ## 6. Değiştirilmeyecek güvenlik kuralları
 
 - Claude değerlendirmesi gelmeden ortak ilk üç seçilmiş gibi davranılmaz.
-- Model puanları editör kaynak onayının yerine geçmez.
+- Kaynak şartı: önemli iddiaları doğrudan destekleyen en az bir güvenilir kaynak; ikinci bağımsız kaynak zorunlu değildir.
 - Kaynak vetosu puanla aşılamaz.
 - Üçten az uygun konu varsa eksik yer doldurulmaz.
 - Telif/lisansı belirsiz görsel, müzik veya ses kullanılmaz.
-- İnsan onayı olmadan render/yayın yapılmaz.
+- Proje sahibinin seçmediği video yayınlanmaz; yükleme manuel yapılır.
