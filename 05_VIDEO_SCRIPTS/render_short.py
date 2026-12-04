@@ -50,7 +50,7 @@ def validate_manifest(doc: dict, base_dir: Path, preview: bool = False, duration
         errors.append("Approved source register file is missing or outside the manifest folder")
     else:
         source_text = source_register.read_text(encoding="utf-8")
-        if not source_text.strip() or not re.search(r"https?://\\S+", source_text):
+        if not source_text.strip() or not re.search(r"https?://\S+", source_text):
             errors.append("Approved source register must contain at least one real source URL")
         if "REPLACE_WITH" in source_text:
             errors.append("Approved source register still contains template placeholders")
