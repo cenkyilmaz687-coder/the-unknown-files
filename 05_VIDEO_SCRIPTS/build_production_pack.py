@@ -127,6 +127,72 @@ def build_pack(input_path: Path, output_dir: Path) -> Path:
         narration = " ".join(script[key].strip() for key in ("hook", "body", "closing"))
         (out / f"narration_{lang}.txt").write_text(narration + "\n", encoding="utf-8")
 
+    voiceover_input = {
+        "topic_id": doc["topic_id"],
+        "voices": {
+            "tr": {
+                "engine": "freyatts",
+                "model_id": "freyavoice/freya-tts",
+                "device": "cpu",
+                "text": " ".join(doc["scripts"]["tr"][key].strip() for key in ("hook", "body", "closing")),
+                "provider": "FreyaTTS-small",
+                "model_license": "Apache-2.0",
+                "license_url": "https://github.com/freyavoiceai/FreyaTTS/blob/main/LICENSE",
+                "attribution": "FreyaTTS-small by FreyaVoice; disclose synthetic narration where appropriate",
+                "commercial_use_allowed": True,
+            },
+            "en": {
+                "engine": "piper",
+                "model": "models/en_US-ljspeech-high.onnx",
+                "model_config": "models/en_US-ljspeech-high.onnx.json",
+                "model_card": "models/MODEL_CARD",
+                "text": " ".join(doc["scripts"]["en"][key].strip() for key in ("hook", "body", "closing")),
+                "provider": "Piper en_US-ljspeech-high",
+                "model_license": "Public Domain (LJ Speech dataset)",
+                "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/high/MODEL_CARD",
+                "attribution": "LJ Speech dataset; public-domain dataset",
+                "commercial_use_allowed": True,
+            },
+        },
+    }
+    (out / "voiceover_input.json").write_text(
+        json.dumps(voiceover_input, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+    )
+
+    scene_assets = {
+        "topic_id": doc["topic_id"],
+        "approved_sources_file": "approved_sources.md",
+        "scenes": [],
+    }
+    for i, scene in enumerate(doc["scenes"], 1):
+        scene_assets["scenes"].append({
+            "image": f"assets/scene_{i:02d}.png",
+            "start_sec": scene["start_sec"],
+            "end_sec": scene["end_sec"],
+            "visual_description": scene["visual_description"],
+            "asset_source": "REPLACE_WITH_SOURCE_URL_OR_ai_generated:provider-model",
+            "asset_creator": "REPLACE_WITH_ACTUAL_CREATOR_OR_GENERATOR",
+            "asset_license": "ai_generated",
+            "asset_license_url": "REPLACE_WITH_EXACT_LICENSE_URL_OR_INTERNAL_RIGHTS_RECORD",
+            "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION_OR_NONE",
+            "commercial_use_allowed": False,
+        })
+    (out / "scene_assets.json").write_text(
+        json.dumps(scene_assets, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+    )
+    assets_dir = out / "assets"
+    assets_dir.mkdir(exist_ok=True)
+    (assets_dir / "README.md").write_text(
+        "# Visual asset files\\n\\n"
+        "Place the final licensed/generated scene images here using the exact filenames in scene_assets.json. "
+        "Use vertical compositions suitable for 9:16 output.\\n\\n"
+        "Before rendering, replace every REPLACE_WITH field in scene_assets.json with the actual source, creator, "
+        "license URL or internal rights record, attribution, and confirmed commercial-use permission. "
+        "Do not mark commercial use true unless the exact asset terms permit it.\\n\\n"
+        "Never present generated illustrations as authentic archival or documentary evidence.\\n",
+        encoding="utf-8",
+    )
+
     with (out / "scene_plan.csv").open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["scene", "start_sec", "end_sec", "visual_description", "on_screen_text", "asset_source", "asset_license"])
         writer.writeheader()
@@ -179,7 +245,7 @@ No automatic publishing is performed by this tool.
         "languages": ["tr", "en"],
         "target_duration_seconds": [45, 60],
         "scene_count": len(doc["scenes"]),
-        "files": ["script_tr.md", "script_en.md", "narration_tr.txt", "narration_en.txt", "scene_plan.csv", "approved_sources.md", "visual_prompts.md", "quality_checklist.md"],
+        "files": ["script_tr.md", "script_en.md", "narration_tr.txt", "narration_en.txt", "voiceover_input.json", "scene_assets.json", "assets/README.md", "scene_plan.csv", "approved_sources.md", "visual_prompts.md", "quality_checklist.md"],
     }
     (out / "production_packet.json").write_text(json.dumps(packet, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return out

@@ -69,6 +69,14 @@ def test_bilingual_pack_and_owner_gate(tmp_path):
     assert (out / "script_tr.md").exists() and (out / "script_en.md").exists()
     assert (out / "narration_tr.txt").exists() and (out / "narration_en.txt").exists()
     assert (out / "visual_prompts.md").exists()
+    voice_input = json.loads((out / "voiceover_input.json").read_text(encoding="utf-8"))
+    assert voice_input["voices"]["tr"]["text"] == "Bu olay neden yaşandı? Araştırmanın Türkçe anlatımı. Sizce neden?"
+    assert voice_input["voices"]["en"]["engine"] == "piper"
+    scene_assets = json.loads((out / "scene_assets.json").read_text(encoding="utf-8"))
+    assert [scene["image"] for scene in scene_assets["scenes"]] == ["assets/scene_01.png", "assets/scene_02.png"]
+    assert scene_assets["scenes"][0]["commercial_use_allowed"] is False
+    assert (out / "assets" / "README.md").exists()
+    assert "voiceover_input.json" in packet["files"]
     assert packet["release_status"] == "production_quality_checks_pending_owner_video_selection_after_render"
     assert packet["languages"] == ["tr", "en"]
 
