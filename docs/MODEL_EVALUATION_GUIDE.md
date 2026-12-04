@@ -5,9 +5,10 @@ Generate two separate, blind editorial assessments of the exact same candidate s
 
 ## Files created by automation
 After a successful workflow run, download the artifact named `the-unknown-files-research`. Inside it, open:
-- `topic_selection/data/model_evaluations/evaluation_package.json`
-- `topic_selection/data/model_evaluations/CHATGPT_EVALUATION_PROMPT.md`
-- `topic_selection/data/model_evaluations/CLAUDE_EVALUATION_PROMPT.md`
+- `topic_selection/manual_evaluations/evaluation_package.json`
+- `topic_selection/manual_evaluations/CHATGPT_EVALUATION_PROMPT.md`
+- `topic_selection/manual_evaluations/CLAUDE_EVALUATION_PROMPT.md`
+- `topic_selection/manual_evaluations/CLAUDE_HANDOFF.zip`
 
 The package contains the same topic IDs, summaries, candidate source URLs, publisher labels, link-check status, and source types for both models.
 
