@@ -39,20 +39,20 @@ Discovery and source verification require internet access. Source search may use
 - A reachable link does not establish that the publisher is reliable.
 - Different domains do not automatically mean independent reporting.
 - Syndication, common ownership and shared wire-service origins must be checked.
-- The source must directly support the specific claim used in the script.
-- Human editor approval is mandatory before a production pack can be built.
+- At least one reliable source must directly support each important claim used in the script; a second independent source is not mandatory.
+- Separate human source approval is not required. The AI source check must pass before production packaging.
 
 The source-verification script intentionally does not set fact verification or editorial approval to approved automatically.
 
 ## GitHub Actions
 
-The main workflow is `.github/workflows/run.yml`. It installs Python dependencies and FFmpeg, runs the full test suite, then chooses one of two modes:
+The main workflow is `.github/workflows/run.yml`. It installs the research dependencies and chooses one of two modes. The separate `.github/workflows/test-suite.yml` workflow installs FFmpeg and runs the complete test suite:
 
 1. **Initial discovery mode:** runs research, RSS discovery, source-candidate search, review diagnostics and shortlist preparation.
 2. **Pinned evaluation mode:** when the candidate pool and ChatGPT shortlist are committed, skips fresh discovery so the same fixed package can be evaluated by both models.
 
-The workflow packages the exact shared evaluation input for Claude. It does not call a paid model API and does not fabricate Claude's independent assessment.
+The workflow packages the exact shared evaluation input for Claude. It does not call a paid model API and does not fabricate Claude's independent assessment. If both model evaluations are present, it validates consensus and builds bilingual production packs.
 
 ## Generated files
 
-Generated data lives under `07_AUTOMATION/data/`. Review reports and source-candidate records are diagnostics, not publication approvals. The project keeps source checks, model evaluations, human review and owner approvals as separate stages.
+Generated data lives under `07_AUTOMATION/data/`. Review reports and source-candidate records are diagnostics, not publication approvals. The project keeps source discovery/link checks, model evaluations, production quality checks and the owner's final video selection distinct. Separate human source and topic approvals are not production gates.

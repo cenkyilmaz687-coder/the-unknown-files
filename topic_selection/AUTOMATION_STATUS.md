@@ -2,41 +2,44 @@
 
 ## Automated stages
 
-1. RSS discovery keeps a history and filters duplicate links/titles.
-2. GDELT/Bing source search finds candidate publications and checks URL reachability. This is source discovery, not fact verification.
-3. prepare_shortlist.py creates a hashed candidate pool and a ChatGPT shortlist prompt.
-4. apply_shortlist.py validates ChatGPT's shortlist: exact pool hash, known unique IDs, one reason per selected topic, and a hard maximum of 10. It never pads the list.
-5. prepare_evaluation.py creates the exact shared evaluation package and matching ChatGPT/Claude prompts from those shortlisted topics.
-6. GitHub Actions prepares CLAUDE_HANDOFF.zip with the pinned package and matching Claude prompt.
-7. compare_evaluations.py validates both model JSON files. select_common_topics.py applies vetoes, independent-source counts, score thresholds, fact status, and disagreement rules, then writes common_selection.json and common_selection.md.
-8. The selection reports are included in the GitHub Actions artifact.
+1. RSS discovery collects possible topics and filters duplicate links/titles. RSS entries are leads, not evidence.
+2. Source search discovers candidate publications and checks link reachability. A reachable link is not proof that a publisher is reliable or that a claim is supported.
+3. ChatGPT reviews the candidate pool and selects up to 10 topics for the evaluation cycle. Fewer than 10 are allowed; the list is never padded.
+4. The exact shortlist and scoring rubric are frozen into one evaluation package with a package hash.
+5. ChatGPT and Claude independently evaluate the same package. The comparison tools reject missing, extra, duplicate, mismatched or invalid records.
+6. The consensus selector applies each model's source veto, factual-status checks, score threshold and material-disagreement rules. It selects up to three eligible topics and never pads the result.
+7. The production queue is created only for consensus topics. Bilingual production packs are generated for matching committed briefs.
+8. Research, evaluation and production artifacts are uploaded by GitHub Actions.
 
 ## Model stages that remain manual
 
-- ChatGPT must perform the semantic first-pass shortlist and its independent seven-criterion evaluation in the ChatGPT conversation. GitHub Actions does not call a paid model API.
-- Claude must perform its independent evaluation in the Claude web interface. There is no Anthropic API integration or API credential in this free/manual workflow.
-- The source search module only discovers candidate sources and checks whether links open. ChatGPT and Claude provide independent assessments, but these are opinions rather than editorial approvals. A human editor must still approve at least one reliable, independent source that directly supports the core claim before production.
-- The project owner chooses which completed video to publish.
+- ChatGPT performs the semantic shortlist and its independent evaluation in the ChatGPT conversation. GitHub Actions does not call a paid model API.
+- Claude performs its independent evaluation in the Claude web interface. There is no Anthropic API integration or API credential in this workflow.
+- Each important factual claim must have at least one reliable source that directly supports it. A second independent source is not mandatory. RSS records, search results and link reachability are not proof.
+- Separate human source approval and separate owner topic approval are not required. The owner reviews completed videos and chooses which to publish.
 
 ## Operating sequence
 
-1. Run the GitHub Actions workflow. Its artifact contains candidate_pool.json and CHATGPT_SHORTLIST_PROMPT.md.
-2. Use that prompt in ChatGPT. Return strict JSON as chatgpt_shortlist.json with the exact pool_hash and no more than 10 selected IDs.
-3. Put candidate_pool.json and chatgpt_shortlist.json in topic_selection/manual_evaluations/ and commit them to main. The assistant can perform the repository file update when the JSON is provided in chat.
-4. The next workflow run validates the shortlist and creates the shared evaluation package. Its artifact contains CLAUDE_HANDOFF.zip.
-5. Upload CLAUDE_HANDOFF.zip to Claude and request the JSON specified in its prompt. The ZIP contains only the exact evaluation package and Claude prompt; no GitHub repository access is required.
-6. Send claude_evaluation.json back in this chat. The ChatGPT evaluation JSON and Claude JSON are saved beside the exact evaluation_package.json. GitHub Actions validates both, generates the common top three, and prepares the production queue.
+1. Run the GitHub Actions workflow. In the initial discovery cycle, its artifact contains the candidate pool and ChatGPT shortlist prompt. In a pinned cycle, fresh discovery is skipped so the same fixed topic set can be evaluated.
+2. ChatGPT returns chatgpt_shortlist.json with the exact pool hash and no more than 10 selected IDs.
+3. Commit candidate_pool.json and chatgpt_shortlist.json to topic_selection/manual_evaluations/.
+4. Run the workflow again. It validates the shortlist, prepares the shared evaluation package and creates CLAUDE_HANDOFF.zip.
+5. Upload CLAUDE_HANDOFF.zip to Claude. The ZIP contains only evaluation_package.json and CLAUDE_EVALUATION_PROMPT.md.
+6. Save Claude's response as claude_evaluation.json beside the matching ChatGPT evaluation and package. The next workflow run validates both evaluations, creates the consensus selection and prepares the production queue.
+7. The production pack contains bilingual scripts, narration files, voiceover input, source register, scene timings, visual prompts and a scene-rights draft. Actual visual files and complete rights records are still required before rendering.
 
-## Common top-three rules
+## Consensus eligibility
 
 A topic is eligible only if both models:
 - evaluated the exact same package_hash;
 - set source_veto to false;
-- report at least one reliable independent source;
+- identify at least one reliable source directly supporting a key claim;
 - individually meet the configured weighted-score threshold (3.5);
 - do not differ by 2 or more points on any criterion; and
 - do not classify the core fact as disputed or unverified.
 
-Eligible topics are ranked by the mean of both weighted scores. Fewer than three eligible topics means fewer than three are returned; the system never pads the list. partially_supported topics may qualify but carry a visible script caveat.
+Eligible topics are ranked by the mean of both weighted scores. Fewer than three eligible topics means fewer than three are returned; the system never pads the list. Partially supported topics may qualify only with a clear caveat and without presenting unsupported details as facts.
 
-The committed candidate pool and evaluation package are immutable snapshots for that cycle. A source-review approval and the project owner's topic/video approvals remain mandatory before final production render. For a new cycle, replace the candidate_pool.json, chatgpt_shortlist.json, evaluation_package.json, chatgpt_evaluation.json, and claude_evaluation.json files together so no old model output can be paired with a new candidate set.
+## Final owner decision
+
+There is no separate source-approval or topic-approval step. Both completed language versions are delivered to the owner. The owner watches the videos and chooses which to publish. Uploading to YouTube remains manual.

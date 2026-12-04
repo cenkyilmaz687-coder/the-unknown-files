@@ -8,7 +8,7 @@ This folder contains candidate screening, independent model evaluation, and cons
 2. The exact selected shortlist (up to 10 topics) is frozen into one evaluation package with a package hash.
 3. ChatGPT and Claude receive the exact same package and evaluate all topics independently. Neither model sees the other's preferences before submitting.
 4. ChatGPT independently names its preferred top three. Claude independently names its preferred top three. Each choice must pass its own source and eligibility checks.
-5. The consensus selector prioritizes topics present in both independent top-three lists. If fewer than three overlap, it fills remaining places from candidates that pass both models' eligibility checks, ranked by the mean of both weighted scores. Any source veto, zero substantiated independent sources, blocked fact status, or material score disagreement excludes a candidate.
+5. The consensus selector prioritizes topics present in both independent top-three lists. If fewer than three overlap, it fills remaining places from candidates that pass both models' eligibility checks, ranked by the mean of both weighted scores. Any source veto, lack of a reliable source directly supporting a key claim, blocked fact status, or material score disagreement excludes a candidate.
 6. If fewer than three topics qualify, the system returns fewer than three. It never pads.
 7. The project owner chooses which completed video to publish.
 
@@ -28,6 +28,6 @@ Claude returns `claude_evaluation.json` in its response. It must not inspect, ed
 - Each model must provide up to three distinct preferred topic IDs, matching the number of eligible topics (never padding).
 - Missing, extra, duplicate, unknown, or mismatched records are rejected.
 - RSS and link reachability are discovery/check signals, not proof of claim support.
-- One reliable independent source directly supporting the core claim is the minimum.
+- At least one reliable source directly supporting a key claim is required; a second independent source is not mandatory.
 - The minimum eligible weighted score is 3.5; risk is reverse-oriented.
 - The final selection is based on both models, not a ChatGPT-only decision.
