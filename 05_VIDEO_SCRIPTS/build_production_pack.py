@@ -126,6 +126,9 @@ def build_pack(input_path: Path, output_dir: Path) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     for lang in LANGUAGES:
         (out / f"script_{lang}.md").write_text(render_script(doc, lang), encoding="utf-8")
+        script = doc["scripts"][lang]
+        narration = " ".join(script[key].strip() for key in ("hook", "body", "closing"))
+        (out / f"narration_{lang}.txt").write_text(narration + "\\n", encoding="utf-8")
 
     with (out / "scene_plan.csv").open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["scene", "start_sec", "end_sec", "visual_description", "on_screen_text", "asset_source", "asset_license"])
@@ -168,7 +171,7 @@ No automatic publishing is performed by this tool.
         "languages": ["tr", "en"],
         "target_duration_seconds": [45, 60],
         "scene_count": len(doc["scenes"]),
-        "files": ["script_tr.md", "script_en.md", "scene_plan.csv", "approved_sources.md", "quality_checklist.md"],
+        "files": ["script_tr.md", "script_en.md", "narration_tr.txt", "narration_en.txt", "scene_plan.csv", "approved_sources.md", "quality_checklist.md"],
     }
     (out / "production_packet.json").write_text(json.dumps(packet, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return out
