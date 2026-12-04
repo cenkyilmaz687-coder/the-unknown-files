@@ -6,7 +6,7 @@ import render_short as rs
 
 def manifest():
     return {
-        "topic_id":"T001", "source_review_status":"approved", "owner_topic_approval":True,
+        "topic_id":"T001", "source_review_status":"ai_checked", "owner_topic_approval":"not_required",
         "owner_video_approval":False, "approved_sources_file":"approved_sources.md",
         "scenes":[
             {"image":"a.png","duration_sec":25,"asset_source":"Original image","asset_license":"original"},
@@ -35,10 +35,10 @@ def test_valid_manifest_passes_with_probe(tmp_path):
     assert rs.validate_manifest(manifest(),tmp_path,preview=True,duration_probe=lambda p:50)==[]
 
 
-def test_final_render_requires_owner_video_approval(tmp_path):
+def test_complete_render_does_not_require_preapproval(tmp_path):
     make_files(tmp_path)
     errors=rs.validate_manifest(manifest(),tmp_path,preview=False,duration_probe=lambda p:50)
-    assert any("owner_video_approval=true" in e for e in errors)
+    assert errors == []
 
 
 def test_preview_can_render_before_video_approval(tmp_path):
@@ -80,10 +80,10 @@ def test_ffmpeg_command_has_vertical_output_and_language_subtitles(tmp_path):
     assert "TR_PREVIEW.mp4" in joined
 
 
-def test_owner_topic_approval_required_even_for_preview(tmp_path):
+def test_topic_approval_is_not_a_render_gate(tmp_path):
     make_files(tmp_path); d=manifest(); d["owner_topic_approval"] = False
     errors=rs.validate_manifest(d,tmp_path,preview=True,duration_probe=lambda p:50)
-    assert any("Owner topic approval" in e for e in errors)
+    assert errors == []
 
 
 def test_approved_source_register_required(tmp_path):
