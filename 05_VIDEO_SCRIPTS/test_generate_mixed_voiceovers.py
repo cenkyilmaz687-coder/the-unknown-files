@@ -24,7 +24,7 @@ def input_doc():
                 "model_config": "models/en_US-ljspeech-high.onnx.json",
                 "model_card": "models/MODEL_CARD",
                 "text": "English narration text.", "provider": "Piper",
-                "model_license": "Public Domain",
+                "model_license": "Public Domain (LJ Speech dataset)",
                 "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/high/MODEL_CARD",
                 "attribution": "LJ Speech Dataset; public domain",
                 "commercial_use_allowed": True
