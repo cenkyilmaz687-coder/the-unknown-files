@@ -19,8 +19,8 @@ The project never treats an RSS item, search result, accessible URL, or model sc
 
 | Track | Narration | Captions |
 |---|---|---|
-| Türkiye | Turkish | English optional |
-| Global | English | Turkish optional |
+| Türkiye | Turkish | English (required) |
+| Global | English | Turkish (optional; off by default) |
 
 Target format: 45–60 seconds, 9:16 vertical, strong opening hook, original/adapted narration, synchronized captions, and visuals with documented sources and licenses.
 
@@ -59,7 +59,7 @@ Run the complete test suite from the repository root:
 PYTHONPATH=topic_selection python -m pytest -v --import-mode=importlib
 ```
 
-The main GitHub Actions workflow installs FFmpeg, runs the complete tests, then prepares or validates the current model-evaluation handoff. A separate test workflow also runs on relevant pushes.
+The dedicated test-suite workflow installs FFmpeg and runs the complete test suite. The main automation workflow focuses on discovery/evaluation packaging and production preparation.
 
 ## Research and evaluation flow
 
@@ -84,11 +84,11 @@ For each topic selected by model consensus, complete a copy of `05_VIDEO_SCRIPTS
 python 05_VIDEO_SCRIPTS/build_production_pack.py --input path/to/approved_brief.json --out production_output
 ```
 
-This creates Turkish and English scripts and narration text, scene-plan CSV, approved-source register, visual-generation prompts, quality checklist and packet metadata. It requires at least one AI-checked reliable source that directly supports a key claim. A second independent source and separate human source approval are not required.
+This creates Turkish and English scripts and narration text, a prefilled voiceover_input.json, a scene_assets.json draft with scene timings, an assets folder guide, scene-plan CSV, approved-source register, visual-generation prompts, quality checklist and packet metadata. It requires at least one AI-checked reliable source that directly supports a key claim. A second independent source and separate human source approval are not required.
 
 ## Render a preview
 
-Prepare a render manifest from `05_VIDEO_SCRIPTS/render_manifest.example.json`. Keep all referenced files in the manifest folder. Confirm that both voice tracks, SRT files and commercial-use voice licenses are recorded.
+Prepare a render manifest from `05_VIDEO_SCRIPTS/render_manifest.example.json`. Keep all referenced files in the manifest folder. Confirm that both voice tracks and commercial-use voice licenses are recorded. The Türkiye video requires English subtitles; the Global video has no subtitles by default, with Turkish subtitles optional.
 
 ```bash
 python 05_VIDEO_SCRIPTS/render_short.py --manifest path/to/render_manifest.json --out rendered_videos --preview

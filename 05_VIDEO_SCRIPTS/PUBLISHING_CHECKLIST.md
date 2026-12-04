@@ -20,7 +20,8 @@ Bu liste her dil sürümü için ayrı doldurulur. Bütün kutular tamamlanmadan
 - [ ] H.264 video ve AAC ses
 - [ ] Süre 45–60 saniye
 - [ ] Ses net, dengeli ve telaffuz doğru
-- [ ] Altyazı konuşmayla senkron
+- [ ] Türkiye sürümünde İngilizce altyazı Türkçe seslendirmeyle senkron
+- [ ] Global sürümde Türkçe altyazı kullanılacaksa İngilizce seslendirmeyle senkron
 - [ ] Yazılar mobil ekranda okunuyor ve güvenli alan içinde
 - [ ] İlk iki saniye güçlü ve konuya uygun
 - [ ] Görsel geçişleri, ses ve altyazı birlikte izlendi
