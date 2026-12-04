@@ -10,7 +10,7 @@ BLOCKED_FACT_STATUSES = {"disputed", "unverified"}
 
 
 def select_common(package: dict, chatgpt: dict, claude: dict) -> dict:
-    """Prioritize shared independent preferences, then fill by mean score from jointly eligible topics."""
+    """Prioritize shared model preferences, then fill by mean score from jointly eligible topics."""
     compared = comparison.compare(package, chatgpt, claude)
     rules = package.get("criteria", {}).get("selection", {})
     minimum_score = rules.get("min_eligible_weighted_score", 3.5)
@@ -33,7 +33,7 @@ def select_common(package: dict, chatgpt: dict, claude: dict) -> dict:
         claude_score = row["claude_diagnostic_average"]
 
         if veto["blocked"]:
-            reasons.append("En az bir model kaynak vetosu verdi veya bağımsız kaynak sayısı sıfır.")
+            reasons.append("En az bir model kaynak vetosu verdi veya güvenilir kaynak sayısı sıfır.")
         if chatgpt_score < minimum_score:
             reasons.append(f"ChatGPT puanı eşik altında: {chatgpt_score} < {minimum_score}.")
         if claude_score < minimum_score:
@@ -43,7 +43,7 @@ def select_common(package: dict, chatgpt: dict, claude: dict) -> dict:
         if facts["chatgpt"] in BLOCKED_FACT_STATUSES or facts["claude"] in BLOCKED_FACT_STATUSES:
             reasons.append("Modellerden en az biri temel olguları disputed/unverified olarak işaretledi.")
         if counts["chatgpt"] < 1 or counts["claude"] < 1:
-            reasons.append("Her iki modelde de en az bir bağımsız kaynak şartı sağlanmadı.")
+            reasons.append("Her iki modelde de en az bir güvenilir kaynak doğrulanamadı.")
 
         item = {
             "topic_id": row["topic_id"],
@@ -101,7 +101,7 @@ def select_common(package: dict, chatgpt: dict, claude: dict) -> dict:
             "top_n": top_n,
             "minimum_score_per_model": minimum_score,
             "both_models_must_pass_source_veto": True,
-            "minimum_independent_sources_per_model": 1,
+            "minimum_reliable_sources_per_model": 1,
             "material_disagreement_blocks_automatic_selection": True,
             "blocked_fact_statuses": sorted(BLOCKED_FACT_STATUSES),
             "ranking": "Prioritize topics independently selected by both models; fill remaining places by mean of both weighted scores; ties broken by topic_id.",
@@ -118,7 +118,7 @@ def select_common(package: dict, chatgpt: dict, claude: dict) -> dict:
             "selected": len(selected),
             "deferred": len(deferred),
         },
-        "owner_role": "ChatGPT and Claude each independently selected three topics. Shared selections are prioritized; remaining places use the mean of both models weighted scores after all veto and eligibility checks. The project owner retains final publication approval.",
+        "owner_role": "ChatGPT and Claude each independently selected three topics. Shared selections are prioritized; remaining places use the mean of both models weighted scores after all veto and eligibility checks. The project owner reviews completed videos and chooses which to publish.",
     }
 
 
@@ -153,7 +153,7 @@ def render_markdown(doc: dict) -> str:
     lines.extend([
         "",
         "Seçim yalnızca aynı package_hash ile doğrulanmış iki model JSON'una dayanır. "
-        "Herhangi bir veto, sıfır bağımsız kaynak, düşük puan, ciddi kriter anlaşmazlığı "
+        "Herhangi bir veto, sıfır güvenilir kaynak, düşük puan, ciddi kriter anlaşmazlığı "
         "veya disputed/unverified olgu durumu otomatik seçimi engeller.",
         "",
     ])
