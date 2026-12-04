@@ -51,6 +51,12 @@ def validate_input(doc: dict, base_dir: Path) -> list[str]:
         if expected_engine == "freyatts":
             if voice.get("model_id") != "freyavoice/freya-tts":
                 errors.append("tr: model_id must be the reviewed FreyaTTS-small model")
+            if voice.get("model_license") != "Apache-2.0":
+                errors.append("tr: model_license must match the reviewed FreyaTTS-small Apache-2.0 license")
+            if voice.get("license_url") != "https://github.com/freyavoiceai/FreyaTTS/blob/main/LICENSE":
+                errors.append("tr: license_url must point to the official FreyaTTS license")
+            if voice.get("provider") != "FreyaTTS-small":
+                errors.append("tr: provider must identify FreyaTTS-small")
         else:
             if voice.get("model") != "models/en_US-ljspeech-high.onnx":
                 errors.append("en: only the reviewed en_US-ljspeech-high voice is allowed by this preset")
