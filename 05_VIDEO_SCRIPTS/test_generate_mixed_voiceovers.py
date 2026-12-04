@@ -25,7 +25,7 @@ def input_doc():
                 "model_card": "models/MODEL_CARD",
                 "text": "English narration text.", "provider": "Piper",
                 "model_license": "Public Domain",
-                "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/high/MODEL_CARD",
+                "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/high/MODEL_CARD",
                 "attribution": "LJ Speech Dataset; public domain",
                 "commercial_use_allowed": True
             }
@@ -38,6 +38,10 @@ def test_valid_mixed_voice_input(tmp_path):
     model_dir.mkdir()
     for name in ("en_US-ljspeech-high.onnx", "en_US-ljspeech-high.onnx.json", "MODEL_CARD"):
         (model_dir / name).write_bytes(b"model")
+    (model_dir / "MODEL_CARD").write_text(
+        "# Model card for ljspeech\\nDataset: LJ Speech\\nLicense: public domain\\n",
+        encoding="utf-8",
+    )
     assert gv.validate_input(input_doc(), tmp_path) == []
 
 
