@@ -2,24 +2,23 @@
   "topic_id": "REPLACE_WITH_APPROVED_TOPIC_ID",
   "title": "REPLACE_WITH_APPROVED_TITLE",
   "category": "REPLACE_WITH_CATEGORY",
-  "source_review_status": "pending",
-  "owner_topic_approval": false,
+  "source_review_status": "ai_checked",
+  "owner_topic_approval": "not_required",
   "sources": [
     {
       "url": "REPLACE_WITH_REAL_SOURCE_URL",
       "publisher": "REPLACE_WITH_PUBLISHER",
-      "status": "pending",
-      "source_type": "independent_candidate",
-      "independent": false,
-      "direct_claim_support": false,
-      "editor_note": "Complete only after a human editor verifies this source."
+      "status": "ai_checked",
+      "source_type": "reliable_source",
+      "direct_claim_support": true,
+      "verification_note": "Record how this source directly supports the key claim."
     }
   ],
   "scripts": {
     "tr": {
       "title": "Türkçe başlık",
       "hook": "Türkçe ilk iki saniyelik giriş.",
-      "body": "İnsan editörün onayladığı iddialara dayalı Türkçe ana anlatım.",
+      "body": "En az bir güvenilir kaynakla desteklenen iddialara dayalı Türkçe ana anlatım.",
       "closing": "Türkçe kapanış sorusu."
     },
     "en": {
