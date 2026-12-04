@@ -11,6 +11,7 @@ LANGUAGES = {"tr": "Türkçe", "en": "English"}
 
 
 class ProductionPackError(ValueError):
+    """Raised when the automated source or bilingual production brief is invalid."""
     pass
 
 
