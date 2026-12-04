@@ -7,7 +7,7 @@ def fixture(topic_count=1):
     package={"package_version":"1.0","topics":topics,"topic_count":topic_count,"criteria":{"criteria":criteria,"selection":{"disagreement_gap_threshold":2}},"rubric_status":"aligned"}
     package["package_hash"]=ce.package_fingerprint(package)
     def model(name,veto=False):
-        scores={k:{"score":3,"reason":"evidence based"} for k in weights}
+        scores={k:{"score":4,"reason":"evidence based"} for k in weights}
         rows=[{"topic_id":topic["id"],"scores":scores,"source_veto":veto,"independent_source_count":1,"fact_status":"partially_supported"} for topic in topics]
         eligible=[] if veto else topics
         preferred=[topic["id"] for topic in eligible[:3]]
@@ -24,13 +24,13 @@ def test_comparison_never_selects_final_top_three():
 def test_weighted_average_uses_configured_weights_and_orients_risk():
     p,a,b=fixture(); a["evaluations"][0]["scores"]["risk"]["score"]=5; a["preferred_top_three"]=[]
     result=ce.compare(p,a,b)
-    assert result["results"][0]["chatgpt_diagnostic_average"]==2.9
+    assert result["results"][0]["chatgpt_diagnostic_average"]==3.85
 
 def test_weighted_average_reflects_criterion_weight():
     p,a,b=fixture()
     a["evaluations"][0]["scores"]["source_verifiability"]["score"]=5
     result=ce.compare(p,a,b)
-    assert result["results"][0]["chatgpt_diagnostic_average"]==3.5
+    assert result["results"][0]["chatgpt_diagnostic_average"]==4.25
 
 def test_missing_topic_evaluation_rejected():
     p,a,b=fixture(); b["evaluations"]=[]
