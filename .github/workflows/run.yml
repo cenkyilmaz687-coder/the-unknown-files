@@ -198,7 +198,7 @@ jobs:
             python 05_VIDEO_SCRIPTS/build_selected_production_packs.py \
               --queue "$queue_file" \
               --brief-dir "$brief_dir" \
-              --out 05_VIDEO_SCRIPTS/production_output
+              --out 05_VIDEO_SCRIPTS/production_briefs
           else
             echo "No two-model consensus queue yet; bilingual production packs are waiting for model evaluations."
           fi
@@ -216,6 +216,6 @@ jobs:
             07_AUTOMATION/data/
             topic_selection/data/
             topic_selection/manual_evaluations/
-            05_VIDEO_SCRIPTS/production_output/
+            05_VIDEO_SCRIPTS/production_briefs/
           if-no-files-found: warn
           retention-days: 14
