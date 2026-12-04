@@ -1,0 +1,101 @@
+name: THE UNKNOWN FILES — Voice Model Smoke Test
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/voice-smoke-test.yml"
+      - "05_VIDEO_SCRIPTS/generate_mixed_voiceovers.py"
+      - "05_VIDEO_SCRIPTS/download_voice_models.py"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: the-unknown-files-voice-smoke-test
+  cancel-in-progress: false
+
+jobs:
+  voice-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          ffprobe -version
+
+      - name: Install Piper and FreyaTTS
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install piper-tts
+          git clone --depth 1 https://github.com/freyavoiceai/FreyaTTS.git FreyaTTS
+          python -m pip install -r FreyaTTS/requirements.txt
+
+      - name: Download pinned English voice model
+        run: |
+          mkdir -p /tmp/voice-smoke/models
+          python 05_VIDEO_SCRIPTS/download_voice_models.py --out /tmp/voice-smoke/models
+
+      - name: Create non-publishing smoke-test narration
+        shell: bash
+        run: |
+          cat > /tmp/voice-smoke/voiceover_input.json <<'JSON'
+          {
+            "topic_id": "VOICE-SMOKE-TEST",
+            "voices": {
+              "tr": {
+                "engine": "freyatts",
+                "model_id": "freyavoice/freya-tts",
+                "device": "cpu",
+                "text": "Bu çalışma, ses üretim sisteminin teknik kontrolü için hazırlanmış kısa bir deneme metnidir. Burada amaç gerçek bir olay anlatmak veya izleyiciye bilgi vermek değildir. Türkçe sesin anlaşılır, dengeli ve doğal duyulması beklenir. Kelimeler açık biçimde telaffuz edilmeli, cümleler arasında uygun duraklamalar bulunmalı ve anlatım gereksiz yere hızlanmamalıdır. Ses dosyasının başlangıcı ve sonu kesilmemeli, arka planda rahatsız edici bir gürültü oluşmamalıdır. Bu örnek yalnızca modelin çalıştığını, WAV dosyası ürettiğini ve sürenin hedef aralıkta kaldığını doğrulamak için kullanılacaktır. Gerçek videolarda her metin ayrıca kontrol edilecek, özel isimlerin ve sayıların telaffuzu dinlenecek, ses seviyesi görüntüyle birlikte değerlendirilecektir. Bu test herhangi bir videoyu yayımlamaz ve YouTube hesabına erişmez.",
+                "provider": "FreyaTTS-small",
+                "model_license": "Apache-2.0",
+                "license_url": "https://github.com/freyavoiceai/FreyaTTS/blob/main/LICENSE",
+                "attribution": "FreyaTTS-small by FreyaVoice; synthetic test narration",
+                "commercial_use_allowed": true
+              },
+              "en": {
+                "engine": "piper",
+                "model": "models/en_US-ljspeech-high.onnx",
+                "model_config": "models/en_US-ljspeech-high.onnx.json",
+                "model_card": "models/MODEL_CARD",
+                "text": "This short passage is a technical voice-generation check, not a factual story and not a finished video script. The purpose is to confirm that the English voice can produce a clear and steady narration file. Words should sound natural, sentence breaks should be easy to follow, and the pace should remain comfortable for a short documentary format. The recording should begin cleanly, finish without clipping, and contain no unexpected background noise. The generated WAV file will be checked for its duration, file integrity, and basic audio properties. A real production script will always receive a separate pronunciation and editorial review. Names, dates, numbers, and technical terms will be listened to carefully before any final render. This sample does not describe a real event, does not make a historical or scientific claim, and will not be published. It is used only to verify that the selected model and command-line adapter work together on the GitHub runner.",
+                "provider": "Piper en_US-ljspeech-high",
+                "model_license": "Public Domain (LJ Speech dataset)",
+                "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/high/MODEL_CARD",
+                "attribution": "LJ Speech dataset; public-domain test voice",
+                "commercial_use_allowed": true
+              }
+            }
+          }
+          JSON
+
+      - name: Generate both test voice tracks
+        run: |
+          python 05_VIDEO_SCRIPTS/generate_mixed_voiceovers.py \
+            --input /tmp/voice-smoke/voiceover_input.json \
+            --out /tmp/voice-smoke/audio \
+            --freyatts-path FreyaTTS
+
+      - name: Upload smoke-test audio and license manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: THE-UNKNOWN-FILES-VOICE-SMOKE-TEST
+          path: |
+            /tmp/voice-smoke/audio/voiceover_tr.wav
+            /tmp/voice-smoke/audio/voiceover_en.wav
+            /tmp/voice-smoke/audio/voiceover_manifest.json
+          if-no-files-found: error
+          retention-days: 7
