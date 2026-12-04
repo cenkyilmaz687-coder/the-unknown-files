@@ -156,7 +156,7 @@ def build_pack(input_path: Path, output_dir: Path) -> Path:
         },
     }
     (out / "voiceover_input.json").write_text(
-        json.dumps(voiceover_input, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(voiceover_input, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
     scene_assets = {
@@ -178,18 +178,18 @@ def build_pack(input_path: Path, output_dir: Path) -> Path:
             "commercial_use_allowed": False,
         })
     (out / "scene_assets.json").write_text(
-        json.dumps(scene_assets, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(scene_assets, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     assets_dir = out / "assets"
     assets_dir.mkdir(exist_ok=True)
     (assets_dir / "README.md").write_text(
-        "# Visual asset files\\n\\n"
+        "# Visual asset files\n\n"
         "Place the final licensed/generated scene images here using the exact filenames in scene_assets.json. "
-        "Use vertical compositions suitable for 9:16 output.\\n\\n"
+        "Use vertical compositions suitable for 9:16 output.\n\n"
         "Before rendering, replace every REPLACE_WITH field in scene_assets.json with the actual source, creator, "
         "license URL or internal rights record, attribution, and confirmed commercial-use permission. "
-        "Do not mark commercial use true unless the exact asset terms permit it.\\n\\n"
-        "Never present generated illustrations as authentic archival or documentary evidence.\\n",
+        "Do not mark commercial use true unless the exact asset terms permit it.\n\n"
+        "Never present generated illustrations as authentic archival or documentary evidence.\n",
         encoding="utf-8",
     )
 
