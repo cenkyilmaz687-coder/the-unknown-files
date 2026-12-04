@@ -1,0 +1,10 @@
+{
+  "tr": [
+    {"start_sec": 0.0, "end_sec": 2.8, "text": "Bu olayın arkasında ne vardı?"},
+    {"start_sec": 2.8, "end_sec": 6.0, "text": "İlk kanıt beklenmedik bir yerdeydi."}
+  ],
+  "en": [
+    {"start_sec": 0.0, "end_sec": 2.8, "text": "What was behind this event?"},
+    {"start_sec": 2.8, "end_sec": 6.0, "text": "The first clue was somewhere unexpected."}
+  ]
+}
