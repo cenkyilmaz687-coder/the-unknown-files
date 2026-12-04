@@ -59,6 +59,14 @@ Use the production queue's `VIDEO_ASSET_PLAN.md` as the scene brief. For every i
 ## 6. Render and verify both MP4s
 Copy `render_manifest.example.json` to the asset folder. Point it to the approved source register, scene images, voice WAVs and SRTs. Record each voice model's commercial-use license, license URL and explicit `commercial_use_allowed: true`. Every visual must record its exact source, creator, license URL, attribution and explicit commercial-use permission. `original:` and `ai_generated:` sources require an internal creation/rights record; a blank or guessed license is rejected.
 
+Ön kontrol (video oluşturmadan):
+
+```bash
+python 05_VIDEO_SCRIPTS/render_short.py --manifest work/render_manifest.json --check-only
+```
+
+Bu kontrol her sahnenin dosyasını, ticari kullanım hakkını, kaynak/yaratıcı/atıf bilgilerini, ses lisanslarını, SRT zaman kodlarını ve süre uyumunu denetler. Eksik hak kaydı varsa render başlamaz.
+
 Preview:
 
 ```bash
