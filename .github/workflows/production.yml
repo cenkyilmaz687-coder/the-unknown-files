@@ -18,12 +18,14 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
+    env:
+      TOPIC_ID: $TOPIC_ID
     timeout-minutes: 90
     steps:
       - name: Validate topic ID
         shell: bash
         run: |
-          if [[ ! "${{ inputs.topic_id }}" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$ ]]; then
+          if [[ ! "$TOPIC_ID" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$ ]]; then
             echo "Invalid topic_id"
             exit 1
           fi
@@ -55,19 +57,26 @@ jobs:
 
       - name: Prepare pinned English voice model
         run: |
-          python 05_VIDEO_SCRIPTS/download_voice_models.py --out "05_VIDEO_SCRIPTS/production_briefs/${{ inputs.topic_id }}/models"
+          python 05_VIDEO_SCRIPTS/download_voice_models.py --out "05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID/models"
 
       - name: Generate Turkish and English voiceovers
         run: |
-          topic_dir="05_VIDEO_SCRIPTS/production_briefs/${{ inputs.topic_id }}"
+          topic_dir="05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID"
           python 05_VIDEO_SCRIPTS/generate_mixed_voiceovers.py \
             --input "$topic_dir/voiceover_input.json" \
             --out "$topic_dir/audio" \
             --freyatts-path FreyaTTS
 
+      - name: Sync exact voice rights into render manifest
+        run: |
+          topic_dir="05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID"
+          python 05_VIDEO_SCRIPTS/sync_voice_licenses.py \
+            --render-manifest "$topic_dir/render_manifest.json" \
+            --voice-manifest "$topic_dir/audio/voiceover_manifest.json"
+
       - name: Generate timed captions from final audio
         run: |
-          topic_dir="05_VIDEO_SCRIPTS/production_briefs/${{ inputs.topic_id }}"
+          topic_dir="05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID"
           python 05_VIDEO_SCRIPTS/transcribe_captions.py \
             --tr-audio "$topic_dir/audio/voiceover_tr.wav" \
             --en-audio "$topic_dir/audio/voiceover_en.wav" \
@@ -76,14 +85,14 @@ jobs:
 
       - name: Validate all assets and rights before rendering
         run: |
-          topic_dir="05_VIDEO_SCRIPTS/production_briefs/${{ inputs.topic_id }}"
+          topic_dir="05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID"
           python 05_VIDEO_SCRIPTS/render_short.py \
             --manifest "$topic_dir/render_manifest.json" \
             --check-only
 
       - name: Render both completed videos
         run: |
-          topic_dir="05_VIDEO_SCRIPTS/production_briefs/${{ inputs.topic_id }}"
+          topic_dir="05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID"
           python 05_VIDEO_SCRIPTS/render_short.py \
             --manifest "$topic_dir/render_manifest.json" \
             --out "$topic_dir/rendered"
@@ -93,9 +102,9 @@ jobs:
         with:
           name: THE-UNKNOWN-FILES-${{ inputs.topic_id }}-TR-EN
           path: |
-            05_VIDEO_SCRIPTS/production_briefs/${{ inputs.topic_id }}/rendered/TR.mp4
-            05_VIDEO_SCRIPTS/production_briefs/${{ inputs.topic_id }}/rendered/EN.mp4
-            05_VIDEO_SCRIPTS/production_briefs/${{ inputs.topic_id }}/audio/voiceover_manifest.json
-            05_VIDEO_SCRIPTS/production_briefs/${{ inputs.topic_id }}/captions/transcription_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID/rendered/TR.mp4
+            05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID/rendered/EN.mp4
+            05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID/audio/voiceover_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID/captions/transcription_manifest.json
           if-no-files-found: error
           retention-days: 14
