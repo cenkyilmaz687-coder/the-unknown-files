@@ -164,3 +164,27 @@ def test_voice_license_placeholders_are_rejected(tmp_path):
     doc["voice_licenses"]["en"]["license_url"] = "https://REPLACE_WITH_LICENSE"
     errors = rs.validate_manifest(doc, tmp_path, preview=True, duration_probe=lambda p: 50)
     assert any("not placeholders" in error for error in errors)
+
+def test_english_video_does_not_require_optional_turkish_subtitles(tmp_path):
+    make_files(tmp_path)
+    doc = manifest()
+    doc["subtitles"].pop("en")
+    (tmp_path / "en.srt").unlink()
+    assert rs.validate_manifest(doc, tmp_path, preview=True, duration_probe=lambda p: 50) == []
+
+
+def test_turkish_video_requires_english_subtitles(tmp_path):
+    make_files(tmp_path)
+    doc = manifest()
+    doc["subtitles"].pop("tr")
+    errors = rs.validate_manifest(doc, tmp_path, preview=True, duration_probe=lambda p: 50)
+    assert any("English subtitle SRT is required" in error for error in errors)
+
+
+def test_render_command_can_omit_optional_english_subtitles(tmp_path):
+    doc = manifest()
+    doc["subtitles"].pop("en")
+    cmd = rs.build_command(doc, tmp_path, "en", tmp_path / "EN.mp4")
+    joined = " ".join(cmd)
+    assert "subtitles=" not in joined
+    assert "[base]" in joined
