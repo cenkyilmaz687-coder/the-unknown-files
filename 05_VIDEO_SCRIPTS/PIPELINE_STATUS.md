@@ -8,7 +8,7 @@
 - Mixed Turkish FreyaTTS-small / English Piper LJ Speech high adapter with per-model commercial-use/license metadata (generate_mixed_voiceovers.py); pinned English model downloader and rights manifest sync added. No actual model files/audio generated yet.
 - Turkish and English SRT creation from human-reviewed timing data (prepare_captions.py).
 - Optional local faster-whisper transcription of the final Turkish and English voice tracks into timed SRT drafts (transcribe_captions.py); human proofreading remains mandatory.
-- Render manifest validation and path containment.
+- Render manifest generation from a checked scene rights register (build_render_manifest.py), strict validation and path containment.
 - FFmpeg MP4 rendering for both language tracks.
 - Post-render FFprobe verification of dimensions, codecs, profile, frame rate, pixel format and duration.
 - Automated unit and synthetic render integration tests in GitHub Actions.
