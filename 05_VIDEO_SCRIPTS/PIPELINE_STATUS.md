@@ -2,7 +2,7 @@
 
 ## Automated and testable
 - Bilingual script pack generation (build_production_pack.py).
-- Two distinct human-approved independent source domains required by the production pack.
+- At least one AI-checked reliable source directly supporting a key claim; no second independent source requirement.
 - Plain narration text export for both languages.
 - Scene-level visual prompt generation (visual_prompts.md).
 - Local Piper adapter with per-model commercial-use/license metadata (generate_voiceovers.py).
@@ -13,14 +13,14 @@
 - Automated unit and synthetic render integration tests in GitHub Actions.
 
 ## Human/local prerequisites
-- A human editor must verify source independence and claim support and approve the source register.
-- The owner must approve the topic before production packaging/render preview.
+- AI research checks source reliability and direct support for important factual claims. Unsupported claims are omitted or clearly labelled uncertain.
+- No separate human source approval or owner topic approval is required.
 - Actual Piper model files must be installed locally; each model's license must permit commercial use.
 - Voice text must be reviewed and each generated voice track listened to.
 - Caption timings must be reviewed against the actual speech; the SRT generator does not perform speech recognition.
 - Visual assets must be created or obtained, with real source and license details. Visual prompts are generated, but assets are not downloaded automatically.
-- The owner must review both complete MP4s and explicitly approve final rendering.
+- Both complete MP4s are rendered and delivered to the owner. The owner watches and selects which videos to publish.
 - YouTube upload remains manual.
 
 ## Release gate
-A successful CI run proves code and synthetic media tests pass. It does not approve a topic, verify a real-world source, grant an asset/voice license, or approve a finished video for publication.
+A successful CI run proves code and synthetic media tests pass; it does not verify real-world claims or grant asset/voice licenses. The owner makes the publication choice only after receiving and watching completed videos.
