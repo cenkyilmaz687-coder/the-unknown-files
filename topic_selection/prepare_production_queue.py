@@ -84,7 +84,7 @@ Source candidates (candidate status is not approval):
 Independent model evaluations (opinions, not source approvals):
 {opinions}
 
-## Required next output after source review
+## Required production output
 Create two original, audience-adapted 45–60 second Shorts scripts:
 1. Turkish narration, natural spoken Turkish.
 2. English narration, natural global-English adaptation, not literal translation.
