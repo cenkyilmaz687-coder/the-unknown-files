@@ -9,7 +9,9 @@ def fixture(topic_count=1):
     def model(name,veto=False):
         scores={k:{"score":3,"reason":"evidence based"} for k in weights}
         rows=[{"topic_id":topic["id"],"scores":scores,"source_veto":veto,"independent_source_count":1,"fact_status":"partially_supported"} for topic in topics]
-        return {"model":name,"package_version":"1.0","package_hash":package["package_hash"],"rubric_status":"aligned","evaluations":rows}
+        eligible=[] if veto else topics
+        preferred=[topic["id"] for topic in eligible[:3]]
+        return {"model":name,"package_version":"1.0","package_hash":package["package_hash"],"rubric_status":"aligned","preferred_top_three":preferred,"evaluations":rows}
     return package,model("chatgpt"),model("claude",True)
 
 def test_comparison_never_selects_final_top_three():
@@ -47,7 +49,6 @@ def test_zero_independent_sources_requires_veto():
     try: ce.compare(p,a,b)
     except ValueError as e: assert "source_veto=true" in str(e)
     else: raise AssertionError("zero sources must require veto")
-
 
 def test_dynamic_topic_counts_5_18_25_30_compare_by_topic_id():
     for count in (5,18,25,30):
