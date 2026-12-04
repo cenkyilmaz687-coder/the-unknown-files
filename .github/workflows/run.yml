@@ -52,16 +52,32 @@ jobs:
           PYTHONPATH: topic_selection
         run: python -m pytest -v --import-mode=importlib
 
+      - name: Detect pinned evaluation mode
+        id: mode
+        shell: bash
+        run: |
+          if [[ -f topic_selection/manual_evaluations/candidate_pool.json && -f topic_selection/manual_evaluations/chatgpt_shortlist.json ]]; then
+            echo "use_pinned_pool=true" >> "$GITHUB_OUTPUT"
+            echo "Pinned candidate pool detected; discovery and source search will be skipped."
+          else
+            echo "use_pinned_pool=false" >> "$GITHUB_OUTPUT"
+            echo "No pinned shortlist yet; full discovery will run."
+          fi
+
       - name: Run main automation
+        if: steps.mode.outputs.use_pinned_pool != 'true'
         run: python 07_AUTOMATION/main.py
 
       - name: Run research module
+        if: steps.mode.outputs.use_pinned_pool != 'true'
         run: python 07_AUTOMATION/research.py
 
       - name: Run discovery module
+        if: steps.mode.outputs.use_pinned_pool != 'true'
         run: python 07_AUTOMATION/discover.py
 
       - name: Restore source search cache
+        if: steps.mode.outputs.use_pinned_pool != 'true'
         uses: actions/cache@v4
         with:
           path: 07_AUTOMATION/data/source_search_cache.json
@@ -70,19 +86,24 @@ jobs:
             source-search-cache-v1-
 
       - name: Run source verification
+        if: steps.mode.outputs.use_pinned_pool != 'true'
         timeout-minutes: 20
         run: python 07_AUTOMATION/verify_sources.py
 
       - name: Import verified topics for editorial review
+        if: steps.mode.outputs.use_pinned_pool != 'true'
         run: python topic_selection/import_verified_topics.py
 
       - name: Build optional source-review diagnostic report
+        if: steps.mode.outputs.use_pinned_pool != 'true'
         run: python topic_selection/build_review_report.py
 
       - name: Validate optional source-review tooling (dry run)
+        if: steps.mode.outputs.use_pinned_pool != 'true'
         run: python topic_selection/apply_review_decisions.py --dry-run
 
       - name: Generate ChatGPT shortlist packet
+        if: steps.mode.outputs.use_pinned_pool != 'true'
         run: python topic_selection/prepare_shortlist.py
 
       - name: Pin candidate pool and prepare the shared model-evaluation package
@@ -176,6 +197,7 @@ jobs:
           fi
 
       - name: Generate research report
+        if: steps.mode.outputs.use_pinned_pool != 'true'
         run: python 07_AUTOMATION/research_report.py
 
       - name: Save automation artifacts
