@@ -1,61 +1,60 @@
-# THE UNKNOWN FILES
-## VIDEO SCRIPT AND RENDER SYSTEM
+# THE UNKNOWN FILES — Video production system
 
-### 1. Amaç
-Bütün videoların aynı profesyonel araştırma ve anlatım standartlarında hazırlanması.
+## Fixed format
+- 45–60 seconds, vertical 1080×1920, 30 FPS.
+- Türkiye track: Turkish narration and Turkish captions.
+- Global track: English narration and English captions.
+- Scripts are adapted for each audience, not mechanically translated.
+- No automatic YouTube upload or publishing.
 
-### 2. Shorts standartları
-- Hedef süre 45–60 saniye.
-- İlk 2 saniyede güçlü merak unsuru.
-- Gereksiz giriş kullanılmayacak.
-- Türkçe ve İngilizce sürümler kelimesi kelimesine çevrilmeyecek; hedef kitleye uyarlanacak.
-- Altyazılar okunabilir ve sesle senkron olacak.
+## 1. Build the bilingual script pack
+After human source review and owner topic approval, complete a copy of `production_brief.example.json` and run:
 
-### 3. Kaynak ve senaryo sistemi
-Her önemli iddia onaylı kaynakla eşleştirilecek. Gerçekler, iddialar, teoriler ve bilinmeyenler birbirinden ayrılacak. Bağlantının açılması tek başına doğrulama sayılmayacak. İnsan editör kaynak onayı olmadan üretim paketi oluşturulmayacak.
+```bash
+python 05_VIDEO_SCRIPTS/build_production_pack.py --input approved_brief.json --out production_output
+```
 
-Üretim brief şablonu: production_brief.example.json
+Outputs include `script_tr.md`, `script_en.md`, `narration_tr.txt`, `narration_en.txt`, a scene-plan CSV, approved source register and quality checklist.
 
-Komut:
-python 05_VIDEO_SCRIPTS/build_production_pack.py --input path/to/approved_brief.json
+## 2. Generate voiceovers locally (optional Piper adapter)
+Install Piper and FFprobe on the production computer. Download only voice models whose exact model license permits the intended commercial use. Model licenses differ; do not assume the Piper engine license covers each voice model.
 
-Araç Türkçe ve İngilizce senaryoları, sahne planı CSV'sini, onaylı kaynak listesini ve kalite kontrol listesini oluşturur. Kaynak onayı yoksa, RSS kaydı kanıt olarak sunulursa veya lisans bilgisi eksikse işlemi durdurur.
+Copy `VOICEOVER_INPUT.example.json` to a working folder, add the actual model files, paste the approved narration text, and record the model's exact license URL and attribution. Set `commercial_use_allowed` to `true` only after verifying the model's license.
 
-### 4. FFmpeg ile dikey video üretimi
-Render manifest şablonu: render_manifest.example.json
+```bash
+python 05_VIDEO_SCRIPTS/generate_voiceovers.py --input voiceover_input.json --out audio
+```
 
-Gerekli yerel araçlar: FFmpeg ve FFprobe.
+The adapter creates separate Turkish and English WAV files plus a hash-and-license manifest. It calls a local Piper executable; it does not send scripts to a cloud API. Both tracks must be 45–60 seconds. If a model's commercial rights cannot be confirmed, this step stops.
 
-Önizleme komutu:
-python 05_VIDEO_SCRIPTS/render_short.py --manifest path/to/render_manifest.json --out rendered_videos --preview
+## 3. Prepare synchronized captions
+Create a JSON file with manually reviewed start/end timings for both languages using `CAPTION_TIMINGS.example.json` as the schema. Caption timings must be checked against the final spoken audio.
 
-Nihai render için manifest içinde source_review_status=approved, owner_topic_approval=true, owner_video_approval=true olmalı; ayrıca onaylı kaynak dosyası, iki dilde ses, iki SRT altyazısı ve her sesin ticari kullanım lisans kaydı bulunmalı. Önizleme modu yalnızca video onayını atlar; konu ve kaynak onayını atlamaz.
+```bash
+python 05_VIDEO_SCRIPTS/prepare_captions.py --input caption_timings.json --out captions
+```
 
-Render çıktısı:
-- 1080×1920 dikey video
-- 30 FPS
-- H.264 High Profile, Level 4.1, veryfast encoder preset
-- AAC ses
-- SRT altyazı videoya işlenmiş
-- Türkçe ve İngilizce ayrı MP4
+This writes `captions_tr.srt` and `captions_en.srt`. Timing generation is not automatic speech recognition; a human must synchronize and proofread the captions.
 
-Araç kaynak klasörünün dışındaki dosya yollarını reddeder. Sahne toplamı 45–60 saniye olmalı ve ses süresiyle 0,75 saniye tolerans içinde eşleşmelidir. Video oluşturulur; YouTube'a yükleme veya yayınlama yapılmaz.
+## 4. Prepare visual assets
+Use the production queue's `VIDEO_ASSET_PLAN.md` as the scene brief. For every image/video, record the exact source URL, creator, license, attribution, and download date. Keep assets in the same working folder as the render manifest. AI-generated visuals must not be presented as authentic archival evidence. The renderer blocks missing files, missing license/source records and paths outside the manifest folder.
 
-### 5. Claude sonrası üretim hazırlığı
+## 5. Render and verify both MP4s
+Copy `render_manifest.example.json` to the asset folder. Point it to the approved source register, scene images, voice WAVs and SRTs. Record each voice model's commercial-use license.
 
-`topic_selection/prepare_production_queue.py` ortak ilk üç seçiminden sonra her konu için `RESEARCH_AND_SCRIPT_PROMPT.md`, `SOURCE_REVIEW_REQUIRED.json` ve `VIDEO_ASSET_PLAN.md` üretir. Bu dosyalar kaynak incelemesi ve senaryo hazırlığı için hazır paketlerdir; insan kaynak onayı, konu onayı ve video onayı yerine geçmez. Senaryolar yalnızca onaylı kaynaklara dayanarak tamamlanır.
+Preview:
 
-### 6. Ses ve lisans güvenliği
-Her iki dilde ses dosyası için sağlayıcı ve ticari kullanım lisansı kaydedilmelidir. TTS motorunun lisansı ile ses modelinin lisansı aynı olmayabilir. Her ses modelinin lisansı ayrıca doğrulanmadan monetizasyon amaçlı kullanılmayacaktır.
+```bash
+python 05_VIDEO_SCRIPTS/render_short.py --manifest work/render_manifest.json --out rendered --preview
+```
 
-### 7. Yayın kontrolü
-- Bilgi doğruluğu ve iddia-kaynak eşleşmesi
-- İnsan editör kaynak onayı
-- Telif ve lisans kontrolü
-- Ses kalitesi ve telaffuz
-- Altyazı yazımı ve senkronu
-- Görsel uyumu
-- Türkçe/İngilizce dil kalitesi
-- Proje sahibinin nihai video onayı
+Final render requires `owner_video_approval=true`:
 
-Yayın yüklemesi kullanıcı tarafından manuel yapılır. Otomatik yayınlama yoktur.
+```bash
+python 05_VIDEO_SCRIPTS/render_short.py --manifest work/render_manifest.json --out rendered
+```
+
+After rendering, FFprobe checks both outputs for H.264 High / Level 4.1, AAC, 1080×1920, 30 FPS, yuv420p and 45–60 seconds. A failed check blocks successful completion.
+
+## 6. Final quality and manual upload
+Watch both complete MP4s on a phone. Use `PUBLISHING_CHECKLIST.md` separately for each channel. Confirm sources, factual accuracy, rights, audio, captions, mobile readability, title, description, channel and final owner approval. Upload manually in YouTube Studio. No publishing API is used.
