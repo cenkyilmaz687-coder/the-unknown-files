@@ -128,7 +128,7 @@ def build_pack(input_path: Path, output_dir: Path) -> Path:
         (out / f"script_{lang}.md").write_text(render_script(doc, lang), encoding="utf-8")
         script = doc["scripts"][lang]
         narration = " ".join(script[key].strip() for key in ("hook", "body", "closing"))
-        (out / f"narration_{lang}.txt").write_text(narration + "\\n", encoding="utf-8")
+        (out / f"narration_{lang}.txt").write_text(narration + "\n", encoding="utf-8")
 
     with (out / "scene_plan.csv").open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=["scene", "start_sec", "end_sec", "visual_description", "on_screen_text", "asset_source", "asset_license"])
