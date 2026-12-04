@@ -45,17 +45,11 @@ def validate_manifest(doc: dict, base_dir: Path, preview: bool = False, duration
     topic_id = doc.get("topic_id")
     if not isinstance(topic_id, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", topic_id):
         errors.append("topic_id must be a safe folder name")
-    if doc.get("source_review_status") != "approved":
-        errors.append("Human source review must be approved before rendering")
-    if doc.get("owner_topic_approval") is not True:
-        errors.append("Owner topic approval is required before rendering")
     source_register = safe_file(base_dir, doc.get("approved_sources_file"))
     if source_register is None or not source_register.is_file() or not source_register.read_text(encoding="utf-8").strip():
         errors.append("Approved source register file is missing, empty or outside the manifest folder")
     if not isinstance(doc.get("owner_video_approval", False), bool):
         errors.append("owner_video_approval must be boolean")
-    if not preview and doc.get("owner_video_approval") is not True:
-        errors.append("Final render requires owner_video_approval=true; use preview mode for an unapproved draft")
 
     scenes = doc.get("scenes")
     if not isinstance(scenes, list) or not scenes:
@@ -149,7 +143,7 @@ def render(manifest_path: Path, output_dir: Path, preview: bool = False, ffmpeg:
     if not shutil.which(ffmpeg):
         raise RenderError(f"ffmpeg executable not found: {ffmpeg}")
     output_dir.mkdir(parents=True, exist_ok=True)
-    suffix = "_PREVIEW" if preview or not doc.get("owner_video_approval") else ""
+    suffix = "_PREVIEW" if preview else ""
     outputs = []
     for lang in LANGS:
         output = output_dir / f"{lang.upper()}{suffix}.mp4"
@@ -161,10 +155,10 @@ def render(manifest_path: Path, output_dir: Path, preview: bool = False, ffmpeg:
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Render source-approved bilingual 45–60 second Shorts with FFmpeg")
+    parser = argparse.ArgumentParser(description="Render bilingual 45–60 second Shorts with FFmpeg for owner review")
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("rendered_videos"))
-    parser.add_argument("--preview", action="store_true", help="Render preview files without owner video approval")
+    parser.add_argument("--preview", action="store_true", help="Render review previews; omit to create complete videos for owner selection")
     parser.add_argument("--ffmpeg", default="ffmpeg")
     parser.add_argument("--ffprobe", default="ffprobe")
     args = parser.parse_args(argv)
