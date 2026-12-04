@@ -6,6 +6,13 @@ on:
     branches:
       - main
       - feature/independent-top-three-consensus
+    paths:
+      - ".github/workflows/run.yml"
+      - "07_AUTOMATION/**"
+      - "topic_selection/**"
+      - "05_VIDEO_SCRIPTS/**"
+      - "!**/test_*.py"
+      - "!docs/**"
 
 permissions:
   contents: read
