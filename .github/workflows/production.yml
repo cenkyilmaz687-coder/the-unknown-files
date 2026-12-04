@@ -102,9 +102,9 @@ jobs:
         with:
           name: THE-UNKNOWN-FILES-${{ inputs.topic_id }}-TR-EN
           path: |
-            05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID/rendered/TR.mp4
-            05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID/rendered/EN.mp4
-            05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID/audio/voiceover_manifest.json
-            05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID/captions/transcription_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/${{ inputs.topic_id }}/rendered/TR.mp4
+            05_VIDEO_SCRIPTS/production_briefs/${{ inputs.topic_id }}/rendered/EN.mp4
+            05_VIDEO_SCRIPTS/production_briefs/${{ inputs.topic_id }}/audio/voiceover_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/${{ inputs.topic_id }}/captions/transcription_manifest.json
           if-no-files-found: error
           retention-days: 14
