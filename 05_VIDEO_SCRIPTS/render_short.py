@@ -174,13 +174,25 @@ def main(argv=None):
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("rendered_videos"))
     parser.add_argument("--preview", action="store_true", help="Render review previews; omit to create complete videos for owner selection")
+    parser.add_argument("--check-only", action="store_true", help="Validate sources, asset/voice rights, files, captions and durations without rendering")
     parser.add_argument("--ffmpeg", default="ffmpeg")
     parser.add_argument("--ffprobe", default="ffprobe")
     args = parser.parse_args(argv)
     try:
+        if args.check_only:
+            doc = json.loads(args.manifest.read_text(encoding="utf-8"))
+            errors = validate_manifest(
+                doc, args.manifest.parent, preview=False,
+                duration_probe=lambda path: probe_duration(path, args.ffprobe),
+            )
+            if errors:
+                raise RenderError("\\n".join(errors))
+            print("Preflight passed: both language tracks, source register, asset rights, voice rights, captions and durations are valid.")
+            print("No video was rendered and no upload was performed.")
+            return 0
         outputs = render(args.manifest, args.out, args.preview, args.ffmpeg, args.ffprobe)
     except (OSError, json.JSONDecodeError, RenderError, subprocess.CalledProcessError) as exc:
-        parser.exit(1, f"Render blocked: {exc}\n")
+        parser.exit(1, f"Render blocked: {exc}\\n")
     for output in outputs:
         print(f"Rendered: {output}")
     print("No upload or publishing action is performed.")
