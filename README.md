@@ -29,7 +29,7 @@ Target format: 45–60 seconds, 9:16 vertical, strong opening hook, original/ada
 - `01_BRAND_GUIDE.md` — identity and creative direction
 - `02_CHANNEL_STRATEGY.md` — Turkish and global channel strategy
 - `04_CONTENT_IDEAS.md` — initial topic directions
-- `05_VIDEO_SCRIPTS/` — bilingual production-pack builder, FFmpeg renderer, examples and tests
+- `05_VIDEO_SCRIPTS/` — bilingual scripts, visual prompts, local Piper voice generation, SRT preparation, FFmpeg renderer, post-render QC and manual publishing checklist
 - `06_VISUAL_ASSETS/` — visual sourcing and licensing rules
 - `07_AUTOMATION/` — discovery, source-candidate search and research reports
 - `08_ANALYTICS/` — YouTube Studio CSV analysis
@@ -83,7 +83,7 @@ Only after a topic has passed human source review and topic approval, complete a
 python 05_VIDEO_SCRIPTS/build_production_pack.py --input path/to/approved_brief.json --out production_output
 ```
 
-This creates Turkish and English scripts, a scene-plan CSV, approved-source register, quality checklist and packet metadata. The tool blocks incomplete or unapproved source records.
+This creates Turkish and English scripts and narration text, scene-plan CSV, approved-source register, visual-generation prompts, quality checklist and packet metadata. It requires at least two editor-approved independent source domains and blocks incomplete or unapproved source records.
 
 ## Render a preview
 
@@ -93,7 +93,7 @@ Prepare a render manifest from `05_VIDEO_SCRIPTS/render_manifest.example.json`. 
 python 05_VIDEO_SCRIPTS/render_short.py --manifest path/to/render_manifest.json --out rendered_videos --preview
 ```
 
-The preview still requires human source approval and owner topic approval. Final render additionally requires `owner_video_approval=true`. Output is separate Turkish and English MP4 files (1080×1920, 30 FPS, H.264/AAC). No upload is performed.
+The preview still requires human source approval and owner topic approval. Final render additionally requires `owner_video_approval=true`. Use `generate_voiceovers.py` with locally installed Piper and individually licensed models to create Turkish/English WAVs; use `prepare_captions.py` to create SRT files from human-reviewed timings. FFprobe verifies each output (1080×1920, 30 FPS, H.264/AAC, 45–60 sec). Complete `05_VIDEO_SCRIPTS/PUBLISHING_CHECKLIST.md` and upload manually. No upload is performed.
 
 ## Analyze channel performance
 
