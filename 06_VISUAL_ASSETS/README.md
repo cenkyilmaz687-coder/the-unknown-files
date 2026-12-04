@@ -1,47 +1,31 @@
-# THE UNKNOWN FILES
-## VISUAL ASSETS – GÖRSEL YÖNETİMİ
+# THE UNKNOWN FILES — Görsel varlık yönetimi
 
-### 1. Amaç
-Videolarda kullanılan görsellerin, videoların ve seslerin düzenli yönetilmesi.
+Her video için `VIDEO_ASSET_PLAN.md` sahne planı temel alınır. Görseller üretim veya indirme öncesinde aşağıdaki kayıtlara sahip olmalıdır:
 
-### 2. Görsel kaynakları
-Öncelikle ücretsiz ve lisansı uygun kaynaklar araştırılacak.
+- Dosya adı ve sahne numarası
+- Gerçek kaynak URL'si veya AI üretim kaydı
+- Üretici / hak sahibi
+- Lisans adı ve lisansın tam URL'si
+- Atıf gerekliliği ve kullanılacak atıf metni
+- İndirme/üretim tarihi
+- Ticari kullanım izninin doğrulama notu
 
-Örnek platformlar:
-- Pexels
-- Pixabay
-- Unsplash
-- Wikimedia Commons
-- NASA
+## Öncelik sırası
+1. Kamu malı / açık lisanslı kurumsal görseller (NASA, Wikimedia Commons vb.); her dosyanın lisansı ayrıca doğrulanır.
+2. Projeye özel üretilmiş özgün görseller.
+3. Kullanım hakkı açıkça belgelenmiş stok görseller.
 
-Her içerik için kullanım şartları ayrıca kontrol edilecek.
+İnternette bulunması, ücretsiz olması veya bir arama sonucunda görünmesi kullanım izni anlamına gelmez. Başka YouTube videolarından izinsiz görüntü alınmaz.
 
-### 3. Telif kuralları
-- İnternette bulunan her görsel ücretsiz değildir.
-- Kaynak ve lisans bilgisi kaydedilecek.
-- Atıf gerekiyorsa uygun atıf yapılacak.
-- Lisansı belirsiz içerik kullanılmayacak.
-- Başka YouTube videolarından izinsiz görüntü alınmayacak.
+## Yapay zekâ görselleri
+AI görselleri atmosfer, açıklayıcı şema ve temsili sahne için kullanılabilir. Gerçek olayın fotoğrafı, arşiv kaydı veya bilimsel kanıtıymış gibi sunulmaz. Gerektiğinde ekranda temsili/AI üretimi olduğu belirtilir. Gerçek bilimsel veriler veya tarihî belgeler gerekiyorsa özgün kaynak dosyasına yönlendirilir.
 
-### 4. Görsel standartları
-- Sinematik ve karanlık atmosfer.
-- Marka renklerine uygun tasarım.
-- Gereksiz efektlerden kaçınma.
-- Mobil ekranda okunabilir yazılar.
-- Konuyla doğrudan ilişkili görseller.
+## Teknik standart
+- Dikey kadrajda 9:16 kompozisyon
+- 1080×1920 veya daha yüksek çözünürlük
+- Mobil ekranda okunabilir metin
+- Sahne anlatımıyla birebir uyum
+- Kanıt gibi gösterilen uydurma belge, ekran görüntüsü veya fotoğraf yok
+- Her görsel için kaynak ve lisans bilgisi zorunlu
 
-### 5. Yapay zekâ görselleri
-Yapay zekâ görselleri özgün üretim için kullanılabilir.
-Gerçek olayların gerçek görüntüsüymüş gibi yanıltıcı sunulmayacak.
-Gerekli durumlarda yapay zekâ ile oluşturulduğu belirtilecek.
-
-### 6. Dosya kayıt sistemi
-Her varlık için:
-- Dosya adı
-- Kaynak bağlantısı
-- Üretici
-- Lisans
-- İndirme tarihi
-- Atıf gerekliliği
-
-kaydedilecek.
+Render öncesinde her dosyanın gerçekten mevcut olduğu, manifest klasörünün dışına çıkmadığı ve lisans/source alanlarının doldurulduğu doğrulanır.
