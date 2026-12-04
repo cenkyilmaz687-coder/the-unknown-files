@@ -8,6 +8,7 @@ on:
     paths:
       - "topic_selection/**"
       - "05_VIDEO_SCRIPTS/**"
+      - "!05_VIDEO_SCRIPTS/production_briefs/*/**"
       - "07_AUTOMATION/**"
       - ".github/workflows/test-suite.yml"
 

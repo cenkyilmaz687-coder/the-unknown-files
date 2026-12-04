@@ -12,10 +12,11 @@ on:
       - "topic_selection/**"
       - "05_VIDEO_SCRIPTS/**"
       - "!**/test_*.py"
+      - "!05_VIDEO_SCRIPTS/production_briefs/*/**"
       - "!docs/**"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: the-unknown-files-automation-v2-${{ github.ref }}
@@ -192,6 +193,20 @@ jobs:
               --out 05_VIDEO_SCRIPTS/production_briefs
           else
             echo "No two-model consensus queue yet; bilingual production packs are waiting for model evaluations."
+          fi
+
+      - name: Commit generated bilingual production packs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 05_VIDEO_SCRIPTS/production_briefs/
+          if git diff --cached --quiet; then
+            echo "No new production pack files to commit."
+          else
+            git commit -m "Build bilingual production packs from model consensus"
+            git push
           fi
 
       - name: Generate research report
