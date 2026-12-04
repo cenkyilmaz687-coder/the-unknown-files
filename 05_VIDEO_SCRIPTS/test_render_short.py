@@ -62,7 +62,7 @@ def test_audio_duration_must_match_scene_timeline(tmp_path):
 def test_voice_license_record_required(tmp_path):
     make_files(tmp_path); d=manifest(); d["voice_licenses"]["tr"]={"provider":"Piper"}
     errors=rs.validate_manifest(d,tmp_path,preview=True,duration_probe=lambda p:50)
-    assert any("voice provider, license and license URL" in e for e in errors)
+    assert any("voice provider, license URL and attribution" in e for e in errors)
 
 
 def test_visual_commercial_rights_are_mandatory(tmp_path):
@@ -107,7 +107,7 @@ def test_topic_approval_is_not_a_render_gate(tmp_path):
 def test_approved_source_register_required(tmp_path):
     make_files(tmp_path); (tmp_path/"approved_sources.md").write_text("",encoding="utf-8")
     errors=rs.validate_manifest(manifest(),tmp_path,preview=True,duration_probe=lambda p:50)
-    assert any("source register file is missing, empty" in e for e in errors)
+    assert any("at least one real source URL" in e for e in errors)
 
 
 def test_scene_path_traversal_rejected(tmp_path):
