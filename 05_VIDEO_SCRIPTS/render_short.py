@@ -7,6 +7,8 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import quality_control
+
 ALLOWED_LICENSES = {"original", "public_domain", "cc0", "cc_by", "licensed_paid", "ai_generated"}
 LANGS = ("tr", "en")
 
@@ -153,6 +155,7 @@ def render(manifest_path: Path, output_dir: Path, preview: bool = False, ffmpeg:
         output = output_dir / f"{lang.upper()}{suffix}.mp4"
         cmd = build_command(doc, base_dir, lang, output, ffmpeg)
         subprocess.run(cmd, check=True)
+        quality_control.verify_mp4(output, ffprobe)
         outputs.append(output)
     return outputs
 
