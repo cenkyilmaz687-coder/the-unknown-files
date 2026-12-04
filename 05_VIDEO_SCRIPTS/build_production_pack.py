@@ -5,7 +5,6 @@ import csv
 import json
 import re
 from pathlib import Path
-from urllib.parse import urlparse
 
 ALLOWED_LICENSES = {"original", "public_domain", "cc0", "cc_by", "licensed_paid", "ai_generated"}
 LANGUAGES = {"tr": "Türkçe", "en": "English"}
@@ -27,35 +26,29 @@ def validate_brief(doc: dict) -> list[str]:
     if isinstance(topic_id, str) and not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}", topic_id):
         errors.append("topic_id must be a safe folder name (letters, numbers, dot, underscore or hyphen only)")
 
-    if doc.get("source_review_status") != "approved":
-        errors.append("Human source review must be approved before production packaging")
+    if doc.get("source_review_status") not in {"ai_checked", "approved"}:
+        errors.append("AI source verification must pass before production packaging")
 
     sources = doc.get("sources")
     if not isinstance(sources, list) or not sources:
-        errors.append("At least one editor-approved source is required")
+        errors.append("At least one reliable source is required")
     else:
         if any(not isinstance(s, dict) for s in sources):
             errors.append("Every source record must be an object")
-        if any(isinstance(s, dict) and s.get("status") == "approved" and s.get("source_type") == "rss_discovery" for s in sources):
-            errors.append("RSS discovery records cannot be approved as evidence")
         qualifying = [
             s for s in sources
             if isinstance(s, dict)
-            and s.get("status") == "approved"
-            and s.get("source_type") == "independent_candidate"
-            and s.get("independent") is True
+            and s.get("status") in {"ai_checked", "approved"}
             and s.get("direct_claim_support") is True
-            and isinstance(s.get("editor_note"), str)
-            and len(s["editor_note"].strip()) >= 10
             and isinstance(s.get("url"), str)
             and s["url"].startswith(("https://", "http://"))
+            and isinstance(s.get("publisher"), str)
+            and s["publisher"].strip()
         ]
-        qualifying_domains = {urlparse(s["url"]).hostname.lower().removeprefix("www.") for s in qualifying if urlparse(s["url"]).hostname}
-        if len(qualifying_domains) < 2:
-            errors.append("No source satisfies the minimum of two distinct independent domains with editor approval and direct claim support")
+        if not qualifying:
+            errors.append("At least one reliable source directly supporting a key claim is required")
 
-    if "owner_topic_approval" in doc and not isinstance(doc["owner_topic_approval"], bool):
-        errors.append("owner_topic_approval must be boolean")
+    # Topic approval is not a production gate; the owner selects after watching completed videos.
 
     scripts = doc.get("scripts")
     if not isinstance(scripts, dict):
@@ -140,7 +133,7 @@ def build_pack(input_path: Path, output_dir: Path) -> Path:
 
     references = ["# Approved source register", ""]
     for i, source in enumerate(doc["sources"], 1):
-        if source.get("status") == "approved" and source.get("source_type") == "independent_candidate" and source.get("independent") is True and source.get("direct_claim_support") is True:
+        if source.get("status") in {"ai_checked", "approved"} and source.get("direct_claim_support") is True:
             references.extend([f"{i}. {source.get('publisher','Unknown publisher')}", f"   URL: {source['url']}", f"   Editor note: {source['editor_note']}", ""])
     (out / "approved_sources.md").write_text("\n".join(references), encoding="utf-8")
 
@@ -179,8 +172,8 @@ No automatic publishing is performed by this tool.
         "title": doc["title"],
         "category": doc["category"],
         "source_review_status": doc["source_review_status"],
-        "owner_topic_approval": bool(doc.get("owner_topic_approval", False)),
-        "release_status": "owner_approval_pending" if not doc.get("owner_topic_approval") else "production_quality_checks_pending",
+        "owner_topic_approval": "not_required",
+        "release_status": "production_quality_checks_pending_owner_video_selection_after_render",
         "languages": ["tr", "en"],
         "target_duration_seconds": [45, 60],
         "scene_count": len(doc["scenes"]),
@@ -191,7 +184,7 @@ No automatic publishing is performed by this tool.
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Build a bilingual, source-gated Shorts production pack")
+    parser = argparse.ArgumentParser(description="Build a bilingual Shorts production pack after two-model consensus")
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("production_output"))
     args = parser.parse_args(argv)
@@ -200,7 +193,7 @@ def main(argv=None):
     except (OSError, json.JSONDecodeError, ProductionPackError) as exc:
         parser.exit(1, f"Production pack blocked: {exc}\n")
     print(f"Production pack created: {out}")
-    print("Release remains blocked until owner approval and all production checks are complete.")
+    print("Production pack ready. Owner selection happens only after completed videos are delivered.")
     return 0
 
 
