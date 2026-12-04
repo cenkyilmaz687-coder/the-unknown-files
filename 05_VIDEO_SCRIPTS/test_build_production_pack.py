@@ -44,7 +44,7 @@ def test_rss_discovery_is_not_evidence():
 
 def test_missing_direct_claim_support_blocks_pack():
     d = brief(); [source.update({"direct_claim_support": False}) for source in d["sources"]]
-    assert any("No source satisfies" in e for e in bp.validate_brief(d))
+    assert any("At least one reliable source directly" in e for e in bp.validate_brief(d))
 
 
 def test_unknown_asset_license_blocks_pack():
