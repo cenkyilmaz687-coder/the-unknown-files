@@ -20,6 +20,7 @@
 - Voice text must be reviewed and each generated voice track listened to.
 - Automatically generated caption text and timings must be listened to and proofread against the actual speech; speech recognition can mishear proper nouns, numbers and technical terms.
 - Visual assets must be created or obtained, with real source, creator, exact license URL, attribution and explicit commercial-use permission. The renderer now rejects incomplete visual and voice rights records. Visual prompts are generated, but assets are not downloaded automatically.
+- A manual GitHub Actions production workflow is prepared to install FreyaTTS/Piper/Whisper, generate both voiceovers and captions, run the rights preflight, render both MP4s and upload them as an artifact. It requires a completed consensus topic folder with scripts, assets and render manifest.
 - Both complete MP4s are rendered and delivered to the owner. The owner watches and selects which videos to publish.
 - YouTube upload remains manual.
 
