@@ -134,8 +134,8 @@ def build_pack(input_path: Path, output_dir: Path) -> Path:
 
     references = ["# Source register", ""]
     for i, source in enumerate(doc["sources"], 1):
-        if source.get("status") in {"ai_checked", "approved"} and source.get("direct_claim_support") is True:
-            references.extend([f"{i}. {source.get('publisher','Unknown publisher')}", f"   URL: {source['url']}", f"   Editor note: {source['editor_note']}", ""])
+        if source.get("status") in {"ai_checked", "approved"} and source.get("source_type") != "rss_discovery" and source.get("direct_claim_support") is True:
+            references.extend([f"{i}. {source.get('publisher','Unknown publisher')}", f"   URL: {source['url']}", f"   Editor note: {source.get('verification_note', source.get('editor_note', 'Direct claim support checked'))}", ""])
     (out / "approved_sources.md").write_text("\n".join(references), encoding="utf-8")
 
     visual_prompts = ["# Visual generation prompts", "", "All images are illustrative unless the source is an authentic, licensed original. Never fabricate documentary evidence.", ""]
