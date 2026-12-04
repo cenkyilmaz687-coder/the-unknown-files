@@ -1,8 +1,5 @@
 {
   "topic_id": "REPLACE_WITH_APPROVED_TOPIC_ID",
-  "source_review_status": "pending",
-  "owner_topic_approval": false,
-  "owner_video_approval": false,
   "approved_sources_file": "approved_sources.md",
   "scenes": [
     {
