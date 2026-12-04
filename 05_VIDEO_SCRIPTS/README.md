@@ -88,3 +88,6 @@ Deliver both complete MP4s to the owner. The owner watches them and selects whic
 ## 9. Run the production workflow on GitHub
 
 After the consensus topic folder contains `voiceover_input.json`, `render_manifest.json`, the approved source register and every licensed scene image, open GitHub Actions → **THE UNKNOWN FILES — Render bilingual Shorts** → Run workflow. Enter the exact topic ID. The workflow generates both voiceovers, transcribes both tracks, validates every source and commercial-use record, renders both MP4s and stores them as a downloadable artifact. It never publishes to YouTube.
+
+
+The production workflow copies the exact voice model license, URL and attribution from `voiceover_manifest.json` into the render manifest automatically before its rights preflight.
