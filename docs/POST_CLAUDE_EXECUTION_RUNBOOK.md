@@ -30,7 +30,7 @@ Workflow şu kontrolleri yapar:
 2. Her iki modelin bütün konuları değerlendirdiğini kontrol eder.
 3. Puan aralıklarını, kriterleri, kaynak vetolarını ve tercih listelerini doğrular.
 4. Ortak tercihleri önce alır; kalan yerleri iki modelin ortalama ağırlıklı puanına göre doldurur.
-5. Kaynak vetosu, bağımsız kaynak eksikliği, 3.5 altı puan, önemli puan anlaşmazlığı veya disputed/unverified durumunda konuyu dışarıda bırakır.
+5. Kaynak vetosu veya güvenilir kaynak eksikliği, 3.5 altı puan, önemli puan anlaşmazlığı ya da disputed/unverified durumunda konuyu dışarıda bırakır.
 6. Üç uygun konu yoksa listeyi doldurmaz.
 
 Beklenen çıktılar:
@@ -38,7 +38,7 @@ Beklenen çıktılar:
 - `topic_selection/manual_evaluations/comparison/common_selection.json`
 - `topic_selection/manual_evaluations/comparison/common_selection.md`
 - `topic_selection/manual_evaluations/production_queue/production_queue.json`
-- Her seçilen konu klasöründe `RESEARCH_AND_SCRIPT_PROMPT.md`, `SOURCE_REVIEW_REQUIRED.json` ve `VIDEO_ASSET_PLAN.md`
+- Her seçilen konu klasöründe `RESEARCH_AND_SCRIPT_PROMPT.md`, `SOURCE_NOTES.json` ve `VIDEO_ASSET_PLAN.md`
 
 ## 3. Otomatik kaynak kontrolü
 
@@ -49,16 +49,16 @@ Her önemli iddia için en az bir güvenilir ve doğrudan ilgili kaynak bulunur.
 Ortak ilk üç belirlendikten sonra her konu için:
 1. Türkçe 45–60 saniyelik özgün anlatım hazırlanır.
 2. İngilizce 45–60 saniyelik, global izleyiciye uyarlanmış anlatım hazırlanır.
-3. Her iddia onaylı kaynağa eşleştirilir.
+3. Her önemli iddia en az bir güvenilir ve doğrudan ilgili kaynağa eşleştirilir.
 4. 6–8 sahnelik 9:16 storyboard ve özgün/lisanslı görsel planı hazırlanır.
 5. Türkçe ve İngilizce ses dosyaları, SRT altyazıları ve ticari kullanım lisansları kaydedilir.
-6. `05_VIDEO_SCRIPTS/build_production_pack.py` kaynak onayını kontrol eder.
-7. Render manifesti tüm dosya, süre, lisans ve onay koşullarını doğrular.
+6. `05_VIDEO_SCRIPTS/build_production_pack.py` en az bir AI kontrolünden geçmiş güvenilir kaynağın önemli bir iddiayı desteklediğini kontrol eder.
+7. Render manifesti dosya, süre, ses ve görsel lisansı koşullarını doğrular.
 8. Önizleme ve nihai video kontrolleri yapılır.
 
-## 5. Yayın kapısı
+## 5. Video teslimi ve yayın seçimi
 
-Nihai render için üç ayrı koşul korunur:
+Üretimden önce ayrı kaynak veya konu onayı istenmez:
 - Türkçe ve İngilizce tamamlanmış videolar teknik kontrolden geçirilir ve proje sahibine sunulur.
 - Proje sahibi videoları izleyerek hangilerinin yayınlanacağını seçer. Öncesinde ayrı kaynak veya konu onayı istenmez.
 
