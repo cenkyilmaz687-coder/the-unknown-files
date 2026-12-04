@@ -6,10 +6,10 @@ THE UNKNOWN FILES, en başından itibaren dünya çapında tanınabilecek bir gi
 ## Marka ilkeleri
 - Özgün içerik üretimi ve telif haklarına saygı.
 - Güvenilir, izlenebilir kaynaklar; kaynak bağlantısının açılması tek başına iddianın doğrulandığı anlamına gelmez.
-- Temel iddiayı doğrudan destekleyen en az bir güvenilir bağımsız kaynak aranır.
+- Her önemli iddiayı doğrudan destekleyen en az bir güvenilir kaynak aranır; ikinci bağımsız kaynak zorunlu değildir.
 - Alternatif teoriler doğrulanmış olgu gibi sunulmaz.
-- İnsan editör incelemesi ve nihai onayı zorunludur. Otomasyon veya model değerlendirmesi editör onayının yerine geçmez.
-- Kullanıcının açık onayı olmadan hiçbir video yayımlanmaz.
+- Ayrı insan kaynak onayı ve ayrı konu onayı yoktur. Kaynak kontrolü AI araştırma aşamasında yapılır; proje sahibi yalnızca tamamlanmış videoları izledikten sonra yayınlanacak olanları seçer.
+- Seçilen video kullanıcı tarafından manuel yüklenir; otomatik yayın yapılmaz.
 - Geçmiş konu arşivi kontrol edilerek tekrarlar ve çok benzer konular engellenir.
 
 ## Konu değerlendirme standardı
@@ -30,9 +30,9 @@ Her video yayımlanmadan önce aşağıdaki beş alan ayrı ayrı kontrol edilir
 2. Ses: telaffuz, anlaşılabilirlik, tempo, ses seviyesi ve gürültü.
 3. Altyazı: konuşmayla senkron, yazım, isim/tarih doğruluğu ve dil kalitesi.
 4. Görsel: anlatılanla uyum, okunabilirlik, teknik kalite, lisans/telif ve gerekli görsel kaynak atıfları.
-5. Kaynak: temel iddiaların dayanağı, kaynak güvenilirliği, bağımsızlık durumu, erişim ve editör doğrulaması.
+5. Kaynak: temel iddiaların dayanağı, kaynak güvenilirliği ve iddia-kaynak eşleşmesi.
 
-Kontroller tamamlanmadan ve insan editör onayı alınmadan video yayın aşamasına geçmez. Bir kontrolün tamamlanmamış olması açıkça işaretlenir; varsayılan olarak başarılı sayılmaz.
+Teknik ve editoryal kalite kontrolleri tamamlanmadan videolar proje sahibine sunulmaz. Ayrı insan kaynak veya konu onayı istenmez; proje sahibi tamamlanmış videolar arasından yayın seçimini yapar.
 
 ## Performans analizi
 Yayın sonrası her video için şu metrikler izlenir ve kaydedilir:
@@ -51,7 +51,7 @@ Her konu için mümkün olduğunda şu kayıtlar saklanır:
 - Araştırma özeti, temel iddialar ve iddia-kaynak eşleştirmesi.
 - Kaynak URL'leri, kaynak türü, erişim tarihi ve editörün doğrulama notları.
 - Doğrulanmış olgular, belirsizlikler ve alternatif açıklamalar ayrımı.
-- ChatGPT ve Claude değerlendirmeleri ile insan editör kararı.
+- ChatGPT ve Claude değerlendirmeleri ile proje sahibinin tamamlanmış video yayın seçimi.
 - Türkçe ve İngilizce senaryo sürümleri ve revizyon geçmişi.
 - Özgün görsel/harita/zaman çizelgesi materyalleri, üretim bilgisi ve lisans/telif notları.
 - Yayın bağlantıları ve performans sonuçları.
@@ -59,8 +59,8 @@ Her konu için mümkün olduğunda şu kayıtlar saklanır:
 Arşiv, konu tekrarını önlemek, kaynak izini korumak, araştırmaları yeniden kullanmak ve markaya zamanla özgün bir bilgi birikimi kazandırmak için kullanılır. Kişisel veri, telifli materyal veya lisans koşulları gözetilmeden arşive alınmaz.
 
 ## İki kanallı yayın yaklaşımı
-- Türkiye kanalı: Türkçe anlatım; gerektiğinde İngilizce altyazı.
-- Global kanal: İngilizce anlatım; gerektiğinde Türkçe altyazı.
+- Türkiye kanalı: Türkçe anlatım ve İngilizce altyazı.
+- Global kanal: İngilizce anlatım; Türkçe altyazı isteğe bağlıdır ve varsayılan olarak üretilmez.
 - Her iki sürüm de kendi izleyicisine göre doğal biçimde uyarlanır.
 - Araştırma standardı ortak, dil/kültür uyarlaması ve performans değerlendirmesi ayrı tutulur.
 - Yayın yüklemesi kullanıcı tarafından manuel yapılır; otomatik yayınlama yoktur.

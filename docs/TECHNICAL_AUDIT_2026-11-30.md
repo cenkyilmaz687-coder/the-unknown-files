@@ -1,5 +1,7 @@
-# THE UNKNOWN FILES — Teknik Denetim
+# THE UNKNOWN FILES — Teknik Denetim (Tarihsel Kayıt)
 Tarih: 30 Kasım 2026
+
+> **Tarihsel durum notu:** Bu denetim 30 Kasım 2026 tarihindeki durumu kaydeder; sonraki geliştirmelerden önceki bir anlık görüntüdür. Güncel uygulama kuralları ve test durumu için kök README.md, 05_VIDEO_SCRIPTS/PIPELINE_STATUS.md ve topic_selection/AUTOMATION_STATUS.md dosyalarını esas alın. Bu kayıttaki zorunlu insan kaynak/konu onayı, eski ses altyapısı ve eski CI durumu artık geçerli değildir.
 
 ## Son doğrulanmış otomasyon
 [Run #80](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/46368640187) başarılı: **160/160 test geçti**, FFmpeg entegrasyon testi atlanmadan çalıştı ve iki dil için dikey video çıktıları doğrulandı. Workflow'un 16 ana adımı da başarılı tamamlandı.

@@ -21,7 +21,7 @@ All criteria are scored from 1 to 5:
 - Bilingual fit: 10%
 - Risk: 5% (lower raw score is better; 1 means low risk, 5 means high risk)
 
-Minimum eligible weighted score is 3.5 inclusive. Source verification is a veto: a topic cannot advance without at least one reliable, independent source directly supporting its core claim. The human editor must verify this; model source counts are advisory.
+Minimum eligible weighted score is 3.5 inclusive. Source support is a veto: a topic cannot advance unless at least one reliable source directly supports its core claim. A second independent source is not mandatory. The AI research check must pass; there is no separate human source-approval stage.
 
 ## Run the independent assessments
 1. Open a new ChatGPT conversation. Attach/paste the evaluation package JSON and the ChatGPT prompt. Ask it to follow the prompt exactly and return only the requested JSON.
@@ -32,16 +32,9 @@ Minimum eligible weighted score is 3.5 inclusive. Source verification is a veto:
 4. Do not edit scores or veto fields manually. If either response is malformed, ask that model to correct only its JSON structure without changing its assessment.
 
 ## Validate and compare
-Place both files in the repository under `topic_selection/data/model_evaluations/incoming/`, then run:
+Place both files in `topic_selection/manual_evaluations/` beside the exact `evaluation_package.json`, then run the GitHub Actions workflow. It performs the comparison and creates the production queue automatically.
 
-```bash
-python topic_selection/compare_evaluations.py \
-  --package topic_selection/data/model_evaluations/evaluation_package.json \
-  --chatgpt topic_selection/data/model_evaluations/incoming/chatgpt_evaluation.json \
-  --claude topic_selection/data/model_evaluations/incoming/claude_evaluation.json
-```
+The workflow validates exact topic coverage, all seven criterion keys, 1–5 scores, veto fields, source-support status and material score disagreements. It creates comparison reports, a common selection and a production queue. A source veto from either model blocks a topic. There is no separate human source or topic approval step.
 
-The comparison tool validates exact topic coverage, all seven criterion keys, 1–5 scores, veto fields, and substantiated source counts. It creates JSON and Markdown comparison reports. A veto from either model blocks a topic pending human source review. Large criterion gaps are flagged.
-
-## Human approval and publication
-Model opinions are advisory only. The human editor must open and assess source pages, confirm direct claim support and publisher independence, record approvals/rejections with notes, and resolve all vetoes. The project owner makes the final topic decision. Nothing is published without the owner's explicit approval.
+## Production and publication
+After consensus, the production workflow prepares bilingual scripts and production inputs. Actual visual assets and complete license records are required before rendering. Both completed videos are delivered to the project owner. The owner watches them and chooses which to publish. YouTube upload remains manual.
