@@ -76,7 +76,7 @@ def test_selects_three_jointly_eligible_topics():
 def test_either_model_veto_blocks_topic():
     package, chatgpt, claude = fixture(4)
     claude["evaluations"][0]["source_veto"] = True
-    claude["preferred_top_three"] = ["T2", "T3"]
+    claude["preferred_top_three"] = ["T2", "T3", "T4"]
     result = sc.select_common(package, chatgpt, claude)
     assert "T1" not in [x["topic_id"] for x in result["selected_topics"]]
     assert result["counts"]["deferred"] == 1
@@ -85,6 +85,7 @@ def test_either_model_veto_blocks_topic():
 def test_material_score_disagreement_blocks_topic():
     package, chatgpt, claude = fixture(4)
     claude["evaluations"][0]["scores"]["curiosity_hook"]["score"] = 1
+    claude["preferred_top_three"] = ["T2", "T3", "T4"]
     result = sc.select_common(package, chatgpt, claude)
     assert "T1" not in [x["topic_id"] for x in result["selected_topics"]]
 
@@ -92,6 +93,7 @@ def test_material_score_disagreement_blocks_topic():
 def test_unverified_fact_status_blocks_topic():
     package, chatgpt, claude = fixture(4)
     claude["evaluations"][0]["fact_status"] = "unverified"
+    claude["preferred_top_three"] = ["T2", "T3", "T4"]
     result = sc.select_common(package, chatgpt, claude)
     assert "T1" not in [x["topic_id"] for x in result["selected_topics"]]
 
@@ -108,5 +110,6 @@ def test_both_models_must_meet_score_threshold():
     package, chatgpt, claude = fixture(4)
     for criterion in WEIGHTS:
         claude["evaluations"][0]["scores"][criterion]["score"] = 2
+    claude["preferred_top_three"] = ["T2", "T3", "T4"]
     result = sc.select_common(package, chatgpt, claude)
     assert "T1" not in [x["topic_id"] for x in result["selected_topics"]]
