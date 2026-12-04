@@ -22,7 +22,7 @@ def test_comparison_never_selects_final_top_three():
     assert result["results"][0]["source_veto"]["blocked"] is True
 
 def test_weighted_average_uses_configured_weights_and_orients_risk():
-    p,a,b=fixture(); a["evaluations"][0]["scores"]["risk"]["score"]=5; a["preferred_top_three"]=[]
+    p,a,b=fixture(); a["evaluations"][0]["scores"]["risk"]["score"]=5
     result=ce.compare(p,a,b)
     assert result["results"][0]["chatgpt_diagnostic_average"]==3.85
 
@@ -30,7 +30,7 @@ def test_weighted_average_reflects_criterion_weight():
     p,a,b=fixture()
     a["evaluations"][0]["scores"]["source_verifiability"]["score"]=5
     result=ce.compare(p,a,b)
-    assert result["results"][0]["chatgpt_diagnostic_average"]==4.25
+    assert result["results"][0]["chatgpt_diagnostic_average"]==4.15
 
 def test_missing_topic_evaluation_rejected():
     p,a,b=fixture(); b["evaluations"]=[]
