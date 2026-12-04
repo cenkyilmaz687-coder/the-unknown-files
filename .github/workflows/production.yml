@@ -67,13 +67,6 @@ jobs:
             --out "$topic_dir/audio" \
             --freyatts-path FreyaTTS
 
-      - name: Sync exact voice rights into render manifest
-        run: |
-          topic_dir="05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID"
-          python 05_VIDEO_SCRIPTS/sync_voice_licenses.py \
-            --render-manifest "$topic_dir/render_manifest.json" \
-            --voice-manifest "$topic_dir/audio/voiceover_manifest.json"
-
       - name: Generate timed captions from final audio
         run: |
           topic_dir="05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID"
@@ -82,6 +75,20 @@ jobs:
             --en-audio "$topic_dir/audio/voiceover_en.wav" \
             --out "$topic_dir/captions" \
             --model small --device cpu --compute-type int8
+
+      - name: Build render manifest from scene rights register
+        run: |
+          topic_dir="05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID"
+          python 05_VIDEO_SCRIPTS/build_render_manifest.py \
+            --input "$topic_dir/scene_assets.json" \
+            --out "$topic_dir/render_manifest.json"
+
+      - name: Sync exact voice rights into render manifest
+        run: |
+          topic_dir="05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID"
+          python 05_VIDEO_SCRIPTS/sync_voice_licenses.py \
+            --render-manifest "$topic_dir/render_manifest.json" \
+            --voice-manifest "$topic_dir/audio/voiceover_manifest.json"
 
       - name: Validate all assets and rights before rendering
         run: |
