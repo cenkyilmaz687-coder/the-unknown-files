@@ -38,6 +38,7 @@ def test_builds_manifest_from_rights_register(tmp_path):
     assert manifest["scenes"][0]["duration_sec"] == 20
     assert manifest["scenes"][1]["duration_sec"] == 30
     assert manifest["audio"]["tr"] == "audio/voiceover_tr.wav"
+    assert manifest["subtitles"] == {"tr": "captions/captions_en.srt"}
     assert manifest["voice_licenses"] == {}
 
 
