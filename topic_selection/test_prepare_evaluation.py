@@ -74,3 +74,15 @@ def test_dynamic_topic_counts_5_18_25_30(tmp_path):
             prompt=(out/prompt_name).read_text(encoding="utf-8")
             assert "Never assume 18 or another fixed count" in prompt
             assert package["package_hash"] not in prompt
+
+def test_claude_prompt_allows_only_two_read_only_handoff_files(tmp_path):
+    tp, cp = setup_files(tmp_path)
+    out = tmp_path / "out"
+    assert pe.build(tp, cp, out) == 1
+    prompt = (out / pe.OUTPUTS["claude"]).read_text(encoding="utf-8")
+    assert "topic_selection/manual_evaluations/evaluation_package.json" in prompt
+    assert "topic_selection/manual_evaluations/CLAUDE_EVALUATION_PROMPT.md" in prompt
+    assert "Do NOT list directories or inspect any other repository file" in prompt
+    assert "Do NOT edit, create, upload, delete, commit, push or modify any repository file" in prompt
+    assert "Do NOT access the GitHub repository" not in prompt
+
