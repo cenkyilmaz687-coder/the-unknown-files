@@ -73,5 +73,6 @@
     "Seçilen konular için kaynak havuzu, ilk kısa liste öncesinde bağımsız/kurumsal ve birincil kaynaklarla güçlendirildi. Erişilebilir bağlantı tek başına iddia doğrulaması değildir.",
     "Claude ve ChatGPT daha sonra aynı sabit evaluation_package.json üzerinden bağımsız puanlama yapacak. Bu ilk liste nihai ortak ilk üç değildir.",
     "10 konuya tamamlandı: t0987cf için University of Toronto birincil araştırma duyurusu ve Science hakemli makalesi aday havuzuna eklendi. Sonuçlar meyve sineği modeline özgü sınırları korunarak anlatılmalı."
-  ]
+  ],
+  "selection_status": "ready"
 }
