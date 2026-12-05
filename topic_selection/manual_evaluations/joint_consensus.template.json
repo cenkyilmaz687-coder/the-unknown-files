@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "package_hash": "COPY_EXACT_HASH_FROM_evaluation_package.json",
+  "decision_method": "explicit_joint_deliberation",
+  "selection_status": "consensus_pending",
+  "final_top_three_selected": false,
+  "selected_topics": [
+    {
+      "topic_id": "EXACT_TOPIC_ID_1",
+      "rationale": "Joint rationale explaining why this topic was agreed.",
+      "objections_resolved": []
+    },
+    {
+      "topic_id": "EXACT_TOPIC_ID_2",
+      "rationale": "Joint rationale explaining why this topic was agreed.",
+      "objections_resolved": []
+    },
+    {
+      "topic_id": "EXACT_TOPIC_ID_3",
+      "rationale": "Joint rationale explaining why this topic was agreed.",
+      "objections_resolved": []
+    }
+  ],
+  "joint_discussion": {
+    "summary": "Describe the actual discussion, disagreements considered and why the final three were mutually agreed.",
+    "resolved_objections": []
+  },
+  "confirmations": {
+    "chatgpt": false,
+    "claude": false
+  },
+  "note": "This is a template only. It cannot authorize production until all placeholders are replaced, status is consensus_confirmed, final_top_three_selected is true, and both models explicitly confirm."
+}
