@@ -143,7 +143,8 @@ def build_files(package_path: Path, chatgpt_path: Path, claude_path: Path, selec
         (folder / "SOURCE_NOTES.json").write_text(json.dumps({
             "topic_id": topic["topic_id"],
             "status": "pending_direct_source_verification",
-            "human_editor_approval_required": False,\n            "direct_source_verification_required_before_scripting": True,
+            "human_editor_approval_required": False,
+            "direct_source_verification_required_before_scripting": True,
             "owner_topic_approval": "not_required",
             "sources": topic["sources"]
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
