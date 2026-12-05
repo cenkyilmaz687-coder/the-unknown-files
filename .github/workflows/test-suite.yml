@@ -11,6 +11,7 @@ on:
       - "!05_VIDEO_SCRIPTS/production_briefs/*/**"
       - "07_AUTOMATION/**"
       - ".github/workflows/test-suite.yml"
+      - "test_*.py"
 
 permissions:
   contents: read
