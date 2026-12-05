@@ -155,7 +155,7 @@ jobs:
             echo "Claude handoff files are not ready; waiting for ChatGPT's 10-topic shortlist."
           fi
 
-      - name: Compare ChatGPT and Claude evaluations and select common top three
+      - name: Validate independent evaluations and await explicit joint consensus
         shell: bash
         run: |
           set -euo pipefail
@@ -163,32 +163,25 @@ jobs:
           package_file="$evaluation_dir/evaluation_package.json"
           chatgpt_file="$evaluation_dir/chatgpt_evaluation.json"
           claude_file="$evaluation_dir/claude_evaluation.json"
+          consensus_file="$evaluation_dir/joint_consensus.json"
 
           if [[ -f "$package_file" && -f "$chatgpt_file" && -f "$claude_file" ]]; then
             python topic_selection/compare_evaluations.py \
-              --package "$package_file" \
-              --chatgpt "$chatgpt_file" \
-              --claude "$claude_file" \
+              --package "$package_file" --chatgpt "$chatgpt_file" --claude "$claude_file" \
               --out "$evaluation_dir/comparison"
-
             python topic_selection/select_common_topics.py \
-              --package "$package_file" \
-              --chatgpt "$chatgpt_file" \
-              --claude "$claude_file" \
+              --package "$package_file" --chatgpt "$chatgpt_file" --claude "$claude_file" \
               --out "$evaluation_dir/comparison"
 
-            if python -c "import json,sys; d=json.load(open('$evaluation_dir/comparison/common_selection.json', encoding='utf-8')); sys.exit(0 if d.get('selection_status') == 'consensus_confirmed' and len(d.get('selected_topics', [])) == 3 else 1)"; then
+            if [[ -f "$consensus_file" ]]; then
               python topic_selection/prepare_production_queue.py \
-                --package "$package_file" \
-                --chatgpt "$chatgpt_file" \
-                --claude "$claude_file" \
-                --selection "$evaluation_dir/comparison/common_selection.json" \
-                --out "$evaluation_dir/production_queue"
+                --package "$package_file" --chatgpt "$chatgpt_file" --claude "$claude_file" \
+                --selection "$consensus_file" --out "$evaluation_dir/production_queue"
             else
-              echo "No exact three-topic overlap between ChatGPT and Claude. No production queue will be created; GitHub will not fill missing choices."
+              echo "Independent evaluations validated. Waiting for explicit ChatGPT+Claude joint_consensus.json; no automatic overlap selection and no production queue."
             fi
           else
-            echo "Waiting for matching ChatGPT and Claude evaluations."
+            echo "Waiting for matching ChatGPT and Claude independent evaluations."
             echo "Claude evaluation remains a manual, no-API step."
           fi
 
