@@ -119,32 +119,40 @@ jobs:
             echo "Waiting for ChatGPT's shortlist JSON."
           fi
 
-      - name: Preserve the exact model-evaluation package
+      - name: Preserve and publish read-only Claude handoff
         shell: bash
         run: |
           set -euo pipefail
           evaluation_dir="topic_selection/manual_evaluations"
           package_file="$evaluation_dir/evaluation_package.json"
+          claude_prompt="$evaluation_dir/CLAUDE_EVALUATION_PROMPT.md"
           generated_package="topic_selection/data/model_evaluations/evaluation_package.json"
 
           if [[ -f "$generated_package" ]]; then
             if [[ ! -f "$package_file" ]]; then
               cp "$generated_package" "$package_file"
-              cp topic_selection/data/model_evaluations/CHATGPT_EVALUATION_PROMPT.md "$evaluation_dir/"
-              cp topic_selection/data/model_evaluations/CLAUDE_EVALUATION_PROMPT.md "$evaluation_dir/"
-              echo "Pinned the exact shortlisted model-evaluation package."
+              cp topic_selection/data/model_evaluations/CLAUDE_EVALUATION_PROMPT.md "$claude_prompt"
+              echo "Pinned the exact ChatGPT-selected evaluation package for Claude."
             else
               echo "Using the committed, pinned model-evaluation package."
             fi
           else
-            echo "Model-evaluation package not created: ChatGPT shortlist is still required."
+            echo "Model-evaluation package not created: ChatGPT's shortlist is still required."
           fi
 
-          if [[ -f "$package_file" && -f "$evaluation_dir/CLAUDE_EVALUATION_PROMPT.md" ]]; then
-            (cd "$evaluation_dir" && zip -q -j -FS CLAUDE_HANDOFF.zip evaluation_package.json CLAUDE_EVALUATION_PROMPT.md)
-            echo "Claude handoff ZIP prepared."
+          if [[ -f "$package_file" && -f "$claude_prompt" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$package_file" "$claude_prompt"
+            if git diff --cached --quiet; then
+              echo "The read-only Claude handoff is already committed."
+            else
+              git commit -m "Publish read-only Claude evaluation handoff"
+              git push
+              echo "Published the two exact Claude handoff files. No ZIP upload is needed."
+            fi
           else
-            echo "Claude handoff ZIP skipped until a shortlist and matching evaluation package exist."
+            echo "Claude handoff files are not ready; waiting for ChatGPT's 10-topic shortlist."
           fi
 
       - name: Compare ChatGPT and Claude evaluations and select common top three
