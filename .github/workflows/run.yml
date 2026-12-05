@@ -169,12 +169,16 @@ jobs:
               --claude "$claude_file" \
               --out "$evaluation_dir/comparison"
 
-            python topic_selection/prepare_production_queue.py \
-              --package "$package_file" \
-              --chatgpt "$chatgpt_file" \
-              --claude "$claude_file" \
-              --selection "$evaluation_dir/comparison/common_selection.json" \
-              --out "$evaluation_dir/production_queue"
+            if python -c "import json,sys; d=json.load(open('$evaluation_dir/comparison/common_selection.json', encoding='utf-8')); sys.exit(0 if d.get('selection_status') == 'consensus_confirmed' and len(d.get('selected_topics', [])) == 3 else 1)"; then
+              python topic_selection/prepare_production_queue.py \
+                --package "$package_file" \
+                --chatgpt "$chatgpt_file" \
+                --claude "$claude_file" \
+                --selection "$evaluation_dir/comparison/common_selection.json" \
+                --out "$evaluation_dir/production_queue"
+            else
+              echo "No exact three-topic overlap between ChatGPT and Claude. No production queue will be created; GitHub will not fill missing choices."
+            fi
           else
             echo "Waiting for matching ChatGPT and Claude evaluations."
             echo "Claude evaluation remains a manual, no-API step."
