@@ -1,3 +1,4 @@
+# Consensus tests enforce exact shared top-three overlap; no score-based fallback.
 import select_common_topics as sc
 WEIGHTS={"source_verifiability":0.25,"curiosity_hook":0.20,"shorts_fit":0.15,"visual_potential":0.15,"originality":0.10,"bilingual_fit":0.10,"risk":0.05}
 def fixture(count=5):
