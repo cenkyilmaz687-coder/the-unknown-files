@@ -55,6 +55,7 @@ def test_independent_evaluations_only_prepare_deliberation_brief():
 def test_vetoed_topic_is_deferred_not_auto_selected():
     package, chatgpt, claude = fixture()
     claude["evaluations"][0]["source_veto"] = True
+    claude["preferred_top_three"] = ["T2", "T3", "T4"]
     result = sc.select_common(package, chatgpt, claude)
     assert "T1" in [row["topic_id"] for row in result["deferred_topics"]]
     assert result["selected_topics"] == []
@@ -62,11 +63,13 @@ def test_vetoed_topic_is_deferred_not_auto_selected():
 def test_material_score_gap_is_deferred():
     package, chatgpt, claude = fixture()
     claude["evaluations"][0]["scores"]["curiosity_hook"]["score"] = 1
+    claude["preferred_top_three"] = ["T2", "T3", "T4"]
     result = sc.select_common(package, chatgpt, claude)
     assert "T1" in [row["topic_id"] for row in result["deferred_topics"]]
 
 def test_unverified_fact_is_deferred():
     package, chatgpt, claude = fixture()
     claude["evaluations"][0]["fact_status"] = "unverified"
+    claude["preferred_top_three"] = ["T2", "T3", "T4"]
     result = sc.select_common(package, chatgpt, claude)
     assert "T1" in [row["topic_id"] for row in result["deferred_topics"]]
