@@ -116,6 +116,6 @@ def test_rejects_unverified_topic():
 
 def test_rejects_material_score_gap():
     package, chatgpt, claude, selection = fixture()
-    claude["evaluations"][0]["scores"]["curiosity_hook"]["score"] = 1
+    claude["evaluations"][0]["scores"]["curiosity_hook"]["score"] = 2
     with pytest.raises(ValueError, match="score disagreement"):
         pq.build_queue(package, chatgpt, claude, selection)
