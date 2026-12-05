@@ -22,8 +22,8 @@ def apply(pool: dict, shortlist: dict) -> dict:
     if not isinstance(pool, dict) or pool.get("pool_version") != "1.0":
         raise ValueError("candidate_pool.json sürümü geçersiz")
     topics = pool.get("topics")
-    if not isinstance(topics, list) or not topics:
-        raise ValueError("Aday havuzu boş olamaz")
+    if not isinstance(topics, list) or len(topics) < 10:
+        raise ValueError("Ham aday havuzunda 10 konu seçilebilecek kadar aday bulunmalı")
     if pool.get("topic_count") != len(topics):
         raise ValueError("topic_count gerçek aday sayısıyla eşleşmiyor")
     expected_hash = fingerprint(pool)
@@ -34,8 +34,12 @@ def apply(pool: dict, shortlist: dict) -> dict:
     if shortlist.get("pool_hash") != expected_hash:
         raise ValueError("ChatGPT shortlist farklı aday havuzuna ait")
     ids = shortlist.get("selected_topic_ids")
-    if not isinstance(ids, list) or len(ids) > 10:
-        raise ValueError("selected_topic_ids liste olmalı ve en fazla 10 konu içermeli")
+    if not isinstance(ids, list):
+        raise ValueError("selected_topic_ids liste olmalı")
+    if shortlist.get("selection_status") != "ready":
+        raise ValueError("10 uygun konu bulunamadı; Claude değerlendirme paketi oluşturulamaz")
+    if len(ids) != 10:
+        raise ValueError("selected_topic_ids tam olarak 10 konu içermeli")
     if any(not isinstance(topic_id, str) for topic_id in ids):
         raise ValueError("selected_topic_ids yalnızca metin ID içermeli")
     if len(set(ids)) != len(ids):
@@ -75,7 +79,7 @@ def apply(pool: dict, shortlist: dict) -> dict:
             "pool_hash": expected_hash,
             "model": "chatgpt",
             "selected_count": len(selected_topics),
-            "maximum_allowed": 10,
+            "required_count": 10,
             "selection_reasons": [
                 {"topic_id": topic_id, "reason": reason_map[topic_id]}
                 for topic_id in ids
