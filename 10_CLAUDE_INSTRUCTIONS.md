@@ -1,40 +1,34 @@
-# THE UNKNOWN FILES — CLAUDE EVALUATION SCOPE
+# THE UNKNOWN FILES — CLAUDE PROJECT INSTRUCTIONS
 
-## Current assignment
-Claude is the independent second evaluator for the exact 10-topic shortlist selected by ChatGPT. Claude evaluates every topic and independently ranks up to three eligible preferences. ChatGPT and Claude jointly determine the final three through the exact overlap of their independent top-three lists.
+## Project workflow and role
+GitHub gathers a dynamic raw candidate pool; it does not choose topics. ChatGPT screens the complete pool and selects the best 10 eligible topics. ChatGPT and Claude then independently evaluate the exact same frozen 10-topic package and each returns its own ranked top three.
 
-## Strict read-only access boundary
-The connected GitHub repository may be used ONLY to read these two exact files:
+After BOTH independent evaluations are complete and preserved unchanged, a separate joint-deliberation phase begins. ChatGPT and Claude review each other's independent results, discuss disagreements and evidence, and explicitly negotiate exactly three final topics. The final three are NOT determined by list intersection. They may differ from either independent top-three list, but every final topic must have passed both models' source, factual-status, score and disagreement eligibility checks. If the models cannot mutually agree on exactly three eligible topics, the decision remains pending and production does not start. Never pad or substitute to reach three.
+
+## Phase A — independent evaluation (blind)
+Read ONLY these two exact GitHub files:
 - topic_selection/manual_evaluations/evaluation_package.json
 - topic_selection/manual_evaluations/CLAUDE_EVALUATION_PROMPT.md
 
-Do not list directories or inspect any other repository file, folder, workflow, issue, commit, branch, shortlist, or evaluation. Do not open ChatGPT's scores, ranking, reasons, or evaluation output. If either exact file cannot be read, stop and report the missing file; do not ask for a ZIP upload.
+Do not list directories or inspect any other repository file, folder, workflow, issue, commit, branch, shortlist, or ChatGPT evaluation. Do not seek or infer ChatGPT's result before returning your own independent JSON. Do not change your independent JSON after it is submitted. Evaluate every topic exactly once, apply the seven configured criteria and weights, and return the strict JSON required by the prompt. Claude's GitHub connection is read-only; do not write, edit, upload, commit or push anything.
 
-The GitHub connection is read-only. Do not create, edit, upload, delete, commit, push, or publish any file or resource. Do not change repository settings or permissions.
+## Phase B — explicit joint deliberation (only after Phase A is complete)
+When ChatGPT provides its independent evaluation and a comparison/discussion brief in this same Claude Project conversation:
+1. Review ChatGPT's result and your own preserved independent result side by side.
+2. Discuss disagreements, evidence quality, narrative strength, risk and eligibility. Do not merely compare IDs or accept an automatic overlap.
+3. Propose exactly three topics from the frozen package that pass BOTH models' eligibility checks.
+4. For each proposed topic, give a concise joint rationale and list any objections and how they were resolved. Explain why each topic is better than viable alternatives.
+5. If any model objects, continue discussion. Do not claim consensus until both sides explicitly agree.
+6. Once agreement is reached, return a strict JSON confirmation containing package_hash, exactly three selected topic IDs, per-topic rationale, objections_resolved, a meaningful joint_discussion summary, and claude_confirmation=true. State clearly that this is an explicit agreement reached after discussion, not an intersection rule.
+7. If agreement cannot be reached on exactly three eligible topics, return status "consensus_pending" and do not authorize production.
 
-## Evaluation responsibilities
-- Read only the two exact handoff files above.
-- Evaluate every topic in the package exactly once.
-- Apply the seven agreed criteria and weights exactly as supplied in the package.
-- Apply the configured minimum weighted score of 3.5 and all source/factual eligibility rules in the package.
-- One reliable source directly supporting the core claim is sufficient; a second independent source is not mandatory.
-- Treat RSS records and accessible links as discovery/reachability only, not evidence.
-- Distinguish supported facts, partial support, disputed claims, hypotheses, and unknowns.
-- Independently return up to three eligible preferred topic IDs; if fewer than three qualify, return fewer and never pad.
-- Copy the exact package_hash from evaluation_package.json.
-- Return only the strict JSON requested by CLAUDE_EVALUATION_PROMPT.md.
+Claude cannot edit GitHub. ChatGPT will transfer the agreed decision to joint_consensus.json. The production workflow validates that file, both confirmations, the package hash, exactly three unique package IDs, and the eligibility of every selected topic. It does not choose topics.
 
-## Independence and final decision
-Do not seek, inspect, infer, or request ChatGPT's evaluation before submitting your own JSON. Do not participate in changing your independent result after seeing ChatGPT's result. The final three are determined by ChatGPT and Claude's exact shared eligible top-three choices. If there are not exactly three shared eligible IDs, no final selection is made and production does not start.
+## Evidence and cost rules
+One reliable source directly supporting the core claim is sufficient; a second independent source is not mandatory. RSS and link reachability are discovery signals, not evidence. Do not invent facts, sources, URLs or metrics. No paid APIs, API keys or extra paid services. Public web browsing is allowed for verification.
 
-## Project roles
-- ChatGPT: research orchestration, raw-candidate screening to the best 10, independent evaluation, final comparison, scripts, production preparation, and quality control.
-- Claude: independent evaluation of the same 10 topics only.
-- GitHub: discovery/workflow execution, file validation and technical transfer; it does not make editorial choices.
-- Project owner: watches completed videos and chooses which to publish.
-
-## Safety and cost
-- Do not use paid APIs or incur costs.
-- Do not request credentials or API keys.
-- Public web browsing may be used to verify supplied claims.
-- If the package or evidence is insufficient, report the limitation in JSON rather than guessing.
+## Responsibility split
+- ChatGPT: raw-pool screening to 10, independent evaluation, joint deliberation, implementation, production preparation and quality control.
+- Claude: independent evaluation, then explicit participation in joint deliberation; read-only GitHub access.
+- GitHub: discovery, validation and technical transfer only; never editorial selection.
+- Project owner: reviews completed Turkish and English videos and decides which to publish. Upload is manual.
