@@ -1,0 +1,28 @@
+{
+  "topic_id": "t92b658",
+  "voices": {
+    "tr": {
+      "engine": "freyatts",
+      "model_id": "freyavoice/freya-tts",
+      "device": "cpu",
+      "text": "42 bin yıl önce insanlar açık denizi aşarken yanlarında kanguru akrabalarını da götürmüş olabilir! Endonezya’daki Fordata Adası’nda, yaklaşık 42 bin yıllık katmanlarda iki wallaby türünün kalıntıları bulundu. Bu hayvanların doğal yaşam alanı, adadan 100 kilometreden fazla açık denizle ayrılan Sahul bölgesiydi. Üstelik wallabyler bu mesafeyi kendi başlarına aşabilecek güçlü yüzücüler değil. Araştırmacılar, insanların onları adaya bilerek taşıdığı sonucuna varıyor. Bu bulgu, insanların deniz yolculukları sırasında hayvanları da taşıdığına dair bilinen en eski kanıtı yaklaşık 20 bin yıl geriye götürüyor. Ancak onları tam olarak hangi amaçla götürdükleri ve nasıl bir araç kullandıkları bilinmiyor. Sence 42 bin yıl önce insanlar bu hayvanları neden yanlarında götürdü?",
+      "provider": "FreyaTTS-small",
+      "model_license": "Apache-2.0",
+      "license_url": "https://github.com/freyavoiceai/FreyaTTS/blob/main/LICENSE",
+      "attribution": "FreyaTTS-small by FreyaVoice; disclose synthetic narration where appropriate",
+      "commercial_use_allowed": true
+    },
+    "en": {
+      "engine": "piper",
+      "model": "models/en_US-ljspeech-high.onnx",
+      "model_config": "models/en_US-ljspeech-high.onnx.json",
+      "model_card": "models/MODEL_CARD",
+      "text": "Forty-two thousand years ago, humans may have crossed open sea with wallabies as passengers. At a rock shelter on Indonesia’s Fordata Island, researchers found remains of two wallaby species in layers dating to about 42,000 years ago. Their natural range was in Sahul, more than 100 kilometres away across deep water. Wallabies are poor swimmers, so researchers argue that people most likely transported them deliberately. The discovery pushes the earliest known evidence of humans moving animals across the sea back by roughly 20,000 years. But the exact reason for bringing the animals—and the kind of watercraft used—remains unknown. Food may have been one possibility, but it is not proven. Why do you think these ancient voyagers brought wallabies with them?",
+      "provider": "Piper en_US-ljspeech-high",
+      "model_license": "Public Domain (LJ Speech dataset)",
+      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/high/MODEL_CARD",
+      "attribution": "LJ Speech dataset; public-domain dataset",
+      "commercial_use_allowed": true
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "topic_id": "t4ff6b5",
+  "voices": {
+    "tr": {
+      "engine": "freyatts",
+      "model_id": "freyavoice/freya-tts",
+      "device": "cpu",
+      "text": "NASA bir asteroide bilerek çarptı. Şimdi o çarpmanın bıraktığı dev izi görüyoruz. 2022’de DART adlı uzay aracı, gezegen savunmasını test etmek için Dimorphos asteroidine çarptı. Amaç asteroidi yok etmek değil, yörüngesini değiştirmenin mümkün olup olmadığını görmekti. Avrupa Uzay Ajansı’nın Hera aracı, 2026’da bölgeye ulaşıp çarpmanın sonucunu görüntüledi. Fotoğraflarda, yaklaşık 150 metre çapındaki Dimorphos’un bir yüzünü neredeyse kaplayan stadyum büyüklüğünde bir krater görülüyor. Üstelik asteroidin çevresinde yüzlerce küçük kaya parçası var ve Dimorphos düzensiz biçimde dönüyor. Bu görüntüler, çarpmanın asteroidin yapısını nasıl değiştirdiğini anlamamıza yardım ediyor. Sence bir gün bu yöntem Dünya’yı tehlikeli bir asteroitten koruyabilir mi?",
+      "provider": "FreyaTTS-small",
+      "model_license": "Apache-2.0",
+      "license_url": "https://github.com/freyavoiceai/FreyaTTS/blob/main/LICENSE",
+      "attribution": "FreyaTTS-small by FreyaVoice; disclose synthetic narration where appropriate",
+      "commercial_use_allowed": true
+    },
+    "en": {
+      "engine": "piper",
+      "model": "models/en_US-ljspeech-high.onnx",
+      "model_config": "models/en_US-ljspeech-high.onnx.json",
+      "model_card": "models/MODEL_CARD",
+      "text": "NASA deliberately hit an asteroid. Now a spacecraft has revealed the enormous mark it left behind. In 2022, NASA’s DART spacecraft struck Dimorphos to test a possible planetary-defence technique. The goal was not to destroy the asteroid, but to change its orbit. In November 2026, the European Space Agency’s Hera mission revealed the aftermath. Its images show a stadium-sized crater stretching across much of Dimorphos, a moonlet about 150 metres wide. Hera also spotted hundreds of small boulders around the asteroid pair, while Dimorphos is now tumbling chaotically. These observations help scientists understand what a kinetic impact really does to an asteroid—not just how its orbit changes, but how its surface and shape respond. Could this technique one day help protect Earth?",
+      "provider": "Piper en_US-ljspeech-high",
+      "model_license": "Public Domain (LJ Speech dataset)",
+      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/high/MODEL_CARD",
+      "attribution": "LJ Speech dataset; public-domain dataset",
+      "commercial_use_allowed": true
+    }
+  }
+}

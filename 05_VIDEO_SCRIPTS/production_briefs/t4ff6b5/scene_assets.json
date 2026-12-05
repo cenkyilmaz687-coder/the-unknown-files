@@ -1,0 +1,90 @@
+{
+  "topic_id": "t4ff6b5",
+  "approved_sources_file": "approved_sources.md",
+  "scenes": [
+    {
+      "image": "assets/scene_01.png",
+      "start_sec": 0,
+      "end_sec": 7,
+      "visual_description": "NASA DART uzay aracının Dimorphos'a yaklaşmasını gösteren özgün, temsili uzay animasyonu; gerçek görev görüntüsü olduğu iddia edilmesin.",
+      "asset_source": "REPLACE_WITH_SOURCE_URL_OR_ai_generated:provider-model",
+      "asset_creator": "REPLACE_WITH_ACTUAL_CREATOR_OR_GENERATOR",
+      "asset_license": "ai_generated",
+      "asset_license_url": "REPLACE_WITH_EXACT_LICENSE_URL_OR_INTERNAL_RIGHTS_RECORD",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION_OR_NONE",
+      "commercial_use_allowed": false
+    },
+    {
+      "image": "assets/scene_02.png",
+      "start_sec": 7,
+      "end_sec": 14,
+      "visual_description": "Didymos-Dimorphos ikili asteroid sisteminin sade bilimsel şeması; yörüngeler anlaşılır biçimde gösterilsin.",
+      "asset_source": "REPLACE_WITH_SOURCE_URL_OR_ai_generated:provider-model",
+      "asset_creator": "REPLACE_WITH_ACTUAL_CREATOR_OR_GENERATOR",
+      "asset_license": "ai_generated",
+      "asset_license_url": "REPLACE_WITH_EXACT_LICENSE_URL_OR_INTERNAL_RIGHTS_RECORD",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION_OR_NONE",
+      "commercial_use_allowed": false
+    },
+    {
+      "image": "assets/scene_03.png",
+      "start_sec": 14,
+      "end_sec": 21,
+      "visual_description": "2022 DART çarpmasını temsil eden animasyon; patlama veya asteroidin yok olması gösterilmesin.",
+      "asset_source": "REPLACE_WITH_SOURCE_URL_OR_ai_generated:provider-model",
+      "asset_creator": "REPLACE_WITH_ACTUAL_CREATOR_OR_GENERATOR",
+      "asset_license": "ai_generated",
+      "asset_license_url": "REPLACE_WITH_EXACT_LICENSE_URL_OR_INTERNAL_RIGHTS_RECORD",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION_OR_NONE",
+      "commercial_use_allowed": false
+    },
+    {
+      "image": "assets/scene_04.png",
+      "start_sec": 21,
+      "end_sec": 29,
+      "visual_description": "Hera uzay aracının asteroid sistemine yaklaşmasını gösteren özgün 9:16 illüstrasyon.",
+      "asset_source": "REPLACE_WITH_SOURCE_URL_OR_ai_generated:provider-model",
+      "asset_creator": "REPLACE_WITH_ACTUAL_CREATOR_OR_GENERATOR",
+      "asset_license": "ai_generated",
+      "asset_license_url": "REPLACE_WITH_EXACT_LICENSE_URL_OR_INTERNAL_RIGHTS_RECORD",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION_OR_NONE",
+      "commercial_use_allowed": false
+    },
+    {
+      "image": "assets/scene_05.png",
+      "start_sec": 29,
+      "end_sec": 37,
+      "visual_description": "ESA'nın yayımladığı gerçek Hera görüntüsü kullanılırsa kaynak ve kredi bilgisi korunmalı; aksi hâlde temsili krater kesiti.",
+      "asset_source": "REPLACE_WITH_SOURCE_URL_OR_ai_generated:provider-model",
+      "asset_creator": "REPLACE_WITH_ACTUAL_CREATOR_OR_GENERATOR",
+      "asset_license": "ai_generated",
+      "asset_license_url": "REPLACE_WITH_EXACT_LICENSE_URL_OR_INTERNAL_RIGHTS_RECORD",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION_OR_NONE",
+      "commercial_use_allowed": false
+    },
+    {
+      "image": "assets/scene_06.png",
+      "start_sec": 37,
+      "end_sec": 45,
+      "visual_description": "Dimorphos yüzeyindeki geniş krater ve çevredeki küçük kaya parçalarını gösteren temsili bilimsel görselleştirme.",
+      "asset_source": "REPLACE_WITH_SOURCE_URL_OR_ai_generated:provider-model",
+      "asset_creator": "REPLACE_WITH_ACTUAL_CREATOR_OR_GENERATOR",
+      "asset_license": "ai_generated",
+      "asset_license_url": "REPLACE_WITH_EXACT_LICENSE_URL_OR_INTERNAL_RIGHTS_RECORD",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION_OR_NONE",
+      "commercial_use_allowed": false
+    },
+    {
+      "image": "assets/scene_07.png",
+      "start_sec": 45,
+      "end_sec": 53,
+      "visual_description": "Asteroidin düzensiz dönüşünü ve gezegen savunması fikrini anlatan sade animasyon; Dünya'ya çarpma tehdidi ima edilmesin.",
+      "asset_source": "REPLACE_WITH_SOURCE_URL_OR_ai_generated:provider-model",
+      "asset_creator": "REPLACE_WITH_ACTUAL_CREATOR_OR_GENERATOR",
+      "asset_license": "ai_generated",
+      "asset_license_url": "REPLACE_WITH_EXACT_LICENSE_URL_OR_INTERNAL_RIGHTS_RECORD",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION_OR_NONE",
+      "commercial_use_allowed": false
+    }
+  ]
+}

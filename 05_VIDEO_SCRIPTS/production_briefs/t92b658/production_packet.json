@@ -1,0 +1,30 @@
+{
+  "topic_id": "t92b658",
+  "title": "42.000 Yıl Önce İnsanlar Wallabyleri Denizin Ötesine Taşımış Olabilir",
+  "category": "Arkeoloji / İnsanlık tarihi",
+  "source_review_status": "ai_checked",
+  "owner_topic_approval": "not_required",
+  "release_status": "production_quality_checks_pending_owner_video_selection_after_render",
+  "languages": [
+    "tr",
+    "en"
+  ],
+  "target_duration_seconds": [
+    45,
+    60
+  ],
+  "scene_count": 7,
+  "files": [
+    "script_tr.md",
+    "script_en.md",
+    "narration_tr.txt",
+    "narration_en.txt",
+    "voiceover_input.json",
+    "scene_assets.json",
+    "assets/README.md",
+    "scene_plan.csv",
+    "approved_sources.md",
+    "visual_prompts.md",
+    "quality_checklist.md"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "topic_id": "t4a109e",
+  "approved_sources_file": "approved_sources.md",
+  "scenes": [
+    {
+      "image": "assets/scene_01.png",
+      "start_sec": 0,
+      "end_sec": 7,
+      "visual_description": "Derin uzayda küçük, kırmızı ve kompakt bir ışık noktası; bilimsel verinin kendisi gibi sunulmayan özgün temsili görsel.",
+      "asset_source": "REPLACE_WITH_SOURCE_URL_OR_ai_generated:provider-model",
+      "asset_creator": "REPLACE_WITH_ACTUAL_CREATOR_OR_GENERATOR",
+      "asset_license": "ai_generated",
+      "asset_license_url": "REPLACE_WITH_EXACT_LICENSE_URL_OR_INTERNAL_RIGHTS_RECORD",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION_OR_NONE",
+      "commercial_use_allowed": false
+    },
+    {
+      "image": "assets/scene_02.png",
+      "start_sec": 7,
+      "end_sec": 14,
+      "visual_description": "James Webb Uzay Teleskobu'nun uzaydaki görünümünü gösteren lisanslı NASA görseli veya özgün temsili illüstrasyon.",
+      "asset_source": "REPLACE_WITH_SOURCE_URL_OR_ai_generated:provider-model",
+      "asset_creator": "REPLACE_WITH_ACTUAL_CREATOR_OR_GENERATOR",
+      "asset_license": "ai_generated",
+      "asset_license_url": "REPLACE_WITH_EXACT_LICENSE_URL_OR_INTERNAL_RIGHTS_RECORD",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION_OR_NONE",
+      "commercial_use_allowed": false
+    },
+    {
+      "image": "assets/scene_03.png",
+      "start_sec": 14,
+      "end_sec": 21,
+      "visual_description": "Büyük Patlama'dan sonraki erken evreni anlatan soyut kozmolojik zaman çizelgesi.",
+      "asset_source": "REPLACE_WITH_SOURCE_URL_OR_ai_generated:provider-model",
+      "asset_creator": "REPLACE_WITH_ACTUAL_CREATOR_OR_GENERATOR",
+      "asset_license": "ai_generated",
+      "asset_license_url": "REPLACE_WITH_EXACT_LICENSE_URL_OR_INTERNAL_RIGHTS_RECORD",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION_OR_NONE",
+      "commercial_use_allowed": false
+    },
+    {
+      "image": "assets/scene_04.png",
+      "start_sec": 21,
+      "end_sec": 29,
+      "visual_description": "CW-LRD-z10 etiketli kırmızı nokta adayını çevresindeki galaksi alanından ayıran temsili görsel; gerçek fotoğraf diye etiketlenmesin.",
+      "asset_source": "REPLACE_WITH_SOURCE_URL_OR_ai_generated:provider-model",
+      "asset_creator": "REPLACE_WITH_ACTUAL_CREATOR_OR_GENERATOR",
+      "asset_license": "ai_generated",
+      "asset_license_url": "REPLACE_WITH_EXACT_LICENSE_URL_OR_INTERNAL_RIGHTS_RECORD",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION_OR_NONE",
+      "commercial_use_allowed": false
+    },
+    {
+      "image": "assets/scene_05.png",
+      "start_sec": 29,
+      "end_sec": 37,
+      "visual_description": "Kırmızıya kayma ve tayf ölçümünü basit, doğru bilimsel grafik animasyonuyla açıklama.",
+      "asset_source": "REPLACE_WITH_SOURCE_URL_OR_ai_generated:provider-model",
+      "asset_creator": "REPLACE_WITH_ACTUAL_CREATOR_OR_GENERATOR",
+      "asset_license": "ai_generated",
+      "asset_license_url": "REPLACE_WITH_EXACT_LICENSE_URL_OR_INTERNAL_RIGHTS_RECORD",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION_OR_NONE",
+      "commercial_use_allowed": false
+    },
+    {
+      "image": "assets/scene_06.png",
+      "start_sec": 37,
+      "end_sec": 45,
+      "visual_description": "Küçük Kırmızı Nokta adayının olası kara delik yorumu; soru işareti ve 'aday/olasılık' ibaresi görünür olsun.",
+      "asset_source": "REPLACE_WITH_SOURCE_URL_OR_ai_generated:provider-model",
+      "asset_creator": "REPLACE_WITH_ACTUAL_CREATOR_OR_GENERATOR",
+      "asset_license": "ai_generated",
+      "asset_license_url": "REPLACE_WITH_EXACT_LICENSE_URL_OR_INTERNAL_RIGHTS_RECORD",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION_OR_NONE",
+      "commercial_use_allowed": false
+    },
+    {
+      "image": "assets/scene_07.png",
+      "start_sec": 45,
+      "end_sec": 53,
+      "visual_description": "Gözleme açık kalan bilimsel gizemi vurgulayan erken evren sahnesi; kesin kara delik görseli iddiası olmasın.",
+      "asset_source": "REPLACE_WITH_SOURCE_URL_OR_ai_generated:provider-model",
+      "asset_creator": "REPLACE_WITH_ACTUAL_CREATOR_OR_GENERATOR",
+      "asset_license": "ai_generated",
+      "asset_license_url": "REPLACE_WITH_EXACT_LICENSE_URL_OR_INTERNAL_RIGHTS_RECORD",
+      "asset_attribution": "REPLACE_WITH_REQUIRED_ATTRIBUTION_OR_NONE",
+      "commercial_use_allowed": false
+    }
+  ]
+}
