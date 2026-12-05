@@ -1,0 +1,97 @@
+{
+  "topic_id": "t4ff6b5",
+  "title": "Hera, NASA'nın DART Çarpmasının Asteroitte Bıraktığı Dev Krateri Görüntüledi",
+  "category": "Uzay / Gezegen savunması",
+  "source_review_status": "ai_checked",
+  "sources": [
+    {
+      "publisher": "European Space Agency (ESA)",
+      "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact",
+      "status": "ai_checked",
+      "source_type": "primary_mission_release",
+      "direct_claim_support": true,
+      "verification_note": "ESA'nın 25 Kasım 2026 tarihli görev açıklaması doğrudan açıldı. Dimorphos'ta DART'ın oluşturduğu yaklaşık stadyum büyüklüğündeki krater, asteroidin dönme/takla hareketi ve çevredeki yüzlerce kaya parçası doğrulanıyor."
+    },
+    {
+      "publisher": "Hera-Japan Project / JAXA",
+      "url": "https://hera.isas.jaxa.jp/wp-hera/en/5117/",
+      "status": "ai_checked",
+      "source_type": "primary_mission_release",
+      "direct_claim_support": true,
+      "verification_note": "JAXA Hera-Japan proje sayfası doğrudan açıldı. 26 Kasım 2026 görüntü duyurusu, futbol sahası büyüklüğündeki krater, 7 Kasım gözlemleri ve TIRI termal görüntüleri açıklanıyor."
+    },
+    {
+      "publisher": "German Aerospace Center (DLR)",
+      "url": "https://www.dlr.de/en/latest/news/2026/asteroid-defence-hera-spacecraft-reaches-its-destination/",
+      "status": "ai_checked",
+      "source_type": "mission_partner_release",
+      "direct_claim_support": true,
+      "verification_note": "Hera görev ortağının 25 Kasım 2026 açıklaması; görüntü tarihini, gözlem mesafesini ve Dimorphos üzerindeki kraterin görünümünü destekliyor."
+    }
+  ],
+  "scripts": {
+    "tr": {
+      "title": "NASA Bir Asteroide Çarptı. Şimdi İzini Görüyoruz",
+      "hook": "NASA bir asteroide bilerek çarptı. Şimdi o çarpmanın bıraktığı dev izi görüyoruz.",
+      "body": "2022’de DART adlı uzay aracı, gezegen savunmasını test etmek için Dimorphos asteroidine çarptı. Amaç asteroidi yok etmek değil, yörüngesini değiştirmenin mümkün olup olmadığını görmekti. Avrupa Uzay Ajansı’nın Hera aracı, 2026’da bölgeye ulaşıp çarpmanın sonucunu görüntüledi. Fotoğraflarda, yaklaşık 150 metre çapındaki Dimorphos’un bir yüzünü neredeyse kaplayan stadyum büyüklüğünde bir krater görülüyor. Üstelik asteroidin çevresinde yüzlerce küçük kaya parçası var ve Dimorphos düzensiz biçimde dönüyor. Bu görüntüler, çarpmanın asteroidin yapısını nasıl değiştirdiğini anlamamıza yardım ediyor.",
+      "closing": "Sence bir gün bu yöntem Dünya’yı tehlikeli bir asteroitten koruyabilir mi?"
+    },
+    "en": {
+      "title": "NASA Hit an Asteroid. Now We Can See the Damage",
+      "hook": "NASA deliberately hit an asteroid. Now a spacecraft has revealed the enormous mark it left behind.",
+      "body": "In 2022, NASA’s DART spacecraft struck Dimorphos to test a possible planetary-defence technique. The goal was not to destroy the asteroid, but to change its orbit. In November 2026, the European Space Agency’s Hera mission revealed the aftermath. Its images show a stadium-sized crater stretching across much of Dimorphos, a moonlet about 150 metres wide. Hera also spotted hundreds of small boulders around the asteroid pair, while Dimorphos is now tumbling chaotically. These observations help scientists understand what a kinetic impact really does to an asteroid—not just how its orbit changes, but how its surface and shape respond.",
+      "closing": "Could this technique one day help protect Earth?"
+    }
+  },
+  "scenes": [
+    {
+      "start_sec": 0,
+      "end_sec": 7,
+      "visual_description": "NASA DART uzay aracının Dimorphos'a yaklaşmasını gösteren özgün, temsili uzay animasyonu; gerçek görev görüntüsü olduğu iddia edilmesin.",
+      "asset_license": "ai_generated",
+      "asset_source": "ai_generated:original illustrative visual; not yet generated"
+    },
+    {
+      "start_sec": 7,
+      "end_sec": 14,
+      "visual_description": "Didymos-Dimorphos ikili asteroid sisteminin sade bilimsel şeması; yörüngeler anlaşılır biçimde gösterilsin.",
+      "asset_license": "ai_generated",
+      "asset_source": "ai_generated:original illustrative visual; not yet generated"
+    },
+    {
+      "start_sec": 14,
+      "end_sec": 21,
+      "visual_description": "2022 DART çarpmasını temsil eden animasyon; patlama veya asteroidin yok olması gösterilmesin.",
+      "asset_license": "ai_generated",
+      "asset_source": "ai_generated:original illustrative visual; not yet generated"
+    },
+    {
+      "start_sec": 21,
+      "end_sec": 29,
+      "visual_description": "Hera uzay aracının asteroid sistemine yaklaşmasını gösteren özgün 9:16 illüstrasyon.",
+      "asset_license": "ai_generated",
+      "asset_source": "ai_generated:original illustrative visual; not yet generated"
+    },
+    {
+      "start_sec": 29,
+      "end_sec": 37,
+      "visual_description": "ESA'nın yayımladığı gerçek Hera görüntüsü kullanılırsa kaynak ve kredi bilgisi korunmalı; aksi hâlde temsili krater kesiti.",
+      "asset_license": "ai_generated",
+      "asset_source": "ai_generated:original illustrative visual; not yet generated"
+    },
+    {
+      "start_sec": 37,
+      "end_sec": 45,
+      "visual_description": "Dimorphos yüzeyindeki geniş krater ve çevredeki küçük kaya parçalarını gösteren temsili bilimsel görselleştirme.",
+      "asset_license": "ai_generated",
+      "asset_source": "ai_generated:original illustrative visual; not yet generated"
+    },
+    {
+      "start_sec": 45,
+      "end_sec": 53,
+      "visual_description": "Asteroidin düzensiz dönüşünü ve gezegen savunması fikrini anlatan sade animasyon; Dünya'ya çarpma tehdidi ima edilmesin.",
+      "asset_license": "ai_generated",
+      "asset_source": "ai_generated:original illustrative visual; not yet generated"
+    }
+  ]
+}
