@@ -53,7 +53,6 @@ Son karar:
 Onaylayan:
 Gerekçe:
 
-
 ### Güncel üretim kararları — 04.12.2026
 
 Karar 007:
@@ -66,16 +65,28 @@ Karar 009:
 Türkiye kanalı Türkçe seslendirme ve İngilizce altyazı kullanır. Global kanal İngilizce seslendirme kullanır; Türkçe altyazı isteğe bağlıdır ve varsayılan olarak üretilmez.
 
 Karar 010:
-ChatGPT araştırma, teknik otomasyon, senaryo ve kalite kontrolünü yürütür. Claude yalnızca aynı değerlendirme paketinde bağımsız konu değerlendirmesi yapar; teknik değişiklik yapmaz.
+ChatGPT araştırma, teknik otomasyon, senaryo ve kalite kontrolünü yürütür. Claude bağımsız konu değerlendirmesi ve ardından açık ortak tartışmaya katılır; teknik değişiklik yapmaz.
 
 Karar 011:
-Karar 010'daki repo erişimi yasağı, yalnızca değerlendirme aktarımı için dar kapsamlı olarak güncellenmiştir. Claude, bağlı GitHub deposundan yalnızca şu iki dosyayı salt okunur biçimde açabilir:
+Claude'un repo erişimi yalnızca değerlendirme aktarımı için dar kapsamlıdır. Claude, bağlı GitHub deposundan yalnızca şu iki dosyayı salt okunur biçimde açabilir:
 - topic_selection/manual_evaluations/evaluation_package.json
 - topic_selection/manual_evaluations/CLAUDE_EVALUATION_PROMPT.md
 
-Claude başka hiçbir depo dosyasını, klasörünü, iş akışını, commit'i, branch'i, ChatGPT kısa listesini veya değerlendirmesini inceleyemez. Dosya oluşturamaz, değiştiremez, silemez, commit veya push yapamaz.
+Claude başka hiçbir depo dosyasını, klasörünü, iş akışını, commit'i, branch'i veya diğer modelin bağımsız değerlendirmesini Phase A sırasında inceleyemez. Dosya oluşturamaz, değiştiremez, silemez, commit veya push yapamaz. Phase B'de ChatGPT'nin tartışma özeti ve kendi bağımsız değerlendirmesi Claude Project sohbetinde paylaşılır; bu, Phase A körlüğünü bozmaz.
 
-ChatGPT, ham aday havuzunu kanal konseptine göre en iyi 10 konuya indirir. Claude ve ChatGPT aynı 10 konuyu birbirlerinin değerlendirmelerini görmeden bağımsız değerlendirir ve kendi ilk üç tercihlerini belirler. Nihai üç konu yalnızca iki modelin ortak, uygun ilk üç tercihinden oluşur. Üç ortak uygun konu yoksa seçim ve video üretimi yapılmaz. GitHub yalnızca teknik doğrulama ve aktarım yapar; editoryal karar vermez.
+Karar 012 — Bağımsız seçim ve kanıta dayalı müzakere:
+ChatGPT, ham aday havuzunu kanal konseptine göre en iyi 10 konuya indirir. ChatGPT ve Claude aynı 10 konuyu birbirlerinin değerlendirmelerini görmeden bağımsız değerlendirir ve kendi ilk üç tercihlerini belirler. Bağımsız değerlendirmeler değiştirilmeden korunur.
+
+İki modelin ilk üçlerinin aynı çıkması da farklı çıkması da doğal bir sonuçtur. Modellerin farklı seçim yapması, puanlarını değiştirmesi veya yapay itiraz üretmesi zorunlu değildir. Aynı üç konu seçilmişse ortak tercihler en güçlü uygun alternatiflerle karşılaştırılır; farklı seçim yapılmışsa anlaşmazlıklar doğrudan tartışılır.
+
+Phase B tartışması şu aşamalardan oluşur:
+1. İki bağımsız değerlendirmenin ve gerekçelerin karşılaştırılması.
+2. Her adayın kaynak, olgusal doğruluk, anlatım, özgünlük ve risk yönünden sorgulanması.
+3. Güçlü alternatiflerin değerlendirilmesi ve karşılıklı itirazlara yanıt verilmesi.
+4. Her modelin gerekçeli biçimde tercihini koruması veya değiştirmesi.
+5. İki modelin aynı tam üç konu üzerinde açık ve ayrı ayrı onay vermesi.
+
+Nihai üç konu yalnızca liste kesişiminden belirlenmez. Her nihai konu iki modelin uygunluk kontrollerini geçmelidir. Tam üç konu üzerinde karşılıklı onay sağlanamazsa seçim beklemede kalır ve üretim başlamaz. GitHub yalnızca teknik doğrulama ve aktarım yapar; editoryal karar vermez.
 
 Puanlama eşiği:
 topic_selection/scoring_criteria.json dosyasında tanımlanan 3.5 minimum ağırlıklı puan eşiği geçerlidir; değerlendirme paketi bu kuralı taşır.
