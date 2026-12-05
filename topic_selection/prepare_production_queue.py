@@ -62,8 +62,9 @@ def build_queue(package: dict, chatgpt: dict, claude: dict, selection: dict) -> 
         gaps={key:abs(models["chatgpt"]["scores"][key]["score"]-models["claude"]["scores"][key]["score"]) for key in criteria}
         if any(gap>=gap_threshold for gap in gaps.values()): raise ValueError(f"Unresolved material score disagreement blocks {tid}")
         queue.append({"topic_id":tid,"title":topic.get("title",""),"summary":topic.get("summary",""),"sources":topic.get("sources",[]),
-          "joint_decision":row,"model_evaluations":models,"source_review_status":"ai_checked","owner_topic_approval":"not_required",
-          "production_status":"ready_for_bilingual_video_production"})
+          "joint_decision":row,"model_evaluations":models,"source_review_status":"pending_direct_source_verification","owner_topic_approval":"not_required",
+          "direct_source_verification_required_before_scripting":True,
+          "production_status":"awaiting_direct_source_verification"})
     return {"schema_version":"1.0","package_hash":expected_hash,"selection_status":"consensus_confirmed",
       "decision_method":"explicit_joint_deliberation","joint_discussion":discussion,"confirmations":confirmations,
       "selected_count":len(queue),"topics":queue}
