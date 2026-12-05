@@ -94,6 +94,9 @@ Topic ID: {topic['topic_id']}
 ## Release gates
 This topic passed the two-model consensus gate. Prepare complete Turkish and English videos for owner review. The owner does not approve topics or sources separately; the owner chooses after watching completed videos. Do not present unverified details as facts.
 
+## Mandatory topic-specific factual guardrails
+{special_checks}
+
 ## Research material supplied
 Summary: {topic.get('summary') or 'No summary supplied.'}
 
