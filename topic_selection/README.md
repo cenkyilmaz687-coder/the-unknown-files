@@ -5,7 +5,7 @@ This folder contains candidate screening, independent model evaluation, and stri
 ## Agreed decision flow
 
 1. Discovery collects a dynamic raw candidate pool. GitHub does not choose the final shortlist.
-2. ChatGPT reviews the complete raw pool and selects the best 10 topics for THE UNKNOWN FILES. Fewer than 10 may pass if fewer are genuinely suitable; never pad.
+2. ChatGPT reviews the complete raw pool and selects exactly 10 topics for THE UNKNOWN FILES. If fewer than 10 genuinely qualify, it does not pad; the cycle stops before Claude evaluation.
 3. The exact 10-topic shortlist and approved scoring rubric are frozen into one evaluation package with a package hash. The package contains no ChatGPT scores, ranking, reasons, or preferred choices.
 4. ChatGPT and Claude independently research and evaluate every topic in the exact same package. Neither model sees the other's evaluation before submitting.
 5. Each model independently ranks up to three eligible preferred topic IDs.
