@@ -78,6 +78,6 @@
     "top_shortlist_n": 10,
     "final_selection_n": 3,
     "shortlist_rule": "Kaynak vetosunu geçen ve en az 3.5 puan alan adaylardan en fazla 10 konu kısa listeye alınır. Uygun aday sayısı 10'dan azsa liste doldurulmaz.",
-    "final_rule": "ChatGPT ve Claude değerlendirmeleri aynı paket üzerinden bağımsız yapılır. Kaynak vetosu, güvenilir kaynak kontrolü, puan eşiği ve kriter anlaşmazlığı otomatik karşılaştırılır. Ortak ilk üç otomatik belirlenir; kullanıcı yalnızca hangi tamamlanmış videonun yayımlanacağına karar verir."
+    "final_rule": "ChatGPT ve Claude aynı paketi bağımsız değerlendirir ve kendi ilk üç tercihlerini bildirir. Yalnızca iki modelin listelerinde ortak olan tam üç konu, tüm uygunluk kontrollerini geçerse seçilir. Üç ortak uygun konu yoksa seçim yapılmaz; GitHub puanla eksik konu dolduramaz veya kendi tercihini ekleyemez. GitHub yalnızca doğrular."
   }
 }
