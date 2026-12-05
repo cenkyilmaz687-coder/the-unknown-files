@@ -3,7 +3,7 @@
 ## Agreed responsibility split
 
 1. GitHub discovery collects a dynamic raw candidate pool. It does not choose the editorial shortlist.
-2. ChatGPT reviews the full raw pool and filters it to the best 10 topics for THE UNKNOWN FILES. If fewer than 10 genuinely qualify, the shortlist is shorter; no padding.
+2. ChatGPT reviews the full raw pool and filters it to exactly 10 topics for THE UNKNOWN FILES. If fewer than 10 genuinely qualify, it does not pad and the cycle stops before Claude evaluation.
 3. The selected 10 topics are frozen into one evaluation package with a package hash. The package contains no ChatGPT scores, ranking, reasons, or preferred choices.
 4. ChatGPT and Claude independently research and evaluate the exact same package.
 5. Each model returns its own ranked list of up to three eligible topics.
