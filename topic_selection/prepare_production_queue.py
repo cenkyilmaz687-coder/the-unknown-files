@@ -17,60 +17,56 @@ def safe_id(value: str) -> str:
 
 
 def build_queue(package: dict, chatgpt: dict, claude: dict, selection: dict) -> dict:
-    """Queue eligible consensus topics; one reliable source per key claim is enough."""
-    expected_hash = package.get("package_hash")
-    if not expected_hash or chatgpt.get("package_hash") != expected_hash or claude.get("package_hash") != expected_hash:
+    """Queue only after explicit post-discussion confirmation by both models."""
+    expected_hash=package.get("package_hash")
+    if not expected_hash or chatgpt.get("package_hash")!=expected_hash or claude.get("package_hash")!=expected_hash:
         raise ValueError("All model files must match the exact evaluation package hash")
-    if selection.get("package_hash") != expected_hash:
-        raise ValueError("Consensus selection does not match evaluation package")
-    selected = selection.get("selected_topics")
-    if selection.get("selection_status") != "consensus_confirmed" or selection.get("final_top_three_selected") is not True:
-        raise ValueError("Production queue requires a confirmed exact three-topic ChatGPT+Claude consensus")
-    if not isinstance(selected, list) or len(selected) != 3:
-        raise ValueError("Exactly three mutually selected topics are required; fallback and padding are forbidden")
-    chatgpt_choices, claude_choices = chatgpt.get("preferred_top_three"), claude.get("preferred_top_three")
-    if not isinstance(chatgpt_choices, list) or not isinstance(claude_choices, list):
-        raise ValueError("Both independent preferred_top_three lists are required")
-    shared = [tid for tid in chatgpt_choices if tid in set(claude_choices)]
-    selected_ids = [row.get("topic_id") for row in selected if isinstance(row, dict)]
-    if len(shared) != 3 or len(selected_ids) != 3 or set(selected_ids) != set(shared):
-        raise ValueError("Production queue must contain exactly the three shared model choices; GitHub cannot fill or replace topics")
-    topic_map = {row["id"]: row for row in package.get("topics", [])}
-    eval_maps = {}
-    for name, doc in (("chatgpt", chatgpt), ("claude", claude)):
-        rows = doc.get("evaluations")
-        if not isinstance(rows, list):
-            raise ValueError(f"{name} evaluations missing")
-        eval_maps[name] = {row.get("topic_id"): row for row in rows if isinstance(row, dict)}
-    queue = []
+    if selection.get("package_hash")!=expected_hash: raise ValueError("Joint consensus does not match evaluation package")
+    if selection.get("schema_version")!="1.0" or selection.get("decision_method")!="explicit_joint_deliberation":
+        raise ValueError("A schema 1.0 explicit_joint_deliberation record is required")
+    if selection.get("selection_status")!="consensus_confirmed" or selection.get("final_top_three_selected") is not True:
+        raise ValueError("Production requires explicit confirmed joint consensus")
+    confirmations=selection.get("confirmations")
+    if not isinstance(confirmations,dict) or confirmations.get("chatgpt") is not True or confirmations.get("claude") is not True:
+        raise ValueError("Both ChatGPT and Claude must explicitly confirm the final decision")
+    discussion=selection.get("joint_discussion")
+    if not isinstance(discussion,dict) or not isinstance(discussion.get("summary"),str) or len(discussion["summary"].strip())<30:
+        raise ValueError("A substantive joint discussion summary is required")
+    if not isinstance(discussion.get("resolved_objections"),list): raise ValueError("resolved_objections list is required")
+    selected=selection.get("selected_topics")
+    if not isinstance(selected,list) or len(selected)!=3: raise ValueError("Exactly three jointly agreed topics are required")
+    selected_ids=[safe_id(row.get("topic_id")) for row in selected if isinstance(row,dict)]
+    if len(selected_ids)!=3 or len(set(selected_ids))!=3: raise ValueError("Exactly three unique topic IDs are required")
+    topic_map={row["id"]:row for row in package.get("topics",[])}
+    eval_maps={}
+    for name,doc in (("chatgpt",chatgpt),("claude",claude)):
+        rows=doc.get("evaluations")
+        if not isinstance(rows,list): raise ValueError(f"{name} evaluations missing")
+        eval_maps[name]={row.get("topic_id"):row for row in rows if isinstance(row,dict)}
+    criteria=package.get("criteria",{}).get("criteria",{})
+    rules=package.get("criteria",{}).get("selection",{})
+    minimum_score=rules.get("min_eligible_weighted_score",3.5); gap_threshold=rules.get("disagreement_gap_threshold",2)
+    queue=[]
     for row in selected:
-        tid = safe_id(row.get("topic_id"))
-        topic = topic_map.get(tid)
-        if topic is None:
-            raise ValueError(f"Selected topic not in package: {tid}")
-        models = {name: values.get(tid) for name, values in eval_maps.items()}
-        if any(value is None for value in models.values()):
-            raise ValueError(f"Missing model evaluation for {tid}")
-        if any(value.get("source_veto") is not False or value.get("independent_source_count", 0) < 1 for value in models.values()):
-            raise ValueError(f"Source veto or no substantiated reliable source for {tid}")
-        queue.append({
-            "topic_id": tid,
-            "title": topic.get("title", ""),
-            "summary": topic.get("summary", ""),
-            "sources": topic.get("sources", []),
-            "consensus": row,
-            "model_evaluations": models,
-            "source_review_status": "ai_checked",
-            "owner_topic_approval": "not_required",
-            "production_status": "ready_for_bilingual_video_production"
-        })
-    return {
-        "schema_version": "1.0",
-        "package_hash": expected_hash,
-        "selection_status": selection.get("selection_status"),
-        "selected_count": len(queue),
-        "topics": queue
-    }
+        tid=safe_id(row.get("topic_id")); topic=topic_map.get(tid)
+        if topic is None: raise ValueError(f"Selected topic not in package: {tid}")
+        if not isinstance(row.get("rationale"),str) or len(row["rationale"].strip())<20: raise ValueError(f"{tid}: joint rationale required")
+        if not isinstance(row.get("objections_resolved"),list): raise ValueError(f"{tid}: objections_resolved list required")
+        models={name:values.get(tid) for name,values in eval_maps.items()}
+        if any(value is None for value in models.values()): raise ValueError(f"Missing model evaluation for {tid}")
+        for name,value in models.items():
+            if value.get("source_veto") is not False or value.get("independent_source_count",0)<1: raise ValueError(f"{name} source veto or no reliable direct source for {tid}")
+            if value.get("fact_status") in {"disputed","unverified"}: raise ValueError(f"{name} fact status blocks {tid}")
+            total=sum((6-item["score"] if criteria[key]["direction"]=="lower_is_better" else item["score"])*criteria[key]["weight"] for key,item in value["scores"].items())
+            if total<minimum_score: raise ValueError(f"{name} weighted score below threshold for {tid}")
+        gaps={key:abs(models["chatgpt"]["scores"][key]["score"]-models["claude"]["scores"][key]["score"]) for key in criteria}
+        if any(gap>=gap_threshold for gap in gaps.values()): raise ValueError(f"Unresolved material score disagreement blocks {tid}")
+        queue.append({"topic_id":tid,"title":topic.get("title",""),"summary":topic.get("summary",""),"sources":topic.get("sources",[]),
+          "joint_decision":row,"model_evaluations":models,"source_review_status":"ai_checked","owner_topic_approval":"not_required",
+          "production_status":"ready_for_bilingual_video_production"})
+    return {"schema_version":"1.0","package_hash":expected_hash,"selection_status":"consensus_confirmed",
+      "decision_method":"explicit_joint_deliberation","joint_discussion":discussion,"confirmations":confirmations,
+      "selected_count":len(queue),"topics":queue}
 
 
 def render_prompt(topic: dict) -> str:
