@@ -24,8 +24,17 @@ def build_queue(package: dict, chatgpt: dict, claude: dict, selection: dict) -> 
     if selection.get("package_hash") != expected_hash:
         raise ValueError("Consensus selection does not match evaluation package")
     selected = selection.get("selected_topics")
-    if not isinstance(selected, list):
-        raise ValueError("selected_topics must be a list")
+    if selection.get("selection_status") != "consensus_confirmed" or selection.get("final_top_three_selected") is not True:
+        raise ValueError("Production queue requires a confirmed exact three-topic ChatGPT+Claude consensus")
+    if not isinstance(selected, list) or len(selected) != 3:
+        raise ValueError("Exactly three mutually selected topics are required; fallback and padding are forbidden")
+    chatgpt_choices, claude_choices = chatgpt.get("preferred_top_three"), claude.get("preferred_top_three")
+    if not isinstance(chatgpt_choices, list) or not isinstance(claude_choices, list):
+        raise ValueError("Both independent preferred_top_three lists are required")
+    shared = [tid for tid in chatgpt_choices if tid in set(claude_choices)]
+    selected_ids = [row.get("topic_id") for row in selected if isinstance(row, dict)]
+    if len(shared) != 3 or len(selected_ids) != 3 or set(selected_ids) != set(shared):
+        raise ValueError("Production queue must contain exactly the three shared model choices; GitHub cannot fill or replace topics")
     topic_map = {row["id"]: row for row in package.get("topics", [])}
     eval_maps = {}
     for name, doc in (("chatgpt", chatgpt), ("claude", claude)):
