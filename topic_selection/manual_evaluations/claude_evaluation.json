@@ -1,0 +1,373 @@
+{
+  "package_hash": "37e443446616fbfc22771d37627cdcf6ecf853e655ad1476dc47bbc7bab6ce28",
+  "model": "claude",
+  "package_version": "1.0",
+  "rubric_status": "aligned",
+  "preferred_top_three": [
+    "t4ff6b5",
+    "t92b658",
+    "t4a109e"
+  ],
+  "evaluations": [
+    {
+      "topic_id": "t92b658",
+      "scores": {
+        "source_verifiability": {
+          "score": 5,
+          "reason": "Peer-reviewed Science paper (DOI 10.1126/science.aeh5214) is reported by the ANU release, Science News and ABC News Australia; all agree on the core claim."
+        },
+        "curiosity_hook": {
+          "score": 4,
+          "reason": "People carried live wallabies across open sea 42,000 years ago is an instant, surprising question."
+        },
+        "shorts_fit": {
+          "score": 5,
+          "reason": "One clear finding, a simple chain of evidence (bones, dating, no natural crossing) and a clean ending fit 45-60 seconds."
+        },
+        "visual_potential": {
+          "score": 4,
+          "reason": "Maps, boat and island illustrations can be produced originally; third-party photo licences were not checked."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "Fresh news (3-4 Dec 2026), not a recycled viral story; the seafaring angle is a distinctive framing."
+        },
+        "bilingual_fit": {
+          "score": 4,
+          "reason": "Early seafaring is universal; Wallacea and Tanimbar need a one-line geographic anchor for Turkish viewers."
+        },
+        "risk": {
+          "score": 2,
+          "reason": "Low risk if purpose (food store, pets) is framed as hypothesis and 'earliest' as reported, not absolute."
+        }
+      },
+      "source_veto": false,
+      "independent_source_count": 3,
+      "fact_status": "supported"
+    },
+    {
+      "topic_id": "t4782af",
+      "scores": {
+        "source_verifiability": {
+          "score": 5,
+          "reason": "Cloudflare, Australia's ASD, IBM Research, NPR and Live Science all agree: theoretical quantum algorithm, no practical break."
+        },
+        "curiosity_hook": {
+          "score": 4,
+          "reason": "Did AI break encryption? is a strong question; the correction is the payoff."
+        },
+        "shorts_fit": {
+          "score": 3,
+          "reason": "Lattice math and the ML-KEM and ML-DSA standards are hard to make accurate and satisfying in 60 seconds."
+        },
+        "visual_potential": {
+          "score": 3,
+          "reason": "Abstract topic; lattice animations are producible but rely on analogy."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Heavily covered across tech media; originality would come only from the angle."
+        },
+        "bilingual_fit": {
+          "score": 4,
+          "reason": "Encryption safety concerns are universal; terminology needs careful Turkish phrasing."
+        },
+        "risk": {
+          "score": 4,
+          "reason": "High misinformation risk (clickbait reads as broken encryption) plus reputational and conflict-of-interest sensitivity."
+        }
+      },
+      "source_veto": false,
+      "independent_source_count": 5,
+      "fact_status": "supported"
+    },
+    {
+      "topic_id": "t3f2988",
+      "scores": {
+        "source_verifiability": {
+          "score": 5,
+          "reason": "ESA's own release (text retrieved via UCL and AIP republications) plus independent coverage from Space.com, Live Science, CBS and ABC agree on the main numbers."
+        },
+        "curiosity_hook": {
+          "score": 4,
+          "reason": "A 2.8-billion-object map and the closest dormant black hole, about 650 light-years away, give strong hooks."
+        },
+        "shorts_fit": {
+          "score": 4,
+          "reason": "Several headline numbers fit, but too many sub-discoveries must be cut."
+        },
+        "visual_potential": {
+          "score": 5,
+          "reason": "Gaia sky visualisations exist; the ESA/Gaia/DPAC credit line on ABC's copy shows CC BY-SA 3.0 IGO, which needs attribution and share-alike checks."
+        },
+        "originality": {
+          "score": 2,
+          "reason": "Covered by virtually every science outlet; weakly differentiated unless a niche angle is chosen."
+        },
+        "bilingual_fit": {
+          "score": 4,
+          "reason": "Space imagery travels well across Turkish and English audiences."
+        },
+        "risk": {
+          "score": 2,
+          "reason": "Low risk if numbers are stated precisely."
+        }
+      },
+      "source_veto": false,
+      "independent_source_count": 5,
+      "fact_status": "supported"
+    },
+    {
+      "topic_id": "t7f3d82",
+      "scores": {
+        "source_verifiability": {
+          "score": 4,
+          "reason": "One randomized crossover trial in JAMA Pediatrics (255 children, summer program) supports the finding; the universal claim in the title goes beyond one trial."
+        },
+        "curiosity_hook": {
+          "score": 4,
+          "reason": "Common school supports don't help is a strong, contrarian parent-facing hook."
+        },
+        "shorts_fit": {
+          "score": 3,
+          "reason": "Nuance (four accommodations, summer setting, behavioral therapy and medication did help) is hard to keep honest in 60 seconds."
+        },
+        "visual_potential": {
+          "score": 2,
+          "reason": "Abstract classroom topic; imagery of children raises privacy and stock-photo issues."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Moderate coverage; the angle fits the education and health beat more than a mystery channel."
+        },
+        "bilingual_fit": {
+          "score": 3,
+          "reason": "Accommodation practices and ADHD support differ by country; Turkish relevance is unverified."
+        },
+        "risk": {
+          "score": 5,
+          "reason": "Health and children's education advice; could lead parents to drop supports; stigma risk; study authors say replication in real classrooms is needed."
+        }
+      },
+      "source_veto": false,
+      "independent_source_count": 3,
+      "fact_status": "partially_supported"
+    },
+    {
+      "topic_id": "t4ff6b5",
+      "scores": {
+        "source_verifiability": {
+          "score": 5,
+          "reason": "ESA's mission report, with matching coverage from Space.com, The Register, Popular Science, Astronomy Now, UPI and Physics World, directly supports the crater, boulders and tumbling."
+        },
+        "curiosity_hook": {
+          "score": 4,
+          "reason": "What did NASA's asteroid impact actually leave behind? is a concrete, visual question."
+        },
+        "shorts_fit": {
+          "score": 5,
+          "reason": "Simple arc: 2022 impact, 2026 close-up, crater and boulder surprise, open question."
+        },
+        "visual_potential": {
+          "score": 5,
+          "reason": "Before-and-after imagery exists from DART and Hera; licences for ESA and NASA images need checking per image, but original illustration is easy."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "Covered by many outlets; the before-and-after and boulder-mystery angle adds distinctiveness."
+        },
+        "bilingual_fit": {
+          "score": 4,
+          "reason": "Planetary defense stories resonate across Turkish and English audiences."
+        },
+        "risk": {
+          "score": 2,
+          "reason": "Low risk; stadium-sized is an analogy and boulder origin is unresolved."
+        }
+      },
+      "source_veto": false,
+      "independent_source_count": 5,
+      "fact_status": "supported"
+    },
+    {
+      "topic_id": "t4a109e",
+      "scores": {
+        "source_verifiability": {
+          "score": 4,
+          "reason": "University of Tokyo/Kavli IPMU releases and the arXiv paper (EMBER, ApJ Letters) report a spectroscopic redshift of 10.36; the object is a candidate whose nature is not settled."
+        },
+        "curiosity_hook": {
+          "score": 5,
+          "reason": "A mysterious red dot at the dawn of the universe that might be a baby black hole is a strong mystery hook."
+        },
+        "shorts_fit": {
+          "score": 4,
+          "reason": "Works if little red dot is explained in one sentence and uncertainty is the ending."
+        },
+        "visual_potential": {
+          "score": 4,
+          "reason": "JWST imagery and original animations are feasible; the Kavli IPMU figure licence needs checking."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "Less saturated than Gaia or Hera coverage; the open-ended nature of the object suits the channel."
+        },
+        "bilingual_fit": {
+          "score": 5,
+          "reason": "Cosmic-origin mysteries translate naturally to both audiences."
+        },
+        "risk": {
+          "score": 3,
+          "reason": "Moderate risk: baby black hole in the headline overstates; alternative explanations are acknowledged by the researchers."
+        }
+      },
+      "source_veto": false,
+      "independent_source_count": 3,
+      "fact_status": "partially_supported"
+    },
+    {
+      "topic_id": "t85cc5e",
+      "scores": {
+        "source_verifiability": {
+          "score": 4,
+          "reason": "CDC findings (MMWR) reported by CBS, AP/Fortune and Newsweek directly support tick-linked red-meat allergy; the cdc.gov page itself was not opened."
+        },
+        "curiosity_hook": {
+          "score": 5,
+          "reason": "A tick bite can make you allergic to meat is an immediate hook."
+        },
+        "shorts_fit": {
+          "score": 5,
+          "reason": "Clear cause, delayed symptoms and a surprise fit well in 60 seconds."
+        },
+        "visual_potential": {
+          "score": 4,
+          "reason": "Illustrations are easy; CDC imagery is generally usable but licences need checking."
+        },
+        "originality": {
+          "score": 2,
+          "reason": "Widely covered and recurring in the news; low differentiation."
+        },
+        "bilingual_fit": {
+          "score": 3,
+          "reason": "Reporting is US-centric (lone star tick); relevance for Turkish viewers is unverified."
+        },
+        "risk": {
+          "score": 4,
+          "reason": "Medical and public-health content; must not give diagnostic or treatment advice."
+        }
+      },
+      "source_veto": false,
+      "independent_source_count": 3,
+      "fact_status": "supported"
+    },
+    {
+      "topic_id": "teda4b5",
+      "scores": {
+        "source_verifiability": {
+          "score": 3,
+          "reason": "Peer-reviewed EPSL paper (Chen and Campbell) supports mountain roots inferred from zircons; the link to the Cambrian explosion is hypothesis, and the dissent was not read."
+        },
+        "curiosity_hook": {
+          "score": 5,
+          "reason": "Himalaya-scale mountains hidden under Antarctic ice that may have helped spark animal life is a strong hook."
+        },
+        "shorts_fit": {
+          "score": 4,
+          "reason": "Works if framed as a hypothesis; the zircon method needs one simple sentence."
+        },
+        "visual_potential": {
+          "score": 4,
+          "reason": "Gondwana maps and cross-section illustrations can be produced originally."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "Less saturated than the astronomy stories."
+        },
+        "bilingual_fit": {
+          "score": 4,
+          "reason": "Universal earth-history wonder."
+        },
+        "risk": {
+          "score": 3,
+          "reason": "Moderate: causal overclaim risk and an error in the package summary."
+        }
+      },
+      "source_veto": false,
+      "independent_source_count": 3,
+      "fact_status": "partially_supported"
+    },
+    {
+      "topic_id": "t491cc4",
+      "scores": {
+        "source_verifiability": {
+          "score": 4,
+          "reason": "The npj Viruses paper and the University of Hawai'i release support endogenous giant-virus elements in 18 marine fungal isolates; the evolutionary benefit is hypothesis."
+        },
+        "curiosity_hook": {
+          "score": 3,
+          "reason": "Viruses living inside fungi genomes is interesting but less immediate."
+        },
+        "shorts_fit": {
+          "score": 3,
+          "reason": "Concepts (giant virus, endogenous element, Ascomycota) are heavy for 60 seconds."
+        },
+        "visual_potential": {
+          "score": 3,
+          "reason": "Needs original animation; institutional images are copyrighted."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "Little independent coverage found, so it would be fresh for viewers."
+        },
+        "bilingual_fit": {
+          "score": 3,
+          "reason": "Fine linguistically, but the Hawaii framing is distant."
+        },
+        "risk": {
+          "score": 2,
+          "reason": "Low risk if aids evolution is stated as suggested, not proven."
+        }
+      },
+      "source_veto": false,
+      "independent_source_count": 2,
+      "fact_status": "partially_supported"
+    },
+    {
+      "topic_id": "t0987cf",
+      "scores": {
+        "source_verifiability": {
+          "score": 4,
+          "reason": "The University of Toronto release (via OICR copy) says Hotaru was published in Science and a bioRxiv preprint matches; the Science page itself was not opened."
+        },
+        "curiosity_hook": {
+          "score": 4,
+          "reason": "Why do we inherit mitochondria only from our mother? is a compelling question."
+        },
+        "shorts_fit": {
+          "score": 4,
+          "reason": "Clear protein-cuts-DNA mechanism with a memorable firefly name."
+        },
+        "visual_potential": {
+          "score": 4,
+          "reason": "The firefly metaphor and mitochondrial DNA animation work well; microscopy image licensing unchecked."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "Limited coverage; the mystery framing suits the channel."
+        },
+        "bilingual_fit": {
+          "score": 4,
+          "reason": "Heredity and mother-line inheritance are universal."
+        },
+        "risk": {
+          "score": 3,
+          "reason": "Fruit-fly result only; Mitochondrial Eve is a different concept, and earlier work (DeLuca and O'Farrell 2012, Poldip2) shows other factors."
+        }
+      },
+      "source_veto": false,
+      "independent_source_count": 2,
+      "fact_status": "supported"
+    }
+  ]
+}
