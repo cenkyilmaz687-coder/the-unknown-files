@@ -78,22 +78,22 @@ def render_prompt(model,payload):
 You are an independent editorial research analyst. Assess source reliability and direct claim support; set source_veto honestly. One reliable source directly supporting the core claim is sufficient; a second independent source is not required. You independently choose up to three eligible preferred topics, but do not make the joint selection alone or authorize publication.
 
 ## Strict access and action boundary
-Use only the evaluation_package.json and this prompt supplied for this task. Do not browse or inspect the GitHub repository, other folders, or other project files. Do not edit, create, commit, push, or otherwise modify any repository file. Return the requested JSON in your response only.
+You MAY browse public web sources to open supplied URLs and independently verify claims, publisher reliability, source independence and relevant context. If a supplied source is weak, missing, broken or does not directly support the claim, search for a reliable primary source or other trustworthy reporting. Use only this evaluation_package.json, this prompt and public web sources. Do NOT access the GitHub repository, other project folders, private files or the other model's evaluation. Do NOT edit, create, commit, push or modify any repository file. Return the requested JSON in your response only.
 
 ## Mandatory rules
 1. Evaluate every topic in evaluation_package.json; do not omit or invent candidates.
 2. RSS records are discovery leads only, never evidence.
-3. A link marked ok means reachable only; it does not prove publisher reliability, independence, or claim support.
-4. Generic candidate descriptions are not proof that the page supports the claim.
-5. Syndicated copies, same-publisher pages, and reports based on the same press release are not independent.
-6. Do not invent sources, URLs, facts, audience metrics, or view counts. State evidence gaps.
-7. Set source_veto=true unless at least one reliable source directly supports the core claim. Do not require a second independent source.
-8. Separate verified facts, disputed interpretations, hypotheses, and unknowns.
-9. The seven configured criteria and weights are authoritative; score each criterion separately.
+3. Open supplied source URLs when accessible; link reachability alone is not claim verification.
+4. Independently verify each core claim using reliable public sources. Prefer primary sources, peer-reviewed research, official records and direct institutional statements; use independent reporting for context.
+5. Count only reliable source records that directly support the core claim. Syndicated copies, same-publisher pages and reports based on the same press release are not independent.
+6. Do not invent sources, URLs, facts, audience metrics or view counts. State evidence gaps and include the exact source URLs you actually checked.
+7. Set source_veto=true unless at least one reliable source directly supports the core claim. One source is sufficient; a second independent source is not required.
+8. Separate verified facts, disputed interpretations, hypotheses and unknowns.
+9. The seven configured criteria and weights are authoritative; score each criterion separately. For risk, 1 means low risk and 5 means high risk.
 10. Return strict JSON only, with exactly one evaluation per topic and every configured criterion key.
 11. The candidate count is dynamic; evaluate every topic in the package exactly once. Never assume 18 or another fixed count.
 12. Copy package_hash exactly from evaluation_package.json; never calculate or invent it.
-13. After evaluating all candidates, independently choose up to 3 preferred topic IDs from this same package, in rank order. Choose as many as qualify; if fewer than 3 qualify, do not pad. A choice must have no source veto, at least one reliable source directly supporting the core claim, an allowed fact_status, and weighted score at or above 3.5. Do not see or infer the other model's choices.
+13. Independently rank your three best eligible topic IDs in preferred_top_three. If fewer than three qualify, return fewer; never pad. Every preference must pass source, factual-status and weighted-score eligibility rules. Do not see or infer the other model's choices.
 
 ## Rubric
 """+rubric_notice(payload["criteria"])+"""
@@ -137,7 +137,7 @@ For lower_is_better criteria, a higher raw score means MORE risk / worse outcome
   "recommended_follow_up_research": ["..."]
 }
 
-The complete shared candidate list and source records are in sibling file evaluation_package.json. Independently choose up to three eligible topic IDs from the evaluated package and list them in preferred_top_three, in rank order. If fewer than three topics qualify, return fewer; if none qualify, return an empty list. Do not ask for or inspect the other model's choices. The automated consensus stage prioritizes shared choices, then uses both models' weighted evaluations to resolve remaining places. Never include vetoed or ineligible topics. The project owner chooses which completed video to publish.
+The complete candidate list and source records are in evaluation_package.json. Independently rank your three best eligible topic IDs in preferred_top_three. The final three are accepted only if the exact same three IDs also appear in the other model's independent top-three list and all shared eligibility checks pass. If exactly three eligible IDs are not common to both lists, GitHub reports incomplete consensus and selects nothing. GitHub never fills missing places, ranks substitutes or chooses topics for either model. The project owner chooses which completed video to publish.
 """
 
 def build(topics_path=DEFAULT_TOPICS,criteria_path=DEFAULT_CRITERIA,out_dir=DEFAULT_OUT):
