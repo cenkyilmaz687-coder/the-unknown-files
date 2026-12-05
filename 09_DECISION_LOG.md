@@ -66,4 +66,16 @@ Karar 009:
 Türkiye kanalı Türkçe seslendirme ve İngilizce altyazı kullanır. Global kanal İngilizce seslendirme kullanır; Türkçe altyazı isteğe bağlıdır ve varsayılan olarak üretilmez.
 
 Karar 010:
-ChatGPT araştırma, teknik otomasyon, senaryo ve kalite kontrolünü yürütür. Claude yalnızca aynı değerlendirme paketinde bağımsız konu değerlendirmesi yapar; repo erişimi veya teknik değişiklik yapmaz.
+ChatGPT araştırma, teknik otomasyon, senaryo ve kalite kontrolünü yürütür. Claude yalnızca aynı değerlendirme paketinde bağımsız konu değerlendirmesi yapar; teknik değişiklik yapmaz.
+
+Karar 011:
+Karar 010'daki repo erişimi yasağı, yalnızca değerlendirme aktarımı için dar kapsamlı olarak güncellenmiştir. Claude, bağlı GitHub deposundan yalnızca şu iki dosyayı salt okunur biçimde açabilir:
+- topic_selection/manual_evaluations/evaluation_package.json
+- topic_selection/manual_evaluations/CLAUDE_EVALUATION_PROMPT.md
+
+Claude başka hiçbir depo dosyasını, klasörünü, iş akışını, commit'i, branch'i, ChatGPT kısa listesini veya değerlendirmesini inceleyemez. Dosya oluşturamaz, değiştiremez, silemez, commit veya push yapamaz.
+
+ChatGPT, ham aday havuzunu kanal konseptine göre en iyi 10 konuya indirir. Claude ve ChatGPT aynı 10 konuyu birbirlerinin değerlendirmelerini görmeden bağımsız değerlendirir ve kendi ilk üç tercihlerini belirler. Nihai üç konu yalnızca iki modelin ortak, uygun ilk üç tercihinden oluşur. Üç ortak uygun konu yoksa seçim ve video üretimi yapılmaz. GitHub yalnızca teknik doğrulama ve aktarım yapar; editoryal karar vermez.
+
+Puanlama eşiği:
+topic_selection/scoring_criteria.json dosyasında tanımlanan 3.5 minimum ağırlıklı puan eşiği geçerlidir; değerlendirme paketi bu kuralı taşır.
