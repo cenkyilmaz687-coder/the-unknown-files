@@ -71,6 +71,20 @@ def build_queue(package: dict, chatgpt: dict, claude: dict, selection: dict) -> 
 
 def render_prompt(topic: dict) -> str:
     sources = json.dumps(topic["sources"], ensure_ascii=False, indent=2)
+    topic_id = topic["topic_id"]
+    special_checks = {
+        "t92b658": """- Wallaby: describe human transport as the researchers' strong inference, not absolute proof of the exact transport method.
+- The “fresh meat” purpose is a hypothesis only; do not state it as established fact.
+- Attribute “earliest evidence” to the researchers/study and explain what the archaeological evidence actually establishes.
+- Directly open the Science paper DOI https://doi.org/10.1126/science.aeh5214 before scripting.""",
+        "t4ff6b5": """- Hera/DART: this was a controlled planetary-defence impact experiment; Dimorphos was not destroyed and the system was not on a collision course with Earth.
+- The origin of observed boulders remains an open question; use neutral wording and do not call them an “attack”.
+- Attribute “stadium-sized” to ESA as an approximate comparison, not a measured exact diameter.
+- Directly open ESA's mission report https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact and the JAXA project report https://hera.isas.jaxa.jp/wp-hera/en/5117/ before scripting.""",
+        "t4a109e": """- JWST little red dot: preserve candidate/possible language. Do not state that the object is a confirmed black hole or call “baby black hole” an established fact.
+- Clearly distinguish the 2025 candidate publication from the 2026 spectroscopic confirmation reported by the University of Tokyo.
+- Directly open the University of Tokyo release https://www.s.u-tokyo.ac.jp/en/press/11294/ and follow its link to the underlying peer-reviewed paper before scripting."""
+    }.get(topic_id, "- No topic-specific exception; verify every claim directly against its cited source.")
     opinions = json.dumps(topic["model_evaluations"], ensure_ascii=False, indent=2)
     return f"""# THE UNKNOWN FILES — Bilingual Shorts Draft Brief
 
@@ -83,7 +97,7 @@ This topic passed the two-model consensus gate. Prepare complete Turkish and Eng
 ## Research material supplied
 Summary: {topic.get('summary') or 'No summary supplied.'}
 
-Source candidates (candidate status is not approval):
+Source candidates (candidate status is not approval; open each relevant source and verify direct claim support before scripting):
 {sources}
 
 Independent model evaluations (opinions, not source approvals):
@@ -125,14 +139,14 @@ def build_files(package_path: Path, chatgpt_path: Path, claude_path: Path, selec
         (folder / "RESEARCH_AND_SCRIPT_PROMPT.md").write_text(render_prompt(topic), encoding="utf-8")
         (folder / "SOURCE_NOTES.json").write_text(json.dumps({
             "topic_id": topic["topic_id"],
-            "status": "ai_checked",
-            "human_editor_approval_required": False,
+            "status": "pending_direct_source_verification",
+            "human_editor_approval_required": False,\n            "direct_source_verification_required_before_scripting": True,
             "owner_topic_approval": "not_required",
             "sources": topic["sources"]
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         (folder / "VIDEO_ASSET_PLAN.md").write_text(
             "# Video asset plan\n\n"
-            "- [ ] Important claims matched to at least one reliable source\n"
+            "- [ ] Primary/peer-reviewed sources opened and directly checked before scripting\n            "- [ ] Important claims matched to at least one reliable source\n"
             "- [ ] Turkish and English scripts completed\n"
             "- [ ] 6–8 original/licensed 9:16 visuals created and source/licence logged\n"
             "- [ ] Turkish voiceover recorded/generated with commercial rights documented\n"
