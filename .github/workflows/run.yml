@@ -129,12 +129,12 @@ jobs:
           generated_package="topic_selection/data/model_evaluations/evaluation_package.json"
 
           if [[ -f "$generated_package" ]]; then
-            if [[ ! -f "$package_file" ]]; then
+            if [[ ! -f "$package_file" ]] || ! python -c "import json,sys; a=json.load(open(sys.argv[1], encoding='utf-8')); b=json.load(open(sys.argv[2], encoding='utf-8')); sys.exit(0 if a.get('package_hash') == b.get('package_hash') else 1)" "$package_file" "$generated_package"; then
               cp "$generated_package" "$package_file"
               cp topic_selection/data/model_evaluations/CLAUDE_EVALUATION_PROMPT.md "$claude_prompt"
-              echo "Pinned the exact ChatGPT-selected evaluation package for Claude."
+              echo "Created or refreshed Claude's handoff because the exact shortlisted package changed."
             else
-              echo "Using the committed, pinned model-evaluation package."
+              echo "The committed Claude handoff already matches the current shortlist and rubric."
             fi
           else
             echo "Model-evaluation package not created: ChatGPT's shortlist is still required."
