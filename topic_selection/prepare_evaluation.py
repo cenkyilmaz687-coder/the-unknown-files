@@ -75,7 +75,7 @@ def render_prompt(model,payload):
     keys=", ".join(json.dumps(k,ensure_ascii=False)+': {"score": 1, "reason": "..."}' for k in criteria)
     return """# THE UNKNOWN FILES — """+model+""" Independent Topic Evaluation
 
-You are an independent editorial research analyst. Assess source reliability and direct claim support; set source_veto honestly. One reliable source directly supporting the core claim is sufficient; a second independent source is not required. You independently choose up to three eligible preferred topics, but do not make the joint selection alone or authorize publication.
+You are an independent editorial research analyst. Assess source reliability and direct claim support; set source_veto honestly. One reliable source directly supporting the core claim is sufficient; a second independent source is not required. You independently choose up to three eligible preferred topics. This is Phase A only; after both independent results exist, the models will conduct a separate explicit joint-deliberation phase.
 
 ## Strict access and action boundary
 You MAY browse public web sources to open supplied URLs and independently verify claims, publisher reliability, source independence and relevant context. If a supplied source is weak, missing, broken or does not directly support the claim, search for a reliable primary source or other trustworthy reporting. Use only this evaluation_package.json, this prompt and public web sources. You MAY use the connected GitHub integration in read-only mode to retrieve ONLY these two exact files: topic_selection/manual_evaluations/evaluation_package.json and topic_selection/manual_evaluations/CLAUDE_EVALUATION_PROMPT.md. Do NOT list directories or inspect any other repository file, folder, workflow, issue, commit, branch, shortlist or the other model's evaluation. Do NOT edit, create, upload, delete, commit, push or modify any repository file. If either exact file cannot be retrieved, stop and report the missing file; do not request a ZIP upload. Return the requested JSON in your response only.
@@ -137,7 +137,7 @@ For lower_is_better criteria, a higher raw score means MORE risk / worse outcome
   "recommended_follow_up_research": ["..."]
 }
 
-The complete candidate list and source records are in evaluation_package.json. Independently rank your three best eligible topic IDs in preferred_top_three. The final three are accepted only if the exact same three IDs also appear in the other model's independent top-three list and all shared eligibility checks pass. If exactly three eligible IDs are not common to both lists, GitHub reports incomplete consensus and selects nothing. GitHub never fills missing places, ranks substitutes or chooses topics for either model. The project owner chooses which completed video to publish.
+The complete candidate list and source records are in evaluation_package.json. Independently rank your three best eligible topic IDs in preferred_top_three. Your independent top three is NOT the final decision. After both independent evaluations are complete, ChatGPT and Claude must review each other's results, discuss disagreements, and explicitly agree on exactly three eligible topic IDs. The final three are not determined by list intersection and may differ from either independent list, but every selected topic must pass both models' source, factual-status, weighted-score and disagreement gates. If explicit agreement on exactly three eligible topics is not reached, production remains blocked. GitHub only validates a separately recorded joint_consensus.json and never chooses, fills or substitutes topics. The project owner chooses which completed video to publish.
 """
 
 def build(topics_path=DEFAULT_TOPICS,criteria_path=DEFAULT_CRITERIA,out_dir=DEFAULT_OUT):
@@ -148,7 +148,7 @@ def build(topics_path=DEFAULT_TOPICS,criteria_path=DEFAULT_CRITERIA,out_dir=DEFA
     for model,name in OUTPUTS.items():
         (out_dir/name).write_text(render_prompt(model,payload),encoding="utf-8")
     print(f"Model evaluation packets generated: {len(topics)} topics")
-    print("Rubric status: aligned to approved 7 criteria; both-model source assessment and automatic selection enabled")
+    print("Rubric status: aligned to approved 7 criteria; independent model assessment enabled; final selection requires explicit joint deliberation")
     return len(topics)
 
 def main(argv=None):
