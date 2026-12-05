@@ -1,5 +1,5 @@
 {
-  "pool_hash": "236a3ef311efdd5b339aa1d6396f301e65024f574a264e33c254ceaa014efd1f",
+  "pool_hash": "64d7a300507e83198842f597b23cbe3a87b0f40cedffcc339aee22ad75d657e5",
   "model": "chatgpt",
   "selected_topic_ids": [
     "t92b658",
@@ -10,7 +10,8 @@
     "t4a109e",
     "t85cc5e",
     "teda4b5",
-    "t491cc4"
+    "t491cc4",
+    "t0987cf"
   ],
   "selection_reasons": [
     {
@@ -48,6 +49,10 @@
     {
       "topic_id": "t491cc4",
       "reason": "Deniz mantarlarının genomlarında eski dev virüs kalıntıları bulunması, hakemli npj Viruses makalesi ve Hawaiʻi Üniversitesi açıklamasıyla doğrulanabilir. Mikroskopik yaşam ve evrim üzerine özgün, görselleştirilebilir bir bilim hikâyesi."
+    },
+    {
+      "topic_id": "t0987cf",
+      "reason": "University of Toronto'nun birincil araştırma duyurusu ve Science dergisindeki hakemli çalışma, sperm gelişimi sırasında babadan gelen mitokondriyal DNA'yı kesen Hotaru proteinini tanımlıyor. Mitochondrial Eve olarak bilinen anneden kalıtım gizemine güçlü bir bilim hikâyesi sunuyor; bulgu meyve sineği modelinde gösterildiğinden insanlarda aynı mekanizma kesin kanıtlanmış gibi anlatılmamalı."
     }
   ],
   "excluded_topic_ids": [
@@ -61,12 +66,12 @@
     "t88f33e",
     "t8e37cc",
     "t0bb235",
-    "tc9ffe7",
-    "t0987cf"
+    "tc9ffe7"
   ],
   "notes": [
     "21 keşif adayı arasından 9 konu seçildi; 10'a tamamlamak için kaynak desteği zayıf veya konu uyumu düşük adaylar eklenmedi.",
     "Seçilen konular için kaynak havuzu, ilk kısa liste öncesinde bağımsız/kurumsal ve birincil kaynaklarla güçlendirildi. Erişilebilir bağlantı tek başına iddia doğrulaması değildir.",
-    "Claude ve ChatGPT daha sonra aynı sabit evaluation_package.json üzerinden bağımsız puanlama yapacak. Bu ilk liste nihai ortak ilk üç değildir."
+    "Claude ve ChatGPT daha sonra aynı sabit evaluation_package.json üzerinden bağımsız puanlama yapacak. Bu ilk liste nihai ortak ilk üç değildir.",
+    "10 konuya tamamlandı: t0987cf için University of Toronto birincil araştırma duyurusu ve Science hakemli makalesi aday havuzuna eklendi. Sonuçlar meyve sineği modeline özgü sınırları korunarak anlatılmalı."
   ]
 }
