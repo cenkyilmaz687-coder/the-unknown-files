@@ -1,0 +1,456 @@
+{
+  "package_version": "1.0",
+  "package_hash": "37e443446616fbfc22771d37627cdcf6ecf853e655ad1476dc47bbc7bab6ce28",
+  "model": "chatgpt",
+  "rubric_status": "aligned",
+  "preferred_top_three": [
+    "t4ff6b5",
+    "t92b658",
+    "t4a109e"
+  ],
+  "evaluations": [
+    {
+      "topic_id": "t92b658",
+      "scores": {
+        "source_verifiability": {
+          "score": 5,
+          "reason": "The package identifies peer-reviewed research coverage plus New Scientist and Science News. The central claim—human transport of wallabies to an island—is specific and testable; the proposed purpose of transport is not established."
+        },
+        "curiosity_hook": {
+          "score": 5,
+          "reason": "Transporting live wallabies by sea around 42,000 years ago creates an immediate and unusual question."
+        },
+        "shorts_fit": {
+          "score": 5,
+          "reason": "The story has a compact structure: remote island, animal remains, dating, sea crossing, and the unresolved reason for transport."
+        },
+        "visual_potential": {
+          "score": 4,
+          "reason": "Original maps, island geography, animal silhouettes and a reconstructed sea journey can communicate the story without relying on licensed photographs."
+        },
+        "originality": {
+          "score": 5,
+          "reason": "The archaeological seafaring angle is distinctive and less familiar than a conventional space or technology news item."
+        },
+        "bilingual_fit": {
+          "score": 4,
+          "reason": "The central idea translates well; Wallacea and Tanimbar require a brief geographic explanation for both audiences."
+        },
+        "risk": {
+          "score": 2,
+          "reason": "Low-to-moderate risk if the script distinguishes evidence of transport from hypotheses about food storage or pets and avoids an absolute earliest-ever claim."
+        }
+      },
+      "source_veto": false,
+      "source_veto_reason": "The package includes peer-reviewed research reporting and multiple science-news references supporting the core transport claim; the purpose remains an inference.",
+      "independent_source_count": 2,
+      "fact_status": "supported",
+      "source_notes": [
+        "Package-listed research reporting and science coverage support the central archaeological claim; MirageNews should not be counted as independent if it republishes the study authors' commentary."
+      ],
+      "risk_notes": [
+        "Do not state fresh-meat storage or pet-keeping as proven purpose.",
+        "Attribute 'earliest known' wording to the researchers or the study."
+      ]
+    },
+    {
+      "topic_id": "t4782af",
+      "scores": {
+        "source_verifiability": {
+          "score": 4,
+          "reason": "The package lists specialist reporting from Wired, Ars Technica and The Record. The distinction between a theoretical mathematical advance and a practical cryptographic break is essential."
+        },
+        "curiosity_hook": {
+          "score": 4,
+          "reason": "The apparent contradiction between an AI-related cryptography breakthrough and the claim that encryption remains safe creates a strong corrective hook."
+        },
+        "shorts_fit": {
+          "score": 3,
+          "reason": "Lattice cryptography and post-quantum standards are difficult to explain accurately in under a minute without oversimplifying."
+        },
+        "visual_potential": {
+          "score": 3,
+          "reason": "An abstract mathematical subject can be illustrated, but the visual metaphor may obscure rather than clarify the technical result."
+        },
+        "originality": {
+          "score": 2,
+          "reason": "The topic is already heavily covered in technology media and needs a sharply differentiated explanation."
+        },
+        "bilingual_fit": {
+          "score": 4,
+          "reason": "The security implications are internationally relevant, although Turkish terminology needs careful simplification."
+        },
+        "risk": {
+          "score": 4,
+          "reason": "High risk of fear-based framing or falsely implying that deployed encryption has been broken; the subject also involves Anthropic, Claude's developer."
+        }
+      },
+      "source_veto": false,
+      "source_veto_reason": "The package includes multiple specialist publications describing both the result and its limitations; the video must not claim a practical break.",
+      "independent_source_count": 3,
+      "fact_status": "supported",
+      "source_notes": [
+        "The package lists Wired, Ars Technica and The Record as distinct publisher sources; this evaluation treats the reported practical limitation as central to the claim."
+      ],
+      "risk_notes": [
+        "Do not imply current encryption has been broken.",
+        "Avoid promotional framing or unqualified claims about the researcher's capability."
+      ]
+    },
+    {
+      "topic_id": "t3f2988",
+      "scores": {
+        "source_verifiability": {
+          "score": 5,
+          "reason": "The package includes ESA as the primary mission source alongside Nature and Reuters reporting, giving a strong basis for the data-release claims."
+        },
+        "curiosity_hook": {
+          "score": 4,
+          "reason": "A huge new map of the Milky Way and previously hidden astronomical objects create a clear scale-based hook."
+        },
+        "shorts_fit": {
+          "score": 4,
+          "reason": "The topic can work if limited to one or two discoveries; the full data release contains too many separate findings for a short."
+        },
+        "visual_potential": {
+          "score": 5,
+          "reason": "Gaia sky maps, star-field visualisations and original explanatory graphics offer unusually strong visual material."
+        },
+        "originality": {
+          "score": 2,
+          "reason": "A major data release is likely to receive broad science-media coverage, making a generic summary less distinctive."
+        },
+        "bilingual_fit": {
+          "score": 4,
+          "reason": "Astronomy imagery is accessible across languages; numbers and candidate terminology need careful translation."
+        },
+        "risk": {
+          "score": 2,
+          "reason": "Low risk if the script distinguishes stars from all catalogue objects and labels exoplanets and black holes as candidates where appropriate."
+        }
+      },
+      "source_veto": false,
+      "source_veto_reason": "The package includes ESA's primary release and independent science/news coverage.",
+      "independent_source_count": 2,
+      "fact_status": "supported",
+      "source_notes": [
+        "ESA is the primary source; Nature and Reuters are separate reporting sources listed in the package."
+      ],
+      "risk_notes": [
+        "Do not describe 2.8 billion catalogue objects as 2.8 billion stars unless the exact category is confirmed.",
+        "Use candidate wording for unconfirmed objects."
+      ]
+    },
+    {
+      "topic_id": "t7f3d82",
+      "scores": {
+        "source_verifiability": {
+          "score": 4,
+          "reason": "The package includes a PubMed-indexed randomized trial and secondary reporting. The title's broad wording is stronger than what one trial can establish."
+        },
+        "curiosity_hook": {
+          "score": 4,
+          "reason": "A challenge to familiar classroom accommodations is attention-grabbing, especially for parents and educators."
+        },
+        "shorts_fit": {
+          "score": 3,
+          "reason": "The study design, setting, tested accommodations and limitations require more nuance than a short format comfortably allows."
+        },
+        "visual_potential": {
+          "score": 2,
+          "reason": "Classroom visuals are possible but generic; depicting children introduces privacy and image-rights considerations."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "The finding is interesting but sits closer to health and education reporting than the channel's strongest mystery themes."
+        },
+        "bilingual_fit": {
+          "score": 3,
+          "reason": "School accommodations differ by country, so the relevance cannot be assumed to transfer directly to Turkish classrooms."
+        },
+        "risk": {
+          "score": 5,
+          "reason": "High risk of misleading families into rejecting useful support; the result must not be generalized beyond the specific trial."
+        }
+      },
+      "source_veto": false,
+      "source_veto_reason": "A primary trial is listed, but the title must be narrowed to the tested accommodations and study setting.",
+      "independent_source_count": 2,
+      "fact_status": "partially_supported",
+      "source_notes": [
+        "The primary trial is the key evidence; EurekAlert is a research-release channel and should not automatically be counted as an independent replication."
+      ],
+      "risk_notes": [
+        "Never say ADHD accommodations are generally useless.",
+        "Do not give medical or educational advice based on one study."
+      ]
+    },
+    {
+      "topic_id": "t4ff6b5",
+      "scores": {
+        "source_verifiability": {
+          "score": 5,
+          "reason": "The package lists ESA mission reporting, a JAXA project report and Smithsonian coverage for the post-impact observations."
+        },
+        "curiosity_hook": {
+          "score": 5,
+          "reason": "A stadium-scale crater and unexpected boulders left around an asteroid after a deliberate impact make a strong visual mystery."
+        },
+        "shorts_fit": {
+          "score": 5,
+          "reason": "The sequence is naturally concise: DART impact, Hera follow-up, crater, boulders and the unresolved origin of the debris."
+        },
+        "visual_potential": {
+          "score": 5,
+          "reason": "Spacecraft imagery, before-and-after comparisons and original asteroid diagrams provide excellent visual options."
+        },
+        "originality": {
+          "score": 3,
+          "reason": "The mission has received substantial coverage, but focusing on the crater's structure and the boulders gives the video a distinct angle."
+        },
+        "bilingual_fit": {
+          "score": 5,
+          "reason": "Planetary defence is globally understandable and translates cleanly into Turkish and English."
+        },
+        "risk": {
+          "score": 2,
+          "reason": "Low risk if the event is described as a controlled planetary-defence experiment and unresolved details remain explicitly unresolved."
+        }
+      },
+      "source_veto": false,
+      "source_veto_reason": "The package lists primary agency/project material and independent reporting supporting the crater and boulder observations.",
+      "independent_source_count": 3,
+      "fact_status": "supported",
+      "source_notes": [
+        "ESA, JAXA project material and Smithsonian are the package's listed source bases."
+      ],
+      "risk_notes": [
+        "Do not imply Dimorphos was destroyed or was on a collision course with Earth.",
+        "The boulders' origin must remain an open question unless confirmed by the mission team.",
+        "Check image-specific licence and attribution requirements."
+      ]
+    },
+    {
+      "topic_id": "t4a109e",
+      "scores": {
+        "source_verifiability": {
+          "score": 4,
+          "reason": "The package lists a University of Tokyo release, a research-centre report and Live Science coverage. These support the existence and redshift of the object, while its physical nature remains uncertain."
+        },
+        "curiosity_hook": {
+          "score": 5,
+          "reason": "A tiny red object from the early universe that may be a black-hole candidate is a compelling mystery."
+        },
+        "shorts_fit": {
+          "score": 4,
+          "reason": "The story has a strong short-form arc if the red-dot term is explained simply and uncertainty is preserved."
+        },
+        "visual_potential": {
+          "score": 4,
+          "reason": "JWST imagery and original early-universe animations can support the story, subject to image-use checks."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "The candidate's unresolved nature gives the channel a more distinctive angle than a routine telescope-discovery summary."
+        },
+        "bilingual_fit": {
+          "score": 5,
+          "reason": "The early-universe mystery is accessible to both Turkish and English audiences."
+        },
+        "risk": {
+          "score": 3,
+          "reason": "Moderate risk because the headline's baby-black-hole phrasing can be mistaken for a confirmed identification."
+        }
+      },
+      "source_veto": false,
+      "source_veto_reason": "The package includes institutional and independent science reporting supporting the candidate observation; the interpretation is not settled.",
+      "independent_source_count": 2,
+      "fact_status": "partially_supported",
+      "source_notes": [
+        "The institutional release and research-centre report support the candidate observation; the independent report provides accessible context."
+      ],
+      "risk_notes": [
+        "Call it a candidate, not a confirmed black hole.",
+        "Keep the 2025 initial candidate and 2026 spectroscopic follow-up timeline distinct if dates are discussed."
+      ]
+    },
+    {
+      "topic_id": "t85cc5e",
+      "scores": {
+        "source_verifiability": {
+          "score": 5,
+          "reason": "The package lists the CDC overview as a primary public-health source and Scientific American and TIME as independent explanatory reporting."
+        },
+        "curiosity_hook": {
+          "score": 5,
+          "reason": "A tick bite followed by a delayed allergy to red meat is an immediate and memorable hook."
+        },
+        "shorts_fit": {
+          "score": 5,
+          "reason": "The trigger, delayed reaction and medical mystery form a clear short-form narrative."
+        },
+        "visual_potential": {
+          "score": 4,
+          "reason": "Original tick, food and timeline illustrations can explain the condition without relying on medical stock imagery."
+        },
+        "originality": {
+          "score": 2,
+          "reason": "Alpha-gal syndrome has been widely covered, so a general explainer would not be especially distinctive."
+        },
+        "bilingual_fit": {
+          "score": 3,
+          "reason": "The condition is relevant beyond the United States, but the lone-star-tick emphasis and local relevance need careful treatment."
+        },
+        "risk": {
+          "score": 4,
+          "reason": "Medical content can be misunderstood as diagnosis or treatment guidance; prevalence and antibody findings require precise wording."
+        }
+      },
+      "source_veto": false,
+      "source_veto_reason": "A CDC primary overview and independent science reporting are listed for the core tick-associated allergy claim.",
+      "independent_source_count": 2,
+      "fact_status": "supported",
+      "source_notes": [
+        "CDC is the primary public-health reference; Scientific American and TIME are separate reporting sources in the package."
+      ],
+      "risk_notes": [
+        "Do not imply every tick bite causes alpha-gal syndrome.",
+        "Do not provide diagnosis or treatment advice.",
+        "Distinguish antibody prevalence from confirmed clinical disease."
+      ]
+    },
+    {
+      "topic_id": "teda4b5",
+      "scores": {
+        "source_verifiability": {
+          "score": 4,
+          "reason": "The package includes an ANU research release and independent reporting, but the proposed link between ancient mountains and later animal diversification is a hypothesis."
+        },
+        "curiosity_hook": {
+          "score": 5,
+          "reason": "Enormous ancient mountains inferred beneath Antarctic ice make a strong visual and scientific mystery."
+        },
+        "shorts_fit": {
+          "score": 4,
+          "reason": "The discovery and the proposed evolutionary link can fit if the causal claim is clearly labelled as a hypothesis."
+        },
+        "visual_potential": {
+          "score": 4,
+          "reason": "Gondwana maps, geological cross-sections and zircon illustrations can be created originally."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "The subject is less familiar than the astronomy stories and offers a distinctive Earth-history angle."
+        },
+        "bilingual_fit": {
+          "score": 4,
+          "reason": "The geological scale and evolutionary question translate well across languages."
+        },
+        "risk": {
+          "score": 3,
+          "reason": "Moderate risk because the package summary contains a material supervolcano/mountain error and the causal interpretation is debated."
+        }
+      },
+      "source_veto": false,
+      "source_veto_reason": "The package lists a university research release and reporting supporting the mountain evidence; the proposed evolutionary consequence is not established as fact.",
+      "independent_source_count": 2,
+      "fact_status": "partially_supported",
+      "source_notes": [
+        "The package's ANU source concerns inferred supermountains; the summary's use of 'supervolcanoes' is inconsistent with the described research."
+      ],
+      "risk_notes": [
+        "Correct the supervolcano error before any script.",
+        "Explain that the mountains are inferred from mineral evidence, not directly imaged beneath the ice.",
+        "Present the evolutionary connection as a hypothesis."
+      ]
+    },
+    {
+      "topic_id": "t491cc4",
+      "scores": {
+        "source_verifiability": {
+          "score": 5,
+          "reason": "The package lists a peer-reviewed npj Viruses paper, a University of Hawaiʻi research release and specialist reporting for the genetic finding."
+        },
+        "curiosity_hook": {
+          "score": 3,
+          "reason": "Ancient viral remnants in marine fungi are scientifically unusual but require explanation before the hook becomes intuitive."
+        },
+        "shorts_fit": {
+          "score": 3,
+          "reason": "Giant viruses, endogenous viral elements and fungal genomes are technical concepts that are difficult to simplify without losing accuracy."
+        },
+        "visual_potential": {
+          "score": 3,
+          "reason": "Original cell and genome animations are possible, but the story lacks immediately recognizable imagery."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "The topic is less saturated and offers a fresh biological discovery."
+        },
+        "bilingual_fit": {
+          "score": 3,
+          "reason": "The idea can be translated, but technical terminology and the evolutionary context require careful adaptation."
+        },
+        "risk": {
+          "score": 2,
+          "reason": "Low-to-moderate risk if the proposed evolutionary benefit is described as a possibility rather than a demonstrated outcome."
+        }
+      },
+      "source_veto": false,
+      "source_veto_reason": "A peer-reviewed paper is listed as the primary basis for the genomic finding; the evolutionary benefit remains interpretive.",
+      "independent_source_count": 2,
+      "fact_status": "partially_supported",
+      "source_notes": [
+        "The peer-reviewed paper and specialist reporting support the presence of viral genetic elements; the university release is not counted as an independent publisher from the study origin."
+      ],
+      "risk_notes": [
+        "Do not state that the viral elements definitively improved fungal survival or evolution."
+      ]
+    },
+    {
+      "topic_id": "t0987cf",
+      "scores": {
+        "source_verifiability": {
+          "score": 5,
+          "reason": "The package includes the University of Toronto research release and the Science peer-reviewed paper as primary institutional and research sources."
+        },
+        "curiosity_hook": {
+          "score": 4,
+          "reason": "The question of why mitochondrial DNA is usually inherited maternally is familiar enough to attract interest, and the named protein adds a concrete discovery."
+        },
+        "shorts_fit": {
+          "score": 4,
+          "reason": "The protein's role can be explained in a compact mechanism-focused story, provided the fruit-fly limitation is explicit."
+        },
+        "visual_potential": {
+          "score": 4,
+          "reason": "A sperm-cell and mitochondria animation can clearly show the proposed mechanism."
+        },
+        "originality": {
+          "score": 4,
+          "reason": "The named protein and mechanism give the story a specific angle beyond a generic mitochondrial inheritance explainer."
+        },
+        "bilingual_fit": {
+          "score": 4,
+          "reason": "The inheritance question is universal, although biological terms need simple explanations."
+        },
+        "risk": {
+          "score": 3,
+          "reason": "Moderate risk of overgeneralizing a fruit-fly result to humans or confusing the mechanism with the separate Mitochondrial Eve concept."
+        }
+      },
+      "source_veto": false,
+      "source_veto_reason": "The package lists the university release and peer-reviewed Science paper supporting the fruit-fly mechanism.",
+      "independent_source_count": 2,
+      "fact_status": "supported",
+      "source_notes": [
+        "The university release and Science paper are the two primary references listed in the package."
+      ],
+      "risk_notes": [
+        "Do not generalize the fruit-fly result to humans.",
+        "Do not equate the Hotaru mechanism with the Mitochondrial Eve ancestral-lineage concept.",
+        "Do not claim that the broader evolutionary mystery is fully solved."
+      ]
+    }
+  ]
+}
