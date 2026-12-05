@@ -150,7 +150,8 @@ def build_files(package_path: Path, chatgpt_path: Path, claude_path: Path, selec
         }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         (folder / "VIDEO_ASSET_PLAN.md").write_text(
             "# Video asset plan\n\n"
-            "- [ ] Primary/peer-reviewed sources opened and directly checked before scripting\n            "- [ ] Important claims matched to at least one reliable source\n"
+            "- [ ] Primary/peer-reviewed sources opened and directly checked before scripting\n"
+            "- [ ] Important claims matched to at least one reliable source\n"
             "- [ ] Turkish and English scripts completed\n"
             "- [ ] 6–8 original/licensed 9:16 visuals created and source/licence logged\n"
             "- [ ] Turkish voiceover recorded/generated with commercial rights documented\n"
