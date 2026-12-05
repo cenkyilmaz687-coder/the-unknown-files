@@ -1,0 +1,105 @@
+{
+  "topic_id": "t92b658",
+  "title": "42.000 Yıl Önce İnsanlar Wallabyleri Denizin Ötesine Taşımış Olabilir",
+  "category": "Arkeoloji / İnsanlık tarihi",
+  "source_review_status": "ai_checked",
+  "sources": [
+    {
+      "publisher": "Australian National University (ANU)",
+      "url": "https://www.anu.edu.au/news/all-news/wallabies-the-first-animals-humans-carried-across-the-sea-42000-years-ago",
+      "status": "ai_checked",
+      "source_type": "university_research_release",
+      "direct_claim_support": true,
+      "verification_note": "ANU'nun araştırma ekibinin 4 Aralık 2026 tarihli doğrudan açıklaması açıldı. Fordata/Tanimbar'da yaklaşık 42.000 yıllık iki wallaby türü, Sahul'dan 100 km'den fazla açık deniz geçişi ve insan eliyle taşınma çıkarımı doğrulanıyor."
+    },
+    {
+      "publisher": "Bernice Pauahi Bishop Museum",
+      "url": "https://news.bishopmuseum.org/releases/thursday-dec-3-2026",
+      "status": "ai_checked",
+      "source_type": "research_partner_release",
+      "direct_claim_support": true,
+      "verification_note": "Çalışmanın ortak yazarı ve araştırma ortağı kurumun açıklaması; türlerin tanımlanması ve doğal yayılışla adaya ulaşmalarının olası olmaması iddiasını destekliyor."
+    },
+    {
+      "publisher": "Science",
+      "url": "https://doi.org/10.1126/science.aeh5214",
+      "status": "ai_checked",
+      "source_type": "peer_reviewed_paper",
+      "direct_claim_support": false,
+      "verification_note": "DOI kaydı tarayıcıda doğrudan açılamadı. Makale adı, yazarları ve özet bibliyografik indekslerde doğrulandı; temel senaryo için doğrudan açılan ANU araştırma açıklaması esas alındı."
+    },
+    {
+      "publisher": "ABC News",
+      "url": "https://www.abc.net.au/news/science/2026-12-04/humans-move-wallabies-islands-hunting-42000-years-ago/107446552",
+      "status": "ai_checked",
+      "source_type": "independent_reporting",
+      "direct_claim_support": true,
+      "verification_note": "Bağımsız haber; kazı alanı, kemiklerin tarihlendirilmesi ve araştırmacıların yorumlarını ek bağlam olarak destekliyor."
+    }
+  ],
+  "scripts": {
+    "tr": {
+      "title": "42 Bin Yıl Önce Denizi Aşan Yolcular: Wallabyler",
+      "hook": "42 bin yıl önce insanlar açık denizi aşarken yanlarında kanguru akrabalarını da götürmüş olabilir!",
+      "body": "Endonezya’daki Fordata Adası’nda, yaklaşık 42 bin yıllık katmanlarda iki wallaby türünün kalıntıları bulundu. Bu hayvanların doğal yaşam alanı, adadan 100 kilometreden fazla açık denizle ayrılan Sahul bölgesiydi. Üstelik wallabyler bu mesafeyi kendi başlarına aşabilecek güçlü yüzücüler değil. Araştırmacılar, insanların onları adaya bilerek taşıdığı sonucuna varıyor. Bu bulgu, insanların deniz yolculukları sırasında hayvanları da taşıdığına dair bilinen en eski kanıtı yaklaşık 20 bin yıl geriye götürüyor. Ancak onları tam olarak hangi amaçla götürdükleri ve nasıl bir araç kullandıkları bilinmiyor.",
+      "closing": "Sence 42 bin yıl önce insanlar bu hayvanları neden yanlarında götürdü?"
+    },
+    "en": {
+      "title": "The 42,000-Year-Old Voyage That May Have Carried Wallabies",
+      "hook": "Forty-two thousand years ago, humans may have crossed open sea with wallabies as passengers.",
+      "body": "At a rock shelter on Indonesia’s Fordata Island, researchers found remains of two wallaby species in layers dating to about 42,000 years ago. Their natural range was in Sahul, more than 100 kilometres away across deep water. Wallabies are poor swimmers, so researchers argue that people most likely transported them deliberately. The discovery pushes the earliest known evidence of humans moving animals across the sea back by roughly 20,000 years. But the exact reason for bringing the animals—and the kind of watercraft used—remains unknown. Food may have been one possibility, but it is not proven.",
+      "closing": "Why do you think these ancient voyagers brought wallabies with them?"
+    }
+  },
+  "scenes": [
+    {
+      "start_sec": 0,
+      "end_sec": 7,
+      "visual_description": "Dikey sinematik canlandırma: tarih öncesi bir deniz yolculuğunda küçük bir salın üzerinde insan siluetleri ve uzakta wallaby; açıkça temsili çizim, belgesel kanıtı değil.",
+      "asset_license": "ai_generated",
+      "asset_source": "ai_generated:original illustrative visual; not yet generated"
+    },
+    {
+      "start_sec": 7,
+      "end_sec": 14,
+      "visual_description": "Endonezya Tanimbar Adaları ve Fordata Adası'nı gösteren sade, doğru konumlandırılmış harita animasyonu.",
+      "asset_license": "ai_generated",
+      "asset_source": "ai_generated:original illustrative visual; not yet generated"
+    },
+    {
+      "start_sec": 14,
+      "end_sec": 21,
+      "visual_description": "Elivavan kaya sığınağının temsili, arkeolojik kazı ortamı; gerçek kazı fotoğrafı gibi sunulmayan illüstrasyon.",
+      "asset_license": "ai_generated",
+      "asset_source": "ai_generated:original illustrative visual; not yet generated"
+    },
+    {
+      "start_sec": 21,
+      "end_sec": 28,
+      "visual_description": "İki farklı wallaby türünün bilimsel referanslara dayalı, metinsiz ve temsili görselleştirmesi.",
+      "asset_license": "ai_generated",
+      "asset_source": "ai_generated:original illustrative visual; not yet generated"
+    },
+    {
+      "start_sec": 28,
+      "end_sec": 36,
+      "visual_description": "Sahul ile Tanimbar arasındaki 100 kilometreden fazla açık deniz mesafesini gösteren harita/mesafe animasyonu.",
+      "asset_license": "ai_generated",
+      "asset_source": "ai_generated:original illustrative visual; not yet generated"
+    },
+    {
+      "start_sec": 36,
+      "end_sec": 44,
+      "visual_description": "Wallaby kemik kalıntılarının müze laboratuvarında incelenmesini temsil eden sahne; sahte belge veya gerçek buluntu fotoğrafı gibi sunulmasın.",
+      "asset_license": "ai_generated",
+      "asset_source": "ai_generated:original illustrative visual; not yet generated"
+    },
+    {
+      "start_sec": 44,
+      "end_sec": 52,
+      "visual_description": "Deniz ufkuna doğru ilerleyen temsili tarih öncesi yolculuk; ekranda soru: 'Neden yanlarında götürdüler?'",
+      "asset_license": "ai_generated",
+      "asset_source": "ai_generated:original illustrative visual; not yet generated"
+    }
+  ]
+}
