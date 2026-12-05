@@ -383,12 +383,12 @@
       "disagreement_gap_threshold": 2,
       "top_shortlist_n": 10,
       "final_selection_n": 3,
-      "shortlist_rule": "Kaynak vetosunu geçen ve en az 3.5 puan alan adaylardan en fazla 10 konu kısa listeye alınır. Uygun aday sayısı 10'dan azsa liste doldurulmaz.",
+      "shortlist_rule": "ChatGPT tüm ham adayları değerlendirir ve kalite ölçütlerini karşılayan tam 10 konuyu seçer. 10 uygun aday bulunamazsa liste doldurulmaz; seçim durur ve Claude değerlendirme paketi oluşturulmaz.",
       "final_rule": "ChatGPT ve Claude aynı paketi bağımsız değerlendirir ve kendi ilk üç tercihlerini bildirir. Yalnızca iki modelin listelerinde ortak olan tam üç konu, tüm uygunluk kontrollerini geçerse seçilir. Üç ortak uygun konu yoksa seçim yapılmaz; GitHub puanla eksik konu dolduramaz veya kendi tercihini ekleyemez. GitHub yalnızca doğrular."
     }
   },
   "rubric_status": "aligned",
   "topic_count": 10,
-  "generated_at": "2026-12-05T20:08:03+00:00",
-  "package_hash": "d2e62aa0dc95d1efcc036a9ad7a33a790fc927b75be560be0b9a02a48a4ccfc6"
+  "generated_at": "2026-12-05T20:10:44+00:00",
+  "package_hash": "4fc742962f4f2fcc9418e1968ed4d92066824d5247af172a40548d55295d2e6e"
 }
