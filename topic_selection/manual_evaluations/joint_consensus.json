@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "package_hash": "37e443446616fbfc22771d37627cdcf6ecf853e655ad1476dc47bbc7bab6ce28",
+  "decision_method": "explicit_joint_deliberation",
+  "selection_status": "consensus_confirmed",
+  "final_top_three_selected": true,
+  "selected_topics": [
+    {
+      "topic_id": "t92b658",
+      "rationale": "Both models explicitly agreed on the Wallaby archaeological evidence as a strong human-prehistory story. The script must distinguish the evidence for animal transport from the unproven proposed purpose of keeping fresh meat available.",
+      "objections_resolved": [
+        "Do not state the fresh-meat purpose as established fact; present it only as a hypothesis.",
+        "Attribute the 'earliest evidence' wording to the researchers and avoid claiming the exact transport method is proven."
+      ]
+    },
+    {
+      "topic_id": "t4ff6b5",
+      "rationale": "Both models explicitly agreed on the Hera/DART follow-up because the mission imagery provides a strong visual story about the impact experiment and the newly observed crater and boulders.",
+      "objections_resolved": [
+        "Describe DART as a controlled planetary-defence experiment; do not imply Dimorphos was destroyed or posed an Earth-collision threat.",
+        "The origin of the observed boulders remains unresolved; use neutral wording and attribute the stadium-size comparison to ESA."
+      ]
+    },
+    {
+      "topic_id": "t4a109e",
+      "rationale": "Both models explicitly agreed on the JWST little-red-dot candidate because it combines a compelling early-universe observation with a meaningful scientific uncertainty that can be explained in a short bilingual format.",
+      "objections_resolved": [
+        "Preserve candidate/possible language; do not describe the object as a confirmed black hole.",
+        "Clearly distinguish the 2025 candidate publication from the 2026 spectroscopic confirmation."
+      ]
+    }
+  ],
+  "joint_discussion": {
+    "summary": "ChatGPT and Claude compared their independent top-three choices and criterion scores, discussed the Wallaby originality concern and the factual-framing risks for Hera/DART and the JWST little-red-dot candidate, and explicitly agreed on exactly these three topics. The selection was made through direct joint deliberation, not automatic list intersection. Gaia remains the first backup only and is not an automatic replacement; any substitution requires a new joint decision.",
+    "resolved_objections": [
+      "Wallaby originality concern was considered; both models retained the topic with careful attribution and hypothesis language.",
+      "Hera/DART wording and boulder-origin uncertainty were resolved through neutral, source-attributed framing.",
+      "JWST black-hole interpretation remains a candidate, not a confirmed identification; publication and spectroscopic-confirmation dates must not be conflated.",
+      "Gaia is backup only and cannot replace a selected topic automatically."
+    ]
+  },
+  "confirmations": {
+    "chatgpt": true,
+    "claude": true
+  },
+  "note": "The editorial decision is final. This record does not bypass missing independent evaluation JSON files, historical duplicate/archive checks, or direct primary-source verification. GitHub must continue to block the production queue until those gates are satisfied."
+}
