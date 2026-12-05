@@ -73,10 +73,10 @@ def build(topics_path: Path = DEFAULT_TOPICS, out_dir: Path = DEFAULT_OUT) -> di
 
     prompt = f"""# THE UNKNOWN FILES — ChatGPT First-Pass Shortlist
 
-Review every candidate in the attached candidate_pool.json and choose at most 10 topics for the independent ChatGPT + Claude evaluation stage.
+Review every candidate in the attached candidate_pool.json and select exactly 10 topics for the independent ChatGPT + Claude evaluation stage.
 
 Rules:
-- Select no more than 10. If fewer than 10 qualify, do not pad the list.
+- Select exactly 10 genuinely suitable topics. Do not lower quality to reach the count. If fewer than 10 qualify, do not pad; return selection_status=insufficient_eligible_topics and the pipeline will stop before Claude evaluation. If exactly 10 qualify, return selection_status=ready.
 - There is NO recency requirement. Historical events, ancient civilizations, and old discoveries are allowed.
 - One reliable independent source directly supporting the core claim is sufficient; two sources are not mandatory.
 - RSS records are discovery leads only. A reachable link does not prove claim support or source independence.
@@ -89,6 +89,7 @@ Return strict JSON only:
 {{
   "pool_hash": "{payload['pool_hash']}",
   "model": "chatgpt",
+  "selection_status": "ready or insufficient_eligible_topics",
   "selected_topic_ids": ["topic_id_1"],
   "selection_reasons": [
     {{"topic_id": "topic_id_1", "reason": "Why this topic qualifies"}}
@@ -97,10 +98,10 @@ Return strict JSON only:
   "notes": ["Important evidence gaps or caveats"]
 }}
 
-Every selected ID must appear exactly once in selection_reasons. Every excluded ID must be a real pool ID and must not also be selected. The complete candidate pool is in candidate_pool.json. Do not perform the seven-criterion final evaluation yet; this is only the maximum-10 shortlist stage.
+Every selected ID must appear exactly once in selection_reasons. Every excluded ID must be a real pool ID and must not also be selected. The complete candidate pool is in candidate_pool.json. Do not perform the seven-criterion final evaluation yet; this is only the exact-10 shortlist stage.
 """
     (out_dir / "CHATGPT_SHORTLIST_PROMPT.md").write_text(prompt, encoding="utf-8")
-    print(f"Shortlist packet generated: {len(topics)} candidates; max 10 may pass.")
+    print(f"Shortlist packet generated: {len(topics)} candidates; exactly 10 topics are required before Claude evaluation.")
     return payload
 
 
