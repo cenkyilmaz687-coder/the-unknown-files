@@ -1,49 +1,32 @@
 # THE UNKNOWN FILES — Topic Selection Automation
 
-## Agreed responsibility split
-
+## Responsibility split
 1. GitHub discovery collects a dynamic raw candidate pool. It does not choose the editorial shortlist.
-2. ChatGPT reviews the full raw pool and filters it to exactly 10 topics for THE UNKNOWN FILES. If fewer than 10 genuinely qualify, it does not pad and the cycle stops before Claude evaluation.
-3. The selected 10 topics are frozen into one evaluation package with a package hash. The package contains no ChatGPT scores, ranking, reasons, or preferred choices.
-4. ChatGPT and Claude independently research and evaluate the exact same package.
-5. Each model returns its own ranked list of up to three eligible topics.
-6. ChatGPT and Claude jointly determine the final three through the exact overlap of their independent top-three lists. If there are not exactly three shared eligible topics, selection stops.
-7. GitHub validates and transfers data only. It never makes editorial selections, fills missing choices, or substitutes topics.
-8. The owner reviews completed videos and chooses which to publish. YouTube upload remains manual.
+2. ChatGPT screens the full raw pool and selects the best 10 eligible topics. If fewer than 10 qualify, no padding; stop.
+3. The exact 10 are frozen into a package hash.
+4. ChatGPT and Claude independently evaluate the same package and preserve their independent JSON outputs unchanged.
+5. After both outputs exist, ChatGPT and Claude review each other's results, discuss differences, and explicitly agree on exactly three eligible topics. Exact list intersection is NOT a consensus mechanism.
+6. ChatGPT records the agreement in `topic_selection/manual_evaluations/joint_consensus.json`; it must include both explicit confirmations, package hash, three unique IDs, rationales, resolved objections and discussion summary.
+7. GitHub validates the record and creates the production queue only if every gate passes. If there is no agreement, no queue.
+8. The owner reviews completed videos and chooses what to publish. YouTube upload remains manual.
 
-## Model stages without paid APIs
-
-- ChatGPT performs the raw-pool screening to 10 and its independent evaluation in the ChatGPT conversation. GitHub Actions does not call a paid model API.
-- Claude performs its independent evaluation in the Claude web project. No Anthropic API key or paid API call is used.
-- After the package is prepared, the workflow commits only the two Claude handoff files listed below. Claude's connected GitHub integration reads those exact files in read-only mode.
-- Claude must not browse any other repository file or directory, and must never inspect ChatGPT's evaluation.
-- Claude returns strict JSON in its conversation. It does not create or modify repository files. ChatGPT transfers the returned JSON into the matching evaluation cycle.
-- API-free operation is not a silent background invocation: a user must start the Claude web conversation with the prepared instruction. This is the unavoidable trigger when no API or supported automation endpoint is used.
-
-## Claude handoff files
-
+## API-free Claude handoff
+Claude evaluates in its own web Project using its existing read-only GitHub connection. No API, API key, ZIP upload or paid API call. Claude may read only:
 - `topic_selection/manual_evaluations/evaluation_package.json`
 - `topic_selection/manual_evaluations/CLAUDE_EVALUATION_PROMPT.md`
 
-These files contain the exact shortlist, sources, seven criteria, weights, eligibility rules and package hash. The evaluation package is built only from ChatGPT's selected topic IDs and does not contain ChatGPT's scores or preferences.
+The user must start Claude's web conversation; GitHub Actions cannot silently invoke Claude web. Claude returns strict JSON in the conversation; ChatGPT transfers it into the matching cycle. Joint deliberation starts only after both independent evaluations are complete.
 
-## Operating sequence
+## Eligibility and production gates
+Each final topic must:
+- belong to the frozen evaluation package;
+- have source_veto=false and at least one reliable direct supporting source in BOTH model evaluations;
+- have fact_status other than disputed/unverified in BOTH evaluations;
+- meet the weighted score threshold of 3.5 in BOTH evaluations;
+- have no criterion score gap of 2 or more between models;
+- include a joint rationale and objections_resolved list.
 
-1. Run the GitHub Actions workflow to generate the raw candidate pool and the ChatGPT first-pass shortlist prompt.
-2. ChatGPT reads the complete candidate pool, researches/filter candidates and returns a `chatgpt_shortlist.json` with the exact pool hash and up to 10 selected IDs.
-3. Commit the matching candidate pool and `chatgpt_shortlist.json` to `topic_selection/manual_evaluations/`.
-4. Run the workflow again. It validates the shortlist, builds the shared evaluation package, and commits the two Claude handoff files to the repository.
-5. In the Claude project, send the single evaluation instruction. Claude reads only the two exact handoff files through its read-only GitHub connection, independently evaluates every topic and returns strict JSON in the conversation.
-6. ChatGPT independently evaluates the same package, receives Claude's JSON from the user, validates both results, and determines whether exactly three eligible preferences overlap.
-7. If the exact three-way overlap is confirmed, GitHub prepares the production queue and bilingual production packs. If not, no production queue is created.
-8. The owner reviews completed videos and chooses which to publish. Uploading to YouTube remains manual.
+The joint record must have schema_version 1.0, decision_method explicit_joint_deliberation, selection_status consensus_confirmed, final_top_three_selected=true, confirmations.chatgpt=true and confirmations.claude=true, and a substantive joint_discussion summary. Exactly three unique topics are mandatory. GitHub validates; it never selects or substitutes.
 
-## Consensus eligibility
-
-Each model must evaluate the exact same package hash, evaluate every package topic exactly once, set source_veto=false for each preferred topic, identify at least one reliable source directly supporting each preferred topic's core claim, meet the configured weighted-score threshold of 3.5, avoid a two-point or greater score gap on any criterion, and not classify the core fact as disputed or unverified.
-
-Final selection is valid only when exactly three eligible topic IDs are common to both independently ranked top-three lists. A score ranking cannot fill an overlap gap. If exact three-way overlap is absent, the workflow reports incomplete consensus and stops before production.
-
-## Final owner decision
-
-There is no separate source-approval or topic-approval step. Both completed language versions are delivered to the owner. The owner watches the videos and chooses which to publish. Uploading to YouTube remains manual.
+## Output
+Three agreed topics create six video outputs: Turkish narration with English subtitles for the Turkish channel, and English narration for the global channel (Turkish subtitles optional). Owner reviews completed videos; upload is manual.
