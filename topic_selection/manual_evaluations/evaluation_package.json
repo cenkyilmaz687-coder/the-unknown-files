@@ -1,0 +1,371 @@
+{
+  "package_version": "1.0",
+  "topics": [
+    {
+      "id": "t92b658",
+      "title": "42,000 years ago, humans brought wallabies to a remote Indonesian island as 'a supply of fresh meat,' unearthed bones reveal",
+      "summary": "The discovery of 42,000-year-old wallaby bones on a remote Indonesian island reveals humans deliberately brought animals when island-hopping around Oceania.",
+      "sources": [
+        {
+          "url": "https://newscientist.com/article/2601615-oldest-evidence-of-humans-relocating-animals-found-on-remote-island/",
+          "publisher": "newscientist.com",
+          "claim_supported": "Reports archaeological evidence that humans transported live wallabies to a remote island around 42,000 years ago.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://sciencenews.org/article/earliest-animal-transport-wallabies-sea",
+          "publisher": "sciencenews.org",
+          "claim_supported": "Independent reporting on the earliest evidence for human relocation of wallabies across the sea.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://miragenews.com/prehistoric-seafarers-took-live-wallabies-to-1788275/",
+          "publisher": "miragenews.com",
+          "claim_supported": "Secondary source candidate describing the archaeological wallaby remains and proposed human transport.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        }
+      ]
+    },
+    {
+      "id": "t4782af",
+      "title": "No, Anthropic didn't break encryption. Here's why cryptographers are still worried.",
+      "summary": "Anthropic's AI models have made a significant mathematical discovery that challenges the foundations of post-quantum cryptography. Experts explain why it matters ‪—‬ and why your encrypted data is still safe.",
+      "sources": [
+        {
+          "url": "https://wired.com/story/anthropic-lattice-post-quantum-encryption-research/",
+          "publisher": "wired.com",
+          "claim_supported": "Explains the mathematical research and why it does not demonstrate a practical break of internet encryption.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://arstechnica.com/security/2026/12/forget-the-hyperbole-heres-what-anthropics-encryption-paper-really-means/",
+          "publisher": "arstechnica.com",
+          "claim_supported": "Technical analysis of the cryptographic result and its limitations.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://therecord.media/anthropic-quantum-cryptographic-attack-not-a-threat",
+          "publisher": "therecord.media",
+          "claim_supported": "Reports expert interpretation that the finding is not an immediate threat to deployed encryption.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        }
+      ]
+    },
+    {
+      "id": "t3f2988",
+      "title": "Gaia spacecraft reveals largest-ever map of the Milky Way, charting billions of stars, planets and black holes",
+      "summary": "The European Space Agency's Gaia spacecraft is changing our view of the Milky Way. Its latest data release, charting 2.8 billion stars, is its greatest work yet.",
+      "sources": [
+        {
+          "url": "https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond",
+          "publisher": "esa.int",
+          "claim_supported": "ESA primary mission release describing Gaia DR4, 2.8 billion objects and new black-hole and exoplanet candidates.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://www.nature.com/articles/d41586-026-03929-9",
+          "publisher": "nature.com",
+          "claim_supported": "Independent science journalism on the Gaia DR4 data release and its discoveries.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://www.reuters.com/science/gaia-telescope-data-offers-most-extensive-survey-yet-milky-way-2026-12-02/",
+          "publisher": "reuters.com",
+          "claim_supported": "Independent reporting on the Gaia catalogue and its new dormant black-hole candidates.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        }
+      ]
+    },
+    {
+      "id": "t7f3d82",
+      "title": "Classroom accommodations for kids with ADHD aren't actually helpful. We owe them better.",
+      "summary": "Extra time, frequent breaks and low-distraction spaces do not improve performance in students with ADHD. We need to find the approaches that do help, says psychology professor Gregory A. Fabiano .",
+      "sources": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43023970/",
+          "publisher": "pubmed.ncbi.nlm.nih.gov",
+          "claim_supported": "Primary randomized clinical trial reporting that the tested classroom accommodations did not significantly improve measured academic or behavioral outcomes.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://www.eurekalert.org/news-releases/1151884",
+          "publisher": "eurekalert.org",
+          "claim_supported": "Research-release summary of the randomized trial of classroom accommodations for children with ADHD.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://scitechdaily.com/new-research-finds-common-adhd-classroom-accommodations-may-not-actually-help/",
+          "publisher": "scitechdaily.com",
+          "claim_supported": "Secondary reporting on the study; its findings must be framed as one trial, not a universal conclusion.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        }
+      ]
+    },
+    {
+      "id": "t4ff6b5",
+      "title": "New images reveal stadium-size crater on asteroid flattened by NASA's DART mission",
+      "summary": "Debut images from ESA's Hera mission show a stadium-size crater and hundreds of new boulders in orbit around asteroid Dimorphos, which NASA attacked with its DART spacecraft in 2022.",
+      "sources": [
+        {
+          "url": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact",
+          "publisher": "esa.int",
+          "claim_supported": "ESA primary mission report describing Hera observations of the DART impact crater and orbiting boulders.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://hera.isas.jaxa.jp/wp-hera/en/5117/",
+          "publisher": "hera.isas.jaxa.jp",
+          "claim_supported": "JAXA project report describing Hera observations of Dimorphos after the DART impact.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://smithsonianmag.com/smart-news/in-2022-nasa-intentionally-slammed-a-spacecraft-into-an-asteroid-new-images-reveal-the-collision-created-a-stadium-size-crater-180989955/",
+          "publisher": "smithsonianmag.com",
+          "claim_supported": "Independent reporting on the crater revealed by ESA Hera images.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        }
+      ]
+    },
+    {
+      "id": "t4a109e",
+      "title": "James Webb telescope discovers mysterious red object just 450 million years after the Big Bang — and it could be a baby black hole",
+      "summary": "The James Webb Space Telescope has spotted a tiny, extremely red object in the infant universe. It may be one of the earliest black holes, but researchers can't yet rule out a very different explanation.",
+      "sources": [
+        {
+          "url": "https://www.s.u-tokyo.ac.jp/en/press/11294/",
+          "publisher": "s.u-tokyo.ac.jp",
+          "claim_supported": "University of Tokyo release describing the spectroscopically confirmed red-dot candidate at redshift 10.36, about 450 million years after the Big Bang.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://cosmicdawn.dk/news/webb-finds-the-most-distant-little-red-dot-yet/",
+          "publisher": "cosmicdawn.dk",
+          "claim_supported": "Research-centre report on the candidate and why its nature remains uncertain.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://www.livescience.com/space/astronomy/james-webb-telescope-discovers-earliest-little-red-dot-candidate-yet-just-450-million-years-after-the-big-bang",
+          "publisher": "livescience.com",
+          "claim_supported": "Independent science reporting that preserves alternative explanations and uncertainty.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        }
+      ]
+    },
+    {
+      "id": "t85cc5e",
+      "title": "'Alpha-gal follows none of the rules': Why a red-meat allergy triggered by tick bites is perplexing scientists",
+      "summary": "When alpha-gal syndrome first emerged, it was a baffling medical mystery. Today, diagnoses are rising, yet much about this potentially life-threatening condition remains unexplained.",
+      "sources": [
+        {
+          "url": "https://www.cdc.gov/alpha-gal-syndrome/about/",
+          "publisher": "cdc.gov",
+          "claim_supported": "CDC overview confirming alpha-gal syndrome can follow tick bites and cause delayed allergic reactions to mammalian products.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://scientificamerican.com/article/the-scientific-quest-to-understand-alpha-gal-a-tick-borne-allergy-to-red-meat/",
+          "publisher": "scientificamerican.com",
+          "claim_supported": "Science reporting on the biology and unresolved questions surrounding alpha-gal syndrome.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://time.com/article/2026/07/23/ticks-alpha-gal-red-meat-allergy/",
+          "publisher": "time.com",
+          "claim_supported": "Independent reporting on tick-triggered red-meat allergy and its public-health context.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        }
+      ]
+    },
+    {
+      "id": "teda4b5",
+      "title": "Ancient 'supermountains' under Antarctica supercharged complex life on Earth, study claims ‪—‬ but not everyone agrees",
+      "summary": "A study claims that ancient \"supervolcanoes\" hidden under Antarctica may have provided the nutrients that led to an explosion of complex life millions of years later. But not everyone agrees.",
+      "sources": [
+        {
+          "url": "https://www.anu.edu.au/news/all-news/discovery-of-previously-unknown-gondwana-supermountains-found-under-antarctic-ice",
+          "publisher": "anu.edu.au",
+          "claim_supported": "University research release describing ancient Gondwana mountain roots beneath Antarctica and possible links to Cambrian animal diversification.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://www.livescience.com/planet-earth/antarctica/ancient-supermountains-under-antarctica-supercharged-complex-life-on-earth-study-claims-but-not-everyone-agrees",
+          "publisher": "livescience.com",
+          "claim_supported": "Independent science reporting that presents the proposed connection and notes scientific disagreement.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://gizmodo.com/scientists-say-antarcticas-lost-supermountains-may-have-fueled-an-explosion-of-life-on-earth-2000817008",
+          "publisher": "gizmodo.com",
+          "claim_supported": "Secondary reporting on the mountain discovery and proposed evolutionary significance.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        }
+      ]
+    },
+    {
+      "id": "t491cc4",
+      "title": "Ancient infection by giant viruses aids evolution of marine fungi",
+      "summary": "Marine fungi living in the coastal waters of Oʻahu, Hawaiʻi, carry permanent genetic remnants of ancient viral infections that helped drive their evolution and survival, according to a recent study led by researchers at the University of Hawaiʻi at Mānoa and published in npj Viruses. The research revealed a previously unknown lineage of large DNA viruses—commonly known as \"giant viruses\"—integrated directly into the genomes of marine Ascomycota fungi.",
+      "sources": [
+        {
+          "url": "https://www.nature.com/articles/s44298-026-00215-3",
+          "publisher": "nature.com",
+          "claim_supported": "Peer-reviewed npj Viruses paper describing giant endogenous viral elements in marine fungal genomes.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://www.soest.hawaii.edu/soestwp/announce/news/viral-infection-aids-evolution-fungi/",
+          "publisher": "soest.hawaii.edu",
+          "claim_supported": "University of Hawaiʻi research release explaining the marine fungi and ancient viral integration findings.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        },
+        {
+          "url": "https://biotechniques.com/microbiology/under-the-sea-giant-viruses-and-their-role-in-marine-ecosystems/",
+          "publisher": "biotechniques.com",
+          "claim_supported": "Independent specialist reporting on giant viruses and marine fungal evolution.",
+          "link_check": "ok",
+          "source_type": "independent_candidate",
+          "editorial_status": "pending_independent_model_evaluation"
+        }
+      ]
+    }
+  ],
+  "criteria": {
+    "schema_version": "1.0",
+    "score_scale": {
+      "min": 1,
+      "max": 5
+    },
+    "top_n": 3,
+    "criteria": {
+      "source_verifiability": {
+        "label_tr": "Kaynak doğrulanabilirliği",
+        "weight": 0.25,
+        "direction": "higher_is_better",
+        "description": "En az bir güvenilir kaynak temel iddiayı doğrudan destekliyor mu? İkinci bağımsız kaynak zorunlu değildir; kaynak vetosu ayrıca uygulanır."
+      },
+      "curiosity_hook": {
+        "label_tr": "Merak ve ilk kanca",
+        "weight": 0.2,
+        "direction": "higher_is_better",
+        "description": "İlk 2 saniyede güçlü merak oluşturuyor mu; izleyiciyi izlemeye devam ettirecek özgün bir soru taşıyor mu?"
+      },
+      "shorts_fit": {
+        "label_tr": "Shorts uyumu",
+        "weight": 0.15,
+        "direction": "higher_is_better",
+        "description": "45–60 saniyede açık, sürükleyici ve tatmin edici biçimde anlatılabilir mi?"
+      },
+      "visual_potential": {
+        "label_tr": "Görsel potansiyel",
+        "weight": 0.15,
+        "direction": "higher_is_better",
+        "description": "Özgün, lisansı uygun veya üretilebilir görsellerle etkili biçimde anlatılabilir mi?"
+      },
+      "originality": {
+        "label_tr": "Özgünlük",
+        "weight": 0.1,
+        "direction": "higher_is_better",
+        "description": "Kanalın geçmiş içeriklerinden ve yaygın anlatımlardan farklı, özgün bir yaklaşım sunuyor mu?"
+      },
+      "bilingual_fit": {
+        "label_tr": "Çift dil uyumu",
+        "weight": 0.1,
+        "direction": "higher_is_better",
+        "description": "Türkçe ve İngilizce izleyicilere doğal, kültürel açıdan uyarlanabilir biçimde aktarılabilir mi?"
+      },
+      "risk": {
+        "label_tr": "Risk",
+        "weight": 0.05,
+        "direction": "lower_is_better",
+        "description": "Yanlış bilgi, telif, gizlilik, hassasiyet, hukuki ve itibar riski. 1 düşük, 5 yüksek risk."
+      }
+    },
+    "source_rules": {
+      "min_reliable_sources": 1,
+      "link_open_is_not_sufficient": true,
+      "source_must_support_claim": true,
+      "second_independent_source_required": false,
+      "rss_is_not_claim_verification": true,
+      "source_review_requires_human_approval": false,
+      "weak_or_unverified_claim_is_veto": true
+    },
+    "veto_rules": [
+      {
+        "id": "insufficient_sources",
+        "description": "En az bir güvenilir kaynak temel iddiayı doğrudan desteklemiyorsa konu puanına bakılmaksızın seçilemez."
+      },
+      {
+        "id": "unsupported_claim",
+        "description": "Bağlantının açılması tek başına yeterli değildir. Temel iddia doğrulanamıyorsa konu seçilemez."
+      },
+      {
+        "id": "duplicate_or_repetitive",
+        "description": "Geçmiş konu arşivi ve aday havuzu kontrol edilerek aynı veya çok benzer konular tekrar seçilmez."
+      }
+    ],
+    "selection": {
+      "min_eligible_weighted_score": 3.5,
+      "disagreement_gap_threshold": 2,
+      "top_shortlist_n": 10,
+      "final_selection_n": 3,
+      "shortlist_rule": "Kaynak vetosunu geçen ve en az 3.5 puan alan adaylardan en fazla 10 konu kısa listeye alınır. Uygun aday sayısı 10'dan azsa liste doldurulmaz.",
+      "final_rule": "ChatGPT ve Claude aynı paketi bağımsız değerlendirir ve kendi ilk üç tercihlerini bildirir. Yalnızca iki modelin listelerinde ortak olan tam üç konu, tüm uygunluk kontrollerini geçerse seçilir. Üç ortak uygun konu yoksa seçim yapılmaz; GitHub puanla eksik konu dolduramaz veya kendi tercihini ekleyemez. GitHub yalnızca doğrular."
+    }
+  },
+  "rubric_status": "aligned",
+  "topic_count": 9,
+  "generated_at": "2026-12-05T20:06:34+00:00",
+  "package_hash": "137cf3de8bb6f65a8b0f1dae8ea9fad79b6660a05e9ca02f155e152037433497"
+}
