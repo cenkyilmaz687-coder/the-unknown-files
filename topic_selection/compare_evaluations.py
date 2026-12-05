@@ -110,15 +110,15 @@ def compare(package,chatgpt,claude):
             "fact_status":{"chatgpt":x["fact_status"],"claude":y["fact_status"]},
             "criterion_gaps":gaps,
             "disagreement":any(g>=threshold for g in gaps.values()),
-            "decision_status":"source_vetoed" if veto else "ready_for_automatic_production"
+            "decision_status":"source_vetoed" if veto else "eligible_for_joint_deliberation"
         })
     return {"comparison_version":"1.2","rubric_status":"aligned","final_ranking_permitted":False,
     "final_top_three_selected":False,"preferred_top_three":{"chatgpt":chatgpt["preferred_top_three"],"claude":claude["preferred_top_three"]},
     "disagreement_gap_threshold":threshold,"results":results,
-    "mandatory_next_step":"Prepare selected topics for bilingual video production. The owner reviews completed videos and chooses which to publish."}
+    "mandatory_next_step":"ChatGPT and Claude must explicitly deliberate and agree on exactly three eligible topics. This comparison does not select topics or authorize production."}
 
 def render_markdown(doc):
-    lines=["# THE UNKNOWN FILES — Independent Model Choices and Comparison","","ChatGPT and Claude independently selected up to three eligible topics from the exact same package. Consensus prioritizes shared choices and then uses both weighted evaluations.","","ChatGPT top three: "+", ".join(doc["preferred_top_three"]["chatgpt"]),"Claude top three: "+", ".join(doc["preferred_top_three"]["claude"]),"",
+    lines=["# THE UNKNOWN FILES — Independent Model Choices and Comparison","","ChatGPT and Claude independently evaluated the exact same package. This report validates their evaluations and eligibility only; it does not select topics. Final selection requires explicit post-evaluation deliberation and confirmation by both models.","","ChatGPT top three: "+", ".join(doc["preferred_top_three"]["chatgpt"]),"Claude top three: "+", ".join(doc["preferred_top_three"]["claude"]),"",
     "| Topic ID | ChatGPT weighted avg | Claude weighted avg | ChatGPT veto | Claude veto | Disagreement | Status |",
     "|---|---:|---:|---|---|---|---|"]
     for r in doc["results"]:
@@ -134,7 +134,7 @@ def build(package_path,chatgpt_path,claude_path,out_dir):
     (out/"model_comparison.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     (out/"model_comparison.md").write_text(render_markdown(result),encoding="utf-8")
     print(f"Validated independent model evaluations: {len(result['results'])} topics")
-    print("Eligible topics proceed to automatic production preparation")
+    print("Eligible topics await explicit joint deliberation; no automatic production selection")
     return result
 
 def main(argv=None):
