@@ -1,5 +1,8 @@
 # Pipeline status and execution boundaries
 
+## Responsibility boundary
+- Claude is used only at the editorial evaluation/consensus handoff stage when that stage is required. Claude is not required for script packaging, voice generation, captions, visual planning, rendering or quality-control automation.
+
 ## Automated and testable
 - Bilingual script pack generation (build_production_pack.py), including a prefilled voiceover_input.json and a timed scene_assets.json draft.
 - At least one AI-checked reliable source directly supporting a key claim; no second independent source requirement.
