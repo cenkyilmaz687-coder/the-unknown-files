@@ -17,6 +17,7 @@ def shortlist_fixture(pool, count=10):
     return {
         "pool_hash": pool["pool_hash"],
         "model": "chatgpt",
+        "selection_status": "ready" if count == 10 else "insufficient_eligible_topics",
         "selected_topic_ids": ids,
         "selection_reasons": [
             {"topic_id": topic_id, "reason": "Clear hook and evidence candidate."}
@@ -27,16 +28,20 @@ def shortlist_fixture(pool, count=10):
     }
 
 
-def test_valid_shortlist_is_limited_to_ten():
+def test_valid_shortlist_requires_exactly_ten():
     pool = pool_fixture(15)
     result = ap.apply(pool, shortlist_fixture(pool, 10))
     assert len(result["topics"]) == 10
 
 
-def test_shortlist_can_contain_fewer_than_ten():
+def test_shortlist_with_fewer_than_ten_is_rejected():
     pool = pool_fixture(12)
-    result = ap.apply(pool, shortlist_fixture(pool, 7))
-    assert len(result["topics"]) == 7
+    try:
+        ap.apply(pool, shortlist_fixture(pool, 7))
+    except ValueError as exc:
+        assert "10 uygun konu" in str(exc)
+    else:
+        raise AssertionError("fewer than 10 topics must stop the pipeline")
 
 
 def test_more_than_ten_is_rejected():
@@ -47,7 +52,7 @@ def test_more_than_ten_is_rejected():
     try:
         ap.apply(pool, shortlist)
     except ValueError as exc:
-        assert "en fazla 10" in str(exc)
+        assert "tam olarak 10" in str(exc)
     else:
         raise AssertionError("more than 10 topics must fail")
 
