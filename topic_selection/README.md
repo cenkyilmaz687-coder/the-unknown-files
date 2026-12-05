@@ -1,16 +1,16 @@
 # THE UNKNOWN FILES - Topic Selection
 
-This folder contains candidate screening, independent model evaluation, and consensus selection.
+This folder contains candidate screening, independent model evaluation, and strict three-topic consensus validation.
 
 ## Agreed decision flow
 
 1. Discovery creates the candidate pool. ChatGPT reviews it and selects at most 10 topics. Fewer than 10 are allowed; never pad the list.
-2. The exact selected shortlist (up to 10 topics) is frozen into one evaluation package with a package hash.
-3. ChatGPT and Claude receive the exact same package and evaluate all topics independently. Neither model sees the other's preferences before submitting.
-4. ChatGPT independently names its preferred top three. Claude independently names its preferred top three. Each choice must pass its own source and eligibility checks.
-5. The consensus selector prioritizes topics present in both independent top-three lists. If fewer than three overlap, it fills remaining places from candidates that pass both models' eligibility checks, ranked by the mean of both weighted scores. Any source veto, lack of a reliable source directly supporting a key claim, blocked fact status, or material score disagreement excludes a candidate.
-6. If fewer than three topics qualify, the system returns fewer than three. It never pads.
-7. The project owner chooses which completed video to publish.
+2. The exact selected shortlist and scoring rubric are frozen into one evaluation package with a package hash.
+3. ChatGPT and Claude receive the exact same package and independently research and evaluate every topic. Neither model sees the other's evaluation or preferences before submitting.
+4. ChatGPT independently ranks its preferred three eligible topics. Claude independently ranks its preferred three eligible topics.
+5. Final selection is permitted only when the exact same three topic IDs appear in both models' top-three lists and all source, factual-status, score and disagreement gates pass.
+6. If fewer than three eligible topics overlap, the result is `consensus_incomplete`, no topics are selected, and no production queue is created. GitHub never fills missing places using scores or its own ranking.
+7. The project owner reviews completed videos and chooses which to publish. YouTube upload remains manual.
 
 ## Claude scope
 
@@ -18,16 +18,18 @@ Claude is an independent evaluator only. Its handoff contains only:
 - `evaluation_package.json`
 - `CLAUDE_EVALUATION_PROMPT.md`
 
-Claude returns `claude_evaluation.json` in its response. It must not inspect, edit, create, commit, or push any other project file. Do not grant it a broader working role. The handoff files are the only material it needs for this task.
+Claude may browse public web sources to verify claims and inspect supplied URLs. Claude must not access the GitHub repository, other project folders, private files or the other model's evaluation. Claude must not edit, create, commit or push repository files. It returns strict JSON in its response; save that response as `claude_evaluation.json`.
 
 ## Technical integrity
 
-- A stable pool hash binds the exact discovery pool; a package hash binds the exact shortlisted topics and rubric.
+- A stable pool hash binds the discovery pool; a package hash binds the exact shortlisted topics and rubric.
 - Both model evaluations must carry the exact same package hash.
 - Every package topic must have exactly one evaluation.
-- Each model must provide up to three distinct preferred topic IDs, matching the number of eligible topics (never padding).
-- Missing, extra, duplicate, unknown, or mismatched records are rejected.
+- Each model must return up to three ranked eligible preferred topic IDs; no ineligible topic may be preferred.
+- Missing, extra, duplicate, unknown or mismatched records are rejected.
 - RSS and link reachability are discovery/check signals, not proof of claim support.
-- At least one reliable source directly supporting a key claim is required; a second independent source is not mandatory.
-- The minimum eligible weighted score is 3.5; risk is reverse-oriented.
-- The final selection is based on both models, not a ChatGPT-only decision.
+- At least one reliable source directly supporting the core claim is required; a second independent source is not mandatory.
+- The minimum weighted score is 3.5; risk is reverse-oriented for weighted scoring.
+- A two-point or greater difference on any criterion blocks that topic.
+- The exact shared top three are the only permitted final choices. No score-based fallback or padding is allowed.
+- GitHub validates model decisions; it does not make the editorial decision.
