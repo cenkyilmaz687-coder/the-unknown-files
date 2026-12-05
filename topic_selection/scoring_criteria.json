@@ -78,6 +78,6 @@
     "top_shortlist_n": 10,
     "final_selection_n": 3,
     "shortlist_rule": "ChatGPT tüm ham adayları değerlendirir ve kalite ölçütlerini karşılayan tam 10 konuyu seçer. 10 uygun aday bulunamazsa liste doldurulmaz; seçim durur ve Claude değerlendirme paketi oluşturulmaz.",
-    "final_rule": "ChatGPT ve Claude aynı paketi bağımsız değerlendirir ve kendi ilk üç tercihlerini bildirir. Yalnızca iki modelin listelerinde ortak olan tam üç konu, tüm uygunluk kontrollerini geçerse seçilir. Üç ortak uygun konu yoksa seçim yapılmaz; GitHub puanla eksik konu dolduramaz veya kendi tercihini ekleyemez. GitHub yalnızca doğrular."
+    "final_rule": "After independent evaluations, ChatGPT and Claude review each other's results, discuss disagreements, and explicitly confirm exactly three eligible topics in a separate joint_consensus.json. The final three are not determined by intersection of independent top-three lists. If explicit agreement on exactly three eligible topics is not reached, production remains blocked. GitHub validates only."
   }
 }
