@@ -1,0 +1,85 @@
+name: THE UNKNOWN FILES — Generate All Six Voiceovers
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: the-unknown-files-bilingual-voiceover-batch
+  cancel-in-progress: false
+
+jobs:
+  generate-voiceovers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          ffprobe -version
+
+      - name: Install voice and caption dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install piper-tts faster-whisper
+          git clone --depth 1 https://github.com/freyavoiceai/FreyaTTS.git FreyaTTS
+          python -m pip install -r FreyaTTS/requirements.txt
+
+      - name: Download pinned English voice model once
+        run: |
+          python 05_VIDEO_SCRIPTS/download_voice_models.py --out /tmp/voice-models
+
+      - name: Generate all six voice tracks and English subtitle drafts
+        shell: bash
+        run: |
+          set -euo pipefail
+          for topic_id in t92b658 t4ff6b5 t4a109e; do
+            topic_dir="05_VIDEO_SCRIPTS/production_briefs/$topic_id"
+            mkdir -p "$topic_dir/models"
+            cp /tmp/voice-models/en_US-ljspeech-high.onnx "$topic_dir/models/"
+            cp /tmp/voice-models/en_US-ljspeech-high.onnx.json "$topic_dir/models/"
+            cp /tmp/voice-models/MODEL_CARD "$topic_dir/models/"
+            python 05_VIDEO_SCRIPTS/generate_mixed_voiceovers.py \
+              --input "$topic_dir/voiceover_input.json" \
+              --out "$topic_dir/audio" \
+              --freyatts-path FreyaTTS
+            python 05_VIDEO_SCRIPTS/transcribe_captions.py \
+              --tr-audio "$topic_dir/audio/voiceover_tr.wav" \
+              --en-audio "$topic_dir/audio/voiceover_en.wav" \
+              --out "$topic_dir/captions" \
+              --model small --device cpu --compute-type int8
+          done
+
+      - name: Upload six voice tracks, license records and caption drafts
+        uses: actions/upload-artifact@v4
+        with:
+          name: THE-UNKNOWN-FILES-ALL-SIX-VOICEOVERS
+          path: |
+            05_VIDEO_SCRIPTS/production_briefs/t92b658/audio/voiceover_tr.wav
+            05_VIDEO_SCRIPTS/production_briefs/t92b658/audio/voiceover_en.wav
+            05_VIDEO_SCRIPTS/production_briefs/t92b658/audio/voiceover_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t92b658/captions/captions_en.srt
+            05_VIDEO_SCRIPTS/production_briefs/t92b658/captions/transcription_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/audio/voiceover_tr.wav
+            05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/audio/voiceover_en.wav
+            05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/audio/voiceover_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/captions/captions_en.srt
+            05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/captions/transcription_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t4a109e/audio/voiceover_tr.wav
+            05_VIDEO_SCRIPTS/production_briefs/t4a109e/audio/voiceover_en.wav
+            05_VIDEO_SCRIPTS/production_briefs/t4a109e/audio/voiceover_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t4a109e/captions/captions_en.srt
+            05_VIDEO_SCRIPTS/production_briefs/t4a109e/captions/transcription_manifest.json
+          if-no-files-found: error
+          retention-days: 14
