@@ -5,7 +5,7 @@
       "engine": "freyatts",
       "model_id": "freyavoice/freya-tts",
       "device": "cpu",
-      "text": "Evren henüz yaklaşık 450 milyon yaşındayken, James Webb teleskobu küçük kırmızı bir nesne gözlemledi. Araştırmacılar ona CW-LRD-z10 adını verdi. Tayfsal ölçümler, kırmızıya kaymasını 10,36 olarak belirledi; bu da nesneyi Büyük Patlama’dan yaklaşık 450 milyon yıl sonrasına yerleştiriyor. Nesne, “Küçük Kırmızı Noktalar” sınıfının çok uzak bir adayı. Bazı bilim insanları bu nesnelerin hızla büyüyen kara delikler barındırabileceğini düşünüyor. Ancak bu gözlem, nesnenin kesinlikle kara delik olduğunu kanıtlamıyor. Doğası hâlâ araştırılıyor; gelecek gözlemler daha fazla ipucu verebilir.",
+      "text": "Evren henüz yaklaşık 450 milyon yaşındayken, James Webb teleskobu küçük kırmızı bir nesne gözlemledi. Araştırmacılar ona CW-LRD-z10 adını verdi. Tayfsal ölçümler, kırmızıya kaymasını 10,36 olarak belirledi; bu da nesneyi Büyük Patlama’dan yaklaşık 450 milyon yıl sonrasına yerleştiriyor. Nesne, “Küçük Kırmızı Noktalar” sınıfının çok uzak bir adayı. Bazı bilim insanları bu nesnelerin hızla büyüyen kara delikler barındırabileceğini düşünüyor. Ancak bu gözlem, nesnenin kesinlikle kara delik olduğunu kanıtlamıyor. Doğası hâlâ araştırılıyor; gelecek gözlemler daha fazla ipucu verebilir. Bu yüzden farklı dalga boylarındaki yeni ölçümler, nesnenin gerçek doğasını anlamak için kritik olacak.",
       "provider": "FreyaTTS-small",
       "model_license": "Apache-2.0",
       "license_url": "https://github.com/freyavoiceai/FreyaTTS/blob/main/LICENSE",
