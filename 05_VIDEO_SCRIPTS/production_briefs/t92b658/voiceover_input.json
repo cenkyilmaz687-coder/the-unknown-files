@@ -5,7 +5,7 @@
       "engine": "freyatts",
       "model_id": "freyavoice/freya-tts",
       "device": "cpu",
-      "text": "42 bin yıl önce insanlar açık denizi aşarken yanlarında wallaby taşımış olabilir. Endonezya’daki Fordata Adası’nda, yaklaşık 42 bin yıllık katmanlarda iki wallaby türünün kalıntıları bulundu. Bu hayvanların doğal yaşam alanı Sahul’du; ada ile aralarında 100 kilometreden fazla açık deniz vardı. Wallabyler güçlü yüzücüler olmadığı için araştırmacılar, insanların onları bilerek taşıdığı sonucuna varıyor. Bu bulgu, deniz yolculuklarında hayvan taşındığına dair bilinen en eski kanıtı yaklaşık 20 bin yıl geriye götürüyor. Ama neden götürüldükleri hâlâ bilinmiyor.",
+      "text": "42 bin yıl önce insanlar açık denizi aşarken yanlarında wallaby taşımış olabilir. Endonezya’daki Fordata Adası’nda, yaklaşık 42 bin yıllık katmanlarda iki wallaby türünün kalıntıları bulundu. Bu hayvanların doğal yaşam alanı Sahul’du; ada ile aralarında 100 kilometreden fazla açık deniz vardı. Wallabyler güçlü yüzücüler olmadığı için araştırmacılar, insanların onları bilerek taşıdığı sonucuna varıyor. Bu bulgu, deniz yolculuklarında hayvan taşındığına dair bilinen en eski kanıtı yaklaşık 20 bin yıl geriye götürüyor. Ama neden götürüldükleri hâlâ bilinmiyor. Bu nedenle bulgu, insanların adalar arası hareketliliğine dair önemli bir ipucu sunuyor.",
       "provider": "FreyaTTS-small",
       "model_license": "Apache-2.0",
       "license_url": "https://github.com/freyavoiceai/FreyaTTS/blob/main/LICENSE",
