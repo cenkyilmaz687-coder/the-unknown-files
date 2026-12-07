@@ -1,4 +1,5 @@
 name: THE UNKNOWN FILES — Voice Model Smoke Test
+# Push-triggered validation: keeps the bilingual voice pipeline testable without manual dispatch.
 
 on:
   workflow_dispatch:
