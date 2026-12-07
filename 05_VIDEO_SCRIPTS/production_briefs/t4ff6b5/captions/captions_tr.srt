@@ -1,0 +1,72 @@
+1
+00:00:00,000 --> 00:00:02,708
+NASA bir asteroide bilerek çarptı.
+
+2
+00:00:02,708 --> 00:00:06,500
+Şimdi o çarpmanın bıraktığı dev izi
+görüyoruz.
+
+3
+00:00:06,500 --> 00:00:12,458
+2022’de DART adlı uzay aracı, gezegen
+savunmasını test etmek için Dimorphos
+
+4
+00:00:12,458 --> 00:00:13,542
+asteroidine çarptı.
+
+5
+00:00:13,542 --> 00:00:18,417
+Amaç asteroidi yok etmek değil,
+yörüngesini değiştirmenin mümkün olup
+
+6
+00:00:18,417 --> 00:00:19,500
+olmadığını görmekti.
+
+7
+00:00:19,500 --> 00:00:24,375
+Avrupa Uzay Ajansı’nın Hera aracı,
+2026’da bölgeye ulaşıp çarpmanın
+
+8
+00:00:24,375 --> 00:00:25,458
+sonucunu görüntüledi.
+
+9
+00:00:25,458 --> 00:00:29,792
+Fotoğraflarda, yaklaşık 150 metre
+çapındaki Dimorphos’un bir yüzünü
+
+10
+00:00:29,792 --> 00:00:33,583
+neredeyse kaplayan stadyum
+büyüklüğünde bir krater görülüyor.
+
+11
+00:00:33,583 --> 00:00:39,000
+Üstelik asteroidin çevresinde yüzlerce
+küçük kaya parçası var ve Dimorphos
+
+12
+00:00:39,000 --> 00:00:40,625
+düzensiz biçimde dönüyor.
+
+13
+00:00:40,625 --> 00:00:44,417
+Bu görüntüler, çarpmanın asteroidin
+yapısını nasıl değiştirdiğini
+
+14
+00:00:44,417 --> 00:00:46,042
+anlamamıza yardım ediyor.
+
+15
+00:00:46,042 --> 00:00:51,458
+Sence bir gün bu yöntem Dünya’yı
+tehlikeli bir asteroitten koruyabilir
+
+16
+00:00:51,458 --> 00:00:52,000
+mi?
