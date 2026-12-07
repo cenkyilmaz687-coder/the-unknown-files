@@ -1,0 +1,69 @@
+1
+00:00:00,000 --> 00:00:02,131
+NASA deliberately hit an asteroid.
+
+2
+00:00:02,131 --> 00:00:06,820
+Now a spacecraft has revealed the
+enormous mark it left behind.
+
+3
+00:00:06,820 --> 00:00:11,508
+In 2022, NASA’s DART spacecraft struck
+Dimorphos to test a possible
+
+4
+00:00:11,508 --> 00:00:12,361
+planetary-defence technique.
+
+5
+00:00:12,361 --> 00:00:17,902
+The goal was not to destroy the
+asteroid, but to change its orbit.
+
+6
+00:00:17,902 --> 00:00:22,590
+In November 2026, the European Space
+Agency’s Hera mission revealed the
+
+7
+00:00:22,590 --> 00:00:23,016
+aftermath.
+
+8
+00:00:23,016 --> 00:00:28,131
+Its images show a stadium-sized crater
+stretching across much of Dimorphos, a
+
+9
+00:00:28,131 --> 00:00:30,262
+moonlet about 150 metres wide.
+
+10
+00:00:30,262 --> 00:00:34,951
+Hera also spotted hundreds of small
+boulders around the asteroid pair,
+
+11
+00:00:34,951 --> 00:00:37,508
+while Dimorphos is now tumbling
+chaotically.
+
+12
+00:00:37,508 --> 00:00:41,344
+These observations help scientists
+understand what a kinetic impact
+
+13
+00:00:41,344 --> 00:00:46,885
+really does to an asteroid—not just
+how its orbit changes, but how its
+
+14
+00:00:46,885 --> 00:00:48,590
+surface and shape respond.
+
+15
+00:00:48,590 --> 00:00:52,000
+Could this technique one day help
+protect Earth?
