@@ -88,7 +88,7 @@ def build(input_path: Path, output_path: Path) -> dict:
         "approved_sources_file": source_register,
         "scenes": result_scenes,
         "audio": {"tr": "audio/voiceover_tr.wav", "en": "audio/voiceover_en.wav"},
-        "subtitles": {"tr": "captions/captions_tr.srt", "en": "captions/captions_en.srt"},
+        "subtitles": {"tr": "captions/captions_en.srt"},
         "voice_licenses": {},
     }
     output_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
