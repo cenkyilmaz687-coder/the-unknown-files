@@ -1,0 +1,75 @@
+name: THE UNKNOWN FILES — Rebuild Captions Only
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful six-voiceover run to reuse (default is the latest completed voice batch)"
+        required: true
+        type: string
+        default: "48017231799"
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: the-unknown-files-caption-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild-captions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download existing six voice tracks
+        uses: actions/download-artifact@v4
+        with:
+          name: THE-UNKNOWN-FILES-ALL-SIX-VOICEOVERS
+          path: reused-voiceovers
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.source_run_id }}
+
+      - name: Install caption dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install faster-whisper "av>=12,<17"
+          python -m pip check
+
+      - name: Rebuild English captions from approved scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          for topic_id in t92b658 t4ff6b5 t4a109e; do
+            topic_dir="05_VIDEO_SCRIPTS/production_briefs/$topic_id"
+            audio="reused-voiceovers/$topic_id/audio/voiceover_tr.wav"
+            test -s "$audio"
+            python 05_VIDEO_SCRIPTS/transcribe_captions.py \
+              --tr-audio "$audio" \
+              --script-json "$topic_dir/voiceover_input.json" \
+              --out "rebuilt-captions/$topic_id" \
+              --model small --device cpu --compute-type int8
+          done
+
+      - name: Upload corrected-script caption drafts
+        uses: actions/upload-artifact@v4
+        with:
+          name: THE-UNKNOWN-FILES-APPROVED-SCRIPT-CAPTIONS
+          path: |
+            rebuilt-captions/t92b658/captions_en.srt
+            rebuilt-captions/t92b658/transcription_manifest.json
+            rebuilt-captions/t4ff6b5/captions_en.srt
+            rebuilt-captions/t4ff6b5/transcription_manifest.json
+            rebuilt-captions/t4a109e/captions_en.srt
+            rebuilt-captions/t4a109e/transcription_manifest.json
+          if-no-files-found: error
+          retention-days: 14
