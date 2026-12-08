@@ -48,12 +48,18 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: staging/captions
 
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Install FFmpeg and image generation dependency
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg
           python -m pip install --upgrade pip
           python -m pip install Pillow
+          python -m py_compile 05_VIDEO_SCRIPTS/generate_scene_art.py 05_VIDEO_SCRIPTS/build_render_manifest.py 05_VIDEO_SCRIPTS/sync_voice_licenses.py 05_VIDEO_SCRIPTS/render_short.py 05_VIDEO_SCRIPTS/quality_control.py
           ffmpeg -version
           ffprobe -version
 
@@ -64,6 +70,11 @@ jobs:
           for topic_id in t92b658 t4ff6b5 t4a109e; do
             topic_dir="05_VIDEO_SCRIPTS/production_briefs/$topic_id"
             mkdir -p "$topic_dir/audio" "$topic_dir/captions"
+            test -s "staging/voices/$topic_id/audio/voiceover_tr.wav"
+            test -s "staging/voices/$topic_id/audio/voiceover_en.wav"
+            test -s "staging/voices/$topic_id/audio/voiceover_manifest.json"
+            test -s "staging/captions/$topic_id/captions_en.srt"
+            test -s "staging/captions/$topic_id/transcription_manifest.json"
             cp "staging/voices/$topic_id/audio/"* "$topic_dir/audio/"
             cp "staging/captions/$topic_id/captions_en.srt" "$topic_dir/captions/captions_en.srt"
             cp "staging/captions/$topic_id/transcription_manifest.json" "$topic_dir/captions/transcription_manifest.json"
