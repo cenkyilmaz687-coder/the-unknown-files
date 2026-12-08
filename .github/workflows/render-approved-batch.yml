@@ -104,6 +104,11 @@ jobs:
               --out "$topic_dir/rendered"
           done
 
+      - name: Generate six branded bilingual thumbnails
+        run: |
+          python -m py_compile 05_VIDEO_SCRIPTS/generate_thumbnails.py
+          python 05_VIDEO_SCRIPTS/generate_thumbnails.py --metadata 05_VIDEO_SCRIPTS/RELEASE_METADATA.json --out staging/thumbnails
+
       - name: Upload all six MP4s and their review records
         uses: actions/upload-artifact@v4
         with:
@@ -130,5 +135,6 @@ jobs:
             05_VIDEO_SCRIPTS/production_briefs/t4a109e/audio/voiceover_manifest.json
             05_VIDEO_SCRIPTS/production_briefs/t4a109e/captions/captions_en.srt
             05_VIDEO_SCRIPTS/production_briefs/t4a109e/captions/transcription_manifest.json
+            staging/thumbnails/**/*.jpg
           if-no-files-found: error
           retention-days: 14
