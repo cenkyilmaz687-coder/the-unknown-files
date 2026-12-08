@@ -65,12 +65,12 @@ After both final WAV files exist, install faster-whisper and generate timed SRT 
 python -m pip install faster-whisper
 python 05_VIDEO_SCRIPTS/transcribe_captions.py \
   --tr-audio 05_VIDEO_SCRIPTS/production_briefs/<topic_id>/audio/voiceover_tr.wav \
-  --en-audio 05_VIDEO_SCRIPTS/production_briefs/<topic_id>/audio/voiceover_en.wav \
+  --script-json 05_VIDEO_SCRIPTS/production_briefs/<topic_id>/voiceover_input.json \
   --out 05_VIDEO_SCRIPTS/production_briefs/<topic_id>/captions \
   --model small --device cpu --compute-type int8
 ```
 
-This creates `captions_en.srt` by translating the Turkish narration into English, plus a transcription manifest. Listen to the Turkish voice track and correct every subtitle, especially proper nouns, numbers and technical terms. The English video is rendered without subtitles by default; optional Turkish subtitles can be added later as `captions_tr.srt` and referenced under the `en` key in render_manifest.json. The manual timing-based `prepare_captions.py` route remains available.
+This creates `captions_en.srt` using the exact approved English narration in `voices.en.text`. faster-whisper is used only to estimate Turkish speech timing; its recognized words are discarded, so Whisper translation errors cannot alter the subtitle wording. Timing is still an automated draft and must be checked by listening to the Turkish voice track before rendering. The English video is rendered without subtitles by default; optional Turkish subtitles can be added later as `captions_tr.srt` and referenced under the `en` key in render_manifest.json. The manual timing-based `prepare_captions.py` route remains available.
 
 ## 4. Record visual assets and rights
 
