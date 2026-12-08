@@ -188,3 +188,13 @@ def test_render_command_can_omit_optional_english_subtitles(tmp_path):
     joined = " ".join(cmd)
     assert "subtitles=" not in joined
     assert "[base]" in joined
+
+def test_subtitles_are_wrapped_and_positioned_in_lower_caption_area(tmp_path):
+    cmd = rs.build_command(manifest(), tmp_path, "tr", tmp_path / "TR.mp4")
+    joined = " ".join(cmd)
+    assert "FontSize=48" in joined
+    assert "Alignment=2" in joined
+    assert "MarginL=90" in joined
+    assert "MarginR=90" in joined
+    assert "MarginV=300" in joined
+    assert "WrapStyle=0" in joined
