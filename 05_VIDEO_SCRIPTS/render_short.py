@@ -157,7 +157,7 @@ def build_command(doc: dict, base_dir: Path, lang: str, output: Path, ffmpeg: st
     video_map = "[base]"
     if subtitle_value:
         subtitle_path = ffmpeg_escape(base_dir / subtitle_value)
-        filters.append(f"[base]subtitles='{subtitle_path}':force_style='FontName=Arial,FontSize=18,Outline=2,Shadow=1,MarginV=140'[vout]")
+        filters.append(f"[base]subtitles='{subtitle_path}':force_style='FontName=DejaVu Sans,FontSize=30,Outline=3,Shadow=1,MarginV=250,WrapStyle=2'[vout]")
         video_map = "[vout]"
     cmd.extend(["-filter_complex", ";".join(filters), "-map", video_map, "-map", f"{audio_index}:a:0",
                 "-c:v", "libx264", "-profile:v", "high", "-level:v", "4.1", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
