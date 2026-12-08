@@ -125,8 +125,8 @@ def validate_manifest(doc: dict, base_dir: Path, preview: bool = False, duration
         if audio_name is not None and audio_name.is_file():
             try:
                 duration = duration_probe(audio_name)
-                if abs(duration - total_scene_duration) > 0.75:
-                    errors.append(f"{lang}: audio duration {duration:.2f}s does not match scene timeline {total_scene_duration:.2f}s")
+                if not 45 <= duration <= 60:
+                    errors.append(f"{lang}: audio duration {duration:.2f}s is outside the 45–60 second Shorts range")
             except (OSError, subprocess.SubprocessError, RenderError) as exc:
                 errors.append(f"{lang}: audio duration check failed: {exc}")
     return errors
@@ -137,8 +137,11 @@ def ffmpeg_escape(path: Path) -> str:
     return value.replace(":", r"\:").replace("'", r"\'").replace(",", r"\,")
 
 
-def build_command(doc: dict, base_dir: Path, lang: str, output: Path, ffmpeg: str = "ffmpeg") -> list[str]:
+def build_command(doc: dict, base_dir: Path, lang: str, output: Path, ffmpeg: str = "ffmpeg", audio_duration: float | None = None) -> list[str]:
     scenes = doc["scenes"]
+    source_total = sum(float(scene["duration_sec"]) for scene in scenes)
+    target_duration = float(audio_duration) if audio_duration is not None else source_total
+    duration_scale = target_duration / source_total
     cmd = [ffmpeg, "-hide_banner", "-y"]
     for scene in scenes:
         cmd.extend(["-loop", "1", "-t", str(scene["duration_sec"]), "-i", str((base_dir / scene["image"]).resolve())])
@@ -149,7 +152,7 @@ def build_command(doc: dict, base_dir: Path, lang: str, output: Path, ffmpeg: st
     video_labels = []
     for index, scene in enumerate(scenes):
         label = f"v{index}"
-        duration = float(scene["duration_sec"])
+        duration = float(scene["duration_sec"]) * duration_scale
         # Slow Ken Burns camera move: turn each still illustration into a moving shot.
         # 6% maximum zoom over the scene, with a subtle cinematic grade and vignette.
         frames = max(1, round(duration * 30))
@@ -171,7 +174,7 @@ def build_command(doc: dict, base_dir: Path, lang: str, output: Path, ffmpeg: st
         video_map = "[vout]"
     cmd.extend(["-filter_complex", ";".join(filters), "-map", video_map, "-map", f"{audio_index}:a:0",
                 "-c:v", "libx264", "-profile:v", "high", "-level:v", "4.1", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
-                "-af", "loudnorm=I=-16:TP=-1.5:LRA=7", "-c:a", "aac", "-b:a", "192k", "-t", str(sum(float(s["duration_sec"]) for s in scenes)),
+                "-af", "loudnorm=I=-16:TP=-1.5:LRA=7", "-c:a", "aac", "-b:a", "192k", "-t", str(target_duration),
                 "-movflags", "+faststart", str(output)])
     return cmd
 
@@ -189,7 +192,9 @@ def render(manifest_path: Path, output_dir: Path, preview: bool = False, ffmpeg:
     outputs = []
     for lang in LANGS:
         output = output_dir / f"{lang.upper()}{suffix}.mp4"
-        cmd = build_command(doc, base_dir, lang, output, ffmpeg)
+        audio_path = base_dir / doc["audio"][lang]
+        audio_duration = probe_duration(audio_path, ffprobe)
+        cmd = build_command(doc, base_dir, lang, output, ffmpeg, audio_duration=audio_duration)
         subprocess.run(cmd, check=True)
         quality_control.verify_mp4(output, ffprobe)
         outputs.append(output)
