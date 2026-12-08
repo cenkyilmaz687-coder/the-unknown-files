@@ -17,7 +17,7 @@
       "model": "models/en_US-ljspeech-high.onnx",
       "model_config": "models/en_US-ljspeech-high.onnx.json",
       "model_card": "models/MODEL_CARD",
-      "text": "Forty-two thousand years ago, people may have carried wallabies across open sea. On Indonesia’s Fordata Island, researchers found remains of two wallaby species in layers dating to about 42,000 years ago. Their natural range was in Sahul, more than 100 kilometres away across deep water. Because wallabies are poor swimmers, researchers think people most likely transported them deliberately. The discovery pushes the earliest known evidence of humans moving animals by sea back roughly 20,000 years. Why they brought the animals remains unknown.",
+      "text": "Forty-two thousand years ago, people may have carried wallabies across open sea. On Indonesia’s Fordata Island, researchers found remains of two wallaby species in layers dating to about 42,000 years ago. Their natural range was in Sahul, more than 100 kilometres away across deep water. Because wallabies are poor swimmers, researchers think people most likely transported them deliberately. The discovery pushes the earliest known evidence of humans moving animals by sea back roughly 20,000 years. Why they brought the animals remains unknown. The remains cannot tell us why the animals were brought. They do suggest people crossed open water with living animals, offering a rare clue about early seafaring.",
       "provider": "Piper en_US-ljspeech-high",
       "model_license": "Public Domain (LJ Speech dataset)",
       "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/high/MODEL_CARD",
