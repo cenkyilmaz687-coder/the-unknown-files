@@ -18,6 +18,7 @@ on:
       - main
     paths:
       - "05_VIDEO_SCRIPTS/generate_thumbnails.py"
+      - "05_VIDEO_SCRIPTS/generate_scene_art.py"
       - "05_VIDEO_SCRIPTS/render_short.py"
       - ".github/workflows/render-approved-batch.yml"
 
