@@ -48,12 +48,11 @@ jobs:
       - name: Install voice and caption dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install piper-tts faster-whisper
-
-      - name: Install FreyaTTS
-        run: |
           git clone --depth 1 https://github.com/freyavoiceai/FreyaTTS.git FreyaTTS
           python -m pip install -r FreyaTTS/requirements.txt
+          # Reinstall the compatible audio stack after FreyaTTS requirements.
+          python -m pip install --upgrade piper-tts faster-whisper "av>=12,<17"
+          python -m pip check
 
       - name: Prepare pinned English voice model
         run: |
@@ -72,7 +71,7 @@ jobs:
           topic_dir="05_VIDEO_SCRIPTS/production_briefs/$TOPIC_ID"
           python 05_VIDEO_SCRIPTS/transcribe_captions.py \
             --tr-audio "$topic_dir/audio/voiceover_tr.wav" \
-            --en-audio "$topic_dir/audio/voiceover_en.wav" \
+            --script-json "$topic_dir/voiceover_input.json" \
             --out "$topic_dir/captions" \
             --model small --device cpu --compute-type int8
 
