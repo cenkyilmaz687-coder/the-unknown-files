@@ -7,7 +7,3 @@
 2. IPAC / Caltech
    URL: https://www.ipac.caltech.edu/publication/2026ApJ..1012L..27T
    Editor note: Hakemli The Astrophysical Journal Letters makalesinin IPAC bibliyografik kaydı ve özet bilgisi kontrol edildi. Nesne LRD adayı olarak tanımlanıyor; kara delik yorumu olasılık düzeyinde.
-
-3. Kavli Institute for the Physics and Mathematics of the Universe (Kavli IPMU)
-   URL: https://www.ipmu.jp/en/20261125-LRD
-   Editor note: University of Tokyo research institute's release independently summarizes CW-LRD-z10 as the farthest/earliest LRD candidate and supports the z=10.36 interpretation; the object’s physical nature remains under investigation.
