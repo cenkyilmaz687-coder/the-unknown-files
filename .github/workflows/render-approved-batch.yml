@@ -65,7 +65,8 @@ jobs:
             topic_dir="05_VIDEO_SCRIPTS/production_briefs/$topic_id"
             mkdir -p "$topic_dir/audio" "$topic_dir/captions"
             cp "staging/voices/$topic_id/audio/"* "$topic_dir/audio/"
-            cp "staging/captions/$topic_id/captions/"* "$topic_dir/captions/"
+            cp "staging/captions/$topic_id/captions_en.srt" "$topic_dir/captions/captions_en.srt"
+            cp "staging/captions/$topic_id/transcription_manifest.json" "$topic_dir/captions/transcription_manifest.json"
 
             python 05_VIDEO_SCRIPTS/generate_scene_art.py --topic-dir "$topic_dir"
             target_duration="$(python -c "import json; print(json.load(open('$topic_dir/scene_assets.json'))['target_duration_seconds'])")"
@@ -102,18 +103,21 @@ jobs:
             05_VIDEO_SCRIPTS/production_briefs/t92b658/scene_assets.json
             05_VIDEO_SCRIPTS/production_briefs/t92b658/assets/*.png
             05_VIDEO_SCRIPTS/production_briefs/t92b658/audio/voiceover_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t92b658/captions/captions_en.srt
             05_VIDEO_SCRIPTS/production_briefs/t92b658/captions/transcription_manifest.json
             05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/rendered/*.mp4
             05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/render_manifest.json
             05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/scene_assets.json
             05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/assets/*.png
             05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/audio/voiceover_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/captions/captions_en.srt
             05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/captions/transcription_manifest.json
             05_VIDEO_SCRIPTS/production_briefs/t4a109e/rendered/*.mp4
             05_VIDEO_SCRIPTS/production_briefs/t4a109e/render_manifest.json
             05_VIDEO_SCRIPTS/production_briefs/t4a109e/scene_assets.json
             05_VIDEO_SCRIPTS/production_briefs/t4a109e/assets/*.png
             05_VIDEO_SCRIPTS/production_briefs/t4a109e/audio/voiceover_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t4a109e/captions/captions_en.srt
             05_VIDEO_SCRIPTS/production_briefs/t4a109e/captions/transcription_manifest.json
           if-no-files-found: error
           retention-days: 14
