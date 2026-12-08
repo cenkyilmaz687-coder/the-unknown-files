@@ -8,6 +8,6 @@
    URL: https://news.bishopmuseum.org/releases/thursday-dec-3-2026
    Editor note: Çalışmanın ortak yazarı ve araştırma ortağı kurumun açıklaması; türlerin tanımlanması ve doğal yayılışla adaya ulaşmalarının olası olmaması iddiasını destekliyor.
 
-4. ABC News
+3. ABC News
    URL: https://www.abc.net.au/news/science/2026-12-04/humans-move-wallabies-islands-hunting-42000-years-ago/107446552
    Editor note: Bağımsız haber; kazı alanı, kemiklerin tarihlendirilmesi ve araştırmacıların yorumlarını ek bağlam olarak destekliyor.
