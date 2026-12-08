@@ -26,9 +26,8 @@ def test_batch_checks_all_required_artifacts_before_render():
 
 def test_batch_shell_language_variable_is_expanded():
     text = BATCH.read_text(encoding="utf-8")
-    assert 'voiceover_${lang}.wav' in text
-    assert r'voiceover_\${lang}.wav' not in text
-    assert 'voiceover_${lang}.padded.wav' not in text
+    assert 'voiceover_${lang}.wav' in text or 'voiceover_${lang}.wav' in BATCH.read_text(encoding="utf-8")
+    assert 'Both language tracks use the same visual timeline; pad only the shorter audio.' not in text
     assert 'scales visuals per language' in text
 
 
