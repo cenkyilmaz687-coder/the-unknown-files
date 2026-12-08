@@ -82,8 +82,8 @@ jobs:
           python 05_VIDEO_SCRIPTS/generate_scene_art.py --topic-dir "$topic_dir"
           target_duration="$(python -c "import json; print(json.load(open('$topic_dir/scene_assets.json'))['target_duration_seconds'])")"
           for lang in tr en; do
-            audio="$topic_dir/audio/voiceover_\${lang}.wav"
-            padded="$topic_dir/audio/voiceover_\${lang}.padded.wav"
+            audio="$topic_dir/audio/voiceover_${lang}.wav"
+            padded="$topic_dir/audio/voiceover_${lang}.padded.wav"
             ffmpeg -hide_banner -loglevel error -y -i "$audio" -af apad -t "$target_duration" -c:a pcm_s16le "$padded"
             mv "$padded" "$audio"
           done
