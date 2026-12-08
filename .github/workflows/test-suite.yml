@@ -43,7 +43,7 @@ jobs:
       - name: Install test dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install feedparser pytest
+          python -m pip install feedparser pytest Pillow
 
       - name: Run complete test suite
         env:
