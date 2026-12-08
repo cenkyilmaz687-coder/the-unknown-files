@@ -34,18 +34,18 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: THE-UNKNOWN-FILES-ALL-SIX-VOICEOVERS
-          repository: \${{ github.repository }}
-          run-id: \${{ inputs.voice_run_id }}
-          github-token: \${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.voice_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           path: staging/voices
 
       - name: Download corrected approved-script captions
         uses: actions/download-artifact@v4
         with:
           name: THE-UNKNOWN-FILES-APPROVED-SCRIPT-CAPTIONS
-          repository: \${{ github.repository }}
-          run-id: \${{ inputs.captions_run_id }}
-          github-token: \${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.captions_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           path: staging/captions
 
       - name: Install FFmpeg and image generation dependency
