@@ -171,7 +171,7 @@ def build_command(doc: dict, base_dir: Path, lang: str, output: Path, ffmpeg: st
         video_map = "[vout]"
     cmd.extend(["-filter_complex", ";".join(filters), "-map", video_map, "-map", f"{audio_index}:a:0",
                 "-c:v", "libx264", "-profile:v", "high", "-level:v", "4.1", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30",
-                "-c:a", "aac", "-b:a", "192k", "-t", str(sum(float(s["duration_sec"]) for s in scenes)),
+                "-af", "loudnorm=I=-16:TP=-1.5:LRA=7", "-c:a", "aac", "-b:a", "192k", "-t", str(sum(float(s["duration_sec"]) for s in scenes)),
                 "-movflags", "+faststart", str(output)])
     return cmd
 
