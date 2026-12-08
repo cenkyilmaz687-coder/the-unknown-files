@@ -32,9 +32,14 @@ jobs:
       - name: Install voice and caption dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install piper-tts faster-whisper
           git clone --depth 1 https://github.com/freyavoiceai/FreyaTTS.git FreyaTTS
           python -m pip install -r FreyaTTS/requirements.txt
+          # FreyaTTS requirements can downgrade PyAV. faster-whisper needs
+          # a PyAV version whose av.open() supports metadata_errors.
+          # Install the compatible audio stack last so it wins dependency resolution.
+          python -m pip install --upgrade piper-tts faster-whisper "av>=12,<17"
+          python -m pip check
+          python -c "import av, faster_whisper; print('PyAV:', av.__version__); print('faster-whisper:', faster_whisper.__version__)"
 
       - name: Download pinned English voice model once
         run: |
