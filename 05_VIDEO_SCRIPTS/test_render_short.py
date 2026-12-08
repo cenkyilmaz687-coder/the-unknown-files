@@ -92,7 +92,7 @@ def test_srt_timecode_required(tmp_path):
 def test_ffmpeg_command_has_vertical_output_and_language_subtitles(tmp_path):
     d=manifest(); cmd=rs.build_command(d,tmp_path,"tr",tmp_path/"TR_PREVIEW.mp4")
     joined=" ".join(cmd)
-    assert "1080:1920" in joined
+    assert "s=1080x1920" in joined
     assert "tr.srt" in joined
     assert "libx264" in joined
     assert "TR_PREVIEW.mp4" in joined
