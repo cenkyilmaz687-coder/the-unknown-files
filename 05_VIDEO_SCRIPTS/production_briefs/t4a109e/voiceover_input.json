@@ -17,7 +17,7 @@
       "model": "models/en_US-ljspeech-high.onnx",
       "model_config": "models/en_US-ljspeech-high.onnx.json",
       "model_card": "models/MODEL_CARD",
-      "text": "When the universe was about 450 million years old, the James Webb Space Telescope spotted a tiny red object. Researchers call it CW-LRD-z10. Spectroscopy measured its redshift at 10.36, placing it roughly 450 million years after the Big Bang. It is a distant candidate in a mysterious class nicknamed Little Red Dots. Some scientists think these objects may contain rapidly growing black holes. But this observation does not prove that CW-LRD-z10 is a black hole. Its true nature remains under investigation.",
+      "text": "When the universe was about 450 million years old, the James Webb Space Telescope spotted a tiny red object. Researchers call it CW-LRD-z10. Spectroscopy measured its redshift at 10.36, placing it roughly 450 million years after the Big Bang. It is a distant candidate in a mysterious class nicknamed Little Red Dots. Some scientists think these objects may contain rapidly growing black holes. But this observation does not prove that CW-LRD-z10 is a black hole. Its true nature remains under investigation. Astronomers are examining its light for clues about its distance and physical conditions. The answer could reshape ideas about how the earliest galaxies and black holes formed.",
       "provider": "Piper en_US-ljspeech-high",
       "model_license": "Public Domain (LJ Speech dataset)",
       "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/high/MODEL_CARD",
