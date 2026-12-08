@@ -13,6 +13,12 @@ on:
         required: true
         default: "48024419898"
         type: string
+  push:
+    branches:
+      - main
+    paths:
+      - "05_VIDEO_SCRIPTS/generate_thumbnails.py"
+      - ".github/workflows/render-approved-batch.yml"
 
 permissions:
   actions: read
@@ -35,7 +41,7 @@ jobs:
         with:
           name: THE-UNKNOWN-FILES-ALL-SIX-VOICEOVERS
           repository: ${{ github.repository }}
-          run-id: ${{ inputs.voice_run_id }}
+          run-id: ${{ inputs.voice_run_id || '48017231799' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: staging/voices
 
@@ -44,7 +50,7 @@ jobs:
         with:
           name: THE-UNKNOWN-FILES-APPROVED-SCRIPT-CAPTIONS
           repository: ${{ github.repository }}
-          run-id: ${{ inputs.captions_run_id }}
+          run-id: ${{ inputs.captions_run_id || '48024419898' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: staging/captions
 
