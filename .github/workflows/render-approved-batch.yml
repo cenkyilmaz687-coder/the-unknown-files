@@ -1,0 +1,119 @@
+name: THE UNKNOWN FILES — Render all six approved Shorts
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice_run_id:
+        description: "Successful six-track voice run"
+        required: true
+        default: "48017231799"
+        type: string
+      captions_run_id:
+        description: "Successful approved-script caption run"
+        required: true
+        default: "48024419898"
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: the-unknown-files-approved-batch-render
+  cancel-in-progress: false
+
+jobs:
+  render-six:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download the six existing voice tracks
+        uses: actions/download-artifact@v4
+        with:
+          name: THE-UNKNOWN-FILES-ALL-SIX-VOICEOVERS
+          repository: \${{ github.repository }}
+          run-id: \${{ inputs.voice_run_id }}
+          github-token: \${{ secrets.GITHUB_TOKEN }}
+          path: staging/voices
+
+      - name: Download corrected approved-script captions
+        uses: actions/download-artifact@v4
+        with:
+          name: THE-UNKNOWN-FILES-APPROVED-SCRIPT-CAPTIONS
+          repository: \${{ github.repository }}
+          run-id: \${{ inputs.captions_run_id }}
+          github-token: \${{ secrets.GITHUB_TOKEN }}
+          path: staging/captions
+
+      - name: Install FFmpeg and image generation dependency
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip
+          python -m pip install Pillow
+          ffmpeg -version
+          ffprobe -version
+
+      - name: Build original scene artwork and prepare six renders
+        shell: bash
+        run: |
+          set -euo pipefail
+          for topic_id in t92b658 t4ff6b5 t4a109e; do
+            topic_dir="05_VIDEO_SCRIPTS/production_briefs/$topic_id"
+            mkdir -p "$topic_dir/audio" "$topic_dir/captions"
+            cp "staging/voices/$topic_id/audio/"* "$topic_dir/audio/"
+            cp "staging/captions/$topic_id/captions/"* "$topic_dir/captions/"
+
+            python 05_VIDEO_SCRIPTS/generate_scene_art.py --topic-dir "$topic_dir"
+            target_duration="$(python -c "import json; print(json.load(open('$topic_dir/scene_assets.json'))['target_duration_seconds'])")"
+
+            # Both language tracks use the same visual timeline; pad only the shorter audio.
+            for lang in tr en; do
+              audio="$topic_dir/audio/voiceover_\${lang}.wav"
+              padded="$topic_dir/audio/voiceover_\${lang}.padded.wav"
+              ffmpeg -hide_banner -loglevel error -y -i "$audio" -af apad -t "$target_duration" -c:a pcm_s16le "$padded"
+              mv "$padded" "$audio"
+            done
+
+            python 05_VIDEO_SCRIPTS/build_render_manifest.py \
+              --input "$topic_dir/scene_assets.json" \
+              --out "$topic_dir/render_manifest.json"
+            python 05_VIDEO_SCRIPTS/sync_voice_licenses.py \
+              --render-manifest "$topic_dir/render_manifest.json" \
+              --voice-manifest "$topic_dir/audio/voiceover_manifest.json"
+            python 05_VIDEO_SCRIPTS/render_short.py \
+              --manifest "$topic_dir/render_manifest.json" \
+              --check-only
+            python 05_VIDEO_SCRIPTS/render_short.py \
+              --manifest "$topic_dir/render_manifest.json" \
+              --out "$topic_dir/rendered"
+          done
+
+      - name: Upload all six MP4s and their review records
+        uses: actions/upload-artifact@v4
+        with:
+          name: THE-UNKNOWN-FILES-SIX-REVIEW-MP4S
+          path: |
+            05_VIDEO_SCRIPTS/production_briefs/t92b658/rendered/*.mp4
+            05_VIDEO_SCRIPTS/production_briefs/t92b658/render_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t92b658/scene_assets.json
+            05_VIDEO_SCRIPTS/production_briefs/t92b658/assets/*.png
+            05_VIDEO_SCRIPTS/production_briefs/t92b658/audio/voiceover_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t92b658/captions/transcription_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/rendered/*.mp4
+            05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/render_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/scene_assets.json
+            05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/assets/*.png
+            05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/audio/voiceover_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t4ff6b5/captions/transcription_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t4a109e/rendered/*.mp4
+            05_VIDEO_SCRIPTS/production_briefs/t4a109e/render_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t4a109e/scene_assets.json
+            05_VIDEO_SCRIPTS/production_briefs/t4a109e/assets/*.png
+            05_VIDEO_SCRIPTS/production_briefs/t4a109e/audio/voiceover_manifest.json
+            05_VIDEO_SCRIPTS/production_briefs/t4a109e/captions/transcription_manifest.json
+          if-no-files-found: error
+          retention-days: 14
