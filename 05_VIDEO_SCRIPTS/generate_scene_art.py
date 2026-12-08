@@ -56,6 +56,46 @@ def asteroid(d,x,y,r,seed=1):
  for _ in range(32):
   a=rng.random()*math.tau; rr=r*rng.uniform(.15,.82); xx=x+math.cos(a)*rr; yy=y+math.sin(a)*rr; cr=rng.uniform(4,17)
   d.ellipse((xx-cr,yy-cr,xx+cr,yy+cr),fill=(35,43,62,110))
+def cinematic_finish(image, topic, index):
+    """Give original schematic artwork a consistent premium documentary finish."""
+    image = image.convert("RGB")
+    light = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(light, "RGBA")
+    accent = PALETTES[topic][2]
+    if topic == "t92b658":
+        ld.polygon([(760, 0), (1080, 0), (650, 1180), (410, 1180)], fill=(*accent, 16))
+    elif topic == "t4ff6b5":
+        ld.polygon([(650, 0), (1080, 0), (850, 1050), (520, 1050)], fill=(*accent, 18))
+    else:
+        ld.polygon([(540, 0), (1080, 0), (760, 1180), (350, 1180)], fill=(*accent, 17))
+    image = Image.alpha_composite(image.convert("RGBA"), light.filter(ImageFilter.GaussianBlur(75)))
+
+    haze = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    hd = ImageDraw.Draw(haze, "RGBA")
+    haze_y = 1180 + (index % 3) * 45
+    hd.ellipse((-180, haze_y - 170, W + 180, haze_y + 210), fill=(*accent, 18))
+    image = Image.alpha_composite(image, haze.filter(ImageFilter.GaussianBlur(105)))
+
+    noise = Image.effect_noise((W, H), 22).convert("RGB")
+    image = Image.blend(image.convert("RGB"), noise, 0.035).convert("RGBA")
+
+    mask = Image.new("L", (W, H), 220)
+    md = ImageDraw.Draw(mask)
+    md.ellipse((-180, -170, W + 180, H + 170), fill=0)
+    mask = mask.filter(ImageFilter.GaussianBlur(190))
+    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    shade.putalpha(mask.point(lambda value: int(value * 0.48)))
+    image = Image.alpha_composite(image, shade)
+
+    draw = ImageDraw.Draw(image, "RGBA")
+    draw.rounded_rectangle((28, 28, W - 28, H - 28), radius=30, outline=(*accent, 105), width=2)
+    for x, sx in ((58, 1), (W - 58, -1)):
+        for y, sy in ((58, 1), (H - 58, -1)):
+            draw.line((x, y, x + 42 * sx, y), fill=(*accent, 175), width=4)
+            draw.line((x, y, x, y + 42 * sy), fill=(*accent, 175), width=4)
+    return image.convert("RGB")
+
+
 def create_art(topic,index):
  im=base(topic,index); accent=PALETTES[topic][2]; im=glow(im,540,790,480,accent,70); d=ImageDraw.Draw(im,"RGBA")
  if topic=="t92b658":
@@ -131,7 +171,7 @@ def create_art(topic,index):
    for r in (120,240,360): d.arc((540-r,850-r,540+r,850+r),20,330,fill=(160,135,210,170),width=8)
    d.ellipse((500,810,580,890),fill=(245,145,140,240))
  d=ImageDraw.Draw(im,"RGBA"); d.rectangle((55,1450,W-55,1740),fill=(4,10,24,75)); d.line((95,1450,985,1450),fill=(*accent,95),width=3)
- return im.convert("RGB")
+ return cinematic_finish(im, topic, index)
 def generate(topic_dir):
  topic=topic_dir.name
  if topic not in PALETTES: raise ValueError(f"Unsupported topic_id: {topic}")
