@@ -198,3 +198,4 @@ def test_subtitles_are_wrapped_and_positioned_in_lower_caption_area(tmp_path):
     assert "MarginR=90" in joined
     assert "MarginV=300" in joined
     assert "WrapStyle=0" in joined
+    assert "loudnorm=I=-16:TP=-1.5:LRA=7" in joined
