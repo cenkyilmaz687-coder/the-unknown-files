@@ -73,8 +73,8 @@ jobs:
 
             # Both language tracks use the same visual timeline; pad only the shorter audio.
             for lang in tr en; do
-              audio="$topic_dir/audio/voiceover_\${lang}.wav"
-              padded="$topic_dir/audio/voiceover_\${lang}.padded.wav"
+              audio="$topic_dir/audio/voiceover_${lang}.wav"
+              padded="$topic_dir/audio/voiceover_${lang}.padded.wav"
               ffmpeg -hide_banner -loglevel error -y -i "$audio" -af apad -t "$target_duration" -c:a pcm_s16le "$padded"
               mv "$padded" "$audio"
             done
