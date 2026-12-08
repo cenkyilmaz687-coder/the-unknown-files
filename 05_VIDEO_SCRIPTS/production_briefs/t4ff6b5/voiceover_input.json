@@ -17,7 +17,7 @@
       "model": "models/en_US-ljspeech-high.onnx",
       "model_config": "models/en_US-ljspeech-high.onnx.json",
       "model_card": "models/MODEL_CARD",
-      "text": "NASA deliberately struck an asteroid to test planetary defence. In 2022, its DART spacecraft hit Dimorphos—not to destroy it, but to change its orbit. In 2026, the European Space Agency’s Hera mission reached the asteroid system and revealed the aftermath. Images show a stadium-sized crater on Dimorphos, a moonlet about 150 metres wide, along with hundreds of nearby boulders. These observations will help scientists understand how a kinetic impact changes an asteroid’s surface and structure. Could this technique one day help protect Earth?",
+      "text": "NASA deliberately struck an asteroid to test planetary defence. In 2022, its DART spacecraft hit Dimorphos—not to destroy it, but to change its orbit. In 2026, the European Space Agency’s Hera mission reached the asteroid system and revealed the aftermath. Images show a stadium-sized crater on Dimorphos, a moonlet about 150 metres wide, along with hundreds of nearby boulders. These observations will help scientists understand how a kinetic impact changes an asteroid’s surface and structure. Could this technique one day help protect Earth? Hera will map the surface, measure the crater and study the debris up close. Its findings should help scientists understand how effective this impact method could be.",
       "provider": "Piper en_US-ljspeech-high",
       "model_license": "Public Domain (LJ Speech dataset)",
       "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/ljspeech/high/MODEL_CARD",
