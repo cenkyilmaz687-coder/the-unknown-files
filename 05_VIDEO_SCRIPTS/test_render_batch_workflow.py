@@ -28,7 +28,8 @@ def test_batch_shell_language_variable_is_expanded():
     text = BATCH.read_text(encoding="utf-8")
     assert 'voiceover_${lang}.wav' in text
     assert r'voiceover_\${lang}.wav' not in text
-    assert 'voiceover_${lang}.padded.wav' in text
+    assert 'voiceover_${lang}.padded.wav' not in text
+    assert 'scales visuals per language' in text
 
 
 def test_batch_uploads_all_six_language_renders_and_review_materials():
