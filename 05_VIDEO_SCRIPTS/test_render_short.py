@@ -53,10 +53,10 @@ def test_scene_duration_outside_shorts_range_rejected(tmp_path):
     assert any("between 45 and 60" in e for e in errors)
 
 
-def test_audio_duration_must_match_scene_timeline(tmp_path):
+def test_audio_duration_must_remain_in_shorts_range(tmp_path):
     make_files(tmp_path)
     errors=rs.validate_manifest(manifest(),tmp_path,preview=True,duration_probe=lambda p:42)
-    assert any("does not match scene timeline" in e for e in errors)
+    assert any("outside the 45–60 second Shorts range" in e for e in errors)
 
 
 def test_voice_license_record_required(tmp_path):
@@ -199,3 +199,11 @@ def test_subtitles_are_wrapped_and_positioned_in_lower_caption_area(tmp_path):
     assert "MarginV=300" in joined
     assert "WrapStyle=0" in joined
     assert "loudnorm=I=-16:TP=-1.5:LRA=7" in joined
+
+
+def test_audio_duration_scales_visual_timeline_per_language(tmp_path):
+    d = manifest()
+    cmd = rs.build_command(d, tmp_path, "en", tmp_path / "EN.mp4", audio_duration=48)
+    joined = " ".join(cmd)
+    assert "-t 48" in joined
+    assert "duration=24.0" in joined
