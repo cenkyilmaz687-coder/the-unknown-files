@@ -150,7 +150,17 @@ def build_command(doc: dict, base_dir: Path, lang: str, output: Path, ffmpeg: st
     for index, scene in enumerate(scenes):
         label = f"v{index}"
         duration = float(scene["duration_sec"])
-        filters.append(f"[{index}:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p,trim=duration={duration},setpts=PTS-STARTPTS[{label}]")
+        # Slow Ken Burns camera move: turn each still illustration into a moving shot.
+        # 6% maximum zoom over the scene, with a subtle cinematic grade and vignette.
+        frames = max(1, round(duration * 30))
+        filters.append(
+            f"[{index}:v]scale=1150:2044:force_original_aspect_ratio=increase,"
+            f"crop=1150:2044,zoompan=z='min(1+on/{frames}*0.06,1.06)':"
+            f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,"
+            f"trim=duration={duration},setpts=PTS-STARTPTS,setsar=1,"
+            f"eq=contrast=1.05:saturation=1.12:brightness=0.005,"
+            f"vignette=PI/5,format=yuv420p[{label}]"
+        )
         video_labels.append(f"[{label}]")
     filters.append("".join(video_labels) + f"concat=n={len(scenes)}:v=1:a=0[base]")
     subtitle_value = doc.get("subtitles", {}).get(lang)
