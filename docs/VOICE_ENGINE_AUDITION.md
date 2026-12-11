@@ -1,53 +1,61 @@
 # THE UNKNOWN FILES — Voice engine audition (Stage 3)
 
 **Purpose:** Select narration engines only after the owner listens to matched Turkish and English audition samples.  
-**Status:** Research and audition brief prepared; final voice selection intentionally pending owner listening.  
+**Status:** Research complete; reference-driven shortlist narrowed. Final voice approval remains pending actual matched samples.  
 **Constraint:** No paid service, voice subscription, or paid GPU is authorized by this document.
 
-## 1. Existing setup — do not treat as approved
+## 1. Approved narration target
+
+The owner has approved the uploaded Göktürkler documentary as a style reference, not as a voice to clone.
+
+Target characteristics:
+- Deep, full-bodied, preferably mid-low male narration.
+- Calm, authoritative and credible documentary delivery.
+- Natural phrasing, clear diction and measured pacing.
+- Curiosity and restrained dramatic emphasis without trailer-style exaggeration.
+- Comfortable listening over a 15–25 minute documentary.
+- The uploaded MP4 was recorded through another device; its audio is not a reliable reference for the original recording's exact timbre. Do not treat it as a source voice for cloning.
+
+## 2. Existing setup — do not treat as approved
 
 The previous Shorts pipeline uses FreyaTTS-small for Turkish and Piper `en_US-ljspeech-high` for English. The owner did not like the resulting six voice tracks. They remain legacy Shorts assets, not the approved long-form voice standard. Do not silently reuse them as the long-form default.
 
 The existing `generate_mixed_voiceovers.py` is Shorts-specific: it hardcodes the Freya/Piper pair and validates 45–60 second audio. Do not extend it for long-form or change it in this stage.
 
-## 2. Candidate comparison
+## 3. Reference-driven shortlist
 
-### Turkish
+### Turkish — first audition pair
 
-| Candidate | Confirmed properties | Limitations / rights notes | Audition role |
+| Candidate | Model information | Why it is shortlisted | Rights / caveat |
 |---|---|---|---|
-| Seslen TTS | Turkish-only; 16 preset voices and 9 emotions; ONNX/CPU; designed voices; pronunciation and question intonation support | Weights/voices CC BY-SA 4.0; credit and share-alike obligations; requires AI-voice disclosure; not voice cloning; foreign names may be mispronounced | **Primary new candidate** for documentary-style expressive narration |
-| FreyaTTS-small | Turkish-first; 48 kHz; Apache-2.0 code and weights; CPU capable; existing project integration | Single deterministic voice; no broad emotion/voice selection controls; owner disliked previous output | **Baseline only**; compare whether the new sample improves |
-| EMA Lightning | Turkish; Apache-2.0 code and weights; small, fast, offline; strong published intelligibility benchmark | One voice; no voice cloning or emotion control; project documentation describes naturalness as good, not best | **Clarity control**, not the expected cinematic winner |
+| **Seslen Ege** | Young adult male; described by the model author as deep and warm; UTMOS 3.82 | Closest documented voice description to the requested deep, full-bodied target | Voice weights CC BY-SA 4.0; attribution/share-alike and AI-voice disclosure conditions apply |
+| **Seslen Serdar** | Adult male; described as authoritative but friendly; UTMOS 3.46 | Strong alternative for a mature documentary narrator | Same CC BY-SA 4.0 obligations |
 
-Official references:
-- Seslen project and sample/voice information: https://github.com/seslen-tr/seslen-tts
-- Seslen model card and licence: https://huggingface.co/seslen-tr/seslen-tts
-- FreyaTTS official audio samples and benchmark: https://freyatts.freyavoice.ai/
-- FreyaTTS code/weights licence and model details: https://github.com/freyavoiceai/FreyaTTS
-- EMA Lightning official repository, limitations and licence: https://github.com/canberk7/ema-lightning
+Do not select based on UTMOS alone. The owner must listen to both on the same audition text. Seslen runs on CPU via ONNX and offers preset voices and emotion controls; it does not clone a real person.
 
-### English
+Official source: https://huggingface.co/seslen-tr/seslen-tts
 
-| Candidate | Confirmed properties | Limitations / rights notes | Audition role |
+### English — first audition pair
+
+| Candidate | Model information | Why it is shortlisted | Rights / caveat |
 |---|---|---|---|
-| Kokoro-82M | 82M parameters; Apache-2.0 weights; several American and British English preset voices; lightweight | No voice cloning or text-guided emotion control; test long passages, proper nouns and continuity | **Primary new candidate** for English narration |
-| Piper en_US-ljspeech-high | Existing project integration; model card identifies LJ Speech as public domain | Owner disliked previous English voice result; Piper voice quality and runtime terms must be checked separately | Baseline only |
-| Piper en_US-libritts_r-medium | 904-speaker dataset; CC BY 4.0 dataset licence; more speaker choices | Medium quality; attribution required; voice selection and long-form consistency need testing | Optional comparison if Kokoro does not suit |
+| **Kokoro am_michael** | American English male preset; model voice grade C+ | First male English candidate to audition for a steady narrator identity | Kokoro weights Apache-2.0; voice still needs subjective listening |
+| **Kokoro bm_george** | British English male preset; model voice grade C | Accent alternative for a more formal documentary presentation | Same Apache-2.0 model licence; voice still needs subjective listening |
 
-Official references:
-- Kokoro model card, voices and demo: https://huggingface.co/hexgrad/Kokoro-82M
-- Kokoro official demo: https://huggingface.co/spaces/hexgrad/Kokoro-TTS
-- Piper English LibriTTS-R model card: https://huggingface.co/rhasspy/piper-voices/blob/v1.0.0/en/en_US/libritts_r/medium/MODEL_CARD
-- Piper commercial-use guidance: https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md
+Kokoro has 82M parameters and multiple English preset voices. The model documentation notes that subjective preference varies and that long utterances may rush; audition in chunks and test pacing. Do not infer that either male preset is deep without listening.
 
-### Bilingual alternative considered, not selected for first audition
+Official model and demo:
+- https://huggingface.co/hexgrad/Kokoro-82M
+- https://hf.co/spaces/hexgrad/Kokoro-TTS
+- Voice catalogue: https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md
 
-MOSS-TTS-v1.5 supports Turkish and English, long-form generation, pauses and zero-shot voice cloning under an Apache-2.0 model-card licence. However, it is an 8B-parameter model, its official setup is GPU-oriented, and voice cloning requires a suitable reference recording with permission. It is not the free/low-compute first choice for this project. Reconsider only if the smaller local candidates fail and suitable compute and a properly authorized reference voice are available.
+### Rejected as first-line options
 
-Official model card: https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5
+- FreyaTTS-small and Piper `en_US-ljspeech-high`: retain only as historical baselines because the owner disliked the existing output.
+- EMA Lightning: keep as an optional Turkish clarity control only if the first audition pair fails.
+- MOSS-TTS-v1.5: do not use for the first trial; 8B parameters and GPU-oriented setup are not aligned with the project's free/low-compute constraint.
 
-## 3. Matched audition script
+## 4. Matched audition script
 
 Use the exact same text for every candidate in the same language. Do not compare different scripts, different punctuation or different audio mastering. Generate a 60–90 second sample per candidate, with no music or effects, normalized to the same playback loudness for fair listening.
 
@@ -75,7 +83,7 @@ Use the exact same text for every candidate in the same language. Do not compare
 >
 > Now, let us open the file. Every mystery has a story.
 
-## 4. Owner listening rubric
+## 5. Owner listening rubric
 
 Listen on the same phone/headphones and at comparable volume. Judge the actual audio, not benchmark scores or model claims.
 
@@ -90,16 +98,20 @@ Score each item from 1 (poor) to 5 (excellent):
 
 Reject any candidate with unclear commercial rights, unacceptable pronunciation, or obvious robotic delivery even if its total score is high.
 
-## 5. Stage 3 decision boundary
+## 6. Stage 3 completion gate
 
-The research shortlist is ready, but the voice cannot be selected objectively without the owner's listening preference. The owner must choose:
-- one Turkish voice candidate / voice identity;
-- one English voice candidate / voice identity;
-- whether a single consistent narrator character is more important than using the strongest separate voice in each language.
+Research and candidate narrowing are complete. Final engine/voice selection is **not** complete until the owner has heard the matched generated samples and approved one Turkish and one English voice.
 
-After the owner selects, Stage 4 can define the voice character and pronunciation rules. Only then should the production integration be changed.
+The current runtime used for this review cannot download the model weights or run the candidate inference services, so no generated MP3/WAV audition files are being claimed. Public sample/demo pages are not a substitute for the same-text matched audition.
 
-## 6. Technical integration rules for later stages
+Owner decision required after samples:
+- one Turkish voice (initial comparison: Seslen Ege vs Seslen Serdar);
+- one English voice (initial comparison: Kokoro am_michael vs Kokoro bm_george);
+- whether the strongest separate voice in each language is preferred over a shared narrator identity.
+
+Do not mark Stage 3 fully approved, start Stage 4, or generate full-length narration until this approval gate is met.
+
+## 7. Technical integration rules for later stages
 
 - Create a new long-form voice generation module under `05_VIDEO_SCRIPTS/long_form/`; leave `generate_mixed_voiceovers.py` unchanged for Shorts.
 - Generate in paragraph/chapter-sized chunks with stable voice settings, deterministic file names, retries and per-chunk hashes.
@@ -110,6 +122,6 @@ After the owner selects, Stage 4 can define the voice character and pronunciatio
 - Never clone a real person's voice without documented permission. A model licence does not grant rights to a speaker's identity or recording.
 - Keep the human approval and manual YouTube publishing gate.
 
-## 7. Research notes and source caution
+## 8. Research notes and source caution
 
 Model benchmark scores are not a substitute for listening. Some model claims are self-reported by their developers and may use different test sets. This document records capabilities and licence statements found in official model cards/repositories; it does not certify legal compliance or guarantee natural-sounding output. Recheck exact model and voice licences at the time of production.
