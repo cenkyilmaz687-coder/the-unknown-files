@@ -1,7 +1,7 @@
 # THE UNKNOWN FILES — Voice engine audition (Stage 3)
 
 **Purpose:** Select narration engines only after the owner listens to matched Turkish and English audition samples.  
-**Status:** Research complete; reference-driven shortlist narrowed. Final voice approval remains pending actual matched samples.  
+**Status:** Owner has selected Kadir Kayışçı for Turkish and The Global Interpreter for English as audition candidates. Final approval remains pending matched generated samples.  
 **Constraint:** No paid service, voice subscription, or paid GPU is authorized by this document.
 
 ## 1. Approved narration target
@@ -22,7 +22,11 @@ The previous Shorts pipeline uses FreyaTTS-small for Turkish and Piper `en_US-lj
 
 The existing `generate_mixed_voiceovers.py` is Shorts-specific: it hardcodes the Freya/Piper pair and validates 45–60 second audio. Do not extend it for long-form or change it in this stage.
 
-## 3. Reference-driven shortlist
+## 3. Earlier open-source shortlist (superseded by the owner's newer selection for the first audition)
+
+The Seslen/Kokoro candidates below were researched earlier. They are no longer the first audition pair. Keep the research for fallback only.
+
+## 3A. Reference-driven shortlist
 
 ### Turkish — first audition pair
 
@@ -125,3 +129,30 @@ Do not mark Stage 3 fully approved, start Stage 4, or generate full-length narra
 ## 8. Research notes and source caution
 
 Model benchmark scores are not a substitute for listening. Some model claims are self-reported by their developers and may use different test sets. This document records capabilities and licence statements found in official model cards/repositories; it does not certify legal compliance or guarantee natural-sounding output. Recheck exact model and voice licences at the time of production.
+
+
+## 9. Owner's updated voice selection — 2026-12-11
+
+The owner has now selected these two catalog voices for the first matched audition:
+- Turkish: **Kadir Kayışçı** (JSON2Video catalogue entry previously opened at https://json2video.com/ai-voices/elevenlabs/voices/j82ax9yhzfYwq9lDvRWL/). Candidate voice ID: `j82ax9yhzfYwq9lDvRWL`; the notebook verifies that the ID is accessible to the owner's ElevenLabs account before generation.
+- English: **The Global Interpreter** (selected by the owner in the ElevenLabs voice library). The notebook searches the authenticated account's voice list for this exact name and asks for a manual voice ID only if no exact match is found.
+
+These are audition candidates, not yet approved production voices. Use the same short matched script for each selected voice. Generate clean MP3 files with no music, ambience, mastering or effects. The owner listens and approves both before Stage 3 is closed.
+
+### Secure generation procedure
+
+Use `notebooks/stage3_voice_audition.ipynb` in Google Colab. The notebook asks for the ElevenLabs API key through a hidden password prompt; do not paste the key into a notebook cell, GitHub file, chat, or commit. It lists the authenticated account's accessible voices, validates both selected voice IDs, generates one Turkish and one English MP3 with `eleven_multilingual_v2`, and packages them into a ZIP.
+
+The generation request uses the ElevenLabs API and consumes account credits. Check the account's remaining quota and commercial-use entitlement before running. The selected voice being visible in a third-party catalogue does not by itself prove it is available in the user's ElevenLabs account or grant commercial rights. If either voice is inaccessible, stop and report the exact missing voice; do not silently substitute another voice.
+
+### Matched Turkish sample
+
+> Bir dosya açıldığında, ilk karşılaştığımız şey çoğu zaman bir cevap değil, yeni bir sorudur. Yıllar önce yaşanmış bir olayın ayrıntıları, zaman içinde farklı anlatıların arasında kaybolabilir. Bir tanığın hatırladığı, bir gazetenin yazdığı ve resmî kayıtlara geçenler aynı şeyi anlatmayabilir. Bu nedenle duyduğumuz her iddiayı gerçek kabul etmeyeceğiz. Önce belgeleri inceleyecek, tarihleri karşılaştıracak ve birbirinden bağımsız kaynakların ne söylediğine bakacağız. Kanıtların doğruladığı noktaları açıkça ortaya koyacağız. Cevapsız kalan yerleri ise kesinmiş gibi göstermeyeceğiz. Çünkü bir gizemi araştırmak, en heyecan verici açıklamayı seçmek değil; eldeki izlerin bizi götürdüğü yere kadar ilerlemektir. Her ayrıntı önemlidir. Her iddia sorgulanmalıdır. Şimdi dosyayı açalım.
+
+### Matched English sample
+
+> When a file is opened, the first thing we often find is not an answer, but another question. The details of an event from years ago can become lost among different accounts over time. What a witness remembers, what a newspaper reports, and what appears in official records may not tell exactly the same story. That is why we will not accept every claim as fact. First, we will examine the documents, compare the dates, and look at what independent sources actually say. We will make clear which details are supported by evidence. And we will never present unanswered questions as settled facts. Because investigating a mystery is not about choosing the most exciting explanation. It is about following the available evidence, wherever it leads. Every detail matters. Every claim deserves scrutiny. Now, let us open the file.
+
+### Stage 3 completion gate
+
+Stage 3 remains open until both generated files have been listened to by the owner and approved. Do not start Stage 4 or integrate these voices as production defaults before approval.
