@@ -1,35 +1,48 @@
-# Stage 6 — Owner action required: short voice prototype
+# Stage 6 — Owner action required: prototype audio review
 
-**Current status:** Prepared; waiting for the owner's audio generation and listening approval.  
+**Current status:** The owner reports that both Wallaby prototype MP3s have already been generated and downloaded. Their filenames are recorded in `docs/STAGE_6_AUDIO_INTAKE.md`. The binary files have not yet been attached here, so technical inspection and listening review are pending.  
 **Pilot topic:** Wallaby (`t92b658`), first in the joint-consensus order.  
-**Do not proceed to full narration until both samples are explicitly approved.**
+**Do not proceed to full narration until both samples are inspected and explicitly approved.**
 
-## Why the owner must act
-The approved voices are ElevenLabs Voice Library voices. The project's documented Free-plan API attempt returned HTTP 402 `paid_plan_required` for library-voice generation. Do not retry the blocked API route, purchase a plan, or replace either voice without the owner's decision. The earlier audition samples were generated through the ElevenLabs web interface, so use that route only if the current account UI still permits it.
+## Approved voices and exact source text
 
-## Exact prototype inputs
-Open `05_VIDEO_SCRIPTS/long_form/production_briefs/t92b658/stage6_voice_prototype.md` and copy the Turkish and English text exactly.
+Open `05_VIDEO_SCRIPTS/long_form/production_briefs/t92b658/stage6_voice_prototype.md`.
 
 - Turkish voice: **Kadir Kayışçı** — `j82ax9yhzfYwq9lDvRWL`
 - English voice: **The Global Interpreter** — `GxCDrXpL3fXbGD8904td`
 
-## Recording procedure
-1. Open the ElevenLabs web interface: https://elevenlabs.io/app
-2. Select the approved Turkish voice and generate the Turkish prototype text.
-3. Select the approved English voice and generate the English prototype text.
-4. Keep both outputs clean: narration only, no music, ambience, sound effects or mastering.
-5. Do not rewrite the sample text or add extra lines.
-6. Save the two audio files separately. If the interface displays a model or generation settings, record those values; do not guess or copy settings from the old API notebook.
-7. Attach both audio files in this conversation.
+The owner has reported these local files:
 
-If the approved voices are no longer available in the current web interface or the account requires a paid plan, stop. Do not pay or choose replacement voices. Report the exact message shown.
+- TR: `ElevenLabs_2026-12-12T09_30_31_Kadir Kayışçı - Deep, Mature and Soft_pvc_s50_sim75_v4.mp3`
+- EN: `ElevenLabs_2026-12-12T09_51_18_mw_multilingual_The Global Interpreter_gen_s50_sim75_v4.mp3`
 
-## What happens after upload
-I will assess each sample separately for:
+These names are owner-reported; they do not verify embedded voice identity, model, settings or file integrity.
+
+## Remaining owner action
+
+1. When file attachments are available, attach both original MP3 files in this conversation. Do not regenerate them unless inspection later identifies a defect.
+2. If you still have the ElevenLabs generation screen or its visible settings, share those details or a screenshot; unknown settings will remain marked unknown.
+3. Listen to both complete files and wait for the separate technical/editorial review.
+4. Explicitly approve or reject each language sample after reviewing the findings.
+
+No further generation step is currently requested. If a voice, model or setting is not visible in the UI record, it must not be guessed.
+
+## Review performed after upload
+
+Each sample will be checked separately for:
+- File integrity, duration, codec, sample rate, channels, bitrate and clipping.
 - Match to the approved audition voice identity.
-- Naturalness, documentary authority and emotional restraint.
-- Turkish/English pronunciation and pacing.
-- Pauses, sentence endings and chunk continuity.
-- Clipping, artefacts, unnatural gaps and audio consistency.
+- Exact script fidelity; no omissions, additions or repeated words.
+- Turkish/English pronunciation, pacing and natural pauses.
+- Documentary authority, restraint and emotional consistency.
+- Unnatural gaps, cut-off endings, artefacts and other audible defects.
 
-Then I will present a clear pass/fail report. Full narration remains blocked until the owner explicitly approves both language samples.
+The detailed review rubric is `docs/STAGE_6_QC_PROTOCOL.md`; intake status and metadata are tracked in `docs/STAGE_6_AUDIO_INTAKE.md`.
+
+## Important project storage rule
+
+The Stage 3 voice standard says audio binaries must not be committed to the Git repository. Keep the original MP3s unchanged in an approved media/artifact storage location; the repository records metadata, hashes, review results and storage references only. Do not add MP3s to a normal Git commit or introduce Git LFS without a separate project decision.
+
+## Separate production rights gate
+
+Stage 6 sample approval does not establish commercial-use rights, attribution requirements, quota availability or full-length generation access. These must be verified before full narration or publication. No paid plan or voice substitution is authorized.
