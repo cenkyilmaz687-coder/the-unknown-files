@@ -50,10 +50,13 @@ Each language version is timed independently. Turkish and English narration dura
 - [Stage 6 — audio intake record](docs/STAGE_6_AUDIO_INTAKE.md)
 - [Stage 6 — audio quality-control protocol](docs/STAGE_6_QC_PROTOCOL.md)
 - [Stage 7 — visual production system](docs/STAGE_7_VISUAL_PRODUCTION_SYSTEM.md)
+- [Stage 7 — asset acquisition checklist](docs/STAGE_7_ASSET_ACQUISITION_CHECKLIST.md)
 - [Stage 8 — cinematic motion and transitions](docs/STAGE_8_CINEMATIC_MOTION_SYSTEM.md)
 - [Stage 9 — sound design and mix system](docs/STAGE_9_SOUND_DESIGN_SYSTEM.md)
+- [Stage 9 — audio asset clearance checklist](docs/STAGE_9_AUDIO_ASSET_CHECKLIST.md)
 - [Stage 10 — long-form renderer](docs/STAGE_10_LONG_FORM_RENDERER.md)
 - [Stage 11 — bilingual subtitle system](docs/STAGE_11_SUBTITLE_SYSTEM.md)
+- [Stage 11 — untimed subtitle draft workflow](docs/STAGE_11_SUBTITLE_DRAFT_WORKFLOW.md)
 - [Long-form production workspace](05_VIDEO_SCRIPTS/long_form/README.md)
 
 ## Production boundaries
@@ -73,4 +76,4 @@ The owner has approved Kadir Kayışçı for Turkish and The Global Interpreter 
 
 ## Next work
 
-Stage 12 — first long-form test production, once the Stage 6 and asset-rights gates are cleared. Stages 9–11 are implemented at system/tooling level. Stage 6 remains an independent release gate: the two already-generated Wallaby prototype MP3s still require binary intake, technical/listening QC and explicit owner approval before full-length narration. Before full generation, verify commercial-use rights, attribution requirements, account quota and full-length generation access. The first complete pilot must be tested before scaling production.
+Stage 12 — first long-form test production, once the Stage 6 and asset-rights gates are cleared. Stages 6, 7, 9 and 11 now also include preflight automation/checklists; real media intake, asset clearance and final timing remain gated. Stage 6 remains an independent release gate: the two already-generated Wallaby prototype MP3s still require binary intake, technical/listening QC and explicit owner approval before full-length narration. Before full generation, verify commercial-use rights, attribution requirements, account quota and full-length generation access. The first complete pilot must be tested before scaling production.
