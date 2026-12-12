@@ -1,0 +1,15 @@
+shot_id,scene_id,language_timing,visual_type,description,movement_intent,rights_status,disclosure
+LRD-S001-SH01,LRD-S001,resolve_from_narration,EVIDENCE,Exact credited JWST field image if target identification verified,slow_push_in,source_to_verify,no fabricated telescope image
+LRD-S002-SH01,LRD-S002,resolve_from_narration,DIAGRAM,Cosmic timeline to early universe,slow_drift,source_to_verify,simplified timeline label
+LRD-S003-SH01,LRD-S003,resolve_from_narration,EVIDENCE,Verified JWST target cutout and locator inset,slow_zoom,source_to_verify,exact target coordinate verification
+LRD-S004-SH01,LRD-S004,resolve_from_narration,DATA,2025 photometric candidate chronology,step_reveal,source_to_verify,candidate not spectroscopic confirmation
+LRD-S005-SH01,LRD-S005,resolve_from_narration,DIAGRAM,NIRSpec wavelength dispersion explanation,slow_pan,source_to_verify,no fake instrument display
+LRD-S006-SH01,LRD-S006,resolve_from_narration,DATA,Redshift 10.36 and paper spectrum if cleared,chart_build,source_to_verify,preserve axes labels uncertainties
+LRD-S007-SH01,LRD-S007,resolve_from_narration,DIAGRAM,Emitted and observed wavelength stretch diagram,split_reveal,original_graphic,conceptual explanation
+LRD-S008-SH01,LRD-S008,resolve_from_narration,DATA,Lyman alpha break and continuum feature diagram,trace_reveal,source_to_verify,no invented spectrum points
+LRD-S009-SH01,LRD-S009,resolve_from_narration,DIAGRAM,Little Red Dot spectral characteristics checklist,slow_push_in,source_to_verify,classification remains provisional
+LRD-S010-SH01,LRD-S010,resolve_from_narration,DIAGRAM,Competing black hole and alternative source models,split_reveal,source_to_verify,interpretations not confirmed
+LRD-S011-SH01,LRD-S011,resolve_from_narration,DATA,Wavelength coverage and missing broad Balmer lines,range_highlight,source_to_verify,show actual instrument coverage
+LRD-S012-SH01,LRD-S012,resolve_from_narration,DATA,Planned observations versus completed results,timeline_reveal,source_to_verify,planned not completed
+LRD-S013-SH01,LRD-S013,resolve_from_narration,DIAGRAM,Need for multiple characterized sources,slow_pullback,original_graphic,no unsupported population count
+LRD-S014-SH01,LRD-S014,resolve_from_narration,EVIDENCE,Return to credited deep-field image and redshift label,slow_pullback,source_to_verify,measurement distinct from identity
