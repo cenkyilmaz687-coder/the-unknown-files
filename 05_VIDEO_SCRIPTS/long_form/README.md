@@ -74,3 +74,17 @@ Topic plans:
 - [JWST Little Red Dot visual plan](production_briefs/t4a109e/storyboard/visual_plan.md)
 
 Stage 7 planning does not mean visuals have been generated or licensed. Every asset must pass exact-source rights review. Stage 8 handles cinematic motion and transitions; the Shorts pipeline remains untouched.
+
+
+## Stage 8 — cinematic motion and transitions
+
+**Status:** Motion language, transition grammar, timing/safety rules and all three topic-specific 14-shot motion plans are documented. Actual animation and rendering are not claimed; those are implemented in Stage 10.
+
+Shared standard: [Stage 8 cinematic motion system](../../../docs/STAGE_8_CINEMATIC_MOTION_SYSTEM.md)
+
+Topic plans:
+- [Wallaby motion plan](production_briefs/t92b658/storyboard/motion_plan.md)
+- [Hera / DART motion plan](production_briefs/t4ff6b5/storyboard/motion_plan.md)
+- [JWST Little Red Dot motion plan](production_briefs/t4a109e/storyboard/motion_plan.md)
+
+The plans define movement, intensity, transition in/out, parallax policy and factual guardrails per shot. Turkish and English timings remain independent. The existing Shorts pipeline is unchanged.
