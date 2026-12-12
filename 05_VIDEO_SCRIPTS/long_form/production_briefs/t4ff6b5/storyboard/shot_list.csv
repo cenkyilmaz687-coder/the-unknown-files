@@ -1,0 +1,15 @@
+shot_id,scene_id,language_timing,visual_type,description,movement_intent,rights_status,disclosure
+HER-S001-SH01,HER-S001,resolve_from_narration,EVIDENCE,Exact credited DART Dimorphos mission image if cleared,slow_push_in,source_to_verify,retain original credit
+HER-S002-SH01,HER-S002,resolve_from_narration,DIAGRAM,Didymos Dimorphos relationship diagram,orbit_trace,original_graphic,scale note required
+HER-S003-SH01,HER-S003,resolve_from_narration,DIAGRAM,Planetary defence test concept,slow_map_reveal,original_graphic,target was not Earth threat
+HER-S004-SH01,HER-S004,resolve_from_narration,EVIDENCE,Official spacecraft impact media with source label,measured_pan,source_to_verify,distinguish simulation from actual imagery
+HER-S005-SH01,HER-S005,resolve_from_narration,EVIDENCE,Official telescope before after imagery,match_cut,source_to_verify,show observation dates and credits
+HER-S006-SH01,HER-S006,resolve_from_narration,DIAGRAM,Ejecta and momentum transfer schematic,particle_drift,original_graphic,schematic not direct particle tracking
+HER-S007-SH01,HER-S007,resolve_from_narration,DATA,Orbital period change chart with cited values,chart_build,source_to_verify,preserve units and uncertainty
+HER-S008-SH01,HER-S008,resolve_from_narration,DIAGRAM,Recoil from ejecta explanatory diagram,layered_reveal,original_graphic,conceptual model
+HER-S009-SH01,HER-S009,resolve_from_narration,DATA,Observed inferred modelled preliminary evidence board,layered_reveal,original_graphic,preliminary status visible
+HER-S010-SH01,HER-S010,resolve_from_narration,MAP,ESA Hera mission timeline and trajectory context,route_trace,source_to_verify,distinguish planned from actual
+HER-S011-SH01,HER-S011,resolve_from_narration,DIAGRAM,Hera instruments and spacecraft layout,slow_pan,source_to_verify,official names and source
+HER-S012-SH01,HER-S012,resolve_from_narration,EVIDENCE,Preliminary Hera 2026 observation media if cleared,slow_push_in,source_to_verify,preliminary label
+HER-S013-SH01,HER-S013,resolve_from_narration,DIAGRAM,Detect characterize test measure process,step_reveal,original_graphic,no universal risk guarantee
+HER-S014-SH01,HER-S014,resolve_from_narration,EVIDENCE,Return to verified Dimorphos imagery and measured result,slow_pullback,source_to_verify,DART changed orbit did not destroy Dimorphos
