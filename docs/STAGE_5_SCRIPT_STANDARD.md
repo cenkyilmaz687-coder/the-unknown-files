@@ -1,6 +1,6 @@
 # THE UNKNOWN FILES — Stage 5 Long-form Script Standard
 
-**Status:** IN PROGRESS — topic research and bilingual script drafting  
+**Status:** COMPLETE — three bilingual long-form script packages prepared; Stage 6 prototype approval pending  
 **Target:** Three jointly selected topics; separate Turkish and English 15–25 minute scripts  
 **Current working target:** Approximately 16–18 minutes per language, subject to actual narration audition and final voice timing.  
 **Format:** Narration-led documentary; chaptered; source-linked; no fabricated dialogue, scenes, quotations or evidence.
@@ -49,6 +49,8 @@ Each topic folder must contain:
 - `script_metadata.json`: word counts, runtime estimates, topic ID, source IDs and stage gates.
 
 ## 6. Stage 5 acceptance gate
+
+**Result:** Passed for all three consensus topics. See `docs/STAGE_5_SCRIPT_REPORT.md` and `05_VIDEO_SCRIPTS/long_form/README.md`.
 - All three consensus topics have Turkish and English full scripts.
 - Each script meets the minimum word-count target or is explicitly marked as a draft that does not yet meet runtime.
 - Major factual claims map to at least two independent reliable sources wherever the architecture requires it; exceptions and source limitations are documented, never hidden.
