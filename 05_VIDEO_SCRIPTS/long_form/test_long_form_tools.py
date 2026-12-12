@@ -171,6 +171,7 @@ def test_subtitle_draft_removes_bracketed_source_and_visual_notes():
 
 def test_subtitle_draft_excludes_topic_metadata():
     import subtitle_draft
-    draft = subtitle_draft.build_draft("## Title\\n**Topic ID:** t92b658\\n**Narrator:** Voice\\n\\nThis is spoken narration.", "en")
+    sample = "## Title" + chr(10) + "**Topic ID:** t92b658" + chr(10) + "**Narrator:** Voice" + chr(10) * 2 + "This is spoken narration."
+    draft = subtitle_draft.build_draft(sample, "en")
     texts = [cue["text"] for cue in draft["cues"]]
     assert texts == ["This is spoken narration."]
