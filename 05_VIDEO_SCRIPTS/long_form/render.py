@@ -40,9 +40,11 @@ def validate_scene_motion(scene: dict) -> list[str]:
 
 def calculate_timeline_duration(scenes: list[dict]) -> float:
     total = sum(float(scene['duration_sec']) for scene in scenes)
-    for scene in scenes[1:]:
-        if scene.get('transition', 'CUT') == 'DISSOLVE':
-            total -= min(0.6, total / 4, float(scene['duration_sec']) / 4)
+    for index in range(1, len(scenes)):
+        current = scenes[index]
+        previous = scenes[index - 1]
+        if current.get('transition', 'CUT') == 'DISSOLVE':
+            total -= min(0.6, float(previous['duration_sec']) / 4, float(current['duration_sec']) / 4)
     return total
 
 
