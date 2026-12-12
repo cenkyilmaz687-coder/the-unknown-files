@@ -10,6 +10,7 @@ THE UNKNOWN FILES is an AI-assisted bilingual documentary project. The active pr
 - **Stage 2 — Long-form architecture:** documented and accepted.
 - **Stage 3 — Voice selection:** complete. Turkish: Kadir Kayışçı. English: The Global Interpreter. Both audition samples were approved by the owner.
 - **Stage 4 — Voice direction:** complete. Delivery modes, pacing, pauses, emphasis, pronunciation and chunk-continuity standards are documented.
+- **Stage 5 — Long-form scripts:** complete. Three jointly selected topics now have full Turkish and English script drafts, research evidence ledgers, pronunciation guides and Stage 6 prototype excerpts.
 - **Current focus:** build the separate long-form production pipeline and produce one complete bilingual pilot.
 - **Shorts:** paused for now. Existing Shorts code, workflows and assets remain in the repository; they are not the active production target and must not be deleted or repurposed as the long-form renderer.
 - **Publishing:** manual only after owner review. No automatic YouTube upload or publishing.
@@ -37,6 +38,8 @@ Each language version is timed independently. Turkish and English narration dura
 - [Long-form architecture](docs/LONG_FORM_ARCHITECTURE.md)
 - [Stage 3 — approved voice standard](docs/STAGE_3_VOICE_STANDARD.md)
 - [Stage 4 — voice direction and pronunciation standard](docs/STAGE_4_VOICE_DIRECTION.md)
+- [Stage 5 — long-form script completion report](docs/STAGE_5_SCRIPT_REPORT.md)
+- [Long-form production workspace](05_VIDEO_SCRIPTS/long_form/README.md)
 
 ## Production boundaries
 
@@ -55,4 +58,4 @@ The owner has approved Kadir Kayışçı for Turkish and The Global Interpreter 
 
 ## Next work
 
-Proceed with Stage 5 — the 15–25 minute bilingual long-form script structure. Stage 6 remains the human approval gate for a short narration prototype before full-length voice generation. The first complete pilot must be tested before scaling production.
+Proceed with Stage 6 — create and listen to the short Turkish and English narration prototype using the approved voices. Full-length narration remains blocked until the owner explicitly approves both samples. The first complete pilot must be tested before scaling production.
