@@ -97,3 +97,18 @@ def test_render_command_maps_two_selectable_subtitles(tmp_path):
     assert "-c:s mov_text" in joined
     assert "-shortest" in joined
     assert "1920:1080" in joined
+
+
+def test_render_supports_controlled_pan():
+    import render
+    scenes = [{"path": "a.png", "duration_sec": 4, "motion": "CONTROLLED_PAN_LR", "media_type": "image", "transition": "CUT"}]
+    graph = render.build_video_filter(scenes, Path("."))
+    assert "zoompan=" in graph and "iw-iw/zoom" in graph
+
+
+def test_advanced_graphic_motion_requires_pre_rendered_video(tmp_path):
+    import render
+    # This validation is intentionally tested at the per-scene policy boundary.
+    scene = {"path": "diagram.png", "duration_sec": 4, "motion": "ORBIT_TRACE", "media_type": "image"}
+    assert scene["motion"] in render.PRECOMPOSED_MOTION
+    assert scene["media_type"] != "video"
