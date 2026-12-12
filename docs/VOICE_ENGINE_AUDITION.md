@@ -1,7 +1,7 @@
 # THE UNKNOWN FILES — Voice engine audition (Stage 3)
 
 **Purpose:** Select narration engines only after the owner listens to matched Turkish and English audition samples.  
-**Status:** Owner has selected Kadir Kayışçı for Turkish and The Global Interpreter for English as audition candidates. Final approval remains pending matched generated samples.  
+**Status:** HISTORICAL AUDITION RECORD. Final owner-approved voices and Stage 3 completion are recorded in `docs/STAGE_3_VOICE_STANDARD.md`.  
 **Constraint:** No paid service, voice subscription, or paid GPU is authorized by this document.
 
 ## 1. Approved narration target
@@ -102,18 +102,9 @@ Score each item from 1 (poor) to 5 (excellent):
 
 Reject any candidate with unclear commercial rights, unacceptable pronunciation, or obvious robotic delivery even if its total score is high.
 
-## 6. Stage 3 completion gate
+## 6. Historical Stage 3 gate — superseded
 
-Research and candidate narrowing are complete. Final engine/voice selection is **not** complete until the owner has heard the matched generated samples and approved one Turkish and one English voice.
-
-The current runtime used for this review cannot download the model weights or run the candidate inference services, so no generated MP3/WAV audition files are being claimed. Public sample/demo pages are not a substitute for the same-text matched audition.
-
-Owner decision required after samples:
-- one Turkish voice (initial comparison: Seslen Ege vs Seslen Serdar);
-- one English voice (initial comparison: Kokoro am_michael vs Kokoro bm_george);
-- whether the strongest separate voice in each language is preferred over a shared narrator identity.
-
-Do not mark Stage 3 fully approved, start Stage 4, or generate full-length narration until this approval gate is met.
+This section records the earlier open-source candidate research only. It is superseded by the owner's later selection and explicit audition approval documented in `docs/STAGE_3_VOICE_STANDARD.md` (2026-12-12). The selected voices are Kadir Kayışçı for Turkish and The Global Interpreter for English. Stage 3 is complete. Do not treat the Seslen/Kokoro shortlist or this historical pending-approval text as the current decision.
 
 ## 7. Technical integration rules for later stages
 
@@ -137,7 +128,7 @@ The owner has now selected these two catalog voices for the first matched auditi
 - Turkish: **Kadir Kayışçı** (JSON2Video catalogue entry previously opened at https://json2video.com/ai-voices/elevenlabs/voices/j82ax9yhzfYwq9lDvRWL/). Candidate voice ID: `j82ax9yhzfYwq9lDvRWL`; the notebook verifies that the ID is accessible to the owner's ElevenLabs account before generation.
 - English: **The Global Interpreter** (selected by the owner in the ElevenLabs voice library). The notebook searches the authenticated account's voice list for this exact name and asks for a manual voice ID only if no exact match is found.
 
-These are audition candidates, not yet approved production voices. Use the same short matched script for each selected voice. Generate clean MP3 files with no music, ambience, mastering or effects. The owner listens and approves both before Stage 3 is closed.
+The owner subsequently generated, listened to and explicitly approved both audition samples on 2026-12-12. The selected voices are approved for the project's voice identity; this approval does not by itself establish commercial-use rights, API generation access or full-length production availability. See `docs/STAGE_3_VOICE_STANDARD.md`.
 
 ### Secure generation procedure
 
@@ -153,6 +144,6 @@ The generation request uses the ElevenLabs API and consumes account credits. Che
 
 > When a file is opened, the first thing we often find is not an answer, but another question. The details of an event from years ago can become lost among different accounts over time. What a witness remembers, what a newspaper reports, and what appears in official records may not tell exactly the same story. That is why we will not accept every claim as fact. First, we will examine the documents, compare the dates, and look at what independent sources actually say. We will make clear which details are supported by evidence. And we will never present unanswered questions as settled facts. Because investigating a mystery is not about choosing the most exciting explanation. It is about following the available evidence, wherever it leads. Every detail matters. Every claim deserves scrutiny. Now, let us open the file.
 
-### Stage 3 completion gate
+### Final Stage 3 status
 
-Stage 3 remains open until both generated files have been listened to by the owner and approved. Do not start Stage 4 or integrate these voices as production defaults before approval.
+Stage 3 is **complete**. Both samples were listened to and approved by the owner. Stage 4 voice direction is documented in `docs/STAGE_4_VOICE_DIRECTION.md`. Full-length narration remains blocked until Stage 6 prototype approval and the separate plan/rights checks are satisfied.
