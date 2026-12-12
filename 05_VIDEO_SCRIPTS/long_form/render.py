@@ -7,8 +7,11 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import subtitles
+
 MOTION = {"STATIC_HOLD", "SLOW_PUSH", "SLOW_PULL", "CONTROLLED_PAN_LR", "CONTROLLED_PAN_RL", "MAP_REVEAL", "DATA_BUILD", "TIMELINE_BUILD", "LAYER_REVEAL", "SPLIT_COMPARE", "ORBIT_TRACE", "FOCUS_HIGHLIGHT", "PARTICLE_DRIFT_SCHEMATIC", "STEP_REVEAL", "TRACE_REVEAL", "RANGE_HIGHLIGHT"}
 TRANSITIONS = {"CUT", "DISSOLVE", "DIP_TO_BLACK"}
+AUDIO_KINDS = {"narration", "music", "ambience", "sfx"}
 TOPIC_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 
 
@@ -32,13 +35,29 @@ def validate_manifest(doc: dict, base: Path) -> list[str]:
         errors.append("Owner final approval is not recorded")
     sources = safe_path(base, doc.get("sources_file", ""))
     rights = safe_path(base, doc.get("rights_register_file", ""))
-    for label, path in (("sources", sources), ("rights register", rights)):
+    for label, path in (("sources", sources),):
         if path is None or not path.is_file():
             errors.append(f"{label} file is missing or outside topic package")
         else:
-            content = path.read_text(encoding="utf-8")
-            if not content.strip() or "REPLACE_WITH" in content or "TEMPLATE_ONLY" in content:
+            text = path.read_text(encoding="utf-8")
+            if not text.strip() or "REPLACE_WITH" in text or "TEMPLATE_ONLY" in text:
                 errors.append(f"{label} file is empty or contains template placeholders")
+    rights_doc = None
+    if rights is None or not rights.is_file():
+        errors.append("rights register file is missing or outside topic package")
+    else:
+        try:
+            rights_doc = json.loads(rights.read_text(encoding="utf-8"))
+            assets = rights_doc.get("assets")
+            if not isinstance(assets, list) or not assets:
+                errors.append("rights register has no asset-level clearance records")
+            else:
+                for item in assets:
+                    if not isinstance(item, dict) or item.get("review_status") != "cleared" or item.get("commercial_use_allowed") is not True:
+                        errors.append("every used asset must have cleared status and explicit commercial-use permission")
+                        break
+        except (json.JSONDecodeError, AttributeError):
+            errors.append("rights register must be valid JSON")
     versions = doc.get("versions")
     if not isinstance(versions, dict):
         return errors + ["versions must contain tr and en"]
@@ -52,19 +71,34 @@ def validate_manifest(doc: dict, base: Path) -> list[str]:
         narration = safe_path(base, version.get("narration", ""))
         if narration is None or not narration.is_file():
             errors.append(f"{lang}: narration file missing or unsafe")
-        elif not shutil.which("ffprobe"):
-            errors.append("ffprobe is required for media validation")
-        elif not probe_duration(narration) > 0:
-            errors.append(f"{lang}: narration duration is invalid")
+            narration_duration = None
+        else:
+            try:
+                narration_duration = probe_duration(narration)
+                if not 900 <= narration_duration <= 1500:
+                    errors.append(f"{lang}: full narration must be 900–1500 seconds; measured {narration_duration:.2f}")
+            except (OSError, subprocess.SubprocessError, RenderError):
+                narration_duration = None
+                errors.append(f"{lang}: narration duration could not be probed")
         subtitle_paths = version.get("subtitles")
-        if not isinstance(subtitle_paths, dict) or not all(safe_path(base, subtitle_paths.get(k, "")) and safe_path(base, subtitle_paths.get(k, "")).is_file() for k in ("native", "alternate")):
+        if not isinstance(subtitle_paths, dict):
             errors.append(f"{lang}: native and alternate subtitle files are required")
+        else:
+            for key in ("native", "alternate"):
+                sub_path = safe_path(base, subtitle_paths.get(key, ""))
+                if sub_path is None or not sub_path.is_file():
+                    errors.append(f"{lang}: {key} subtitle file is missing or unsafe")
+                elif narration_duration:
+                    errors.extend(f"{lang} {key} subtitles: {e}" for e in subtitles.validate_srt(sub_path, narration_duration))
         scenes = version.get("scenes")
         if not isinstance(scenes, list) or not scenes:
             errors.append(f"{lang}: at least one scene is required")
             continue
         for i, scene in enumerate(scenes, 1):
-            path = safe_path(base, scene.get("path", "") if isinstance(scene, dict) else "")
+            if not isinstance(scene, dict):
+                errors.append(f"{lang}: scene {i} must be an object")
+                continue
+            path = safe_path(base, scene.get("path", ""))
             if path is None or not path.is_file():
                 errors.append(f"{lang}: scene {i} media is missing or unsafe")
                 continue
@@ -72,18 +106,26 @@ def validate_manifest(doc: dict, base: Path) -> list[str]:
                 errors.append(f"{lang}: scene {i} has unknown motion token")
             if scene.get("transition", "CUT") not in TRANSITIONS:
                 errors.append(f"{lang}: scene {i} has unknown transition")
-            if not isinstance(scene.get("duration_sec"), (int, float)) or scene["duration_sec"] <= 0:
+            if not isinstance(scene.get("duration_sec"), (int, float)) or isinstance(scene["duration_sec"], bool) or scene["duration_sec"] <= 0:
                 errors.append(f"{lang}: scene {i} duration must be positive")
+            asset_id = scene.get("rights_asset_id")
+            if not isinstance(asset_id, str) or not rights_doc or not any(a.get("asset_id") == asset_id and a.get("review_status") == "cleared" and a.get("commercial_use_allowed") is True for a in rights_doc.get("assets", []) if isinstance(a, dict)):
+                errors.append(f"{lang}: scene {i} has no matching cleared rights record")
         stems = version.get("audio_stems")
         if not isinstance(stems, list) or not any(isinstance(s, dict) and s.get("kind") == "narration" for s in stems):
             errors.append(f"{lang}: narration audio stem is required")
         else:
             for stem in stems:
+                if not isinstance(stem, dict):
+                    errors.append(f"{lang}: malformed audio stem record")
+                    continue
                 path = safe_path(base, stem.get("path", ""))
                 if path is None or not path.is_file():
                     errors.append(f"{lang}: audio stem is missing or unsafe")
-                if stem.get("kind") not in {"narration", "music", "ambience", "sfx"}:
+                if stem.get("kind") not in AUDIO_KINDS:
                     errors.append(f"{lang}: unsupported audio stem kind")
+                if not isinstance(stem.get("rights_asset_id"), str) or not rights_doc or not any(a.get("asset_id") == stem["rights_asset_id"] and a.get("review_status") == "cleared" and a.get("commercial_use_allowed") is True for a in rights_doc.get("assets", []) if isinstance(a, dict)):
+                    errors.append(f"{lang}: audio stem lacks matching cleared rights record")
     return errors
 
 
@@ -96,20 +138,41 @@ def probe_duration(path: Path, ffprobe: str = "ffprobe") -> float:
 
 
 def build_video_filter(scenes: list[dict], base: Path) -> str:
-    filters, labels = [], []
+    filters = []
     for i, scene in enumerate(scenes):
         label = f"v{i}"
         duration = float(scene["duration_sec"])
         frames = max(1, round(duration * 30))
         motion = scene.get("motion", "STATIC_HOLD")
-        if motion in {"SLOW_PUSH", "SLOW_PULL"}:
+        if scene.get("media_type", "image") == "image" and motion in {"SLOW_PUSH", "SLOW_PULL"}:
             z = f"min(1+on/{frames}*0.06,1.06)" if motion == "SLOW_PUSH" else f"max(1.06-on/{frames}*0.06,1)"
-            filters.append(f"[{i}:v]scale=2200:1238:force_original_aspect_ratio=increase,crop=2200:1238,zoompan=z='{z}':d=1:s=1920x1080:fps=30,trim=duration={duration},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[{label}]")
+            filters.append(f"[{i}:v]scale=2200:1238:force_original_aspect_ratio=increase,crop=2200:1238,zoompan=z='{z}':d=1:s=1920x1080:fps=30,trim=duration={duration},setpts=PTS-STARTPTS,settb=AVTB,setsar=1,format=yuv420p[{label}]")
         else:
-            filters.append(f"[{i}:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=30,trim=duration={duration},setpts=PTS-STARTPTS,setsar=1,format=yuv420p[{label}]")
-        labels.append(f"[{label}]")
-    # Concatenate deterministic shots; explicit dissolves are applied in the Stage 10 follow-up renderer pass.
-    filters.append("".join(labels) + f"concat=n={len(labels)}:v=1:a=0[vout]")
+            filters.append(f"[{i}:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=30,trim=duration={duration},setpts=PTS-STARTPTS,settb=AVTB,setsar=1,format=yuv420p[{label}]")
+    current = "v0"
+    current_duration = float(scenes[0]["duration_sec"])
+    for i in range(1, len(scenes)):
+        next_label = f"v{i}"
+        transition = scenes[i].get("transition", "CUT")
+        out_label = f"join{i}"
+        next_duration = float(scenes[i]["duration_sec"])
+        if transition == "DISSOLVE":
+            overlap = min(0.6, current_duration / 4, next_duration / 4)
+            offset = max(0.0, current_duration - overlap)
+            filters.append(f"[{current}][{next_label}]xfade=transition=fade:duration={overlap}:offset={offset}[{out_label}]")
+            current_duration += next_duration - overlap
+        elif transition == "DIP_TO_BLACK":
+            fade = min(0.25, current_duration / 4, next_duration / 4)
+            faded_current, faded_next = f"fadeout{i}", f"fadein{i}"
+            filters.append(f"[{current}]fade=t=out:st={max(0.0,current_duration-fade)}:d={fade}[{faded_current}]")
+            filters.append(f"[{next_label}]fade=t=in:st=0:d={fade}[{faded_next}]")
+            filters.append(f"[{faded_current}][{faded_next}]concat=n=2:v=1:a=0[{out_label}]")
+            current_duration += next_duration
+        else:
+            filters.append(f"[{current}][{next_label}]concat=n=2:v=1:a=0[{out_label}]")
+            current_duration += next_duration
+        current = out_label
+    filters.append(f"[{current}]format=yuv420p[vout]")
     return ";".join(filters)
 
 
@@ -122,7 +185,6 @@ def build_command(version: dict, base: Path, output: Path, ffmpeg: str = "ffmpeg
             cmd.extend(["-loop", "1", "-framerate", "30", "-t", str(scene["duration_sec"]), "-i", str(path)])
         else:
             cmd.extend(["-i", str(path)])
-    narration_index = len(scenes)
     stems = version["audio_stems"]
     for stem in stems:
         cmd.extend(["-i", str((base / stem["path"]).resolve())])
@@ -131,13 +193,13 @@ def build_command(version: dict, base: Path, output: Path, ffmpeg: str = "ffmpeg
     alternate_index = native_index + 1
     cmd.extend(["-i", str((base / version["subtitles"]["alternate"]).resolve())])
     filters = [build_video_filter(scenes, base)]
-    audio_labels = []
     narration_stem_index = next(i for i, s in enumerate(stems) if s["kind"] == "narration")
+    audio_labels = []
     for i, stem in enumerate(stems):
         gain = float(stem.get("gain_db", 0))
         filters.append(f"[{len(scenes)+i}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume={gain}dB[a{i}]")
         audio_labels.append(f"[a{i}]")
-    music = [i for i,s in enumerate(stems) if s["kind"] == "music"]
+    music = [i for i, s in enumerate(stems) if s["kind"] == "music"]
     if music:
         mixed = [f"[a{i}]" for i in range(len(stems)) if i not in music]
         for j, idx in enumerate(music):
@@ -149,29 +211,45 @@ def build_command(version: dict, base: Path, output: Path, ffmpeg: str = "ffmpeg
     cmd.extend(["-filter_complex", ";".join(filters), "-map", "[vout]", "-map", "[aout]", "-map", f"{native_index}:0", "-map", f"{alternate_index}:0",
                 "-metadata:s:s:0", f"language={version.get('native_language','und')}", "-metadata:s:s:1", f"language={version.get('alternate_language','und')}",
                 "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "30", "-preset", "veryfast", "-crf", "20",
-                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-c:s", "mov_text", "-movflags", "+faststart", str(output)])
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2", "-c:s", "mov_text", "-movflags", "+faststart", "-shortest", str(output)])
     return cmd
 
 
-def render(manifest_path: Path, output_dir: Path, ffmpeg: str = "ffmpeg") -> list[Path]:
+def verify_output(path: Path, ffprobe: str = "ffprobe") -> dict:
+    result = subprocess.run([ffprobe, "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)], capture_output=True, text=True, check=True)
+    info = json.loads(result.stdout)
+    streams = info.get("streams", [])
+    video = next((s for s in streams if s.get("codec_type") == "video"), {})
+    audio = next((s for s in streams if s.get("codec_type") == "audio"), {})
+    subs = [s for s in streams if s.get("codec_type") == "subtitle"]
+    errors = []
+    if (video.get("width"), video.get("height")) != (1920, 1080): errors.append("video must be 1920x1080")
+    if video.get("codec_name") != "h264" or video.get("pix_fmt") != "yuv420p": errors.append("video must be H.264/yuv420p")
+    if video.get("r_frame_rate") != "30/1": errors.append("video must be 30 fps")
+    if audio.get("codec_name") != "aac" or audio.get("sample_rate") != "48000" or audio.get("channels") != 2: errors.append("audio must be AAC stereo/48 kHz")
+    if len(subs) != 2: errors.append("exactly two selectable subtitle tracks are required")
+    if errors: raise RenderError("; ".join(errors))
+    return {"file": path.name, "duration_sec": float(info["format"]["duration"]), "subtitle_tracks": len(subs), "size_bytes": path.stat().st_size}
+
+
+def render(manifest_path: Path, output_dir: Path, ffmpeg: str = "ffmpeg", ffprobe: str = "ffprobe") -> list[Path]:
     doc = json.loads(manifest_path.read_text(encoding="utf-8"))
     errors = validate_manifest(doc, manifest_path.parent)
-    if errors:
-        raise RenderError("\n".join(errors))
-    if not shutil.which(ffmpeg):
-        raise RenderError(f"FFmpeg not found: {ffmpeg}")
+    if errors: raise RenderError("\n".join(errors))
+    if not shutil.which(ffmpeg) or not shutil.which(ffprobe): raise RenderError("FFmpeg and FFprobe are required")
     output_dir.mkdir(parents=True, exist_ok=True)
     outputs = []
     for lang in ("tr", "en"):
         version = doc["versions"][lang]
         out = output_dir / f"{lang.upper()}_REVIEW.mp4"
         subprocess.run(build_command(version, manifest_path.parent, out, ffmpeg), check=True)
+        verify_output(out, ffprobe)
         outputs.append(out)
     return outputs
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Render approved bilingual long-form documentary review masters")
+    parser = argparse.ArgumentParser(description="Render owner-approved bilingual long-form documentary review masters")
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--out", type=Path, default=Path("render/review"))
     parser.add_argument("--check-only", action="store_true")
@@ -180,8 +258,7 @@ def main(argv=None) -> int:
         if args.check_only:
             doc = json.loads(args.manifest.read_text(encoding="utf-8"))
             errors = validate_manifest(doc, args.manifest.parent)
-            if errors:
-                raise RenderError("\n".join(errors))
+            if errors: raise RenderError("\n".join(errors))
             print("Long-form preflight passed; no render performed.")
         else:
             for output in render(args.manifest, args.out):
