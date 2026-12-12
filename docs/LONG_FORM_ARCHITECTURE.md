@@ -1,6 +1,6 @@
 # THE UNKNOWN FILES — Long-form documentary architecture
 
-**Status:** Stage 2 architecture accepted; Stage 3 voice selection complete  
+**Status:** Stage 2 architecture accepted; Stage 3 voice selection complete; Stage 4 voice direction complete  
 **Scope:** 15–25 minute, 16:9 documentary production for the Turkish and Global channels  
 **Compatibility rule:** The existing 45–60 second Shorts pipeline remains intact and is not repurposed as the long-form renderer.
 
@@ -112,7 +112,7 @@ Keep audio as separate stems until final mix:
 3. Ambience (location/setting-specific).
 4. Sound effects and transition accents.
 
-The mix stage must support narration ducking, fades, gain automation, silence detection, clipping/true-peak checks and final loudness measurement. Music and effects must never obscure speech. Every audio asset needs a source/license record and commercial-use clearance. Keep the selected voice tracks language-specific. Stage 3 has selected and human-approved the two narration voices; production generation, commercial-use clearance and final mix remain separate checks. See `docs/STAGE_3_VOICE_STANDARD.md`.
+The mix stage must support narration ducking, fades, gain automation, silence detection, clipping/true-peak checks and final loudness measurement. Music and effects must never obscure speech. Every audio asset needs a source/license record and commercial-use clearance. Keep the selected voice tracks language-specific. Stage 3 selected and human-approved the two narration voices; Stage 4 now defines delivery modes, pace, pauses, emphasis, pronunciation dictionaries and chunk continuity. Production generation, commercial-use clearance and final mix remain separate checks. See `docs/STAGE_3_VOICE_STANDARD.md` and `docs/STAGE_4_VOICE_DIRECTION.md`.
 
 ## 6. Visual production and cinematic treatment
 
@@ -161,7 +161,7 @@ Automated checks must verify duration (900–1500 seconds), 1920×1080, 16:9, 30
 ## 10. Implementation sequence after this architecture stage
 
 1. Stage 3: **complete** — the owner auditioned and approved Kadir Kayışçı (Turkish) and The Global Interpreter (English). See `docs/STAGE_3_VOICE_STANDARD.md`.
-2. Stage 4: document detailed voice style and pronunciation rules for production scripts.
+2. Stage 4: **complete** — language-specific voice direction, pacing, pause, emphasis, pronunciation and chunk-continuity rules are documented in `docs/STAGE_4_VOICE_DIRECTION.md`.
 3. Stage 5: establish the 15–25 minute script structure and script package.
 4. Stage 6: approve a short narration prototype before generating full narration.
 5. Stage 7–9: implement visual assets, cinematic movement/transitions and multi-stem sound design.
