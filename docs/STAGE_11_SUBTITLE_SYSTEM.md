@@ -39,3 +39,8 @@ Human editor must compare every cue to the final audio and approved script, corr
 ## 5. Completion boundary
 
 Stage 11 tooling and standards are complete. Topic subtitle content and final timecodes are not approved until generated narration exists, final timing is reviewed and the owner approves the finished video.
+
+
+## Untimed text-draft preparation
+
+`05_VIDEO_SCRIPTS/long_form/subtitle_draft.py` can prepare phrase-sized draft cues from each language's script before narration exists. It deliberately leaves all cue times null and marks translation review as required. These drafts are not final subtitles and cannot be muxed. See [Stage 11 subtitle draft workflow](STAGE_11_SUBTITLE_DRAFT_WORKFLOW.md).
