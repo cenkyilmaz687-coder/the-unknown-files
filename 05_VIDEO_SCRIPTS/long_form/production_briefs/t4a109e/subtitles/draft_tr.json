@@ -1,0 +1,2145 @@
+{
+  "topic_id": "t4a109e",
+  "language": "tr",
+  "source_type": "script_text_draft_not_final_subtitles",
+  "cue_count": 267,
+  "timing_status": "unresolved",
+  "cues": [
+    {
+      "draft_id": "P001-S001-C01",
+      "text": "**Topic ID:** t4a109e",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P002-S001-C01",
+      "text": "**Dil:** Türkçe",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P003-S001-C01",
+      "text": "**Format:** 15–25 dakika uzun belgesel",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P004-S001-C01",
+      "text": "**Sürüm:** Stage 5 araştırma taslağı — 12 Aralık 2026",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P005-S001-C01",
+      "text": "**Anlatıcı:** Kadir Kayışçı",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P006-S001-C01",
+      "text": "**Not:** Köşeli parantezli mod ve kaynak işaretleri okunmayacak; görsel notları",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P006-S001-C02",
+      "text": "seslendirme metni değildir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S001-C01",
+      "text": "James Webb Uzay Teleskobu, evrenin henüz çok genç olduğu bir dönemden gelen küçük",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S001-C02",
+      "text": "ve son derece kırmızı bir nesneye baktı.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S002-C01",
+      "text": "Araştırmacılar bu nesneye CW-LRD-z10 adını verdi.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S003-C01",
+      "text": "Ölçümler, ışığının bize yaklaşık Büyük Patlama'dan dört yüz elli milyon yıl sonra",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S003-C02",
+      "text": "çıktığını gösteriyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S004-C01",
+      "text": "Bu, evrenin bugünkü yaşının çok küçük bir bölümüne karşılık geliyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S001-C01",
+      "text": "Ama bu nesnenin hikâyesinde iki ayrı soru var.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S002-C01",
+      "text": "Birincisi, gerçekten bu kadar uzak mı?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S003-C01",
+      "text": "İkincisi, eğer bu uzaklıktaysa, onu bu kadar parlak ve sıra dışı yapan şey ne?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S004-C01",
+      "text": "Hızla büyüyen genç bir kara delik mi?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S005-C01",
+      "text": "Yoksa erken evrende henüz tam olarak anlayamadığımız başka bir gök cismi mi?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S001-C01",
+      "text": "2026 yılının kasım ayında yayımlanan hakemli araştırma, nesnenin kırmızıya",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S001-C02",
+      "text": "kaymasını 10,36 olarak spektroskopik yöntemle ölçtü.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S002-C01",
+      "text": "Bu ölçüm, onu z değeri 10'un üzerinde olan ilk Little Red Dot adayı hâline",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S002-C02",
+      "text": "getiriyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S003-C01",
+      "text": "Ancak araştırmacılar önemli bir ayrımı özellikle koruyor: Nesnenin uzaklığına",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S003-C02",
+      "text": "ilişkin ölçüm güçlü; onun fiziksel olarak kesin biçimde hangi sınıfa ait olduğu",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S003-C03",
+      "text": "ise henüz kesinleşmiş değil.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S001-C01",
+      "text": "Bu nedenle bugün \"James Webb evrenin ilk kara deliğini buldu\" demeyeceğiz.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S002-C01",
+      "text": "Böyle bir ifade, eldeki kanıtın söylediğinden daha ileri gider.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S003-C01",
+      "text": "Bunun yerine, bir gözlemin nasıl doğrulandığını, ışığın neden kırmızıya kaydığını,",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S003-C02",
+      "text": "Little Red Dot denilen nesnelerin neden bilim insanlarının ilgisini çektiğini ve",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S003-C03",
+      "text": "CW-LRD-z10'un neden hâlâ bir aday olarak tanımlandığını inceleyeceğiz.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S001-C01",
+      "text": "\"Küçük Kırmızı Nokta\" adı, James Webb gözlemlerinde görülen kompakt ve kırmızı",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S001-C02",
+      "text": "görünümlü kaynaklara verilen bir takma addır.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S002-C01",
+      "text": "Bu nesneler, teleskop görüntülerinde küçük ışık noktaları gibi görünür.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S003-C01",
+      "text": "Ancak bu görünüm, onların fiziksel boyutunu doğrudan gösteren bir fotoğraf",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S003-C02",
+      "text": "değildir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S004-C01",
+      "text": "Çok uzak oldukları için, ışıkları teleskopta küçük bir kaynak olarak kaydedilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S005-C01",
+      "text": "Renk ise gözlemin yapıldığı dalga boyları ve ışığın spektral özellikleriyle",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S005-C02",
+      "text": "ilgilidir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S001-C01",
+      "text": "James Webb, görünür ışığın ötesinde kızılötesi dalga boylarında da gözlem yapar.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S002-C01",
+      "text": "Evren genişledikçe, uzak gök cisimlerinden gelen ışığın dalga boyu uzar.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S003-C01",
+      "text": "Buna kozmolojik kırmızıya kayma denir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S004-C01",
+      "text": "Işık bize ulaşana kadar uzayın genişlemesi nedeniyle dalga boyu uzadığı için,",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S004-C02",
+      "text": "başlangıçta daha kısa dalga boylarında yayılan ışık daha uzun dalga boylarında",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S004-C03",
+      "text": "gözlenebilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S005-C01",
+      "text": "Bu yüzden çok uzak ve erken evrenden gelen ışığı incelemek için kızılötesi",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S005-C02",
+      "text": "gözlemler önemlidir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S001-C01",
+      "text": "Bir gök cisminin kırmızıya kaymasını ölçmek, onun uzaklığını ve evrenin hangi",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S001-C02",
+      "text": "döneminde bulunduğunu anlamamıza yardımcı olur.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S002-C01",
+      "text": "Ancak bu ölçüm, nesnenin tam olarak ne olduğunu tek başına söylemez.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S003-C01",
+      "text": "Uzaklığı belirlemek ile fiziksel yapısını sınıflandırmak iki farklı bilimsel",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S003-C02",
+      "text": "problemdir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S001-C01",
+      "text": "Little Red Dots, James Webb'in derin gözlemleriyle öne çıkan yeni bir gök cismi",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S001-C02",
+      "text": "popülasyonu.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S002-C01",
+      "text": "Bu nesnelerin bazıları, kompakt görünümleri ve alışılmadık spektrumları nedeniyle",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S002-C02",
+      "text": "hızla madde toplayan kara deliklerle ilişkili olabilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S003-C01",
+      "text": "Fakat bu sınıftaki tüm nesnelerin aynı yapıda olduğunu veya hepsinin kesin olarak",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S003-C02",
+      "text": "kara delik içerdiğini söylemek doğru olmaz.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S001-C01",
+      "text": "CW-LRD-z10, 2026'daki spektroskopik ölçümle bir anda ortaya çıkmadı.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S002-C01",
+      "text": "Nesne daha önce, 2025 yılında COSMOS-Web gözlemlerinden elde edilen fotometrik",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S002-C02",
+      "text": "veriler kullanılarak çok yüksek kırmızıya kaymada bulunabilecek bir Little Red Dot",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S002-C03",
+      "text": "adayı olarak belirlenmişti.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S003-C01",
+      "text": "Fotometrik yöntem, farklı filtrelerde ölçülen parlaklık ve renkleri",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S003-C02",
+      "text": "karşılaştırarak bir cismin olası uzaklığı hakkında tahmin üretir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S001-C01",
+      "text": "Bu yöntem çok değerli olabilir; ancak fotometrik kırmızıya kayma bir tahmindir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S002-C01",
+      "text": "Bir nesnenin farklı dalga boylarındaki parlaklığı, uzaklık dışında başka fiziksel",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S002-C02",
+      "text": "özelliklerden de etkilenebilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S003-C01",
+      "text": "Toz, yıldız oluşumu, gaz çizgileri ve farklı galaksi türleri benzer renkleri",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S003-C02",
+      "text": "oluşturabilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S004-C01",
+      "text": "Bu yüzden çok uzak bir aday bulunduğunda, mümkünse tayfsal gözlemle doğrulamak",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S004-C02",
+      "text": "önemlidir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S001-C01",
+      "text": "2026'daki çalışma, bu ikinci aşamayı gerçekleştirdi.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S002-C01",
+      "text": "EMBER programı kapsamında James Webb'in NIRSpec adlı tayfölçeri kullanılarak",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S002-C02",
+      "text": "nesnenin spektrumu incelendi.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S003-C01",
+      "text": "Araştırmacılar, belirgin bir Lyman-alfa kırılması ve bazı zayıf emisyon",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S003-C02",
+      "text": "çizgilerini değerlendirerek kırmızıya kaymayı 10,36 olarak ölçtü.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S004-C01",
+      "text": "Bu sonuç, 2025'teki fotometrik tahminle uyumluydu.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S001-C01",
+      "text": "Bu iki tarihi birbirine karıştırmamak gerekiyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S002-C01",
+      "text": "2025, nesnenin fotometrik verilerle aday olarak tanımlandığı dönem.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S003-C01",
+      "text": "2026 ise spektroskopik ölçümün yayımlandığı ve z değerinin 10,36 olarak",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S003-C02",
+      "text": "raporlandığı dönem.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S004-C01",
+      "text": "Bu ayrım, araştırmanın nasıl ilerlediğini anlamak için önemli.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S001-C01",
+      "text": "Kırmızıya kayma, bir gök cisminden gelen ışığın dalga boyunun uzay genişledikçe",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S001-C02",
+      "text": "uzamasını anlatır.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S002-C01",
+      "text": "Günlük hayatta bir ambulansın sesi yaklaşırken ve uzaklaşırken farklı duyulabilir;",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S002-C02",
+      "text": "ancak kırmızıya kaymayı ses örneğiyle bire bir açıklamak doğru olmaz.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S003-C01",
+      "text": "Burada değişen, ışığın dalga boyudur.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S004-C01",
+      "text": "Evrenin genişlemesi, ışığı uzatarak daha kırmızı ve daha uzun dalga boylarına",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S004-C02",
+      "text": "taşır.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S001-C01",
+      "text": "Kırmızıya kayma değeri yükseldikçe, çoğu kozmolojik bağlamda daha erken evren",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S001-C02",
+      "text": "dönemlerine bakıyor oluruz.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S002-C01",
+      "text": "CW-LRD-z10 için ölçülen 10,36 değeri, nesnenin ışığının evren yaklaşık dört yüz",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S002-C02",
+      "text": "elli milyon yaşındayken yola çıktığını gösteren kozmolojik yoruma karşılık",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S002-C03",
+      "text": "geliyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S003-C01",
+      "text": "Bu, nesnenin bugün bizden yalnızca dört yüz elli milyon ışık yılı uzakta olduğu",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S003-C02",
+      "text": "anlamına gelmez.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S004-C01",
+      "text": "Evrenin yaşı, ışığın yolculuk süresi ve bugünkü uzaklık birbirinden farklı",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S004-C02",
+      "text": "kavramlardır.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S001-C01",
+      "text": "Bu kadar erken bir dönemde gözlenen bir nesne, bilim insanları için önemli bir",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S001-C02",
+      "text": "pencere açıyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S002-C01",
+      "text": "Çünkü evrenin ilk dönemlerinde yıldızların, galaksilerin ve kara deliklerin nasıl",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S002-C02",
+      "text": "oluştuğunu anlamaya çalışıyoruz.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S003-C01",
+      "text": "Bugün galaksilerin merkezlerinde çok büyük kütleli kara delikler bulunabiliyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S004-C01",
+      "text": "Ancak bu kara deliklerin nasıl başladığı, ilk tohumlarının ne kadar hızlı büyüdüğü",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S004-C02",
+      "text": "ve genç evrende nasıl çevreler oluşturduğu hâlâ araştırılıyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S001-C01",
+      "text": "Little Red Dots bu tartışmanın merkezinde yer alıyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S002-C01",
+      "text": "Bazı araştırmacılar bu nesnelerin, hızla madde toplayan kara deliklerin erken",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S002-C02",
+      "text": "evrendeki bir aşamasını temsil edebileceğini düşünüyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S003-C01",
+      "text": "Bu olasılık doğruysa, CW-LRD-z10 gibi yüksek kırmızıya kaymalı adaylar kara",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S003-C02",
+      "text": "deliklerin çok erken dönemde nasıl büyüdüğünü anlamamıza yardım edebilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S004-C01",
+      "text": "Ancak tek bir aday, bütün popülasyonun doğasını açıklamaz.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S001-C01",
+      "text": "Bir teleskop görüntüsü, gökyüzündeki kaynağın parlaklığını ve konumunu gösterir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S002-C01",
+      "text": "Spektrum ise ışığın dalga boylarına nasıl dağıldığını ortaya koyar.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S003-C01",
+      "text": "Bir anlamda ışığı bileşenlerine ayırırız.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S004-C01",
+      "text": "Bu dağılım içinde belirli dalga boylarında görülen kırılmalar ve çizgiler,",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S004-C02",
+      "text": "kaynağın fiziksel koşulları hakkında ipuçları verir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S001-C01",
+      "text": "CW-LRD-z10 çalışmasında araştırmacılar, spektrumun kısa dalga boyu tarafında güçlü",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S001-C02",
+      "text": "bir kesilme ve Lyman-alfa kırılmasıyla uyumlu özellikler belirledi.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S002-C01",
+      "text": "Bu özellikler, kırmızıya kayma ölçümünü destekleyen işaretlerden biriydi.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S003-C01",
+      "text": "Ayrıca spektrumda zayıf emisyon çizgileri incelendi.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S004-C01",
+      "text": "Çizgilerin bir kısmı düşük sinyal-gürültü oranına sahipti; bu nedenle bunları",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S004-C02",
+      "text": "kesin ve tartışmasız tespitler gibi anlatmamak gerekir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S001-C01",
+      "text": "Araştırmacılar, nesnenin tayfında V biçimli bir süreklilik dönüşü de gördü.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S002-C01",
+      "text": "Bu dönüşün, hidrojenin Balmer sınırı civarında gerçekleşmesi Little Red Dot",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S002-C02",
+      "text": "yorumunu destekleyen özelliklerden biri olarak değerlendirildi.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S003-C01",
+      "text": "Çalışmada olası demir emisyonu ve bazı çizgi oranları da tartışılıyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S004-C01",
+      "text": "Bunlar aktif galaktik çekirdek benzeri bir yapıyla uyumlu olabilir; fakat olası",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S004-C02",
+      "text": "özellikleri kesin sonuçlara dönüştürmemek gerekiyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S001-C01",
+      "text": "Burada önemli bir ayrım var.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S002-C01",
+      "text": "Spektrumda görülen bir özellik, bir fiziksel açıklamayı destekleyebilir; ancak tek",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S002-C02",
+      "text": "başına o açıklamayı kanıtlamayabilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S003-C01",
+      "text": "Araştırmacılar, birden fazla işareti birlikte değerlendirir ve alternatif",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S003-C02",
+      "text": "açıklamaların aynı veriyi ne kadar iyi açıklayabildiğine bakar.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S001-C01",
+      "text": "Spektrumda yer alan bu iki özellik, farklı fiziksel süreçleri anlamamıza yardım",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S001-C02",
+      "text": "eder.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S002-C01",
+      "text": "Lyman-alfa kırılması, hidrojen atomuyla ilişkili belirli bir dalga boyunun",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S002-C02",
+      "text": "ötesinde ışığın nasıl azaldığına dair bir işarettir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S003-C01",
+      "text": "Çok uzak kaynaklarda bu özellik, ışığın yolculuğu sırasında araya giren nötr",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S003-C02",
+      "text": "hidrojen gazıyla da bağlantılıdır.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S004-C01",
+      "text": "Araştırmacılar, bu kesilmenin konumunu ve diğer spektral çizgileri birlikte",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S004-C02",
+      "text": "kullanarak kırmızıya kaymayı sınırlar.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S005-C01",
+      "text": "Tek bir çizgiye bakmak yerine, birbiriyle tutarlı işaretlerin aynı değeri",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S005-C02",
+      "text": "destekleyip desteklemediğine bakarlar.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S001-C01",
+      "text": "Balmer sınırı ise hidrojen atomunun farklı enerji düzeyleri arasındaki geçişlerle",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S001-C02",
+      "text": "bağlantılıdır.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S002-C01",
+      "text": "Little Red Dot araştırmalarında, süreklilik spektrumunun bu bölge yakınında nasıl",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S002-C02",
+      "text": "şekillendiği sınıflandırma açısından önem taşır.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S003-C01",
+      "text": "CW-LRD-z10 için görülen V biçimli dönüş, nesnenin bu popülasyona benzer özellikler",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S003-C02",
+      "text": "taşıdığını düşündürüyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S004-C01",
+      "text": "Fakat bir spektral şeklin benzer olması, fiziksel yapının kesin olarak aynı olduğu",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S004-C02",
+      "text": "anlamına gelmez.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S005-C01",
+      "text": "Bu nedenle araştırmacılar, çizgilerin genişliğini ve diğer dalga boylarında nasıl",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S005-C02",
+      "text": "davrandığını da ölçmek istiyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S001-C01",
+      "text": "CW-LRD-z10'un en ilgi çekici tarafı, uzaklığının ölçülmüş olmasına rağmen fiziksel",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S001-C02",
+      "text": "sınıflandırmasının tamamlanmamış olması.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S002-C01",
+      "text": "Araştırma ekibi, nesnenin Little Red Dot özellikleri taşıdığına dair güçlü",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S002-C02",
+      "text": "kanıtlar sundu.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S003-C01",
+      "text": "Ancak makale, geniş Balmer emisyon çizgilerinin henüz spektroskopik olarak",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S003-C02",
+      "text": "doğrulanmadığını ve bu nedenle LRD niteliğinin kesinleşmediğini açıkça belirtiyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S001-C01",
+      "text": "Bu çizgiler neden önemli?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S002-C01",
+      "text": "Geniş emisyon çizgileri, gazın çok yüksek hızlarla hareket ettiği bölgeler",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S002-C02",
+      "text": "hakkında bilgi verebilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S003-C01",
+      "text": "Bu tür özellikler, merkezdeki kara deliğin çevresindeki gazın davranışını ve kara",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S003-C02",
+      "text": "deliğin kütlesini anlamaya yardımcı olabilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S004-C01",
+      "text": "Fakat CW-LRD-z10'un kırmızıya kayması çok yüksek olduğu için, aranan çizgiler",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S004-C02",
+      "text": "mevcut NIRSpec/PRISM gözleminin dalga boyu kapsamının dışında kalıyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S005-C01",
+      "text": "Daha uzun dalga boylarını inceleyecek gözlemlerin bu konuda yeni bilgi sağlaması",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S005-C02",
+      "text": "bekleniyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S001-C01",
+      "text": "Peki başka bir açıklama mümkün mü?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S002-C01",
+      "text": "Araştırmacılar, nesnenin daha yakın bir galaksi olması ihtimalini de",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S002-C02",
+      "text": "değerlendirdi.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S003-C01",
+      "text": "Bazı spektral ve renk özellikleri, düşük kırmızıya kaymalı bir kaynakla",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S003-C02",
+      "text": "açıklanmaya çalışılabilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S004-C01",
+      "text": "Ancak çalışmanın yazarları, gözlenen spektrumun ve bazı beklenen çizgilerin",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S004-C02",
+      "text": "yokluğunun bu alternatifleri güçlü biçimde zayıflattığını belirtiyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S005-C01",
+      "text": "Yine de bilimsel dilde \"zayıflatmak\", \"imkânsız kılmak\" demek değildir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S001-C01",
+      "text": "Bir başka olasılık, çok erken evrende yıldız oluşumuyla ilişkili farklı bir",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S001-C02",
+      "text": "galaksi yapısıdır.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S002-C01",
+      "text": "Böyle bir açıklama da mevcut verilerle sınanmalıdır.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S003-C01",
+      "text": "Çalışma, bazı alternatif modellerin gözlemleri açıklamakta zorlandığını savunuyor;",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S003-C02",
+      "text": "ancak nesnenin kesin fiziksel doğasının anlaşılması için ek gözlemler gerektiğini",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S003-C03",
+      "text": "kabul ediyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S001-C01",
+      "text": "Bu yüzden iki ayrı cümleyi akılda tutalım: CW-LRD-z10'un kırmızıya kayması 10,36",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S001-C02",
+      "text": "olarak spektroskopik biçimde ölçüldü.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S002-C01",
+      "text": "Fakat bu ölçüm, nesnenin kesin olarak bir kara delik olduğunu kanıtlamıyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S003-C01",
+      "text": "Birincisi güçlü bir ölçüm sonucu; ikincisi henüz tamamlanmamış fiziksel yorum.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S001-C01",
+      "text": "Little Red Dots, James Webb'in keşifleriyle astronomların önüne çıkan yeni bir",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S001-C02",
+      "text": "araştırma alanı.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S002-C01",
+      "text": "Bu kaynakların bazıları kompakt görünüyor, kırmızı spektral özellikler taşıyor ve",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S002-C02",
+      "text": "çok erken evrende bulunuyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S003-C01",
+      "text": "Bazı modeller, bunların hızla büyüyen kara deliklerle ilişkili olabileceğini öne",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S003-C02",
+      "text": "sürüyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S004-C01",
+      "text": "Ancak popülasyonun fiziksel doğası konusunda farklı açıklamalar bulunuyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S001-C01",
+      "text": "Kara deliklerin nasıl büyüdüğü, modern astrofiziğin önemli sorularından biri.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S002-C01",
+      "text": "Bugün büyük galaksilerin merkezlerinde milyonlarca, hatta milyarlarca Güneş",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S002-C02",
+      "text": "kütlesine ulaşan kara delikler biliyoruz.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S003-C01",
+      "text": "Fakat evren henüz gençken bu kadar büyük kütlelerin nasıl oluştuğunu açıklamak",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S003-C02",
+      "text": "kolay değil.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S004-C01",
+      "text": "Küçük bir başlangıç kütlesinden büyümek için zaman gerekir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S005-C01",
+      "text": "Bazı kara delikler, çevrelerindeki gazı çok hızlı biçimde toplayarak büyümüş",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S005-C02",
+      "text": "olabilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S006-C01",
+      "text": "Diğer senaryolar daha büyük başlangıç tohumlarını veya farklı oluşum süreçlerini",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S006-C02",
+      "text": "tartışır.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S001-C01",
+      "text": "CW-LRD-z10'un önemi, bu tartışmanın çok erken bir evresine bakma fırsatı sunması.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S002-C01",
+      "text": "Eğer nesne gerçekten bir LRD ve merkezinde hızla madde toplayan bir kara delik",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S002-C02",
+      "text": "barındırıyorsa, erken kara deliklerin oluşumu ve büyümesi hakkında önemli bir",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S002-C03",
+      "text": "örnek sağlayabilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S003-C01",
+      "text": "Ancak bu çıkarımın yapılabilmesi için nesnenin fiziksel özelliklerinin daha kesin",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S003-C02",
+      "text": "belirlenmesi gerekiyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S001-C01",
+      "text": "Bu nedenle tek bir uzak nesnenin bulunması, kara deliklerin kökeni hakkındaki",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S001-C02",
+      "text": "bütün soruları çözmez.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S002-C01",
+      "text": "Onu benzer nesnelerle karşılaştırmak, farklı dalga boylarında gözlem yapmak ve",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S002-C02",
+      "text": "teorik modelleri sınamak gerekir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S003-C01",
+      "text": "Bilimsel önem, yalnızca rekor kırmasından değil, gelecekte hangi ölçümlerin",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S003-C02",
+      "text": "yapılması gerektiğini göstermesinden kaynaklanıyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S001-C01",
+      "text": "Araştırma ekibi, geniş Balmer çizgilerini incelemek için daha uzun dalga",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S001-C02",
+      "text": "boylarında yapılacak gözlemlerin önemli olacağını belirtiyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S002-C01",
+      "text": "Çalışmada, JWST'nin beşinci gözlem döngüsünde planlanan daha uzun dalga boylu",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S002-C02",
+      "text": "gözlemlerden söz ediliyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S003-C01",
+      "text": "Bu gözlemler, nesnenin spektral özelliklerini daha ayrıntılı incelemeye yardımcı",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S003-C02",
+      "text": "olabilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S004-C01",
+      "text": "Ancak planlanan bir gözlem, gerçekleşmiş ve sonuç vermiş bir gözlem değildir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S001-C01",
+      "text": "Yeni veriler, nesnenin merkezinde aktif biçimde madde toplayan bir kara delik olup",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S001-C02",
+      "text": "olmadığını daha iyi değerlendirmeye yardım edebilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S002-C01",
+      "text": "Ayrıca alternatif yıldızsal açıklamaların ne kadar mümkün olduğunu sınayabilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S003-C01",
+      "text": "Eğer beklenen çizgiler bulunursa, mevcut yorum güçlenebilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S004-C01",
+      "text": "Bulunmazsa, araştırmacıların farklı modelleri yeniden değerlendirmesi gerekebilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S001-C01",
+      "text": "Bilimsel araştırma, yalnızca doğrulama arayışı değildir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S002-C01",
+      "text": "Bir hipotezin yanlış çıkması da bilgi üretir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S003-C01",
+      "text": "Çünkü hangi açıklamanın veriye uymadığını öğrenmek, geriye kalan olasılıkları",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S003-C02",
+      "text": "daraltır.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S004-C01",
+      "text": "CW-LRD-z10 için de en doğru yaklaşım, bugünkü sonuçları korumak ve gelecek",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S004-C02",
+      "text": "gözlemlerin ne göstereceğini beklemektir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S001-C01",
+      "text": "CW-LRD-z10, evrenin yaklaşık dört yüz elli milyon yaşında olduğu bir dönemden",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S001-C02",
+      "text": "gelen ışığıyla, astronomların erken evrene bakışını genişletiyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S002-C01",
+      "text": "2025 yılında fotometrik verilerle çok yüksek kırmızıya kaymalı bir aday olarak",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S002-C02",
+      "text": "tanımlandı.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S003-C01",
+      "text": "2026 yılında JWST/NIRSpec verileriyle kırmızıya kayması 10,36 olarak spektroskopik",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S003-C02",
+      "text": "biçimde ölçüldü.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S001-C01",
+      "text": "Spektrum, Little Red Dot yorumunu destekleyen bazı özellikler gösteriyor:",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S001-C02",
+      "text": "Lyman-alfa kırılması, Balmer sınırı civarında V biçimli dönüş ve olası emisyon",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S001-C03",
+      "text": "özellikleri.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S002-C01",
+      "text": "Fakat geniş Balmer çizgileri henüz doğrulanmış değil.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S003-C01",
+      "text": "Bu nedenle nesnenin LRD sınıflandırması ve kara delik yorumu kesinleşmiş değil.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S001-C01",
+      "text": "Bu, keşfin değerini azaltmıyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S002-C01",
+      "text": "Tam tersine, bilimin nasıl ilerlediğini gösteriyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S003-C01",
+      "text": "Bir ölçüm, bir sorunun yanıtını güçlendirirken başka soruları açık bırakabilir.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S004-C01",
+      "text": "CW-LRD-z10'un uzaklığı konusunda önemli bir adım atıldı.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S005-C01",
+      "text": "Şimdi araştırmacıların önünde, o ışığı üreten fiziksel yapıyı anlamak var.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S001-C01",
+      "text": "Belki bu nesne, erken evrende hızla büyüyen bir kara deliğin izlerini taşıyor.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S002-C01",
+      "text": "Belki de Little Red Dot popülasyonunun henüz tam olarak tanımlayamadığımız farklı",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S002-C02",
+      "text": "bir örneği.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S003-C01",
+      "text": "Bugünkü kanıtlar bazı açıklamaları diğerlerinden daha olası kılıyor; ancak son",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S003-C02",
+      "text": "sözü yeni gözlemler söyleyecek.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S001-C01",
+      "text": "Her sırrın bir hikâyesi vardır.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S002-C01",
+      "text": "Bu hikâyede küçük bir kırmızı nokta, evrenin ilk dönemlerine açılan bir pencere.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S003-C01",
+      "text": "Onun ne olduğunu henüz kesin olarak bilmiyoruz.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S004-C01",
+      "text": "Ama artık nerede bulunduğunu çok daha iyi biliyoruz.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S001-C01",
+      "text": "- AAS Nova, 4 Dec 2026:",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S001-C02",
+      "text": "https://aasnova.org/2026/12/04/have-we-found-the-earliest-little-red-dot-yet/",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S001-C01",
+      "text": "- Tanaka et al., ApJL (2026):",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S001-C02",
+      "text": "https://iopscience.iop.org/article/10.3847/2041-8213/aebc8d/meta",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S001-C01",
+      "text": "- University of Tokyo: https://www.s.u-tokyo.ac.jp/en/press/11294/",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S001-C01",
+      "text": "- AAS Nova, spectral discussion: same as",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P050-S001-C01",
+      "text": "- ApJL paper's limitations and future observations:",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P051-S001-C01",
+      "text": "- Live Science:",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P051-S001-C02",
+      "text": "https://www.livescience.com/space/astronomy/james-webb-telescope-discovers-earliest-little-red-dot-candidate-yet-just-450-million-years-after-the-big-bang",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P052-S001-C01",
+      "text": "- Nature Astronomy review: https://www.nature.com/articles/s41550-026-02934-2",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    }
+  ]
+}
