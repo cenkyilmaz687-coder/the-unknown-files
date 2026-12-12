@@ -10,7 +10,7 @@ def extract_narration(markdown):
     paragraphs = []
     for raw in markdown.splitlines():
         line = raw.strip()
-        if not line or line.startswith("#") or line.startswith("|") or re.match(r"^\*\*[^*]+\*\*:", line):
+        if not line or line.startswith("#") or line.startswith("|") or re.match(r"^\*\*[^*]+:\*\*", line):
             continue
         line = NON_SPOKEN.sub(" ", line)
         line = re.sub(r"\s+", " ", line).strip()
