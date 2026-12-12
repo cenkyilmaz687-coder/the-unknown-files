@@ -1,0 +1,15 @@
+shot_id,scene_id,language_timing,visual_type,description,movement_intent,rights_status,disclosure
+WAL-S001-SH01,WAL-S001,resolve_from_narration,AI-ILLUSTRATION,Neutral island silhouette and conceptual shoreline; no fabricated fossils,slow_push_in,not_acquired,AI illustration label if realistic
+WAL-S002-SH01,WAL-S002,resolve_from_narration,MAP,Modern map of Fordata Tanimbar and Sahul,slow_map_reveal,source_to_verify,geographic source credit
+WAL-S003-SH01,WAL-S003,resolve_from_narration,MAP,Modern versus schematic Ice Age coastline comparison,layered_reveal,source_to_verify,schematic reconstruction label
+WAL-S004-SH01,WAL-S004,resolve_from_narration,AI-ILLUSTRATION,Generic tropical island rock shelter environment,slow_dolly,not_acquired,illustrative label if photorealistic
+WAL-S005-SH01,WAL-S005,resolve_from_narration,DIAGRAM,Archaeological stratigraphy cross-section with dated layer callout,parallax_layers,original_graphic,schematic label
+WAL-S006-SH01,WAL-S006,resolve_from_narration,STOCK,Verified species reference visuals or silhouettes,slow_pan,source_to_verify,not Fordata specimens
+WAL-S007-SH01,WAL-S007,resolve_from_narration,DIAGRAM,Open-water barrier and known natural-range graphic,animated_route_without_path,source_to_verify,range is not migration route
+WAL-S008-SH01,WAL-S008,resolve_from_narration,DATA,Two-sided alternative interpretation comparison,split_reveal,original_graphic,attribute both views
+WAL-S009-SH01,WAL-S009,resolve_from_narration,AI-ILLUSTRATION,Generic hypothetical shoreline transport silhouette,no_specific_boat_design,not_acquired,AI hypothetical reconstruction label
+WAL-S010-SH01,WAL-S010,resolve_from_narration,STOCK,Generic island habitat and wallaby feeding imagery,slow_tracking,source_to_verify,hypothesis not proven motive
+WAL-S011-SH01,WAL-S011,resolve_from_narration,MAP,Map with no asserted route line,slow_pullback,original_graphic,route unknown
+WAL-S012-SH01,WAL-S012,resolve_from_narration,DATA,Source-backed comparative timeline,graphic_build,source_to_verify,earliest known not absolute first
+WAL-S013-SH01,WAL-S013,resolve_from_narration,DIAGRAM,Observation inference alternative evidence board,layered_reveal,original_graphic,labels distinguish certainty
+WAL-S014-SH01,WAL-S014,resolve_from_narration,NEUTRAL,Map fades to neutral rock texture,slow_fade,original_graphic,no false archaeological evidence
