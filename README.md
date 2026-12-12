@@ -20,7 +20,7 @@ THE UNKNOWN FILES is an AI-assisted bilingual documentary project. The active pr
 - **Stage 7 — visual production system:** complete. Reusable visual rules and three 14-scene topic plans, shot lists, TR/EN illustration briefs and rights-register templates are documented. Asset acquisition and exact-file rights checks remain pending.
 - **Stage 8 — cinematic motion and transitions:** planning complete for all three topics.
 - **Stage 9 — sound design:** complete at system/cue-plan level. Music, ambience, SFX, mix targets and per-topic cue maps are documented; no audio assets have been cleared.
-- **Stage 10 — long-form renderer:** separate FFmpeg renderer, manifest/rights/voice gates, transitions, two selectable subtitle tracks, output QC, tests and manual-only workflow are implemented. Real renders are blocked pending approved narration and cleared assets.
+- **Stage 10 — long-form renderer:** separate FFmpeg renderer, manifest/rights/voice gates, transitions, two selectable subtitle tracks, output QC, tests and manual-only workflow are implemented. Its 12 unit tests passed in GitHub Actions. Real renders are blocked pending approved narration and cleared assets.
 - **Stage 11 — subtitles:** bilingual SRT authoring/validation tools and track-muxing standard are implemented. Final timed subtitle files remain pending final narration.
 
 ## Long-form delivery specification
