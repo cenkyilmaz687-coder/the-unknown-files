@@ -200,3 +200,27 @@ def test_all_topic_audio_rights_registers_start_uncleared():
         assert register["topic_id"] == topic_id
         assert register["assets"] == []
         assert register["status"] == "template_only_no_audio_assets_cleared"
+
+
+def test_motion_aliases_from_storyboards_are_supported():
+    import render
+    assert render.normalized_motion('SLOW_DOLLY') == 'SLOW_PUSH'
+    assert render.normalized_motion('MATCH_CUT') == 'STATIC_HOLD'
+    assert render.validate_scene_motion({'motion': 'SLOW_DOLLY', 'media_type': 'image'}) == []
+
+
+def test_complex_graphic_motion_requires_pre_rendered_video():
+    import render
+    errors = render.validate_scene_motion({'motion': 'ORBIT_TRACE', 'media_type': 'image'})
+    assert any('pre-rendered video' in error for error in errors)
+    assert render.validate_scene_motion({'motion': 'ORBIT_TRACE', 'media_type': 'video'}) == []
+
+
+def test_timeline_duration_counts_all_scenes_and_dissolves():
+    import render
+    scenes = [
+        {'duration_sec': 10, 'transition': 'CUT'},
+        {'duration_sec': 10, 'transition': 'DISSOLVE'},
+        {'duration_sec': 10, 'transition': 'CUT'},
+    ]
+    assert render.calculate_timeline_duration(scenes) == 29.4
