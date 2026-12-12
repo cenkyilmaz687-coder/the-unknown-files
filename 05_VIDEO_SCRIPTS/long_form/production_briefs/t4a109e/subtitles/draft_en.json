@@ -1,0 +1,2185 @@
+{
+  "topic_id": "t4a109e",
+  "language": "en",
+  "source_type": "script_text_draft_not_final_subtitles",
+  "cue_count": 272,
+  "timing_status": "unresolved",
+  "cues": [
+    {
+      "draft_id": "P001-S001-C01",
+      "text": "**Topic ID:** t4a109e",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P002-S001-C01",
+      "text": "**Language:** English",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P003-S001-C01",
+      "text": "**Format:** 15–25 minute long-form documentary",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P004-S001-C01",
+      "text": "**Version:** Stage 5 research draft — 12 December 2026",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P005-S001-C01",
+      "text": "**Narrator:** The Global Interpreter",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P006-S001-C01",
+      "text": "**Note:** Bracketed delivery modes and source markers are not spoken.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P006-S002-C01",
+      "text": "Visual cues are not narration.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S001-C01",
+      "text": "The James Webb Space Telescope has observed a tiny, intensely red object from a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S001-C02",
+      "text": "time when the universe was still very young.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S002-C01",
+      "text": "Researchers call it CW-LRD-z10.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S003-C01",
+      "text": "Its light tells astronomers that it existed roughly four hundred and fifty million",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S003-C02",
+      "text": "years after the Big Bang.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S001-C01",
+      "text": "But this object raises two separate questions.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S002-C01",
+      "text": "First, is it really that distant?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S003-C01",
+      "text": "Second, if it is, what is producing its unusual light?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S004-C01",
+      "text": "Could it be a rapidly growing young black hole?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S005-C01",
+      "text": "Or is it something else, formed under conditions we are only beginning to",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S005-C02",
+      "text": "understand?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S001-C01",
+      "text": "A research paper published in November 2026 reported a spectroscopic redshift of",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S001-C02",
+      "text": "10.36 for CW-LRD-z10.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S002-C01",
+      "text": "That measurement makes it the first Little Red Dot candidate with a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S002-C02",
+      "text": "spectroscopically measured redshift above ten.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S003-C01",
+      "text": "Yet the researchers are careful about an important distinction: the distance",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S003-C02",
+      "text": "measurement is strong, but the object's exact physical classification is not",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S003-C03",
+      "text": "settled.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S001-C01",
+      "text": "So we should not say that Webb has discovered a confirmed black hole from the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S001-C02",
+      "text": "beginning of the universe.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S002-C01",
+      "text": "That would go beyond what the evidence shows.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S003-C01",
+      "text": "Instead, we will examine how the distance was measured, why the light appears so",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S003-C02",
+      "text": "red, what astronomers mean by a Little Red Dot, and why this particular object",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S003-C03",
+      "text": "remains a candidate rather than a confirmed example.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S001-C01",
+      "text": "The story is about a tiny source of light, but the questions reach into one of",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S001-C02",
+      "text": "astronomy's biggest mysteries: how did the first massive black holes form and grow",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S001-C03",
+      "text": "so quickly?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S001-C01",
+      "text": "\"Little Red Dot\" is a nickname astronomers use for a population of compact,",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S001-C02",
+      "text": "red-looking sources found in deep James Webb observations.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S002-C01",
+      "text": "In telescope images, these objects can appear as small points of light.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S003-C01",
+      "text": "But that appearance is not a direct photograph of their physical size.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S004-C01",
+      "text": "They are so distant that their light is recorded as compact sources, and their",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S004-C02",
+      "text": "colour depends on the wavelengths observed and the properties of their spectra.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S001-C01",
+      "text": "The James Webb Space Telescope observes infrared wavelengths, among others.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S002-C01",
+      "text": "As the universe expands, the wavelengths of light travelling through space are",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S002-C02",
+      "text": "stretched.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S003-C01",
+      "text": "This effect is called cosmological redshift.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S004-C01",
+      "text": "Light that was emitted at shorter wavelengths can arrive at Earth at much longer",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S004-C02",
+      "text": "wavelengths because space itself has expanded during the journey.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S001-C01",
+      "text": "That is one reason infrared observations are essential for studying the early",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S001-C02",
+      "text": "universe.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S002-C01",
+      "text": "The light from very distant galaxies and other sources has been stretched out of",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S002-C02",
+      "text": "the visible part of the spectrum.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S003-C01",
+      "text": "Instruments designed for infrared observations can detect and analyse it.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S001-C01",
+      "text": "Measuring redshift helps astronomers estimate how far back in cosmic history they",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S001-C02",
+      "text": "are looking.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S002-C01",
+      "text": "But redshift does not, by itself, tell us what an object is made of.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S003-C01",
+      "text": "Determining its distance and determining its physical nature are two different",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S003-C02",
+      "text": "scientific problems.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S001-C01",
+      "text": "Little Red Dots have attracted attention because some of their properties may be",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S001-C02",
+      "text": "consistent with rapidly accreting black holes.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S002-C01",
+      "text": "Their compact appearance and unusual spectra have led researchers to investigate",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S002-C02",
+      "text": "whether they represent an early stage in the growth of massive black holes.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S003-C01",
+      "text": "But the population is still being studied, and it would be wrong to assume that",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S003-C02",
+      "text": "every object with this label has the same physical explanation.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S001-C01",
+      "text": "CW-LRD-z10 did not first appear in the scientific record in November 2026.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S002-C01",
+      "text": "The object had already been identified as a possible very high-redshift Little Red",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S002-C02",
+      "text": "Dot in 2025, using photometric data from the COSMOS-Web survey.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S003-C01",
+      "text": "Photometric redshift estimates compare the brightness of a source across different",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S003-C02",
+      "text": "filters and use its colours to infer a likely distance.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S001-C01",
+      "text": "Photometry is a powerful tool, especially when astronomers are studying extremely",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S001-C02",
+      "text": "faint sources.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S002-C01",
+      "text": "But a photometric redshift is an estimate.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S003-C01",
+      "text": "The colour of an object can be affected by more than distance.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S004-C01",
+      "text": "Dust, star formation, emission lines and different kinds of galaxies can sometimes",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S004-C02",
+      "text": "produce similar patterns in the data.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S001-C01",
+      "text": "That is why astronomers try to follow a promising candidate with spectroscopy.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S002-C01",
+      "text": "A spectrum spreads the light out by wavelength and can reveal features that are",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S002-C02",
+      "text": "much harder to identify from broad colour measurements alone.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S001-C01",
+      "text": "The 2026 study did just that.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S002-C01",
+      "text": "As part of the Early Massive Black Hole Evolution and Reddening programme, known",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S002-C02",
+      "text": "as EMBER, researchers used the James Webb Space Telescope's Near Infrared",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S002-C03",
+      "text": "Spectrograph, or NIRSpec, to examine the source.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S003-C01",
+      "text": "They identified a strong break in the spectrum, interpreted as a Lyman-alpha",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S003-C02",
+      "text": "break, along with several faint emission features.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S004-C01",
+      "text": "The best-fitting redshift was 10.36, consistent with the earlier photometric",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S004-C02",
+      "text": "estimate.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S001-C01",
+      "text": "The dates should not be confused.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S002-C01",
+      "text": "The 2025 work identified the object as a photometric candidate.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S003-C01",
+      "text": "The 2026 paper reported the spectroscopic measurement.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S004-C01",
+      "text": "That is a meaningful progression: first the object looked like a promising",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S004-C02",
+      "text": "candidate from its colours; later, the team obtained a spectrum that confirmed its",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S004-C03",
+      "text": "exceptionally high redshift.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S001-C01",
+      "text": "Redshift describes how much the wavelength of light has been stretched during its",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S001-C02",
+      "text": "journey through the expanding universe.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S002-C01",
+      "text": "A higher redshift generally means that we are looking further back in cosmic",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S002-C02",
+      "text": "history.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S003-C01",
+      "text": "For CW-LRD-z10, the measured value of 10.36 corresponds to an epoch roughly four",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S003-C02",
+      "text": "hundred and fifty million years after the Big Bang.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S001-C01",
+      "text": "This does not mean the object is only four hundred and fifty million light-years",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S001-C02",
+      "text": "away from us.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S002-C01",
+      "text": "Cosmic age, the time the light has travelled, and the object's distance in today's",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S002-C02",
+      "text": "expanding universe are different concepts.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S003-C01",
+      "text": "The number describes the era in which the light was emitted, interpreted within a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S003-C02",
+      "text": "cosmological model.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S001-C01",
+      "text": "Why is that era important?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S002-C01",
+      "text": "Astronomers are trying to understand how the first stars, galaxies and black holes",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S002-C02",
+      "text": "formed.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S003-C01",
+      "text": "Today, many large galaxies are known to host enormous black holes at their",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S003-C02",
+      "text": "centres.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S004-C01",
+      "text": "Some contain millions or billions of times the mass of the Sun.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S005-C01",
+      "text": "But explaining how such objects grew so large when the universe was young remains",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S005-C02",
+      "text": "a major challenge.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S001-C01",
+      "text": "A black hole that begins with a small seed needs time to grow by gathering matter.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S002-C01",
+      "text": "Some theories explore whether early black holes could have grown rapidly by",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S002-C02",
+      "text": "feeding on surrounding gas.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S003-C01",
+      "text": "Other ideas consider larger initial seeds or different formation pathways.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S004-C01",
+      "text": "Little Red Dots have become important to this discussion because some may",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S004-C02",
+      "text": "represent black holes in an early, rapidly growing phase.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S001-C01",
+      "text": "If CW-LRD-z10 is confirmed as a Little Red Dot powered by an accreting black hole,",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S001-C02",
+      "text": "it could provide a valuable example from an exceptionally early period.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S002-C01",
+      "text": "But one candidate cannot explain the whole population.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S003-C01",
+      "text": "Its value depends on careful follow-up observations and comparison with other",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S003-C02",
+      "text": "objects.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S001-C01",
+      "text": "A telescope image tells us where a source is and how bright it appears through a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S001-C02",
+      "text": "particular filter.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S002-C01",
+      "text": "A spectrum provides a different kind of information.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S003-C01",
+      "text": "It separates the light by wavelength, allowing astronomers to look for breaks,",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S003-C02",
+      "text": "slopes and emission lines that reveal clues about the source.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S001-C01",
+      "text": "In the CW-LRD-z10 study, the researchers identified a strong break on the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S001-C02",
+      "text": "shorter-wavelength side of the spectrum.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S002-C01",
+      "text": "They interpreted it as consistent with a Lyman-alpha break.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S003-C01",
+      "text": "Together with several faint emission features, it supported the redshift",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S003-C02",
+      "text": "measurement.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S004-C01",
+      "text": "Some of those lines have relatively low signal-to-noise ratios, so they should not",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S004-C02",
+      "text": "be described as equally secure detections.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S001-C01",
+      "text": "The team also found a V-shaped continuum feature with a turnover near the Balmer",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S001-C02",
+      "text": "limit.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S002-C01",
+      "text": "That shape is one of the characteristics used to identify Little Red Dots.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S003-C01",
+      "text": "The paper discusses possible iron emission and line ratios that may be consistent",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S003-C02",
+      "text": "with an active galactic nucleus.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S004-C01",
+      "text": "These features can support an interpretation involving a black hole that is",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S004-C02",
+      "text": "actively gathering matter, but tentative evidence must remain tentative in the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S004-C03",
+      "text": "narration.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S001-C01",
+      "text": "This is a crucial point in scientific storytelling.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S002-C01",
+      "text": "A spectral feature may support a physical explanation without proving it.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S003-C01",
+      "text": "Researchers compare several lines of evidence and ask whether competing models can",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S003-C02",
+      "text": "explain the same observations.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S004-C01",
+      "text": "The goal is not to find the most dramatic interpretation.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S005-C01",
+      "text": "It is to find the explanation that best survives the tests.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S001-C01",
+      "text": "The most interesting part of CW-LRD-z10 may be the gap between what has been",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S001-C02",
+      "text": "measured and what has not yet been established.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S002-C01",
+      "text": "The team presented evidence that the object is a strong Little Red Dot candidate.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S003-C01",
+      "text": "But the paper states that broad Balmer emission lines have not yet been",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S003-C02",
+      "text": "spectroscopically confirmed.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S004-C01",
+      "text": "For that reason, the object's classification as a Little Red Dot is not",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S004-C02",
+      "text": "definitive.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S001-C01",
+      "text": "Why do those lines matter?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S002-C01",
+      "text": "Broad emission lines can reveal gas moving at very high speeds around a central",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S002-C02",
+      "text": "source.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S003-C01",
+      "text": "They can provide clues about the environment near a black hole and may help",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S003-C02",
+      "text": "researchers estimate its mass.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S004-C01",
+      "text": "But at a redshift of 10.36, the relevant lines fall beyond the wavelength coverage",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S004-C02",
+      "text": "of the NIRSpec/PRISM spectrum used in this study.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S005-C01",
+      "text": "Longer-wavelength observations are needed to investigate them.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S001-C01",
+      "text": "Could the object be something closer and less unusual?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S002-C01",
+      "text": "The researchers considered alternative interpretations, including the possibility",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S002-C02",
+      "text": "of a lower-redshift source.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S003-C01",
+      "text": "The paper argues that several features of the observed spectrum and the absence of",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S003-C02",
+      "text": "expected lines make those alternatives less convincing.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S004-C01",
+      "text": "But \"less convincing\" is not the same as \"impossible\".",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S005-C01",
+      "text": "The scientific case becomes stronger when alternatives are tested, not when they",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S005-C02",
+      "text": "are ignored.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S001-C01",
+      "text": "Another possibility is that some of the object's unusual properties could be",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S001-C02",
+      "text": "explained by a very early galaxy with an unusual stellar population or a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S001-C03",
+      "text": "combination of stellar and active nuclear emission.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S002-C01",
+      "text": "The study argues that some such models have difficulty reproducing the full set of",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S002-C02",
+      "text": "observations.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S003-C01",
+      "text": "Even so, the physical identity of the object needs more data.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S001-C01",
+      "text": "We should keep two statements separate.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S002-C01",
+      "text": "The redshift of CW-LRD-z10 has been measured spectroscopically at 10.36.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S003-C01",
+      "text": "Its definitive physical classification, and the claim that it is a confirmed black",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S003-C02",
+      "text": "hole, have not been established by that measurement.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S004-C01",
+      "text": "One is a strong observational result; the other remains a scientific question.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S001-C01",
+      "text": "Little Red Dots have become a major topic in astronomy because they may help",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S001-C02",
+      "text": "explain how massive black holes formed so early in cosmic history.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S002-C01",
+      "text": "The objects are compact and have unusual spectral properties.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S003-C01",
+      "text": "Some researchers interpret them as systems in which a central black hole is",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S003-C02",
+      "text": "rapidly accreting gas.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S004-C01",
+      "text": "Other models explore how the surrounding material, dust and stellar population",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S004-C02",
+      "text": "could contribute to the light we observe.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S001-C01",
+      "text": "The growth of black holes is not a simple story.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S002-C01",
+      "text": "A black hole can gain mass by pulling in gas and other material.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S003-C01",
+      "text": "As matter moves through the region around it, it can become extremely hot and emit",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S003-C02",
+      "text": "radiation.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S004-C01",
+      "text": "The details depend on the amount of matter available, the geometry of the gas and",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S004-C02",
+      "text": "the physical conditions near the central object.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S001-C01",
+      "text": "The early universe presents an additional puzzle.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S002-C01",
+      "text": "Massive black holes are already observed at relatively early cosmic times.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S003-C01",
+      "text": "Astronomers want to know how their initial seeds formed and how quickly they could",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S003-C02",
+      "text": "grow.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S004-C01",
+      "text": "Were the first seeds relatively small and then fed rapidly?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S005-C01",
+      "text": "Did some begin with larger masses?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S006-C01",
+      "text": "Did the first galaxies provide unusual environments that accelerated their growth?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S007-C01",
+      "text": "These are active research questions, not settled conclusions.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S001-C01",
+      "text": "CW-LRD-z10 matters because its redshift places it in an especially early period.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S002-C01",
+      "text": "If its physical nature is confirmed, it could help constrain the conditions under",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S002-C02",
+      "text": "which the first massive black holes grew.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S003-C01",
+      "text": "But its significance is not simply that it may set a distance record.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S004-C01",
+      "text": "It is a target for testing models of early black-hole formation.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S001-C01",
+      "text": "A single object cannot settle the debate.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S002-C01",
+      "text": "Researchers need a population of well-characterized sources, observations across",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S002-C02",
+      "text": "different wavelengths, and models that can explain both the similarities and",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S002-C03",
+      "text": "differences between them.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S003-C01",
+      "text": "The most useful result may be the set of questions that this candidate allows",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S003-C02",
+      "text": "astronomers to test next.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S001-C01",
+      "text": "The research team points to broad Balmer lines as an important missing piece.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S002-C01",
+      "text": "Because those features fall outside the wavelength range covered by the current",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S002-C02",
+      "text": "NIRSpec/PRISM spectrum, observations at longer wavelengths will be needed.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S003-C01",
+      "text": "The paper discusses planned observations with JWST's fifth observing cycle that",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S003-C02",
+      "text": "could help examine this part of the spectrum.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S004-C01",
+      "text": "A planned observation, however, is not the same as a completed result.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S001-C01",
+      "text": "New data could help determine whether the source has the spectral properties",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S001-C02",
+      "text": "expected of a Little Red Dot and whether an actively accreting black hole is the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S001-C03",
+      "text": "best explanation.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S002-C01",
+      "text": "It could also help test alternative models involving stars or other forms of",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S002-C02",
+      "text": "emission.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S001-C01",
+      "text": "If the expected lines are detected, the current interpretation may become",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S001-C02",
+      "text": "stronger.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S002-C01",
+      "text": "If they are not, researchers may need to revise their understanding of the object.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S003-C01",
+      "text": "Either outcome would be scientifically useful.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S004-C01",
+      "text": "A hypothesis is not weakened by being tested; the test tells us how well the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S004-C02",
+      "text": "hypothesis fits the evidence.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S001-C01",
+      "text": "For now, the responsible approach is to preserve the distinction between the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S001-C02",
+      "text": "measured redshift and the unresolved physical interpretation.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S002-C01",
+      "text": "CW-LRD-z10 is a compelling target, but the observations needed to settle its",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S002-C02",
+      "text": "identity are still part of the research programme.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S001-C01",
+      "text": "CW-LRD-z10 sends us light from a time when the universe was roughly four hundred",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S001-C02",
+      "text": "and fifty million years old.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S002-C01",
+      "text": "It was first identified as a possible very high-redshift candidate using",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S002-C02",
+      "text": "photometric data in 2025.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S003-C01",
+      "text": "In 2026, observations with JWST's NIRSpec instrument measured its spectroscopic",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S003-C02",
+      "text": "redshift at 10.36.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S001-C01",
+      "text": "Its spectrum contains features that support a Little Red Dot interpretation: a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S001-C02",
+      "text": "Lyman-alpha break, a V-shaped continuum turnover near the Balmer limit and",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S001-C03",
+      "text": "possible emission features.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S002-C01",
+      "text": "But broad Balmer lines have not yet been confirmed.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S003-C01",
+      "text": "The classification is therefore not definitive, and the redshift measurement does",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S003-C02",
+      "text": "not prove that the object is a black hole.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S001-C01",
+      "text": "That does not make the discovery less important.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S002-C01",
+      "text": "It shows how science moves forward.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S003-C01",
+      "text": "One measurement can answer an important question while leaving another unresolved.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S004-C01",
+      "text": "The distance of CW-LRD-z10 is now much better established.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S005-C01",
+      "text": "The next challenge is to understand the physical source of its light.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S001-C01",
+      "text": "Perhaps this object is evidence of a rapidly growing black hole in the early",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S001-C02",
+      "text": "universe.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S002-C01",
+      "text": "Perhaps it represents a different kind of source within a population that",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S002-C02",
+      "text": "astronomers are still learning how to define.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S003-C01",
+      "text": "Current evidence favours some interpretations over others, but further",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S003-C02",
+      "text": "observations are needed before the case can be closed.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S001-C01",
+      "text": "Every mystery has a story.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S002-C01",
+      "text": "This one begins with a tiny red point of light and reaches back to the early",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S002-C02",
+      "text": "universe.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S003-C01",
+      "text": "We do not yet know exactly what that point is.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S004-C01",
+      "text": "But we now have a much clearer idea of when its light began its journey.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P050-S001-C01",
+      "text": "- AAS Nova, 4 Dec 2026:",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P050-S001-C02",
+      "text": "https://aasnova.org/2026/12/04/have-we-found-the-earliest-little-red-dot-yet/",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P051-S001-C01",
+      "text": "- Tanaka et al., ApJL (2026):",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P051-S001-C02",
+      "text": "https://iopscience.iop.org/article/10.3847/2041-8213/aebc8d/meta",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P052-S001-C01",
+      "text": "- University of Tokyo: https://www.s.u-tokyo.ac.jp/en/press/11294/",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P053-S001-C01",
+      "text": "- AAS Nova spectral discussion: same as",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P054-S001-C01",
+      "text": "- ApJL limitations and future observations:",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P055-S001-C01",
+      "text": "- Live Science:",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P055-S001-C02",
+      "text": "https://www.livescience.com/space/astronomy/james-webb-telescope-discovers-earliest-little-red-dot-candidate-yet-just-450-million-years-after-the-big-bang",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P056-S001-C01",
+      "text": "- Nature Astronomy review: https://www.nature.com/articles/s41550-026-02934-2",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    }
+  ]
+}
