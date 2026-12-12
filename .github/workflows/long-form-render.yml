@@ -1,0 +1,53 @@
+name: Long-form review renderer
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic_id:
+        description: Approved topic folder ID
+        required: true
+        type: choice
+        options:
+          - t92b658
+          - t4ff6b5
+          - t4a109e
+      render_review:
+        description: Render both review MP4s after all gates pass
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  long-form:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg and test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip pytest
+      - name: Run long-form unit tests
+        run: python -m pytest -q 05_VIDEO_SCRIPTS/long_form/test_long_form_tools.py
+      - name: Check manifest and render approval gates
+        if: ${{ inputs.render_review }}
+        run: |
+          MANIFEST="05_VIDEO_SCRIPTS/long_form/production_briefs/${{ inputs.topic_id }}/render/long_form_manifest.json"
+          test -f "$MANIFEST"
+          python 05_VIDEO_SCRIPTS/long_form/render.py --manifest "$MANIFEST" --check-only
+          python 05_VIDEO_SCRIPTS/long_form/render.py --manifest "$MANIFEST" --out "review_output/${{ inputs.topic_id }}"
+      - name: Upload review MP4s
+        if: ${{ inputs.render_review }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: long-form-review-${{ inputs.topic_id }}
+          path: review_output/${{ inputs.topic_id }}/*.mp4
+          if-no-files-found: error
+          retention-days: 14
