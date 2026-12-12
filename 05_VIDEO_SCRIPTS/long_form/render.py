@@ -9,7 +9,8 @@ from pathlib import Path
 
 import subtitles
 
-MOTION = {"STATIC_HOLD", "SLOW_PUSH", "SLOW_PULL", "CONTROLLED_PAN_LR", "CONTROLLED_PAN_RL", "CONTROLLED_TILT", "PARALLAX_2P5D", "MAP_REVEAL", "DATA_BUILD", "TIMELINE_BUILD", "LAYER_REVEAL", "SPLIT_COMPARE", "ORBIT_TRACE", "FOCUS_HIGHLIGHT", "PARTICLE_DRIFT_SCHEMATIC", "STEP_REVEAL", "TRACE_REVEAL", "RANGE_HIGHLIGHT"}
+MOTION = {"STATIC_HOLD", "SLOW_PUSH", "SLOW_PULL", "SLOW_DOLLY", "CONTROLLED_PAN_LR", "CONTROLLED_PAN_RL", "CONTROLLED_TILT", "PARALLAX_2P5D", "MAP_REVEAL", "DATA_BUILD", "TIMELINE_BUILD", "LAYER_REVEAL", "SPLIT_COMPARE", "ORBIT_TRACE", "FOCUS_HIGHLIGHT", "PARTICLE_DRIFT_SCHEMATIC", "STEP_REVEAL", "TRACE_REVEAL", "RANGE_HIGHLIGHT", "MATCH_CUT"}
+MOTION_ALIASES = {"SLOW_DOLLY": "SLOW_PUSH", "MATCH_CUT": "STATIC_HOLD"}
 PRECOMPOSED_MOTION = {"PARALLAX_2P5D", "MAP_REVEAL", "DATA_BUILD", "TIMELINE_BUILD", "LAYER_REVEAL", "SPLIT_COMPARE", "ORBIT_TRACE", "FOCUS_HIGHLIGHT", "PARTICLE_DRIFT_SCHEMATIC", "STEP_REVEAL", "TRACE_REVEAL", "RANGE_HIGHLIGHT"}
 TRANSITIONS = {"CUT", "DISSOLVE", "DIP_TO_BLACK"}
 AUDIO_KINDS = {"narration", "music", "ambience", "sfx"}
@@ -18,6 +19,31 @@ TOPIC_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 
 class RenderError(ValueError):
     pass
+
+
+def normalized_motion(token: str) -> str:
+    return MOTION_ALIASES.get(token, token)
+
+
+def validate_scene_motion(scene: dict) -> list[str]:
+    errors = []
+    token = scene.get('motion', 'STATIC_HOLD')
+    media_type = scene.get('media_type', 'image')
+    if token not in MOTION:
+        errors.append(f'unknown motion token: {token}')
+    if media_type not in {'image', 'video'}:
+        errors.append(f'unsupported media_type: {media_type}')
+    if token in PRECOMPOSED_MOTION and media_type != 'video':
+        errors.append(f'{token} requires a pre-rendered video asset; still images cannot perform this graphic animation')
+    return errors
+
+
+def calculate_timeline_duration(scenes: list[dict]) -> float:
+    total = sum(float(scene['duration_sec']) for scene in scenes)
+    for scene in scenes[1:]:
+        if scene.get('transition', 'CUT') == 'DISSOLVE':
+            total -= min(0.6, total / 4, float(scene['duration_sec']) / 4)
+    return total
 
 
 def safe_path(base: Path, value: str) -> Path | None:
@@ -104,8 +130,7 @@ def validate_manifest(doc: dict, base: Path) -> list[str]:
             if path is None or not path.is_file():
                 errors.append(f"{lang}: scene {i} media is missing or unsafe")
                 continue
-            if scene.get("motion", "STATIC_HOLD") not in MOTION:
-                errors.append(f"{lang}: scene {i} has unknown motion token")
+            errors.extend(f"{lang}: scene {i}: {error}" for error in validate_scene_motion(scene))
             if scene.get("transition", "CUT") not in TRANSITIONS:
                 errors.append(f"{lang}: scene {i} has unknown transition")
             if not isinstance(scene.get("duration_sec"), (int, float)) or isinstance(scene["duration_sec"], bool) or scene["duration_sec"] <= 0:
@@ -114,12 +139,12 @@ def validate_manifest(doc: dict, base: Path) -> list[str]:
             if not isinstance(asset_id, str) or not rights_doc or not any(a.get("asset_id") == asset_id and a.get("review_status") == "cleared" and a.get("commercial_use_allowed") is True for a in rights_doc.get("assets", []) if isinstance(a, dict)):
                 errors.append(f"{lang}: scene {i} has no matching cleared rights record")
         if narration_duration and scenes:
-            expected = scene_total
-            for scene in scenes[1:]:
-                if isinstance(scene, dict) and scene.get("transition") == "DISSOLVE" and isinstance(scene.get("duration_sec"), (int, float)):
-                    expected -= min(0.6, expected / 4, float(scene["duration_sec"]) / 4)
-            if abs(expected - narration_duration) > 2.0:
-                errors.append(f"{lang}: scene timeline ({expected:.2f}s after dissolves) must match narration ({narration_duration:.2f}s) within 2s")
+            try:
+                expected = calculate_timeline_duration(scenes)
+                if abs(expected - narration_duration) > 2.0:
+                    errors.append(f"{lang}: scene timeline ({expected:.2f}s after dissolves) must match narration ({narration_duration:.2f}s) within 2s")
+            except (KeyError, TypeError, ValueError):
+                errors.append(f"{lang}: scene timeline contains invalid durations or transition data")
         stems = version.get("audio_stems")
         if not isinstance(stems, list) or not any(isinstance(s, dict) and s.get("kind") == "narration" for s in stems):
             errors.append(f"{lang}: narration audio stem is required")
@@ -152,7 +177,7 @@ def build_video_filter(scenes: list[dict], base: Path) -> str:
         label = f"v{i}"
         duration = float(scene["duration_sec"])
         frames = max(1, round(duration * 30))
-        motion = scene.get("motion", "STATIC_HOLD")
+        motion = normalized_motion(scene.get("motion", "STATIC_HOLD"))
         if scene.get("media_type", "image") == "image" and motion in {"SLOW_PUSH", "SLOW_PULL", "CONTROLLED_PAN_LR", "CONTROLLED_PAN_RL", "CONTROLLED_TILT"}:
             if motion == "SLOW_PUSH":
                 z, x, y = f"min(1+on/{frames}*0.06,1.06)", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
