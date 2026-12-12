@@ -1,6 +1,6 @@
 # THE UNKNOWN FILES — Long-form documentary architecture
 
-**Status:** Stage 2 architecture decision  
+**Status:** Stage 2 architecture accepted; Stage 3 voice selection complete  
 **Scope:** 15–25 minute, 16:9 documentary production for the Turkish and Global channels  
 **Compatibility rule:** The existing 45–60 second Shorts pipeline remains intact and is not repurposed as the long-form renderer.
 
@@ -112,7 +112,7 @@ Keep audio as separate stems until final mix:
 3. Ambience (location/setting-specific).
 4. Sound effects and transition accents.
 
-The mix stage must support narration ducking, fades, gain automation, silence detection, clipping/true-peak checks and final loudness measurement. Music and effects must never obscure speech. Every audio asset needs a source/license record and commercial-use clearance. Do not choose or lock a voice engine in this stage; that is Stage 3 and must include a human-approved voice sample.
+The mix stage must support narration ducking, fades, gain automation, silence detection, clipping/true-peak checks and final loudness measurement. Music and effects must never obscure speech. Every audio asset needs a source/license record and commercial-use clearance. Keep the selected voice tracks language-specific. Stage 3 has selected and human-approved the two narration voices; production generation, commercial-use clearance and final mix remain separate checks. See `docs/STAGE_3_VOICE_STANDARD.md`.
 
 ## 6. Visual production and cinematic treatment
 
