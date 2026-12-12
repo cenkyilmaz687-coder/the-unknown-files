@@ -59,3 +59,8 @@ The existing Stage 3 voice standard says original audio binaries must **not** be
 - [ ] Commercial-use rights and full-length generation capability checked before full narration.
 
 **Current stop point:** waiting only for the two MP3 binaries to become attachable in the conversation. No regeneration is requested unless inspection identifies a defect.
+
+
+## Automated preflight
+
+The non-destructive `05_VIDEO_SCRIPTS/long_form/audio_intake.py` tool now records SHA-256, file size, container, duration, codec, sample rate, channels, bitrate and full-decode status. See [Stage 6 media intake guide](STAGE_6_MEDIA_INTAKE_TOOL.md). This does not replace listening, script comparison, voice identity review or commercial-rights checks.
