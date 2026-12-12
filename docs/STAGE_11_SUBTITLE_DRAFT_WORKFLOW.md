@@ -10,7 +10,15 @@ python 05_VIDEO_SCRIPTS/long_form/subtitle_draft.py --input 05_VIDEO_SCRIPTS/lon
 python 05_VIDEO_SCRIPTS/long_form/subtitle_draft.py --input 05_VIDEO_SCRIPTS/long_form/production_briefs/t92b658/script_en.md --language en --out 05_VIDEO_SCRIPTS/long_form/production_briefs/t92b658/subtitles/draft_en.json
 ```
 
-Repeat for the other topic IDs when their narration is ready.
+The initial untimed drafts have already been generated and committed for all three approved topics:
+
+| Topic | Turkish draft | English draft |
+|---|---:|---:|
+| Wallaby (`t92b658`) | 267 cues | 291 cues |
+| Hera / DART (`t4ff6b5`) | 274 cues | 294 cues |
+| JWST Little Red Dot (`t4a109e`) | 260 cues | 265 cues |
+
+These are draft text segments only; the cue counts are not timing or approval metrics.
 
 ## Important limitations
 
