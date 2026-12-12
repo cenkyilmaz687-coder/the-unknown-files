@@ -17,7 +17,8 @@ THE UNKNOWN FILES is an AI-assisted bilingual documentary project. The active pr
 - **Cost policy:** free tools first. No paid service, model, storage or API plan without the owner's explicit approval.
 
 
-- **Stage 7 — visual production system:** the reusable visual rules, three topic-specific 14-scene plans, shot lists, TR/EN AI-illustration briefs and per-topic rights-register templates are documented. No asset is marked licensed or cleared yet; exact asset acquisition and rights verification remain mandatory.
+- **Stage 7 — visual production system:** complete. Reusable visual rules and three 14-scene topic plans, shot lists, TR/EN illustration briefs and rights-register templates are documented. Asset acquisition and exact-file rights checks remain pending.
+- **Stage 8 — cinematic motion and transitions:** complete at planning/specification level. Shared camera-motion and transition rules plus 14-shot motion plans for all three topics are documented. Actual animation/render implementation is Stage 10.
 
 ## Long-form delivery specification
 
@@ -46,6 +47,7 @@ Each language version is timed independently. Turkish and English narration dura
 - [Stage 6 — audio intake record](docs/STAGE_6_AUDIO_INTAKE.md)
 - [Stage 6 — audio quality-control protocol](docs/STAGE_6_QC_PROTOCOL.md)
 - [Stage 7 — visual production system](docs/STAGE_7_VISUAL_PRODUCTION_SYSTEM.md)
+- [Stage 8 — cinematic motion and transitions](docs/STAGE_8_CINEMATIC_MOTION_SYSTEM.md)
 - [Long-form production workspace](05_VIDEO_SCRIPTS/long_form/README.md)
 
 ## Production boundaries
@@ -65,4 +67,4 @@ The owner has approved Kadir Kayışçı for Turkish and The Global Interpreter 
 
 ## Next work
 
-Complete Stage 6 by receiving and inspecting the two already-generated Wallaby prototype MP3s, then obtain the owner's explicit approval for both languages. Full-length narration remains blocked until both samples are approved. Before full generation, verify commercial-use rights, attribution requirements, account quota and full-length generation access. The first complete pilot must be tested before scaling production.
+Stage 9 — music, ambience, sound effects and audio mix design. Stage 6 remains an independent release gate: the two already-generated Wallaby prototype MP3s still require binary intake, technical/listening QC and explicit owner approval before full-length narration. Before full generation, verify commercial-use rights, attribution requirements, account quota and full-length generation access. The first complete pilot must be tested before scaling production.
