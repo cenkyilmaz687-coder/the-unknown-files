@@ -121,3 +121,8 @@ A topic's Stage 7 visual plan passes only when:
 The reusable visual system and topic-specific visual plans for the three approved topics are documented. Actual media sourcing/generation, per-asset clearance and final visual approval are not yet complete.
 
 **Next:** Stage 8 — implement cinematic movement, camera simulation, shot continuity and transitions without changing the Shorts pipeline.
+
+
+## Asset acquisition execution checklist
+
+The scene-by-scene acquisition and exact-file review procedure is in [Stage 7 asset acquisition checklist](STAGE_7_ASSET_ACQUISITION_CHECKLIST.md). The shared `05_VIDEO_SCRIPTS/long_form/rights_audit.py` tool checks the structure of each topic's rights register and prevents incomplete records from being represented as cleared. Structural success is not a licence verification.
