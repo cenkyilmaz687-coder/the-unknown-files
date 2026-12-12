@@ -1,0 +1,44 @@
+# THE UNKNOWN FILES — Stage 10 Long-Form Renderer
+
+**Status:** Separate long-form FFmpeg renderer, manifest validation, automated tests and manual workflow implemented. Actual programme renders remain blocked until narration approval, exact assets and rights are supplied.
+**Boundary:** This renderer lives under `05_VIDEO_SCRIPTS/long_form/`; it does not import, edit or call the Shorts renderer.
+
+## 1. Runtime
+
+- Python 3.12; FFmpeg and FFprobe installed on the execution host.
+- No paid API, cloud rendering service or proprietary dependency.
+- 1920×1080, 16:9, constant 30 fps, H.264/yuv420p MP4 fast-start.
+- AAC, 48 kHz, stereo.
+- TR and EN rendered as separate timelines; no forced duration matching.
+
+## 2. Manifest contract
+
+Each topic contains `render/long_form_manifest.json`. It declares:
+- `topic_id`, `owner_final_approval` (must remain false until explicit owner approval).
+- `sources_file` and a complete asset-level `rights_register_file`.
+- `versions.tr` and `versions.en`: language-specific narration, two subtitle files (native and alternate), scenes and audio stems.
+- Every scene has a path, duration, visual type, motion token and transition token.
+- Every audio stem has path, kind, gain dB and rights-record ID.
+
+Preflight rejects path traversal, missing files, placeholder source/rights records, uncleared commercial use, unapproved voice status, absent subtitles, unknown motion/transition tokens and invalid durations. A design document or blank template never counts as clearance.
+
+## 3. Render behaviour
+
+- Stills use restrained motion tokens from Stage 8; video clips are normalized to 30 fps and 1080p.
+- Scene sequence is narration-led. Cut is default; cross-dissolve is used only when explicitly declared.
+- Audio is mixed from separate stems. Music is sidechain-ducked under narration; output is limited and loudness-normalized.
+- Both subtitle languages are muxed as selectable MP4 text tracks (`mov_text`), not burned into the master picture.
+- Output is review media only; no YouTube upload/publish action exists.
+
+## 4. Safety gates
+
+- `owner_final_approval` must be true to render release candidates. Preview mode may be used only after all asset, voice and rights checks pass; it does not bypass those checks.
+- `voice_approved` and `voice_commercial_use_allowed` must be true for each version.
+- No unverified visual/audio rights, AI reconstruction disclosure gaps or fake scientific evidence.
+- No binary audio/video files are committed to Git.
+
+## 5. Tests and limits
+
+Unit tests use temporary files and mocked FFmpeg/FFprobe calls. They verify path containment, gates, accepted/rejected manifest tokens, subtitle mapping and output command structure. A real full-length render still needs a host with FFmpeg plus the cleared media package. GitHub Actions workflow is manual-only and does not publish.
+
+**Completion boundary:** Code and tests are implemented; the first real render is not complete until the owner-approved narration, cleared media and a valid manifest are supplied.
