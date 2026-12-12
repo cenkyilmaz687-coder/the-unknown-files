@@ -55,3 +55,22 @@ Full-length narration remains blocked until both samples pass review and the own
 ## Audio storage boundary
 
 The Stage 3 voice standard prohibits committing audio binaries to the Git repository. Keep original MP3s unchanged in approved media/artifact storage; record metadata, hashes, review findings and storage references in Git.
+
+## Stage 7 — visual production system
+
+**Status:** Visual system and three topic-specific visual plans are documented. Media acquisition/generation, asset-level rights clearance and owner visual review remain pending.
+
+Shared standard: [Stage 7 visual production system](../../../docs/STAGE_7_VISUAL_PRODUCTION_SYSTEM.md)
+
+Each topic now has:
+- `storyboard/visual_plan.md` — scene-by-scene visual intent and factual guardrails.
+- `storyboard/shot_list.csv` — stable shot IDs, visual category, movement intent and rights status.
+- `storyboard/visual_prompts_tr.md` and `visual_prompts_en.md` — language-specific production instructions.
+- `assets/rights_register.json` — empty asset-level rights register template; no asset is currently marked cleared.
+
+Topic plans:
+- [Wallaby visual plan](production_briefs/t92b658/storyboard/visual_plan.md)
+- [Hera / DART visual plan](production_briefs/t4ff6b5/storyboard/visual_plan.md)
+- [JWST Little Red Dot visual plan](production_briefs/t4a109e/storyboard/visual_plan.md)
+
+Stage 7 planning does not mean visuals have been generated or licensed. Every asset must pass exact-source rights review. Stage 8 handles cinematic motion and transitions; the Shorts pipeline remains untouched.
