@@ -1,0 +1,30 @@
+{
+  "topic_id": "t92b658",
+  "status": "template_only_no_audio_assets_cleared",
+  "assets": [],
+  "required_fields": [
+    "asset_id",
+    "asset_type",
+    "exact_local_path",
+    "source_page_url",
+    "direct_asset_url",
+    "creator_or_rightsholder",
+    "asset_title",
+    "license_name_and_version",
+    "license_evidence",
+    "access_date",
+    "commercial_use_allowed",
+    "modification_allowed",
+    "attribution_text",
+    "restrictions",
+    "authenticity_class",
+    "review_status"
+  ],
+  "review_status_values": [
+    "unverified",
+    "cleared",
+    "restricted",
+    "rejected"
+  ],
+  "rule": "No music, ambience or SFX is cleared until exact-file commercial-use rights, modification terms, attribution and the local file are verified."
+}
