@@ -2,67 +2,11 @@
   "topic_id": "t4ff6b5",
   "language": "tr",
   "source_type": "script_text_draft_not_final_subtitles",
-  "cue_count": 281,
+  "cue_count": 274,
   "timing_status": "unresolved",
   "cues": [
     {
       "draft_id": "P001-S001-C01",
-      "text": "**Topic ID:** t4ff6b5",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P002-S001-C01",
-      "text": "**Dil:** Türkçe",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P003-S001-C01",
-      "text": "**Format:** 15–25 dakika uzun belgesel",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P004-S001-C01",
-      "text": "**Sürüm:** Stage 5 araştırma taslağı — 12 Aralık 2026",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P005-S001-C01",
-      "text": "**Anlatıcı:** Kadir Kayışçı",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P006-S001-C01",
-      "text": "**Not:** Köşeli parantezli mod ve kaynak işaretleri okunmayacak; görsel notları",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P006-S001-C02",
-      "text": "seslendirme metni değildir.",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P007-S001-C01",
       "text": "Bir uzay aracı, bir asteroide bilerek çarptı.",
       "start_sec": null,
       "end_sec": null,
@@ -70,7 +14,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P007-S002-C01",
+      "draft_id": "P001-S002-C01",
       "text": "Amaç onu yok etmek değildi.",
       "start_sec": null,
       "end_sec": null,
@@ -78,7 +22,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P007-S003-C01",
+      "draft_id": "P001-S003-C01",
       "text": "Amaç, uzaydaki hareketini değiştirmenin mümkün olup olmadığını ölçmekti.",
       "start_sec": null,
       "end_sec": null,
@@ -86,7 +30,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P007-S004-C01",
+      "draft_id": "P001-S004-C01",
       "text": "Deney başarılı oldu.",
       "start_sec": null,
       "end_sec": null,
@@ -94,7 +38,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P007-S005-C01",
+      "draft_id": "P001-S005-C01",
       "text": "Fakat yıllar boyunca önemli bir soru cevapsız kaldı: Çarpışma, asteroidin",
       "start_sec": null,
       "end_sec": null,
@@ -102,7 +46,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P007-S005-C02",
+      "draft_id": "P001-S005-C02",
       "text": "kendisine tam olarak ne yaptı?",
       "start_sec": null,
       "end_sec": null,
@@ -110,7 +54,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P008-S001-C01",
+      "draft_id": "P002-S001-C01",
       "text": "2026 yılının kasım ayında, Avrupa Uzay Ajansı'nın Hera uzay aracı, bu soruya ilk",
       "start_sec": null,
       "end_sec": null,
@@ -118,7 +62,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P008-S001-C02",
+      "draft_id": "P002-S001-C02",
       "text": "yakın cevaplardan birini getiren görüntüleri paylaştı.",
       "start_sec": null,
       "end_sec": null,
@@ -126,7 +70,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P008-S002-C01",
+      "draft_id": "P002-S002-C01",
       "text": "Görüntülerde, NASA'nın 2022'de hedef aldığı Dimorphos'un çarpılan yüzünde,",
       "start_sec": null,
       "end_sec": null,
@@ -134,7 +78,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P008-S002-C02",
+      "draft_id": "P002-S002-C02",
       "text": "neredeyse bütün o yüzü kaplayan stadyum büyüklüğünde bir krater görülüyordu.",
       "start_sec": null,
       "end_sec": null,
@@ -142,7 +86,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P008-S003-C01",
+      "draft_id": "P002-S003-C01",
       "text": "Ayrıca ikili asteroid sisteminin çevresinde yüzlerce kaya parçası tespit",
       "start_sec": null,
       "end_sec": null,
@@ -150,7 +94,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P008-S003-C02",
+      "draft_id": "P002-S003-C02",
       "text": "edilmişti.",
       "start_sec": null,
       "end_sec": null,
@@ -158,7 +102,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P009-S001-C01",
+      "draft_id": "P003-S001-C01",
       "text": "Bu, uzayda bir taşın üzerinde oluşmuş sıradan bir çukurdan çok daha fazlasıydı.",
       "start_sec": null,
       "end_sec": null,
@@ -166,7 +110,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P009-S002-C01",
+      "draft_id": "P003-S002-C01",
       "text": "Çünkü Dimorphos, daha büyük bir asteroid olan Didymos'un çevresinde dolanan küçük",
       "start_sec": null,
       "end_sec": null,
@@ -174,7 +118,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P009-S002-C02",
+      "draft_id": "P003-S002-C02",
       "text": "bir gökcismi.",
       "start_sec": null,
       "end_sec": null,
@@ -182,7 +126,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P009-S003-C01",
+      "draft_id": "P003-S003-C01",
       "text": "DART görevi, bu küçük uydunun yörüngesini değiştirerek kinetik çarpma yöntemini",
       "start_sec": null,
       "end_sec": null,
@@ -190,7 +134,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P009-S003-C02",
+      "draft_id": "P003-S003-C02",
       "text": "sınamıştı.",
       "start_sec": null,
       "end_sec": null,
@@ -198,7 +142,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P009-S004-C01",
+      "draft_id": "P003-S004-C01",
       "text": "Şimdi Hera, çarpmanın ardından asteroidin yüzeyinde ve hareketinde neler",
       "start_sec": null,
       "end_sec": null,
@@ -206,7 +150,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P009-S004-C02",
+      "draft_id": "P003-S004-C02",
       "text": "yaşandığını anlamaya çalışıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -214,7 +158,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P010-S001-C01",
+      "draft_id": "P004-S001-C01",
       "text": "Fakat burada bir yanlış anlaşılmayı baştan düzeltelim: Dimorphos Dünya'ya çarpma",
       "start_sec": null,
       "end_sec": null,
@@ -222,7 +166,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P010-S001-C02",
+      "draft_id": "P004-S001-C02",
       "text": "rotasında değildi.",
       "start_sec": null,
       "end_sec": null,
@@ -230,7 +174,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P010-S002-C01",
+      "draft_id": "P004-S002-C01",
       "text": "Bu görev, Dünya'yı tehdit eden bir asteroidi son anda durdurmak için yapılmadı.",
       "start_sec": null,
       "end_sec": null,
@@ -238,7 +182,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P010-S003-C01",
+      "draft_id": "P004-S003-C01",
       "text": "Kontrollü bir bilimsel deneydi.",
       "start_sec": null,
       "end_sec": null,
@@ -246,7 +190,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P010-S004-C01",
+      "draft_id": "P004-S004-C01",
       "text": "Bilim insanları, gelecekte gerçekten tehlike oluşturabilecek bir gökcismi için",
       "start_sec": null,
       "end_sec": null,
@@ -254,7 +198,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P010-S004-C02",
+      "draft_id": "P004-S004-C02",
       "text": "böyle bir yöntemin işe yarayıp yaramayacağını anlamak istiyordu.",
       "start_sec": null,
       "end_sec": null,
@@ -262,7 +206,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P011-S001-C01",
+      "draft_id": "P005-S001-C01",
       "text": "Bu belgeselde DART'ın neden yapıldığını, çarpmanın yörüngeyi nasıl değiştirdiğini,",
       "start_sec": null,
       "end_sec": null,
@@ -270,7 +214,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P011-S001-C02",
+      "draft_id": "P005-S001-C02",
       "text": "Hera'nın 2026'da neler gördüğünü ve hâlâ hangi soruların cevapsız kaldığını",
       "start_sec": null,
       "end_sec": null,
@@ -278,7 +222,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P011-S001-C03",
+      "draft_id": "P005-S001-C03",
       "text": "inceleyeceğiz.",
       "start_sec": null,
       "end_sec": null,
@@ -286,7 +230,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P011-S002-C01",
+      "draft_id": "P005-S002-C01",
       "text": "Çünkü bir asteroidin hareketini değiştirmek ile onun iç yapısını anlamak aynı şey",
       "start_sec": null,
       "end_sec": null,
@@ -294,7 +238,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P011-S002-C02",
+      "draft_id": "P005-S002-C02",
       "text": "değil.",
       "start_sec": null,
       "end_sec": null,
@@ -302,7 +246,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P012-S001-C01",
+      "draft_id": "P006-S001-C01",
       "text": "Önce hedefi tanıyalım.",
       "start_sec": null,
       "end_sec": null,
@@ -310,7 +254,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P012-S002-C01",
+      "draft_id": "P006-S002-C01",
       "text": "Didymos, yaklaşık 730 metre çapında daha büyük bir asteroiddir.",
       "start_sec": null,
       "end_sec": null,
@@ -318,7 +262,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P012-S003-C01",
+      "draft_id": "P006-S003-C01",
       "text": "Dimorphos ise yaklaşık 151 metre çapındaki daha küçük eşlikçisidir.",
       "start_sec": null,
       "end_sec": null,
@@ -326,7 +270,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P012-S004-C01",
+      "draft_id": "P006-S004-C01",
       "text": "Dimorphos, Didymos'un çevresinde dolanır.",
       "start_sec": null,
       "end_sec": null,
@@ -334,7 +278,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P012-S005-C01",
+      "draft_id": "P006-S005-C01",
       "text": "Bu nedenle bilim insanları bu sistemi ikili asteroid sistemi olarak tanımlar.",
       "start_sec": null,
       "end_sec": null,
@@ -342,7 +286,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S001-C01",
+      "draft_id": "P007-S001-C01",
       "text": "Bu ayrım önemli.",
       "start_sec": null,
       "end_sec": null,
@@ -350,7 +294,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S002-C01",
+      "draft_id": "P007-S002-C01",
       "text": "DART, Güneş çevresinde tek başına ilerleyen bir asteroidi doğrudan başka bir yöne",
       "start_sec": null,
       "end_sec": null,
@@ -358,7 +302,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S002-C02",
+      "draft_id": "P007-S002-C02",
       "text": "çevirmedi.",
       "start_sec": null,
       "end_sec": null,
@@ -366,7 +310,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S003-C01",
+      "draft_id": "P007-S003-C01",
       "text": "İki cisimden oluşan bir sistemde, küçük olanın büyük olan çevresindeki yörünge",
       "start_sec": null,
       "end_sec": null,
@@ -374,7 +318,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S003-C02",
+      "draft_id": "P007-S003-C02",
       "text": "hareketini değiştirdi.",
       "start_sec": null,
       "end_sec": null,
@@ -382,7 +326,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S004-C01",
+      "draft_id": "P007-S004-C01",
       "text": "Bu değişim, Dünya'dan teleskoplarla ölçülebiliyordu.",
       "start_sec": null,
       "end_sec": null,
@@ -390,7 +334,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S005-C01",
+      "draft_id": "P007-S005-C01",
       "text": "Böylece uzay aracının çarpmasının etkisi, gökcismiyle ilgili gözlemler üzerinden",
       "start_sec": null,
       "end_sec": null,
@@ -398,7 +342,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S005-C02",
+      "draft_id": "P007-S005-C02",
       "text": "değerlendirilebildi.",
       "start_sec": null,
       "end_sec": null,
@@ -406,7 +350,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S001-C01",
+      "draft_id": "P008-S001-C01",
       "text": "Dimorphos'un yaklaşık 151 metre çapında olması, onu küçük ama gezegen savunması",
       "start_sec": null,
       "end_sec": null,
@@ -414,7 +358,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S001-C02",
+      "draft_id": "P008-S001-C02",
       "text": "araştırmaları açısından önemli bir hedef hâline getiriyor.",
       "start_sec": null,
       "end_sec": null,
@@ -422,7 +366,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S002-C01",
+      "draft_id": "P008-S002-C01",
       "text": "Bir asteroidin yüzeyine çarpmanın ne kadar etkili olacağı, yalnızca uzay aracının",
       "start_sec": null,
       "end_sec": null,
@@ -430,7 +374,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S002-C02",
+      "draft_id": "P008-S002-C02",
       "text": "kütlesine ve hızına bağlı değildir.",
       "start_sec": null,
       "end_sec": null,
@@ -438,7 +382,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S003-C01",
+      "draft_id": "P008-S003-C01",
       "text": "Asteroidin kütlesi, yoğunluğu, iç yapısı, yüzeyindeki kaya ve toz miktarı da",
       "start_sec": null,
       "end_sec": null,
@@ -446,7 +390,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S003-C02",
+      "draft_id": "P008-S003-C02",
       "text": "sonucu etkiler.",
       "start_sec": null,
       "end_sec": null,
@@ -454,7 +398,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S004-C01",
+      "draft_id": "P008-S004-C01",
       "text": "Aynı büyüklükte iki gökcismi, farklı iç yapılara sahipse çarpmaya farklı tepkiler",
       "start_sec": null,
       "end_sec": null,
@@ -462,7 +406,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S004-C02",
+      "draft_id": "P008-S004-C02",
       "text": "verebilir.",
       "start_sec": null,
       "end_sec": null,
@@ -470,7 +414,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P015-S001-C01",
+      "draft_id": "P009-S001-C01",
       "text": "İşte Hera'nın görevi burada başlıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -478,7 +422,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P015-S002-C01",
+      "draft_id": "P009-S002-C01",
       "text": "DART bize yörünge değiştirmenin mümkün olduğunu gösterdi.",
       "start_sec": null,
       "end_sec": null,
@@ -486,7 +430,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P015-S003-C01",
+      "draft_id": "P009-S003-C01",
       "text": "Hera ise bu değişimin fiziksel nedenlerini ve asteroidin çarpma sonrasında nasıl",
       "start_sec": null,
       "end_sec": null,
@@ -494,7 +438,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P015-S003-C02",
+      "draft_id": "P009-S003-C02",
       "text": "bir hâle geldiğini daha yakından incelemek için gönderildi.",
       "start_sec": null,
       "end_sec": null,
@@ -502,7 +446,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P015-S004-C01",
+      "draft_id": "P009-S004-C01",
       "text": "Bir anlamda DART deneyin kendisiydi; Hera ise olay yerini inceleyen araştırma",
       "start_sec": null,
       "end_sec": null,
@@ -510,7 +454,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P015-S004-C02",
+      "draft_id": "P009-S004-C02",
       "text": "ekibi.",
       "start_sec": null,
       "end_sec": null,
@@ -518,7 +462,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P016-S001-C01",
+      "draft_id": "P010-S001-C01",
       "text": "NASA'nın Double Asteroid Redirection Test, yani DART görevi, 26 Eylül 2022'de",
       "start_sec": null,
       "end_sec": null,
@@ -526,7 +470,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P016-S001-C02",
+      "draft_id": "P010-S001-C02",
       "text": "Dimorphos'a çarptı.",
       "start_sec": null,
       "end_sec": null,
@@ -534,7 +478,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P016-S002-C01",
+      "draft_id": "P010-S002-C01",
       "text": "Görevin temel amacı, bir uzay aracının kinetik çarpma yoluyla bir asteroidin",
       "start_sec": null,
       "end_sec": null,
@@ -542,7 +486,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P016-S002-C02",
+      "draft_id": "P010-S002-C02",
       "text": "hareketini değiştirip değiştiremeyeceğini sınamaktı.",
       "start_sec": null,
       "end_sec": null,
@@ -550,7 +494,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P016-S003-C01",
+      "draft_id": "P010-S003-C01",
       "text": "Kinetik çarpma yönteminde uzay aracı, hedef gökcismine yüksek hızla çarpar.",
       "start_sec": null,
       "end_sec": null,
@@ -558,7 +502,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P016-S004-C01",
+      "draft_id": "P010-S004-C01",
       "text": "Bu çarpışma, gökcismine momentum aktarır ve hareketinde küçük bir değişiklik",
       "start_sec": null,
       "end_sec": null,
@@ -566,7 +510,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P016-S004-C02",
+      "draft_id": "P010-S004-C02",
       "text": "yaratabilir.",
       "start_sec": null,
       "end_sec": null,
@@ -574,7 +518,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P017-S001-C01",
+      "draft_id": "P011-S001-C01",
       "text": "Çarpışmadan önce Dimorphos'un Didymos çevresindeki yörünge süresi yaklaşık on bir",
       "start_sec": null,
       "end_sec": null,
@@ -582,7 +526,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P017-S001-C02",
+      "draft_id": "P011-S001-C02",
       "text": "saat elli beş dakikaydı.",
       "start_sec": null,
       "end_sec": null,
@@ -590,7 +534,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P017-S002-C01",
+      "draft_id": "P011-S002-C01",
       "text": "Çarpışmadan sonra bu süre yaklaşık otuz üç dakika kısaldı.",
       "start_sec": null,
       "end_sec": null,
@@ -598,7 +542,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P017-S003-C01",
+      "draft_id": "P011-S003-C01",
       "text": "Bu sonuç, NASA'nın başlangıçta başarı için belirlediği minimum değişim eşiğini",
       "start_sec": null,
       "end_sec": null,
@@ -606,7 +550,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P017-S003-C02",
+      "draft_id": "P011-S003-C02",
       "text": "fazlasıyla aştı.",
       "start_sec": null,
       "end_sec": null,
@@ -614,7 +558,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P017-S004-C01",
+      "draft_id": "P011-S004-C01",
       "text": "Ölçüm, Dünya'daki teleskop gözlemleriyle yapıldı; araştırmacılar iki asteroidin",
       "start_sec": null,
       "end_sec": null,
@@ -622,7 +566,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P017-S004-C02",
+      "draft_id": "P011-S004-C02",
       "text": "birbirlerine göre hareketindeki değişimi takip etti.",
       "start_sec": null,
       "end_sec": null,
@@ -630,7 +574,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S001-C01",
+      "draft_id": "P012-S001-C01",
       "text": "Burada sık yapılan bir karışıklık var.",
       "start_sec": null,
       "end_sec": null,
@@ -638,7 +582,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S002-C01",
+      "draft_id": "P012-S002-C01",
       "text": "Otuz üç dakikalık değişim, Didymos-Dimorphos sisteminin Güneş çevresindeki",
       "start_sec": null,
       "end_sec": null,
@@ -646,7 +590,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S002-C02",
+      "draft_id": "P012-S002-C02",
       "text": "yörüngesinin otuz üç dakika değiştiği anlamına gelmiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -654,7 +598,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S003-C01",
+      "draft_id": "P012-S003-C01",
       "text": "Ölçülen temel sonuç, Dimorphos'un Didymos çevresindeki dolanma süresinin",
       "start_sec": null,
       "end_sec": null,
@@ -662,7 +606,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S003-C02",
+      "draft_id": "P012-S003-C02",
       "text": "kısalmasıydı.",
       "start_sec": null,
       "end_sec": null,
@@ -670,7 +614,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S004-C01",
+      "draft_id": "P012-S004-C01",
       "text": "İki yörüngeyi birbirine karıştırmamak gerekiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -678,7 +622,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S001-C01",
+      "draft_id": "P013-S001-C01",
       "text": "Çarpışmanın etkisi yalnızca uzay aracının doğrudan ittiği kuvvetten ibaret",
       "start_sec": null,
       "end_sec": null,
@@ -686,7 +630,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S001-C02",
+      "draft_id": "P013-S001-C02",
       "text": "değildi.",
       "start_sec": null,
       "end_sec": null,
@@ -694,7 +638,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S002-C01",
+      "draft_id": "P013-S002-C01",
       "text": "Çarpma sırasında yüzeyden kaya ve toz parçaları uzaya savruldu.",
       "start_sec": null,
       "end_sec": null,
@@ -702,7 +646,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S003-C01",
+      "draft_id": "P013-S003-C01",
       "text": "Bu malzeme bir yönde uzaklaşırken asteroid üzerinde ters yönde ek bir tepki",
       "start_sec": null,
       "end_sec": null,
@@ -710,7 +654,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S003-C02",
+      "draft_id": "P013-S003-C02",
       "text": "oluşturdu.",
       "start_sec": null,
       "end_sec": null,
@@ -718,7 +662,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S004-C01",
+      "draft_id": "P013-S004-C01",
       "text": "Bilim insanlarının ejecta recoil, yani fırlatılan malzemenin geri tepmesi dediği",
       "start_sec": null,
       "end_sec": null,
@@ -726,7 +670,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S004-C02",
+      "draft_id": "P013-S004-C02",
       "text": "bu etki, momentum aktarımını artırdı.",
       "start_sec": null,
       "end_sec": null,
@@ -734,7 +678,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S005-C01",
+      "draft_id": "P013-S005-C01",
       "text": "Bir balondan hava çıktığında balonun ters yöne hareket etmesine benzer; ancak",
       "start_sec": null,
       "end_sec": null,
@@ -742,7 +686,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S005-C02",
+      "draft_id": "P013-S005-C02",
       "text": "burada süreç, asteroid yüzeyinden kopan malzemenin hareketiyle açıklanır.",
       "start_sec": null,
       "end_sec": null,
@@ -750,7 +694,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P020-S001-C01",
+      "draft_id": "P014-S001-C01",
       "text": "DART böylece kinetik çarpma yönteminin gerçek bir asteroid sistemi üzerinde",
       "start_sec": null,
       "end_sec": null,
@@ -758,7 +702,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P020-S001-C02",
+      "draft_id": "P014-S001-C02",
       "text": "ölçülebilir yörünge değişikliği oluşturabileceğini gösterdi.",
       "start_sec": null,
       "end_sec": null,
@@ -766,7 +710,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P020-S002-C01",
+      "draft_id": "P014-S002-C01",
       "text": "Ancak bir deneyin başarılı olması, yöntemin her asteroid için aynı sonucu vereceği",
       "start_sec": null,
       "end_sec": null,
@@ -774,7 +718,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P020-S002-C02",
+      "draft_id": "P014-S002-C02",
       "text": "anlamına gelmez.",
       "start_sec": null,
       "end_sec": null,
@@ -782,7 +726,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P020-S003-C01",
+      "draft_id": "P014-S003-C01",
       "text": "Farklı kütle, yapı ve yüzey özellikleri farklı sonuçlar doğurabilir.",
       "start_sec": null,
       "end_sec": null,
@@ -790,7 +734,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P020-S004-C01",
+      "draft_id": "P014-S004-C01",
       "text": "Hera'nın önemi de bu belirsizlikleri azaltmaya çalışmasında yatıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -798,7 +742,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P021-S001-C01",
+      "draft_id": "P015-S001-C01",
       "text": "Yörüngedeki değişikliği Dünya'dan ölçmek mümkündü.",
       "start_sec": null,
       "end_sec": null,
@@ -806,7 +750,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P021-S002-C01",
+      "draft_id": "P015-S002-C01",
       "text": "Fakat asteroidin yüzeyinde ne olduğunu anlamak çok daha zordu.",
       "start_sec": null,
       "end_sec": null,
@@ -814,7 +758,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P021-S003-C01",
+      "draft_id": "P015-S003-C01",
       "text": "Dimorphos küçük, düzensiz şekilli ve çok uzakta.",
       "start_sec": null,
       "end_sec": null,
@@ -822,7 +766,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P021-S004-C01",
+      "draft_id": "P015-S004-C01",
       "text": "Dünya'dan alınan ışık ölçümleri, iki cismin hareketi hakkında bilgi verebilir;",
       "start_sec": null,
       "end_sec": null,
@@ -830,7 +774,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P021-S004-C02",
+      "draft_id": "P015-S004-C02",
       "text": "ancak çarpmanın oluşturduğu kraterin biçimini, yüzeydeki kaya dağılımını veya",
       "start_sec": null,
       "end_sec": null,
@@ -838,7 +782,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P021-S004-C03",
+      "draft_id": "P015-S004-C03",
       "text": "asteroidin iç yapısını ayrıntılı biçimde gösteremez.",
       "start_sec": null,
       "end_sec": null,
@@ -846,7 +790,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P022-S001-C01",
+      "draft_id": "P016-S001-C01",
       "text": "DART'ın çarpmasından sonra bilim insanları, Dimorphos'un bir krater oluşturup",
       "start_sec": null,
       "end_sec": null,
@@ -854,7 +798,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P022-S001-C02",
+      "draft_id": "P016-S001-C02",
       "text": "oluşturmadığını, şeklinin değişip değişmediğini veya yüzeyinin büyük ölçüde aynı",
       "start_sec": null,
       "end_sec": null,
@@ -862,7 +806,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P022-S001-C03",
+      "draft_id": "P016-S001-C03",
       "text": "kalıp kalmadığını tartışıyordu.",
       "start_sec": null,
       "end_sec": null,
@@ -870,7 +814,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P022-S002-C01",
+      "draft_id": "P016-S002-C01",
       "text": "Bir çarpma, küçük bir çukur oluşturabilir.",
       "start_sec": null,
       "end_sec": null,
@@ -878,7 +822,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P022-S003-C01",
+      "draft_id": "P016-S003-C01",
       "text": "Ancak gökcismi gevşek biçimde bir arada duran kaya ve toz yığınından oluşuyorsa,",
       "start_sec": null,
       "end_sec": null,
@@ -886,7 +830,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P022-S003-C02",
+      "draft_id": "P016-S003-C02",
       "text": "sonuç çok daha geniş bir şekil değişikliği de olabilir.",
       "start_sec": null,
       "end_sec": null,
@@ -894,7 +838,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S001-C01",
+      "draft_id": "P017-S001-C01",
       "text": "Hera'nın yaklaşımı bu nedenle farklı.",
       "start_sec": null,
       "end_sec": null,
@@ -902,7 +846,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S002-C01",
+      "draft_id": "P017-S002-C01",
       "text": "Uzay aracı, asteroid sistemine giderek kameralar ve bilimsel araçlarla yakından",
       "start_sec": null,
       "end_sec": null,
@@ -910,7 +854,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S002-C02",
+      "draft_id": "P017-S002-C02",
       "text": "gözlem yapıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -918,7 +862,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S003-C01",
+      "draft_id": "P017-S003-C01",
       "text": "2026 kasımında yayımlanan ilk görüntüler, Dimorphos'un çarpılan yüzünün geniş",
       "start_sec": null,
       "end_sec": null,
@@ -926,7 +870,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S003-C02",
+      "draft_id": "P017-S003-C02",
       "text": "ölçüde düzleştiğini ve stadyum büyüklüğünde bir çarpma yapısının ortaya çıktığını",
       "start_sec": null,
       "end_sec": null,
@@ -934,7 +878,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S003-C03",
+      "draft_id": "P017-S003-C03",
       "text": "gösterdi.",
       "start_sec": null,
       "end_sec": null,
@@ -942,7 +886,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S004-C01",
+      "draft_id": "P017-S004-C01",
       "text": "ESA'nın açıklamasına göre bu yapı, asteroidin çarpılan yüzünün neredeyse tamamı",
       "start_sec": null,
       "end_sec": null,
@@ -950,7 +894,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S004-C02",
+      "draft_id": "P017-S004-C02",
       "text": "boyunca uzanıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -958,7 +902,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P024-S001-C01",
+      "draft_id": "P018-S001-C01",
       "text": "Bu benzetmenin tam bir krater çapı ölçümü olmadığını vurgulamak gerekiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -966,7 +910,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P024-S002-C01",
+      "draft_id": "P018-S002-C01",
       "text": "\"Stadyum büyüklüğünde\" ifadesi, görüntüdeki yapının ölçeğini anlatan bir",
       "start_sec": null,
       "end_sec": null,
@@ -974,7 +918,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P024-S002-C02",
+      "draft_id": "P018-S002-C02",
       "text": "karşılaştırma.",
       "start_sec": null,
       "end_sec": null,
@@ -982,7 +926,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P024-S003-C01",
+      "draft_id": "P018-S003-C01",
       "text": "Bu aşamada bunu kesin metre cinsinden ölçülmüş bir krater çapı gibi sunmayacağız.",
       "start_sec": null,
       "end_sec": null,
@@ -990,7 +934,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P025-S001-C01",
+      "draft_id": "P019-S001-C01",
       "text": "Ayrıca görüntüler, Dimorphos'un her yerinin aynı şekilde değiştiğini göstermiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -998,7 +942,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P025-S002-C01",
+      "draft_id": "P019-S002-C01",
       "text": "ESA, çarpılmayan diğer bölgelerdeki kaya alanlarının DART'ın 2022 görüntülerine",
       "start_sec": null,
       "end_sec": null,
@@ -1006,7 +950,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P025-S002-C02",
+      "draft_id": "P019-S002-C02",
       "text": "kıyasla büyük ölçüde benzer göründüğünü belirtiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1014,7 +958,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P025-S003-C01",
+      "draft_id": "P019-S003-C01",
       "text": "Bu ayrıntı önemli: çarpışmanın etkisi, bütün küçük asteroidi tek tip biçimde",
       "start_sec": null,
       "end_sec": null,
@@ -1022,7 +966,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P025-S003-C02",
+      "draft_id": "P019-S003-C02",
       "text": "yeniden şekillendirmiş gibi anlatılmamalı.",
       "start_sec": null,
       "end_sec": null,
@@ -1030,7 +974,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P026-S001-C01",
+      "draft_id": "P020-S001-C01",
       "text": "Hera'nın 7 Kasım 2026 tarihinde aldığı görüntüler, kasım sonunda kamuoyuyla",
       "start_sec": null,
       "end_sec": null,
@@ -1038,7 +982,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P026-S001-C02",
+      "draft_id": "P020-S001-C02",
       "text": "paylaşıldı.",
       "start_sec": null,
       "end_sec": null,
@@ -1046,7 +990,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P026-S002-C01",
+      "draft_id": "P020-S002-C01",
       "text": "JAXA'nın Hera-Japan proje açıklaması, görüntülerin Dimorphos'un hem DART",
       "start_sec": null,
       "end_sec": null,
@@ -1054,7 +998,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P026-S002-C02",
+      "draft_id": "P020-S002-C02",
       "text": "tarafından vurulan tarafını hem de karşı tarafını gösterdiğini belirtiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1062,7 +1006,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P026-S003-C01",
+      "draft_id": "P020-S003-C01",
       "text": "Böylece araştırmacılar, çarpmanın görüldüğü yüz ile diğer bölgeyi",
       "start_sec": null,
       "end_sec": null,
@@ -1070,7 +1014,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P026-S003-C02",
+      "draft_id": "P020-S003-C02",
       "text": "karşılaştırabildi.",
       "start_sec": null,
       "end_sec": null,
@@ -1078,7 +1022,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P027-S001-C01",
+      "draft_id": "P021-S001-C01",
       "text": "ESA'nın yayımladığı açıklamaya göre Dimorphos'un çarpılan yüzü, neredeyse bütün",
       "start_sec": null,
       "end_sec": null,
@@ -1086,7 +1030,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P027-S001-C02",
+      "draft_id": "P021-S001-C02",
       "text": "yüzü kaplayan bir kraterle düzleşmiş görünüyordu.",
       "start_sec": null,
       "end_sec": null,
@@ -1094,7 +1038,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P027-S002-C01",
+      "draft_id": "P021-S002-C01",
       "text": "Araştırmacılar ayrıca asteroidin düzensiz biçimde takla atar gibi döndüğünü",
       "start_sec": null,
       "end_sec": null,
@@ -1102,7 +1046,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P027-S002-C02",
+      "draft_id": "P021-S002-C02",
       "text": "bildirdi.",
       "start_sec": null,
       "end_sec": null,
@@ -1110,7 +1054,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P027-S003-C01",
+      "draft_id": "P021-S003-C01",
       "text": "Bu hareket, çarpmanın yalnızca yüzeyde bir iz bırakmadığını, küçük uydunun dönme",
       "start_sec": null,
       "end_sec": null,
@@ -1118,7 +1062,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P027-S003-C02",
+      "draft_id": "P021-S003-C02",
       "text": "durumunu da etkilediğini düşündürüyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1126,7 +1070,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S001-C01",
+      "draft_id": "P022-S001-C01",
       "text": "Bir diğer şaşırtıcı bulgu, ikili asteroid sisteminin çevresindeki kaya",
       "start_sec": null,
       "end_sec": null,
@@ -1134,7 +1078,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S001-C02",
+      "draft_id": "P022-S001-C02",
       "text": "parçalarıydı.",
       "start_sec": null,
       "end_sec": null,
@@ -1142,7 +1086,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S002-C01",
+      "draft_id": "P022-S002-C01",
       "text": "ESA, birkaç metre büyüklüğünde yüzlerce kaya parçasının sistem çevresinde",
       "start_sec": null,
       "end_sec": null,
@@ -1150,7 +1094,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S002-C02",
+      "draft_id": "P022-S002-C02",
       "text": "bulunduğunu bildirdi.",
       "start_sec": null,
       "end_sec": null,
@@ -1158,7 +1102,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S003-C01",
+      "draft_id": "P022-S003-C01",
       "text": "Bu parçaların tümünün kesin olarak DART çarpmasıyla oluştuğunu söylemek için",
       "start_sec": null,
       "end_sec": null,
@@ -1166,7 +1110,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S003-C02",
+      "draft_id": "P022-S003-C02",
       "text": "erken.",
       "start_sec": null,
       "end_sec": null,
@@ -1174,7 +1118,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S004-C01",
+      "draft_id": "P022-S004-C01",
       "text": "Kayaların kaynağı, hareketleri ve sistem içindeki uzun vadeli davranışları daha",
       "start_sec": null,
       "end_sec": null,
@@ -1182,7 +1126,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S004-C02",
+      "draft_id": "P022-S004-C02",
       "text": "ayrıntılı incelenmeli.",
       "start_sec": null,
       "end_sec": null,
@@ -1190,7 +1134,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P029-S001-C01",
+      "draft_id": "P023-S001-C01",
       "text": "JAXA'nın açıklamasında, Hera üzerindeki HyperScout-H aracının farklı dalga",
       "start_sec": null,
       "end_sec": null,
@@ -1198,7 +1142,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P029-S001-C02",
+      "draft_id": "P023-S001-C02",
       "text": "boylarında gözlem yapabildiği ve TIRI adlı termal kızılötesi kameranın asteroid",
       "start_sec": null,
       "end_sec": null,
@@ -1206,7 +1150,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P029-S001-C03",
+      "draft_id": "P023-S001-C03",
       "text": "sisteminin sıcaklık özelliklerini inceleyebildiği belirtiliyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1214,7 +1158,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P029-S002-C01",
+      "draft_id": "P023-S002-C01",
       "text": "TIRI, görünür ışıkta gölgede kalan veya gece tarafında bulunan yüzeylerin termal",
       "start_sec": null,
       "end_sec": null,
@@ -1222,7 +1166,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P029-S002-C02",
+      "draft_id": "P023-S002-C02",
       "text": "özelliklerini araştırmaya yardımcı oluyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1230,7 +1174,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P029-S003-C01",
+      "draft_id": "P023-S003-C01",
       "text": "Bu, yalnızca fotoğraf çekmekten daha fazlası: yüzeyin nasıl davrandığına ilişkin",
       "start_sec": null,
       "end_sec": null,
@@ -1238,7 +1182,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P029-S003-C02",
+      "draft_id": "P023-S003-C02",
       "text": "farklı türde veri toplamak demek.",
       "start_sec": null,
       "end_sec": null,
@@ -1246,7 +1190,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P030-S001-C01",
+      "draft_id": "P024-S001-C01",
       "text": "Hera'nın ilk gözlemleri, görevin tamamlandığı anlamına gelmiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1254,7 +1198,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P030-S002-C01",
+      "draft_id": "P024-S002-C01",
       "text": "ESA'nın kasım sonundaki açıklamasında uzay aracının asteroidlerden yaklaşık yirmi",
       "start_sec": null,
       "end_sec": null,
@@ -1262,7 +1206,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P030-S002-C02",
+      "draft_id": "P024-S002-C02",
       "text": "beş ila otuz kilometre uzakta çalıştığı ve daha yakın gözlemlerin planlandığı",
       "start_sec": null,
       "end_sec": null,
@@ -1270,7 +1214,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P030-S002-C03",
+      "draft_id": "P024-S002-C03",
       "text": "belirtiliyordu.",
       "start_sec": null,
       "end_sec": null,
@@ -1278,7 +1222,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P030-S003-C01",
+      "draft_id": "P024-S003-C01",
       "text": "Daha sonraki aşamalarda iki küçük CubeSat'ın sisteme gönderilmesi ve asteroidin iç",
       "start_sec": null,
       "end_sec": null,
@@ -1286,7 +1230,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P030-S003-C02",
+      "draft_id": "P024-S003-C02",
       "text": "yapısının radar gibi yöntemlerle incelenmesi planlanmıştı.",
       "start_sec": null,
       "end_sec": null,
@@ -1294,7 +1238,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P030-S004-C01",
+      "draft_id": "P024-S004-C01",
       "text": "12 Aralık 2026 itibarıyla bu gelecek planlarını tamamlanmış sonuç gibi",
       "start_sec": null,
       "end_sec": null,
@@ -1302,7 +1246,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P030-S004-C02",
+      "draft_id": "P024-S004-C02",
       "text": "anlatamayız.",
       "start_sec": null,
       "end_sec": null,
@@ -1310,7 +1254,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S001-C01",
+      "draft_id": "P025-S001-C01",
       "text": "Bir asteroidin dışarıdan görünen biçimi, iç yapısını tek başına anlatmaz.",
       "start_sec": null,
       "end_sec": null,
@@ -1318,7 +1262,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S002-C01",
+      "draft_id": "P025-S002-C01",
       "text": "Dimorphos sağlam, yekpare bir kaya olabilir mi?",
       "start_sec": null,
       "end_sec": null,
@@ -1326,7 +1270,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S003-C01",
+      "draft_id": "P025-S003-C01",
       "text": "Yoksa zayıf yerçekimiyle bir arada duran çok sayıda kaya parçası ve boşluktan mı",
       "start_sec": null,
       "end_sec": null,
@@ -1334,7 +1278,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S003-C02",
+      "draft_id": "P025-S003-C02",
       "text": "oluşuyor?",
       "start_sec": null,
       "end_sec": null,
@@ -1342,7 +1286,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S004-C01",
+      "draft_id": "P025-S004-C01",
       "text": "İçinde büyük boşluklar var mı?",
       "start_sec": null,
       "end_sec": null,
@@ -1350,7 +1294,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S005-C01",
+      "draft_id": "P025-S005-C01",
       "text": "Çarpma enerjisi yüzeye nasıl yayıldı?",
       "start_sec": null,
       "end_sec": null,
@@ -1358,7 +1302,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S006-C01",
+      "draft_id": "P025-S006-C01",
       "text": "Bunlar, yalnızca uzaktan alınan görüntülerle tam olarak cevaplanamayacak sorular.",
       "start_sec": null,
       "end_sec": null,
@@ -1366,7 +1310,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S001-C01",
+      "draft_id": "P026-S001-C01",
       "text": "Bu soruların önemi, gelecekteki bir gezegen savunma görevinin nasıl",
       "start_sec": null,
       "end_sec": null,
@@ -1374,7 +1318,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S001-C02",
+      "draft_id": "P026-S001-C02",
       "text": "tasarlanacağıyla ilgili.",
       "start_sec": null,
       "end_sec": null,
@@ -1382,7 +1326,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S002-C01",
+      "draft_id": "P026-S002-C01",
       "text": "Eğer hedef asteroid gevşek bir kaya yığınıysa, çarpmanın etkisi sağlam bir kaya",
       "start_sec": null,
       "end_sec": null,
@@ -1390,7 +1334,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S002-C02",
+      "draft_id": "P026-S002-C02",
       "text": "kütlesinden farklı olabilir.",
       "start_sec": null,
       "end_sec": null,
@@ -1398,7 +1342,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S003-C01",
+      "draft_id": "P026-S003-C01",
       "text": "Uzay aracının kütlesi ve hızı kadar, çarpılan cismin yoğunluğu ve yapısı da sonucu",
       "start_sec": null,
       "end_sec": null,
@@ -1406,7 +1350,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S003-C02",
+      "draft_id": "P026-S003-C02",
       "text": "belirleyebilir.",
       "start_sec": null,
       "end_sec": null,
@@ -1414,7 +1358,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S004-C01",
+      "draft_id": "P026-S004-C01",
       "text": "Dolayısıyla DART'ın başarısını başka bir hedefe doğrudan kopyalamak doğru olmaz.",
       "start_sec": null,
       "end_sec": null,
@@ -1422,7 +1366,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P033-S001-C01",
+      "draft_id": "P027-S001-C01",
       "text": "Hera'nın araçları bu yüzden farklı ölçümler yapıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1430,7 +1374,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P033-S002-C01",
+      "draft_id": "P027-S002-C01",
       "text": "Görünür ışık kameraları yüzey şekillerini kaydediyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1438,7 +1382,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P033-S003-C01",
+      "draft_id": "P027-S003-C01",
       "text": "Çok bantlı kamera, yüzey malzemelerinin farklı dalga boylarındaki davranışını",
       "start_sec": null,
       "end_sec": null,
@@ -1446,7 +1390,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P033-S003-C02",
+      "draft_id": "P027-S003-C02",
       "text": "inceliyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1454,7 +1398,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P033-S004-C01",
+      "draft_id": "P027-S004-C01",
       "text": "Termal kamera ise sıcaklık farkları üzerinden yüzeyin fiziksel özelliklerine",
       "start_sec": null,
       "end_sec": null,
@@ -1462,7 +1406,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P033-S004-C02",
+      "draft_id": "P027-S004-C02",
       "text": "ilişkin bilgi sağlıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1470,7 +1414,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P033-S005-C01",
+      "draft_id": "P027-S005-C01",
       "text": "İlerleyen görev aşamalarında CubeSat'ların daha yakından inceleme yapması ve radar",
       "start_sec": null,
       "end_sec": null,
@@ -1478,7 +1422,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P033-S005-C02",
+      "draft_id": "P027-S005-C02",
       "text": "kullanması planlanıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1486,7 +1430,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P034-S001-C01",
+      "draft_id": "P028-S001-C01",
       "text": "Ancak burada henüz ölçülmemiş bir sonucu varmış gibi anlatmamalıyız.",
       "start_sec": null,
       "end_sec": null,
@@ -1494,7 +1438,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P034-S002-C01",
+      "draft_id": "P028-S002-C01",
       "text": "Bu belgesel hazırlandığında Hera'nın ilk görüntüleri açıklanmıştı; asteroidin iç",
       "start_sec": null,
       "end_sec": null,
@@ -1502,7 +1446,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P034-S002-C02",
+      "draft_id": "P028-S002-C02",
       "text": "yapısına ilişkin bütün sorular cevaplanmış değildi.",
       "start_sec": null,
       "end_sec": null,
@@ -1510,7 +1454,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P034-S003-C01",
+      "draft_id": "P028-S003-C01",
       "text": "Bilimsel görevler çoğu zaman tek bir fotoğrafla sonuçlanmaz.",
       "start_sec": null,
       "end_sec": null,
@@ -1518,7 +1462,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P034-S004-C01",
+      "draft_id": "P028-S004-C01",
       "text": "İlk görüntüler yeni sorular doğurur, sonraki ölçümler de bu soruların bazılarını",
       "start_sec": null,
       "end_sec": null,
@@ -1526,7 +1470,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P034-S004-C02",
+      "draft_id": "P028-S004-C02",
       "text": "sınar.",
       "start_sec": null,
       "end_sec": null,
@@ -1534,7 +1478,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P035-S001-C01",
+      "draft_id": "P029-S001-C01",
       "text": "DART ve Hera'nın en büyük önemi, gezegen savunması alanında gerçek bir yöntem",
       "start_sec": null,
       "end_sec": null,
@@ -1542,7 +1486,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P035-S001-C02",
+      "draft_id": "P029-S001-C02",
       "text": "üzerinde deney yapılmış olması.",
       "start_sec": null,
       "end_sec": null,
@@ -1550,7 +1494,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P035-S002-C01",
+      "draft_id": "P029-S002-C01",
       "text": "DART, bir asteroidin yörüngesinin kinetik çarpma ile değiştirilebildiğini",
       "start_sec": null,
       "end_sec": null,
@@ -1558,7 +1502,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P035-S002-C02",
+      "draft_id": "P029-S002-C02",
       "text": "gösterdi.",
       "start_sec": null,
       "end_sec": null,
@@ -1566,7 +1510,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P035-S003-C01",
+      "draft_id": "P029-S003-C01",
       "text": "Hera ise bu değişikliğin fiziksel koşullarını daha iyi anlamaya çalışıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1574,7 +1518,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P035-S004-C01",
+      "draft_id": "P029-S004-C01",
       "text": "Bu iki görev birbirini tamamlıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1582,7 +1526,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P036-S001-C01",
+      "draft_id": "P030-S001-C01",
       "text": "Ama bu, Dünya'nın artık asteroid tehlikesine karşı tamamen korunduğu anlamına",
       "start_sec": null,
       "end_sec": null,
@@ -1590,7 +1534,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P036-S001-C02",
+      "draft_id": "P030-S001-C02",
       "text": "gelmiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1598,7 +1542,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P036-S002-C01",
+      "draft_id": "P030-S002-C01",
       "text": "Bir gökcismine müdahale edebilmek için önce onu yeterince erken fark etmek,",
       "start_sec": null,
       "end_sec": null,
@@ -1606,7 +1550,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P036-S002-C02",
+      "draft_id": "P030-S002-C02",
       "text": "yörüngesini doğru hesaplamak ve özelliklerini anlamak gerekir.",
       "start_sec": null,
       "end_sec": null,
@@ -1614,7 +1558,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P036-S003-C01",
+      "draft_id": "P030-S003-C01",
       "text": "Bir çarpma görevinin işe yarayıp yaramayacağı; hedefin boyutuna, kütlesine,",
       "start_sec": null,
       "end_sec": null,
@@ -1622,7 +1566,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P036-S003-C02",
+      "draft_id": "P030-S003-C02",
       "text": "bileşimine, iç yapısına, hızına ve müdahale için kalan zamana bağlıdır.",
       "start_sec": null,
       "end_sec": null,
@@ -1630,7 +1574,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P036-S004-C01",
+      "draft_id": "P030-S004-C01",
       "text": "DART, bu karmaşık sorunun önemli bir bölümünü test etti; tamamını çözmedi.",
       "start_sec": null,
       "end_sec": null,
@@ -1638,7 +1582,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P037-S001-C01",
+      "draft_id": "P031-S001-C01",
       "text": "Ayrıca Didymos-Dimorphos sistemi, deney için seçilmiş bir hedef sistemdi.",
       "start_sec": null,
       "end_sec": null,
@@ -1646,7 +1590,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P037-S002-C01",
+      "draft_id": "P031-S002-C01",
       "text": "Bu hedefin Dünya'ya çarpma tehlikesi oluşturduğu söylenemez.",
       "start_sec": null,
       "end_sec": null,
@@ -1654,7 +1598,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P037-S003-C01",
+      "draft_id": "P031-S003-C01",
       "text": "Deneyin amacı, gelecekte bir tehdit ortaya çıkarsa kullanabileceğimiz yöntemleri",
       "start_sec": null,
       "end_sec": null,
@@ -1662,7 +1606,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P037-S003-C02",
+      "draft_id": "P031-S003-C02",
       "text": "önceden sınamaktı.",
       "start_sec": null,
       "end_sec": null,
@@ -1670,7 +1614,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P037-S004-C01",
+      "draft_id": "P031-S004-C01",
       "text": "Bu ayrımı korumak önemli; aksi hâlde belgesel, gerçekte olmayan bir yakın tehlike",
       "start_sec": null,
       "end_sec": null,
@@ -1678,7 +1622,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P037-S004-C02",
+      "draft_id": "P031-S004-C02",
       "text": "izlenimi yaratır.",
       "start_sec": null,
       "end_sec": null,
@@ -1686,7 +1630,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S001-C01",
+      "draft_id": "P032-S001-C01",
       "text": "Bir başka kritik nokta da zaman.",
       "start_sec": null,
       "end_sec": null,
@@ -1694,7 +1638,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S002-C01",
+      "draft_id": "P032-S002-C01",
       "text": "Böyle bir yöntem, son anda fark edilen bir asteroid için sihirli çözüm değildir.",
       "start_sec": null,
       "end_sec": null,
@@ -1702,7 +1646,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S003-C01",
+      "draft_id": "P032-S003-C01",
       "text": "Yörüngede küçük bir değişiklik yaratmak bile, hedefe yeterince erken müdahale",
       "start_sec": null,
       "end_sec": null,
@@ -1710,7 +1654,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S003-C02",
+      "draft_id": "P032-S003-C02",
       "text": "edildiğinde uzun zaman içinde büyük fark oluşturabilir.",
       "start_sec": null,
       "end_sec": null,
@@ -1718,7 +1662,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S004-C01",
+      "draft_id": "P032-S004-C01",
       "text": "Ancak her senaryo aynı değildir.",
       "start_sec": null,
       "end_sec": null,
@@ -1726,7 +1670,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S005-C01",
+      "draft_id": "P032-S005-C01",
       "text": "Bu yüzden bilim insanları yalnızca \"çarptık ve yörünge değişti\" sonucuyla",
       "start_sec": null,
       "end_sec": null,
@@ -1734,7 +1678,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S005-C02",
+      "draft_id": "P032-S005-C02",
       "text": "yetinmiyor; çarpmanın ne kadar etkili olduğunu, asteroidin nasıl tepki verdiğini",
       "start_sec": null,
       "end_sec": null,
@@ -1742,7 +1686,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S005-C03",
+      "draft_id": "P032-S005-C03",
       "text": "ve modellerin ne kadar doğru olduğunu anlamaya çalışıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1750,7 +1694,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P039-S001-C01",
+      "draft_id": "P033-S001-C01",
       "text": "Hera'nın ilk görüntüleri, bir son rapor değil, araştırmanın başlangıç aşamasının",
       "start_sec": null,
       "end_sec": null,
@@ -1758,7 +1702,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P039-S001-C02",
+      "draft_id": "P033-S001-C02",
       "text": "sonuçlarıydı.",
       "start_sec": null,
       "end_sec": null,
@@ -1766,7 +1710,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P039-S002-C01",
+      "draft_id": "P033-S002-C01",
       "text": "ESA, daha yakın gözlemlerle daha yüksek çözünürlüklü görüntüler elde etmeyi ve",
       "start_sec": null,
       "end_sec": null,
@@ -1774,7 +1718,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P039-S002-C02",
+      "draft_id": "P033-S002-C02",
       "text": "ilerleyen aşamalarda CubeSat'ları kullanmayı planladığını açıkladı.",
       "start_sec": null,
       "end_sec": null,
@@ -1782,7 +1726,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P039-S003-C01",
+      "draft_id": "P033-S003-C01",
       "text": "JAXA'nın operasyon planı da ayrıntılı karakterizasyon, yakın gözlem ve küçük",
       "start_sec": null,
       "end_sec": null,
@@ -1790,7 +1734,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P039-S003-C02",
+      "draft_id": "P033-S003-C02",
       "text": "uyduların görevlendirilmesi gibi aşamaları geleceğe dönük olarak sıralıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1798,7 +1742,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P040-S001-C01",
+      "draft_id": "P034-S001-C01",
       "text": "Bu planların amacı, yalnızca kraterin fotoğrafını çekmek değil.",
       "start_sec": null,
       "end_sec": null,
@@ -1806,7 +1750,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P040-S002-C01",
+      "draft_id": "P034-S002-C01",
       "text": "Dimorphos'un kütlesi, şekli, dönmesi, yüzey malzemesi ve iç yapısı hakkında daha",
       "start_sec": null,
       "end_sec": null,
@@ -1814,7 +1758,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P040-S002-C02",
+      "draft_id": "P034-S002-C02",
       "text": "fazla bilgi toplamak.",
       "start_sec": null,
       "end_sec": null,
@@ -1822,7 +1766,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P040-S003-C01",
+      "draft_id": "P034-S003-C01",
       "text": "Bilim insanları, çarpmanın bıraktığı izin ne kadar derin olduğunu, yüzeyin ne",
       "start_sec": null,
       "end_sec": null,
@@ -1830,7 +1774,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P040-S003-C02",
+      "draft_id": "P034-S003-C02",
       "text": "kadarının değiştiğini ve asteroidin nasıl bir yapıdan oluştuğunu anlamak istiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1838,7 +1782,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P041-S001-C01",
+      "draft_id": "P035-S001-C01",
       "text": "Bu veriler, DART'ın çarpma modellerini sınamak için kullanılacak.",
       "start_sec": null,
       "end_sec": null,
@@ -1846,7 +1790,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P041-S002-C01",
+      "draft_id": "P035-S002-C01",
       "text": "Eğer modeller, gözlenen krater ve hareket değişimini doğru açıklayabiliyorsa,",
       "start_sec": null,
       "end_sec": null,
@@ -1854,7 +1798,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P041-S002-C02",
+      "draft_id": "P035-S002-C02",
       "text": "gelecekteki görevlerin tasarımı daha güvenilir hâle gelebilir.",
       "start_sec": null,
       "end_sec": null,
@@ -1862,7 +1806,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P041-S003-C01",
+      "draft_id": "P035-S003-C01",
       "text": "Eğer açıklayamıyorsa, modellerin geliştirilmesi gerekir.",
       "start_sec": null,
       "end_sec": null,
@@ -1870,7 +1814,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P041-S004-C01",
+      "draft_id": "P035-S004-C01",
       "text": "Bilimin ilerlemesi, her zaman ilk tahminin doğrulanması demek değildir; bazen",
       "start_sec": null,
       "end_sec": null,
@@ -1878,7 +1822,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P041-S004-C02",
+      "draft_id": "P035-S004-C02",
       "text": "tahminin nerede eksik kaldığını görmek de aynı derecede değerlidir.",
       "start_sec": null,
       "end_sec": null,
@@ -1886,7 +1830,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P042-S001-C01",
+      "draft_id": "P036-S001-C01",
       "text": "Başlangıçtaki görüntüye geri dönelim.",
       "start_sec": null,
       "end_sec": null,
@@ -1894,7 +1838,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P042-S002-C01",
+      "draft_id": "P036-S002-C01",
       "text": "Yaklaşık yüz elli bir metre çapındaki Dimorphos'un bir yüzünde, stadyum",
       "start_sec": null,
       "end_sec": null,
@@ -1902,7 +1846,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P042-S002-C02",
+      "draft_id": "P036-S002-C02",
       "text": "büyüklüğünde olduğu belirtilen bir çarpma yapısı görülüyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1910,7 +1854,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P042-S003-C01",
+      "draft_id": "P036-S003-C01",
       "text": "Etrafında yüzlerce kaya parçası var.",
       "start_sec": null,
       "end_sec": null,
@@ -1918,7 +1862,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P042-S004-C01",
+      "draft_id": "P036-S004-C01",
       "text": "Küçük asteroidin hareketi ve dönme durumu da araştırmacıların dikkatini çekiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1926,7 +1870,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P042-S005-C01",
+      "draft_id": "P036-S005-C01",
       "text": "Bunlar, 2022'deki DART deneyinin fiziksel sonuçlarına dair ilk yakın gözlemlerden",
       "start_sec": null,
       "end_sec": null,
@@ -1934,7 +1878,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P042-S005-C02",
+      "draft_id": "P036-S005-C02",
       "text": "bazıları.",
       "start_sec": null,
       "end_sec": null,
@@ -1942,7 +1886,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P043-S001-C01",
+      "draft_id": "P037-S001-C01",
       "text": "DART, Dimorphos'un Didymos çevresindeki yörünge süresini yaklaşık otuz üç dakika",
       "start_sec": null,
       "end_sec": null,
@@ -1950,7 +1894,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P043-S001-C02",
+      "draft_id": "P037-S001-C02",
       "text": "kısaltarak kinetik çarpma yönteminin işe yarayabileceğini gösterdi.",
       "start_sec": null,
       "end_sec": null,
@@ -1958,7 +1902,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P043-S002-C01",
+      "draft_id": "P037-S002-C01",
       "text": "Ancak bu sonuç, her asteroidin aynı şekilde tepki vereceğini kanıtlamıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1966,7 +1910,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P043-S003-C01",
+      "draft_id": "P037-S003-C01",
       "text": "Hera'nın işi, çarpmanın etkisini daha ayrıntılı anlamak ve bu deneyden",
       "start_sec": null,
       "end_sec": null,
@@ -1974,7 +1918,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P043-S003-C02",
+      "draft_id": "P037-S003-C02",
       "text": "çıkarılabilecek bilimsel bilgiyi artırmak.",
       "start_sec": null,
       "end_sec": null,
@@ -1982,7 +1926,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P044-S001-C01",
+      "draft_id": "P038-S001-C01",
       "text": "Bugün bildiklerimiz kadar bilmediklerimiz de önemli.",
       "start_sec": null,
       "end_sec": null,
@@ -1990,7 +1934,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P044-S002-C01",
+      "draft_id": "P038-S002-C01",
       "text": "Kraterin kesin ölçüleri ve ayrıntılı geometrisi, asteroidin iç yapısı, çevredeki",
       "start_sec": null,
       "end_sec": null,
@@ -1998,7 +1942,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P044-S002-C02",
+      "draft_id": "P038-S002-C02",
       "text": "kaya parçalarının kaynağı ve çarpmanın tüm fiziksel sonuçları üzerine inceleme",
       "start_sec": null,
       "end_sec": null,
@@ -2006,7 +1950,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P044-S002-C03",
+      "draft_id": "P038-S002-C03",
       "text": "sürüyor.",
       "start_sec": null,
       "end_sec": null,
@@ -2014,7 +1958,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P044-S003-C01",
+      "draft_id": "P038-S003-C01",
       "text": "Hera'nın ilk görüntülerini nihai cevap gibi sunmak yerine, devam eden bir",
       "start_sec": null,
       "end_sec": null,
@@ -2022,7 +1966,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P044-S003-C02",
+      "draft_id": "P038-S003-C02",
       "text": "araştırmanın ilk güçlü bulguları olarak görmeliyiz.",
       "start_sec": null,
       "end_sec": null,
@@ -2030,7 +1974,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P045-S001-C01",
+      "draft_id": "P039-S001-C01",
       "text": "Bu görev bize gezegen savunmasının yalnızca bir uzay aracını asteroide",
       "start_sec": null,
       "end_sec": null,
@@ -2038,7 +1982,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P045-S001-C02",
+      "draft_id": "P039-S001-C02",
       "text": "çarptırmaktan ibaret olmadığını gösteriyor.",
       "start_sec": null,
       "end_sec": null,
@@ -2046,7 +1990,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P045-S002-C01",
+      "draft_id": "P039-S002-C01",
       "text": "Önce gökcismi tanınmalı, sonra müdahalenin etkisi ölçülmeli, ardından aynı",
       "start_sec": null,
       "end_sec": null,
@@ -2054,7 +1998,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P045-S002-C02",
+      "draft_id": "P039-S002-C02",
       "text": "yöntemin başka hedeflerde nasıl sonuç verebileceği hesaplanmalı.",
       "start_sec": null,
       "end_sec": null,
@@ -2062,7 +2006,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P045-S003-C01",
+      "draft_id": "P039-S003-C01",
       "text": "DART bir hareket değişikliği gösterdi.",
       "start_sec": null,
       "end_sec": null,
@@ -2070,7 +2014,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P045-S004-C01",
+      "draft_id": "P039-S004-C01",
       "text": "Hera ise bu değişikliğin arkasındaki fiziği anlamaya çalışıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -2078,7 +2022,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P046-S001-C01",
+      "draft_id": "P040-S001-C01",
       "text": "Bir gün Dünya'ya gerçekten tehlike oluşturabilecek bir asteroid keşfedilirse,",
       "start_sec": null,
       "end_sec": null,
@@ -2086,7 +2030,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P046-S001-C02",
+      "draft_id": "P040-S001-C02",
       "text": "bugünkü deneylerin değeri o zaman daha iyi anlaşılacak.",
       "start_sec": null,
       "end_sec": null,
@@ -2094,7 +2038,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P046-S002-C01",
+      "draft_id": "P040-S002-C01",
       "text": "O gün geldiğinde elimizde yalnızca cesur bir fikir değil, ölçülmüş sonuçlar ve",
       "start_sec": null,
       "end_sec": null,
@@ -2102,7 +2046,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P046-S002-C02",
+      "draft_id": "P040-S002-C02",
       "text": "sınanmış modeller olması gerekecek.",
       "start_sec": null,
       "end_sec": null,
@@ -2110,7 +2054,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P047-S001-C01",
+      "draft_id": "P041-S001-C01",
       "text": "Her sırrın bir hikâyesi vardır.",
       "start_sec": null,
       "end_sec": null,
@@ -2118,7 +2062,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P047-S002-C01",
+      "draft_id": "P041-S002-C01",
       "text": "Bu kez hikâye, bir asteroidin yüzeyinde açılan kraterden çok, insanlığın ilk kez",
       "start_sec": null,
       "end_sec": null,
@@ -2126,7 +2070,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P047-S002-C02",
+      "draft_id": "P041-S002-C02",
       "text": "başka bir gökcisminin hareketini bilinçli biçimde değiştirmeyi öğrenmeye",
       "start_sec": null,
       "end_sec": null,
@@ -2134,7 +2078,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P047-S002-C03",
+      "draft_id": "P041-S002-C03",
       "text": "çalışmasıyla ilgili.",
       "start_sec": null,
       "end_sec": null,
@@ -2142,7 +2086,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P048-S001-C01",
+      "draft_id": "P042-S001-C01",
       "text": "- ESA, 25 Nov 2026:",
       "start_sec": null,
       "end_sec": null,
@@ -2150,7 +2094,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P048-S001-C02",
+      "draft_id": "P042-S001-C02",
       "text": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact",
       "start_sec": null,
       "end_sec": null,
@@ -2158,7 +2102,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P049-S001-C01",
+      "draft_id": "P043-S001-C01",
       "text": "- NASA DART mission: https://science.nasa.gov/mission/dart/",
       "start_sec": null,
       "end_sec": null,
@@ -2166,7 +2110,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P050-S001-C01",
+      "draft_id": "P044-S001-C01",
       "text": "- Nature, 2023: https://www.nature.com/articles/s41586-023-05805-2",
       "start_sec": null,
       "end_sec": null,
@@ -2174,7 +2118,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P051-S001-C01",
+      "draft_id": "P045-S001-C01",
       "text": "- NASA technical summary:",
       "start_sec": null,
       "end_sec": null,
@@ -2182,7 +2126,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P051-S001-C02",
+      "draft_id": "P045-S001-C02",
       "text": "https://www.nasa.gov/science-research/planetary-science/nasas-dart-data-validates-kinetic-impact-as-planetary-defense-method/",
       "start_sec": null,
       "end_sec": null,
@@ -2190,7 +2134,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P052-S001-C01",
+      "draft_id": "P046-S001-C01",
       "text": "- JAXA Hera-Japan: https://hera.isas.jaxa.jp/wp-hera/en/5117/",
       "start_sec": null,
       "end_sec": null,
@@ -2198,7 +2142,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P053-S001-C01",
+      "draft_id": "P047-S001-C01",
       "text": "- Reuters, 25 Nov 2026:",
       "start_sec": null,
       "end_sec": null,
@@ -2206,7 +2150,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P053-S001-C02",
+      "draft_id": "P047-S001-C02",
       "text": "https://www.reuters.com/science/new-images-reveal-crater-asteroid-struck-by-dart-spacecraft-2026-11-25/",
       "start_sec": null,
       "end_sec": null,
@@ -2214,7 +2158,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P054-S001-C01",
+      "draft_id": "P048-S001-C01",
       "text": "- ESA image release: same as",
       "start_sec": null,
       "end_sec": null,
@@ -2222,7 +2166,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P055-S001-C01",
+      "draft_id": "P049-S001-C01",
       "text": "- ESA image analysis: same as",
       "start_sec": null,
       "end_sec": null,
@@ -2230,7 +2174,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P056-S001-C01",
+      "draft_id": "P050-S001-C01",
       "text": "- JAXA instrument description: same as",
       "start_sec": null,
       "end_sec": null,
@@ -2238,7 +2182,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P057-S001-C01",
+      "draft_id": "P051-S001-C01",
       "text": "- JAXA operations plan: https://hera.isas.jaxa.jp/wp-hera/en/4827/",
       "start_sec": null,
       "end_sec": null,
@@ -2246,7 +2190,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P058-S001-C01",
+      "draft_id": "P052-S001-C01",
       "text": "- Reuters / NASA context: and",
       "start_sec": null,
       "end_sec": null,
