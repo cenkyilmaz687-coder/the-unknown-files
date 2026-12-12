@@ -9,6 +9,7 @@ THE UNKNOWN FILES is an AI-assisted bilingual documentary project. The active pr
 - **Active format:** 15–25 minute, 16:9, 1920×1080, 30 fps long-form documentaries.
 - **Stage 2 — Long-form architecture:** documented and accepted.
 - **Stage 3 — Voice selection:** complete. Turkish: Kadir Kayışçı. English: The Global Interpreter. Both audition samples were approved by the owner.
+- **Stage 4 — Voice direction:** complete. Delivery modes, pacing, pauses, emphasis, pronunciation and chunk-continuity standards are documented.
 - **Current focus:** build the separate long-form production pipeline and produce one complete bilingual pilot.
 - **Shorts:** paused for now. Existing Shorts code, workflows and assets remain in the repository; they are not the active production target and must not be deleted or repurposed as the long-form renderer.
 - **Publishing:** manual only after owner review. No automatic YouTube upload or publishing.
@@ -35,6 +36,7 @@ Each language version is timed independently. Turkish and English narration dura
 
 - [Long-form architecture](docs/LONG_FORM_ARCHITECTURE.md)
 - [Stage 3 — approved voice standard](docs/STAGE_3_VOICE_STANDARD.md)
+- [Stage 4 — voice direction and pronunciation standard](docs/STAGE_4_VOICE_DIRECTION.md)
 
 ## Production boundaries
 
@@ -53,4 +55,4 @@ The owner has approved Kadir Kayışçı for Turkish and The Global Interpreter 
 
 ## Next work
 
-Proceed with Stage 4 voice style/pronunciation rules, then Stage 5 long-form script structure. The first complete pilot must be tested before scaling production.
+Proceed with Stage 5 — the 15–25 minute bilingual long-form script structure. Stage 6 remains the human approval gate for a short narration prototype before full-length voice generation. The first complete pilot must be tested before scaling production.
