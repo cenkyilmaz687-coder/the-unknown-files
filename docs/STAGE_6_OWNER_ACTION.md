@@ -46,3 +46,8 @@ The Stage 3 voice standard says audio binaries must not be committed to the Git 
 ## Separate production rights gate
 
 Stage 6 sample approval does not establish commercial-use rights, attribution requirements, quota availability or full-length generation access. These must be verified before full narration or publication. No paid plan or voice substitution is authorized.
+
+
+## Automated file intake is ready
+
+After attaching the two existing original MP3s to the conversation, their technical metadata and full-decode integrity can be recorded with `05_VIDEO_SCRIPTS/long_form/audio_intake.py`. See [Stage 6 automated audio intake](STAGE_6_MEDIA_INTAKE_TOOL.md). Do not upload these binaries to the Git repository and do not regenerate them unless review identifies a defect.
