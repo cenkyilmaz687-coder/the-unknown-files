@@ -1,0 +1,2393 @@
+{
+  "topic_id": "t92b658",
+  "language": "en",
+  "source_type": "script_text_draft_not_final_subtitles",
+  "cue_count": 298,
+  "timing_status": "unresolved",
+  "cues": [
+    {
+      "draft_id": "P001-S001-C01",
+      "text": "**Topic ID:** t92b658",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P002-S001-C01",
+      "text": "**Language:** English",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P003-S001-C01",
+      "text": "**Format:** 15–25 minute long-form documentary",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P004-S001-C01",
+      "text": "**Version:** Stage 5 research draft — 12 December 2026",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P005-S001-C01",
+      "text": "**Narrator:** The Global Interpreter",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P006-S001-C01",
+      "text": "**Note:** Bracketed delivery modes and source markers are not spoken.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P006-S002-C01",
+      "text": "Visual cues are not narration.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S001-C01",
+      "text": "Imagine finding the remains of an animal on an island where that animal is not",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S001-C02",
+      "text": "known to live.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S002-C01",
+      "text": "Then imagine discovering that the bones are around forty-two thousand years old.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S003-C01",
+      "text": "The surprise becomes even greater when the animal's natural range lies across open",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S003-C02",
+      "text": "sea, more than a hundred kilometres away.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S001-C01",
+      "text": "That is the puzzle researchers are investigating on Fordata Island, in eastern",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S001-C02",
+      "text": "Indonesia.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S002-C01",
+      "text": "Inside a rock shelter known as Elivavan, archaeologists found remains belonging to",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S002-C02",
+      "text": "two kinds of wallaby.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S003-C01",
+      "text": "One was the agile wallaby, Notamacropus agilis.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S004-C01",
+      "text": "The other belonged to the genus Thylogale, a group that includes pademelons.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S005-C01",
+      "text": "The remains came from archaeological layers dated to about forty-two thousand",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S005-C02",
+      "text": "years ago, associated with the earliest known human occupation of the island.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S001-C01",
+      "text": "The discovery is not simply that wallaby bones turned up somewhere unexpected.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S002-C01",
+      "text": "These animals are native to the Sahul region, the ancient landmass that connected",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S002-C02",
+      "text": "Australia, New Guinea and the Aru Islands during periods of lower sea level.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S003-C01",
+      "text": "Fordata, in the Tanimbar Islands, was separated from Sahul by a deep-water",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S003-C02",
+      "text": "barrier.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S004-C01",
+      "text": "The researchers describe the crossing as more than one hundred kilometres of open",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S004-C02",
+      "text": "sea.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S005-C01",
+      "text": "Wallabies are not known as long-distance ocean swimmers.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S001-C01",
+      "text": "So how did two wallaby groups end up on a remote island?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S002-C01",
+      "text": "The research team argues that people most likely transported them deliberately.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S003-C01",
+      "text": "If that interpretation is correct, humans were carrying live animals across open",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S003-C02",
+      "text": "water far earlier than the previous archaeological record suggested.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S001-C01",
+      "text": "But the bones do not tell us everything.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S002-C01",
+      "text": "They do not reveal the kind of boat, the exact route, the number of people",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S002-C02",
+      "text": "involved, or the reason the animals were taken.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S003-C01",
+      "text": "In this documentary, we will separate the archaeological evidence from the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S003-C02",
+      "text": "interpretation built around it.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S004-C01",
+      "text": "We will also look at a significant alternative explanation: ancient sea levels may",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S004-C02",
+      "text": "have changed the distance the animals needed to cross.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S001-C01",
+      "text": "The central question is not just whether people carried wallabies.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S002-C01",
+      "text": "It is what this small collection of remains can tell us about the planning,",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S002-C02",
+      "text": "movement and environmental impact of early human communities.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S001-C01",
+      "text": "To understand the discovery, we first need to understand the map.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S002-C01",
+      "text": "The modern geography of Australia, New Guinea and the islands to their north can",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S002-C02",
+      "text": "make the ancient landscape difficult to picture.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S003-C01",
+      "text": "During parts of the Ice Age, sea levels were lower than they are today.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S004-C01",
+      "text": "Some shallow seafloors became exposed, connecting areas that are now separated by",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S004-C02",
+      "text": "water.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S005-C01",
+      "text": "The landmass known as Sahul included what are now Australia, New Guinea and the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S005-C02",
+      "text": "Aru Islands.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S001-C01",
+      "text": "That did not turn the whole region into one continuous continent.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S002-C01",
+      "text": "Deep-water channels remained between Sahul and the islands to its west.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S003-C01",
+      "text": "This island region is commonly discussed as Wallacea.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S004-C01",
+      "text": "Reaching islands in this zone required sea crossings, not simply walking across a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S004-C02",
+      "text": "land bridge.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S005-C01",
+      "text": "The Science paper describes the islands of southern Wallacea as places separated",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S005-C02",
+      "text": "by deep-water barriers and with limited terrestrial resources.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S001-C01",
+      "text": "Fordata is part of the Tanimbar Islands in eastern Indonesia.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S002-C01",
+      "text": "The relevant point is the relationship between Fordata and the western edge of",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S002-C02",
+      "text": "Sahul.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S003-C01",
+      "text": "The study describes more than one hundred kilometres of open water between them.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S004-C01",
+      "text": "That figure should be understood as the researchers' reconstruction of the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S004-C02",
+      "text": "relevant geography, not as a modern ruler measurement that applies to every",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S004-C03",
+      "text": "possible route.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S005-C01",
+      "text": "Ancient coastlines changed with sea level, and the precise distance would depend",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S005-C02",
+      "text": "on the model used.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S001-C01",
+      "text": "This is why the discovery matters to the story of early seafaring.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S002-C01",
+      "text": "A journey across open water is different from travelling along a coast.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S003-C01",
+      "text": "The land may disappear from view.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S004-C01",
+      "text": "Wind and currents can affect direction.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S005-C01",
+      "text": "A crossing may require planning, supplies and a way to keep people safe.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S006-C01",
+      "text": "Yet the archaeological evidence does not tell us what kind of craft was used.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S007-C01",
+      "text": "It does not prove that the travellers had sails, a particular hull design or any",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S007-C02",
+      "text": "specific navigation instrument.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S001-C01",
+      "text": "We should resist the temptation to turn an unknown boat into a detailed",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S001-C02",
+      "text": "reconstruction.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S002-C01",
+      "text": "A visual sequence may show a symbolic watercraft to help viewers understand the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S002-C02",
+      "text": "scale of the journey, but it must be labelled as an illustration.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S003-C01",
+      "text": "The evidence supports a discussion of human movement across water; it does not",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S003-C02",
+      "text": "provide a blueprint of the vessel.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S001-C01",
+      "text": "The discovery began with archaeological excavation at Elivavan rock shelter on",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S001-C02",
+      "text": "Fordata Island.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S002-C01",
+      "text": "Science News reports that the research team excavated a one-metre-square trench",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S002-C02",
+      "text": "beneath a rock overhang in 2022.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S003-C01",
+      "text": "The dig produced hundreds of fragmented bone remains.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S004-C01",
+      "text": "At first, the pieces were not easy to identify.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S005-C01",
+      "text": "The teeth provided a crucial clue: they did not belong to the animals the team",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S005-C02",
+      "text": "might have expected to find in the region.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S001-C01",
+      "text": "The remains were identified as two wallaby groups.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S002-C01",
+      "text": "The peer-reviewed paper names the agile wallaby as Notamacropus agilis and",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S002-C02",
+      "text": "identifies the second group as Thylogale sp.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S003-C01",
+      "text": "The abbreviation \"sp.\" matters.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S004-C01",
+      "text": "It means the researchers identify the genus but do not assign a specific species",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S004-C02",
+      "text": "name in that record.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S005-C01",
+      "text": "A documentary should preserve that distinction rather than quietly turning a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S005-C02",
+      "text": "genus-level identification into a more precise claim.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S001-C01",
+      "text": "The material was dated to approximately forty-two thousand years ago.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S002-C01",
+      "text": "The paper says the remains are associated with the earliest human occupation of",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S002-C02",
+      "text": "Fordata.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S003-C01",
+      "text": "That association is important, but it needs to be described accurately.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S004-C01",
+      "text": "It does not show a particular person carrying an animal.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S005-C01",
+      "text": "It does not provide a written account of the voyage.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S006-C01",
+      "text": "It places animal remains in an archaeological context connected with the island's",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S006-C02",
+      "text": "early human presence.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S001-C01",
+      "text": "There are two questions here, and they have different levels of certainty.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S002-C01",
+      "text": "First: were remains of these wallaby groups found in layers dating to about",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S002-C02",
+      "text": "forty-two thousand years ago?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S003-C01",
+      "text": "The study says yes.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S004-C01",
+      "text": "Second: did people transport the animals to Fordata?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S005-C01",
+      "text": "That is the research team's strongest explanation, based on the species' natural",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S005-C02",
+      "text": "range, their poor ability to disperse across open water, the geography and the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S005-C03",
+      "text": "archaeological context.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S001-C01",
+      "text": "The second conclusion is an inference.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S002-C01",
+      "text": "It is a reasoned interpretation of several pieces of evidence, not a fact directly",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S002-C02",
+      "text": "written on the bones.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S003-C01",
+      "text": "That distinction does not make the finding weak.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S004-C01",
+      "text": "It makes the scientific argument understandable and testable.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S001-C01",
+      "text": "Wallabies are marsupials in the kangaroo family.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S002-C01",
+      "text": "The animals discussed in this study are not ocean-going mammals adapted to",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S002-C02",
+      "text": "long-distance travel through open water.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S003-C01",
+      "text": "The authors describe both taxa as endemic to Sahul and poor over-water dispersers.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S004-C01",
+      "text": "Their presence on Fordata is therefore difficult to explain through natural",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S004-C02",
+      "text": "colonisation.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S001-C01",
+      "text": "It is important to distinguish between an animal being able to swim and an animal",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S001-C02",
+      "text": "being able to cross a wide stretch of open ocean and establish a lasting",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S001-C03",
+      "text": "population on another island.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S002-C01",
+      "text": "A single animal reaching a shore would not necessarily explain the survival of a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S002-C02",
+      "text": "population over time.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S003-C01",
+      "text": "The presence of two different wallaby groups adds another part to the puzzle.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S004-C01",
+      "text": "The researchers argue that it is improbable that both arrived independently",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S004-C02",
+      "text": "through natural dispersal.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S001-C01",
+      "text": "The Australian National University account says the animals must have arrived",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S001-C02",
+      "text": "alive and in sufficient numbers to establish breeding populations of both groups.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S002-C01",
+      "text": "That is an interpretation of what their long-term presence would require.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S003-C01",
+      "text": "The bones do not provide a direct count of the animals carried on a voyage.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S004-C01",
+      "text": "Nor do they tell us how many journeys took place.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S005-C01",
+      "text": "We should not convert the population inference into an exact passenger list.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S001-C01",
+      "text": "There is also a counterpoint worth taking seriously.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S002-C01",
+      "text": "Science News reports that ecologist Corey Bradshaw of Flinders University raised",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S002-C02",
+      "text": "the possibility that lower sea levels may have shortened the actual water gap.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S003-C01",
+      "text": "Under some reconstructions, the crossing may have been less than the simple modern",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S003-C02",
+      "text": "map suggests.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S004-C01",
+      "text": "The report also notes that natural swimming cannot be ruled out entirely, even",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S004-C02",
+      "text": "though the researchers consider it very unlikely.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S001-C01",
+      "text": "This alternative does not erase the study's conclusion.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S002-C01",
+      "text": "It reminds us that ancient geography is reconstructed, not photographed.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S003-C01",
+      "text": "Sea level, exposed land and the distribution of animals all matter.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S004-C01",
+      "text": "A strong documentary should present the main interpretation and the challenge to",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S004-C02",
+      "text": "it, then explain why the authors still favour human transport.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S001-C01",
+      "text": "The most careful wording is therefore not \"the bones prove humans carried",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S001-C02",
+      "text": "wallabies\".",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S002-C01",
+      "text": "It is: the remains, their age, the species' natural distribution and the geography",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S002-C02",
+      "text": "together strongly suggest deliberate human-mediated transport.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S001-C01",
+      "text": "Moving people across the sea is one kind of challenge.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S002-C01",
+      "text": "Moving live animals adds another.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S003-C01",
+      "text": "If the wallabies were transported deliberately, people would have needed to keep",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S003-C02",
+      "text": "them alive during a journey over open water.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S004-C01",
+      "text": "The research does not tell us how this was done, but the implication is",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S004-C02",
+      "text": "significant: the travellers were not simply moving themselves.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S005-C01",
+      "text": "They were moving other living creatures as well.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S001-C01",
+      "text": "The team interprets the discovery as evidence that early Homo sapiens could carry",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S001-C02",
+      "text": "fauna to newly occupied islands.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S002-C01",
+      "text": "The authors suggest that this may reflect forethought and active ecological",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S002-C02",
+      "text": "modification.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S003-C01",
+      "text": "In other words, people may have been taking resources with them to shape the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S003-C02",
+      "text": "environments in which they settled.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S001-C01",
+      "text": "The ANU researchers discuss the possibility that people brought animals and other",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S001-C02",
+      "text": "resources to make small, resource-poor islands more liveable.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S002-C01",
+      "text": "That is a plausible explanation for why a community might move animals across",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S002-C02",
+      "text": "water.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S003-C01",
+      "text": "It is not proof of a particular plan or a complete account of the island's",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S003-C02",
+      "text": "economy.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S004-C01",
+      "text": "The archaeological record does not reveal what each traveller expected to happen",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S004-C02",
+      "text": "after arrival.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S001-C01",
+      "text": "The wallabies appear to have remained on Tanimbar for thousands of years before",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S001-C02",
+      "text": "disappearing from the islands.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S002-C01",
+      "text": "The ANU account says their extinction probably occurred sometime between the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S002-C02",
+      "text": "seventeenth and nineteenth centuries.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S003-C01",
+      "text": "That is a broad estimated period, not a precisely documented extinction date.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S004-C01",
+      "text": "It suggests that the animals' presence was not just a brief episode immediately",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S004-C02",
+      "text": "after the first voyage.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S001-C01",
+      "text": "If the animals established breeding populations, the transport may have had",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S001-C02",
+      "text": "consequences extending far beyond the original journey.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S002-C01",
+      "text": "But the sources available for this script do not establish exactly how wallabies",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S002-C02",
+      "text": "affected the island's vegetation, other species or ecological balance.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S003-C01",
+      "text": "We will not invent those consequences.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S004-C01",
+      "text": "The evidence supports a long presence and a likely human-mediated arrival;",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S004-C02",
+      "text": "detailed ecological effects would require additional research.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S001-C01",
+      "text": "This is one of the reasons the discovery is so interesting.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S002-C01",
+      "text": "It invites us to think about early human communities not only as explorers",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S002-C02",
+      "text": "entering new landscapes, but also as people carrying plants, animals and other",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S002-C03",
+      "text": "resources that could change the places where they lived.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S001-C01",
+      "text": "The most tempting question is also one of the least certain: why bring wallabies",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S001-C02",
+      "text": "at all?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S001-C01",
+      "text": "One possible explanation is food.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S002-C01",
+      "text": "Science News reports that the researchers considered the possibility that",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S002-C02",
+      "text": "wallabies were transported as a stable source of meat on an island where",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S002-C03",
+      "text": "terrestrial resources may have been limited.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S003-C01",
+      "text": "The report also notes that the fragmentation of some remains may be consistent",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S003-C02",
+      "text": "with bones being broken to access marrow.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S004-C01",
+      "text": "These observations can support a food-use hypothesis, but they do not prove that",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S004-C02",
+      "text": "food was the reason for the original transport.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S001-C01",
+      "text": "There are other possibilities.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S002-C01",
+      "text": "The animals may have represented a useful resource for a community planning to",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S002-C02",
+      "text": "remain on the island.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S003-C01",
+      "text": "They may have been moved for reasons we cannot recover from the available",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S003-C02",
+      "text": "evidence.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S004-C01",
+      "text": "We do not know whether the decision was made for food, cultural reasons, practical",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S004-C02",
+      "text": "survival, or a combination of motives.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S001-C01",
+      "text": "The research does not record the thoughts of the people who made the journey.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S002-C01",
+      "text": "We cannot place words in their mouths or invent a scene in which a leader",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S002-C02",
+      "text": "announces a plan.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S003-C01",
+      "text": "We can describe the evidence and discuss possible motives, but we must label those",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S003-C02",
+      "text": "motives as interpretations.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S001-C01",
+      "text": "The boat itself is another unknown.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S002-C01",
+      "text": "Was it a raft, a dugout, or another kind of watercraft?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S003-C01",
+      "text": "How were the animals secured?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S004-C01",
+      "text": "Were they carried in a group or on separate journeys?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S005-C01",
+      "text": "What did people use to navigate?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S006-C01",
+      "text": "No answer is established by the bones.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S007-C01",
+      "text": "Any image showing a particular vessel or transport method must be presented as a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S007-C02",
+      "text": "creative reconstruction, not as a recovered historical fact.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S001-C01",
+      "text": "The route is also uncertain.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S002-C01",
+      "text": "A map can show the broad relationship between Sahul and Fordata, but a precise",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S002-C02",
+      "text": "line across the sea would imply knowledge we do not have.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S003-C01",
+      "text": "The responsible choice is to show a possible corridor only as a conceptual",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S003-C02",
+      "text": "illustration, with a clear note that the exact route is unknown.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S001-C01",
+      "text": "The discovery matters partly because it changes the timeline of known animal",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S001-C02",
+      "text": "movement by sea.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S002-C01",
+      "text": "The ANU account says it pushes the earliest known evidence of humans transporting",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S002-C02",
+      "text": "animals across the sea back by about twenty thousand years.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S003-C01",
+      "text": "Science News describes earlier examples involving cuscus possums moved to New",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S003-C02",
+      "text": "Ireland and wild boars taken to Okinawa.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S001-C01",
+      "text": "The phrase \"earliest known evidence\" is important.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S002-C01",
+      "text": "It does not mean that no earlier animal transport ever happened.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S003-C01",
+      "text": "Archaeological evidence is incomplete.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S004-C01",
+      "text": "Bones may not survive, sites may remain undiscovered, and many islands have not",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S004-C02",
+      "text": "been excavated in sufficient detail.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S005-C01",
+      "text": "The oldest known example is the oldest example currently identified in the record,",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S005-C02",
+      "text": "not necessarily the first time humans ever did something.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S001-C01",
+      "text": "The finding also broadens the way we think about early movement through Island",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S001-C02",
+      "text": "Southeast Asia.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S002-C01",
+      "text": "The research team notes that the discovery adds evidence for people moving between",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S002-C02",
+      "text": "New Guinea and islands of eastern Indonesia in more than one direction.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S003-C01",
+      "text": "It challenges a narrow story in which early human movement is imagined only as",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S003-C02",
+      "text": "travel eastward towards Australia and New Guinea.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S001-C01",
+      "text": "Still, one site cannot answer every question about the settlement of the region.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S002-C01",
+      "text": "It does not reveal the identity of the people involved, the language they spoke,",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S002-C02",
+      "text": "the political organisation of their communities or the full pattern of their",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S002-C03",
+      "text": "journeys.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S003-C01",
+      "text": "It is one carefully dated archaeological record that can be placed alongside other",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S003-C02",
+      "text": "evidence.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S001-C01",
+      "text": "Its contribution is more specific, and perhaps more remarkable: it suggests that",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S001-C02",
+      "text": "people were moving animals across open sea around forty-two thousand years ago.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S002-C01",
+      "text": "That is a much earlier form of human-assisted animal dispersal than the previous",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S002-C02",
+      "text": "known examples discussed by the research team.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S001-C01",
+      "text": "Let's return to the original puzzle.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S002-C01",
+      "text": "At Elivavan rock shelter on Fordata Island, researchers found remains of two",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S002-C02",
+      "text": "wallaby groups in layers dating to about forty-two thousand years ago.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S003-C01",
+      "text": "The animals are associated with the earliest known human occupation of the island.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S004-C01",
+      "text": "Their natural range was in Sahul, and the researchers argue that they were poor",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S004-C02",
+      "text": "candidates for crossing the deep-water barrier on their own.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S001-C01",
+      "text": "The strongest interpretation is that people deliberately transported them.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S002-C01",
+      "text": "The peer-reviewed study describes the evidence as suggesting human-mediated",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S002-C02",
+      "text": "movement of multiple species across more than one hundred kilometres of open sea.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S003-C01",
+      "text": "Independent reporting explains the excavation and also records a caution about how",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S003-C02",
+      "text": "lower sea levels may have affected the crossing distance.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S001-C01",
+      "text": "But several details remain unknown.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S002-C01",
+      "text": "We do not know the exact boat.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S003-C01",
+      "text": "We do not know the exact route.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S004-C01",
+      "text": "We do not know the number of people or animals involved.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S005-C01",
+      "text": "We do not know the original purpose with certainty.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S006-C01",
+      "text": "A food supply is one hypothesis, not an established fact.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S007-C01",
+      "text": "And we do not know every ecological consequence of the animals' presence on",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S007-C02",
+      "text": "Tanimbar.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S001-C01",
+      "text": "Even with those limits, the discovery changes the questions we ask about the past.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S002-C01",
+      "text": "It suggests that early human communities may have carried more than tools and",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S002-C02",
+      "text": "provisions when they crossed the sea.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S003-C01",
+      "text": "They may also have carried living animals that could become part of a new island",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S003-C02",
+      "text": "environment.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P050-S001-C01",
+      "text": "The story begins with fragments of bone in a small rock shelter.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P050-S002-C01",
+      "text": "It leads to a much larger question about human ingenuity: when people reached a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P050-S002-C02",
+      "text": "new island, did they simply adapt to what they found, or did they also bring parts",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P050-S002-C03",
+      "text": "of their old world with them?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P051-S001-C01",
+      "text": "The evidence cannot show us the boat moving across the horizon.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P051-S002-C01",
+      "text": "It cannot give us the name of the person who made the decision.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P051-S003-C01",
+      "text": "But it gives us a clue that survived for tens of thousands of years: two wallaby",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P051-S003-C02",
+      "text": "groups, far from the place where their ancestors lived.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P052-S001-C01",
+      "text": "And sometimes, in archaeology, that is enough to open an entirely new chapter.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P053-S001-C01",
+      "text": "Every mystery has a story.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P053-S002-C01",
+      "text": "This one may be the story of a sea crossing in which the passengers were not only",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P053-S002-C02",
+      "text": "human.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P054-S001-C01",
+      "text": "- Kaharudin et al., Science (2026), PubMed abstract:",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P054-S001-C02",
+      "text": "https://pubmed.ncbi.nlm.nih.gov/43131359/",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P055-S001-C01",
+      "text": "- Australian National University, 4 Dec 2026:",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P055-S001-C02",
+      "text": "https://www.anu.edu.au/news/all-news/wallabies-the-first-animals-humans-carried-across-the-sea-42000-years-ago",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P056-S001-C01",
+      "text": "- Science News, 4 Dec 2026:",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P056-S001-C02",
+      "text": "https://www.sciencenews.org/article/earliest-animal-transport-wallabies-sea",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    }
+  ]
+}
