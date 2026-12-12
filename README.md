@@ -78,3 +78,8 @@ The owner has approved Kadir Kayışçı for Turkish and The Global Interpreter 
 ## Next work
 
 Stage 12 — first long-form test production, once the Stage 6 and asset-rights gates are cleared. Stages 6, 7, 9 and 11 now also include preflight automation/checklists; real media intake, asset clearance and final timing remain gated. Stage 6 remains an independent release gate: the two already-generated Wallaby prototype MP3s still require binary intake, technical/listening QC and explicit owner approval before full-length narration. Before full generation, verify commercial-use rights, attribution requirements, account quota and full-length generation access. The first complete pilot must be tested before scaling production. The long-form preflight suite now has 18 passing unit tests; this validates tooling only, not a completed render or cleared media.
+
+
+## Stages 8–11 execution report
+
+See [the current execution report](docs/STAGE_8_TO_11_EXECUTION_REPORT.md) for completed engineering work, verified tests and remaining asset/audio gates.
