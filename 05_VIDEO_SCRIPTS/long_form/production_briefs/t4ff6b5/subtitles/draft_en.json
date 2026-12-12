@@ -1,0 +1,2417 @@
+{
+  "topic_id": "t4ff6b5",
+  "language": "en",
+  "source_type": "script_text_draft_not_final_subtitles",
+  "cue_count": 301,
+  "timing_status": "unresolved",
+  "cues": [
+    {
+      "draft_id": "P001-S001-C01",
+      "text": "**Topic ID:** t4ff6b5",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P002-S001-C01",
+      "text": "**Language:** English",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P003-S001-C01",
+      "text": "**Format:** 15–25 minute long-form documentary",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P004-S001-C01",
+      "text": "**Version:** Stage 5 research draft — 12 December 2026",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P005-S001-C01",
+      "text": "**Narrator:** The Global Interpreter",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P006-S001-C01",
+      "text": "**Note:** Bracketed delivery modes and source markers are not spoken.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P006-S002-C01",
+      "text": "Visual cues are not narration.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S001-C01",
+      "text": "A spacecraft was deliberately sent to hit an asteroid.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S002-C01",
+      "text": "The goal was not to destroy it.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S003-C01",
+      "text": "The goal was to find out whether a controlled impact could change the motion of a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S003-C02",
+      "text": "small world in space.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S004-C01",
+      "text": "The experiment worked.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S005-C01",
+      "text": "But one major question remained: what had the collision actually done to the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P007-S005-C02",
+      "text": "asteroid itself?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S001-C01",
+      "text": "In November 2026, the European Space Agency released the first striking images",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S001-C02",
+      "text": "from its Hera mission.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S002-C01",
+      "text": "The images showed the smaller asteroid moonlet Dimorphos with a vast impact",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S002-C02",
+      "text": "feature across the side struck by NASA's DART spacecraft four years earlier.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S003-C01",
+      "text": "ESA described it as a crater the size of a sports stadium, extending across almost",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S003-C02",
+      "text": "the entire impacted face.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S004-C01",
+      "text": "The mission team also reported hundreds of boulders around the binary asteroid",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P008-S004-C02",
+      "text": "system.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S001-C01",
+      "text": "The images reveal a result that could not be fully understood from Earth.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S002-C01",
+      "text": "DART had already changed Dimorphos's orbit around its larger companion, Didymos.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S003-C01",
+      "text": "But changing an orbit and understanding the physical response of an asteroid are",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S003-C02",
+      "text": "two different tasks.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S004-C01",
+      "text": "Hera was sent to examine the aftermath more closely: the surface, the shape, the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P009-S004-C02",
+      "text": "rotation and the material surrounding the pair.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S001-C01",
+      "text": "One important point needs to be clear from the beginning.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S002-C01",
+      "text": "Dimorphos was not an asteroid on a collision course with Earth.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S003-C01",
+      "text": "The DART mission was a controlled scientific demonstration, designed to test a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P010-S003-C02",
+      "text": "possible planetary-defence technique before a real emergency ever occurs.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S001-C01",
+      "text": "In this documentary, we will follow the experiment from the original impact to",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S001-C02",
+      "text": "Hera's first images.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S002-C01",
+      "text": "We will examine what DART proved, what the new observations reveal, and what",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S002-C02",
+      "text": "scientists still need to measure.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S003-C01",
+      "text": "The crater is dramatic.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S004-C01",
+      "text": "But the most important part of the story may be what it tells us about the limits",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P011-S004-C02",
+      "text": "of our knowledge.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S001-C01",
+      "text": "The target system contains two bodies.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S002-C01",
+      "text": "Didymos is the larger asteroid, about 730 metres across.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S003-C01",
+      "text": "Dimorphos is its smaller companion, roughly 151 metres in diameter.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P012-S004-C01",
+      "text": "Dimorphos travels around Didymos, making the pair a binary asteroid system.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S001-C01",
+      "text": "That distinction matters because DART did not simply push a lone asteroid into a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S001-C02",
+      "text": "new orbit around the Sun.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S002-C01",
+      "text": "It struck the smaller member of a pair and changed the time Dimorphos takes to",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S002-C02",
+      "text": "orbit its larger companion.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S003-C01",
+      "text": "The system could be observed from Earth, allowing astronomers to measure the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P013-S003-C02",
+      "text": "change in the mutual orbit after the impact.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S001-C01",
+      "text": "A small asteroid can be scientifically useful even when it is not a threat.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S002-C01",
+      "text": "Dimorphos is large enough to represent a meaningful planetary-defence test, but",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S002-C02",
+      "text": "small enough for a spacecraft impact to produce a measurable response.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S003-C01",
+      "text": "The experiment was designed around a question: if a spacecraft hits a small",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P014-S003-C02",
+      "text": "asteroid at high speed, can the resulting momentum transfer change its motion?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S001-C01",
+      "text": "The answer depends on more than the spacecraft.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S002-C01",
+      "text": "An asteroid's mass, density, surface material and internal structure all affect",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S002-C02",
+      "text": "how it responds.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S003-C01",
+      "text": "Two objects of similar size may react differently if one is a solid block of rock",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S003-C02",
+      "text": "and the other is a loose collection of boulders and dust held together by weak",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P015-S003-C03",
+      "text": "gravity.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S001-C01",
+      "text": "This is why the two missions complement each other.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S002-C01",
+      "text": "DART tested whether a kinetic impact could alter the orbit.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S003-C01",
+      "text": "Hera is investigating the physical conditions that produced the result.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P016-S004-C01",
+      "text": "DART performed the experiment; Hera is examining the scene afterwards.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S001-C01",
+      "text": "NASA's Double Asteroid Redirection Test, or DART, deliberately struck Dimorphos on",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S001-C02",
+      "text": "26 September 2022.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S002-C01",
+      "text": "Its central objective was to demonstrate kinetic impact: changing the motion of a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S002-C02",
+      "text": "celestial body by colliding with it using a spacecraft.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P017-S003-C01",
+      "text": "The impact transferred momentum to Dimorphos and altered its orbit around Didymos.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S001-C01",
+      "text": "Before the collision, Dimorphos took about eleven hours and fifty-five minutes to",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S001-C02",
+      "text": "complete one orbit around Didymos.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S002-C01",
+      "text": "After the impact, that orbital period became about thirty-three minutes shorter.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S003-C01",
+      "text": "The change was measured using observations from telescopes on Earth.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P018-S004-C01",
+      "text": "The result exceeded NASA's minimum success threshold by a substantial margin.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S001-C01",
+      "text": "There is a common source of confusion here.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S002-C01",
+      "text": "The thirty-three-minute change refers to Dimorphos's orbit around Didymos.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S003-C01",
+      "text": "It does not mean the binary system's orbit around the Sun changed by thirty-three",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S003-C02",
+      "text": "minutes.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S004-C01",
+      "text": "These are two different motions.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S005-C01",
+      "text": "The main result of the DART experiment was a measured change in the smaller body's",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P019-S005-C02",
+      "text": "mutual orbit around its larger companion.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S001-C01",
+      "text": "The spacecraft itself was not the only source of momentum.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S002-C01",
+      "text": "The collision blasted material from Dimorphos's surface.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S003-C01",
+      "text": "As rocks and dust moved away from the asteroid, their motion produced a recoil in",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S003-C02",
+      "text": "the opposite direction.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S004-C01",
+      "text": "This additional push is known as ejecta recoil.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S005-C01",
+      "text": "It helped amplify the effect of the impact beyond the momentum carried by the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P020-S005-C02",
+      "text": "spacecraft alone.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S001-C01",
+      "text": "A simple analogy is a balloon releasing air: the escaping material moves one way,",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S001-C02",
+      "text": "while the balloon experiences a push in the other direction.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S002-C01",
+      "text": "The physics of an asteroid impact is much more complex, but the analogy helps",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S002-C02",
+      "text": "explain why material thrown into space can increase the momentum transferred to",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P021-S002-C03",
+      "text": "the target.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S001-C01",
+      "text": "DART therefore demonstrated that a kinetic impactor can produce a measurable",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S001-C02",
+      "text": "orbital change.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S002-C01",
+      "text": "But it did not prove that every asteroid would respond in the same way.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S003-C01",
+      "text": "The result depends on the target's physical properties.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P022-S004-C01",
+      "text": "That is the reason the next stage of the investigation is so important.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S001-C01",
+      "text": "Astronomers could measure the orbital change from Earth.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S002-C01",
+      "text": "They could not, from those measurements alone, determine every detail of the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S002-C02",
+      "text": "impact site.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S003-C01",
+      "text": "A distant light curve can reveal how two bodies move relative to each other.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S004-C01",
+      "text": "It cannot provide a close-up map of a crater, show the distribution of individual",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P023-S004-C02",
+      "text": "boulders, or reveal the internal structure of a small asteroid.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S001-C01",
+      "text": "After DART's impact, scientists had several possibilities to consider.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S002-C01",
+      "text": "Dimorphos might have formed a relatively contained crater.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S003-C01",
+      "text": "Its overall shape might have changed.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S004-C01",
+      "text": "Or the surface might have responded in a much more extensive way, depending on how",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S004-C02",
+      "text": "the material inside the asteroid was held together.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S005-C01",
+      "text": "These possibilities could not be fully distinguished using orbital measurements",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P024-S005-C02",
+      "text": "alone.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S001-C01",
+      "text": "Hera was designed to investigate those missing details.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S002-C01",
+      "text": "The spacecraft travelled to the Didymos-Dimorphos system and began a close",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S002-C02",
+      "text": "observation campaign.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S003-C01",
+      "text": "The first images released in November 2026 showed that the struck face of",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S003-C02",
+      "text": "Dimorphos had been flattened by an impact feature that ESA compared to a sports",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S003-C03",
+      "text": "stadium in size.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S004-C01",
+      "text": "The structure appeared to extend across the entire width of the face that had been",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P025-S004-C02",
+      "text": "hit.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S001-C01",
+      "text": "The comparison is important, but it must be used carefully.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S002-C01",
+      "text": "\"Stadium-sized\" is a descriptive comparison from the mission team's announcement.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S003-C01",
+      "text": "It should not be turned into an exact crater diameter unless a measured value is",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S003-C02",
+      "text": "separately published.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S004-C01",
+      "text": "The images show a very large impact structure; the comparison communicates its",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P026-S004-C02",
+      "text": "scale.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S001-C01",
+      "text": "The images also show that the asteroid did not change uniformly everywhere.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S002-C01",
+      "text": "ESA reported that boulder fields on the regions away from the impact looked",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S002-C02",
+      "text": "broadly similar to those visible in DART's 2022 images.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S003-C01",
+      "text": "That means we should not describe the entire moonlet as having been reshaped in",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S003-C02",
+      "text": "the same way.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P027-S004-C01",
+      "text": "The strongest visible change is concentrated on the struck side.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S001-C01",
+      "text": "The first observations highlighted in the public release were taken on 7 November",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S001-C02",
+      "text": "2026.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S002-C01",
+      "text": "The Hera-Japan project reported that the images showed both the side of Dimorphos",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S002-C02",
+      "text": "struck by DART and the opposite side.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S003-C01",
+      "text": "This comparison gave researchers a way to examine the apparent impact feature",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P028-S003-C02",
+      "text": "alongside a region that had not been directly struck.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S001-C01",
+      "text": "ESA's description was striking: the impacted face appeared flattened, with a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S001-C02",
+      "text": "crater-like structure extending across almost the entire side.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S002-C01",
+      "text": "The mission team also reported that Dimorphos was tumbling in an irregular way",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S002-C02",
+      "text": "after the impact.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S003-C01",
+      "text": "The observation suggests that the collision affected not only the visible surface",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P029-S003-C02",
+      "text": "but also the moonlet's rotational state.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S001-C01",
+      "text": "Another surprise was the number of boulders seen around the binary system.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S002-C01",
+      "text": "ESA reported hundreds of objects, a few metres in size, surrounding the pair.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S003-C01",
+      "text": "It would be premature to say that every one of these boulders was definitely",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S003-C02",
+      "text": "created by DART.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S004-C01",
+      "text": "Their origin, trajectories and long-term behaviour require further analysis.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P030-S005-C01",
+      "text": "The mission team has to account for these objects as the spacecraft moves closer.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S001-C01",
+      "text": "Hera carries several instruments designed to examine different properties.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S002-C01",
+      "text": "Its Asteroid Framing Camera provides images.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S003-C01",
+      "text": "HyperScout-H observes in multiple wavelength bands, helping researchers",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S003-C02",
+      "text": "investigate surface composition and space weathering.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S004-C01",
+      "text": "JAXA's Thermal Infrared Imager, known as TIRI, measures thermal properties.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S005-C01",
+      "text": "Thermal observations can reveal information about shadowed or night-side regions",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P031-S005-C02",
+      "text": "that are difficult to study in visible light.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S001-C01",
+      "text": "These instruments do more than produce attractive pictures.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S002-C01",
+      "text": "Each one provides a different kind of evidence.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S003-C01",
+      "text": "A visible image can show shape and surface features.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S004-C01",
+      "text": "Multispectral observations can help distinguish materials.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S005-C01",
+      "text": "Thermal measurements can reveal how different areas heat and cool.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P032-S006-C01",
+      "text": "Together, they help researchers build a more complete picture of the asteroid.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S001-C01",
+      "text": "But the first images did not mark the end of the mission.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S002-C01",
+      "text": "At the time of the November release, ESA described Hera as operating roughly",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S002-C02",
+      "text": "twenty-five to thirty kilometres from the asteroid pair during its early",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S002-C03",
+      "text": "characterization phase.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S003-C01",
+      "text": "Closer observations and the deployment of two CubeSats were planned for later",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S003-C02",
+      "text": "mission phases.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S004-C01",
+      "text": "As of 12 December 2026, those future operations must not be described as completed",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P033-S004-C02",
+      "text": "results.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S001-C01",
+      "text": "The visible shape of an asteroid does not reveal its internal structure.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S002-C01",
+      "text": "Is Dimorphos a relatively solid body?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S003-C01",
+      "text": "Is it a rubble pile, made of many rocks and fragments held together by weak",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S003-C02",
+      "text": "gravity?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S004-C01",
+      "text": "Does it contain large voids?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S005-C01",
+      "text": "How did the impact energy travel through its interior?",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S006-C01",
+      "text": "These questions matter because they determine how an asteroid responds to a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P034-S006-C02",
+      "text": "collision.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S001-C01",
+      "text": "If a target is a loose collection of boulders, an impact may produce a different",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S001-C02",
+      "text": "result from the same impact on a solid block of rock.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S002-C01",
+      "text": "The amount of material ejected, the way the surface collapses, and the momentum",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S002-C02",
+      "text": "transferred to the asteroid can all depend on its internal structure.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S003-C01",
+      "text": "A successful experiment on one body cannot simply be copied to every other object",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P035-S003-C02",
+      "text": "in space.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S001-C01",
+      "text": "Hera's instruments are intended to reduce these uncertainties.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S002-C01",
+      "text": "Cameras map the surface.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S003-C01",
+      "text": "Multispectral observations help characterize the material.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S004-C01",
+      "text": "Thermal imaging provides another view of surface properties.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S005-C01",
+      "text": "Later mission phases are planned to bring the spacecraft and its small companion",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S005-C02",
+      "text": "probes closer to the asteroid.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S006-C01",
+      "text": "A radar instrument carried by the Juventas CubeSat is intended to investigate the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P036-S006-C02",
+      "text": "interior.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S001-C01",
+      "text": "The distinction between a plan and a result is essential.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S002-C01",
+      "text": "At the time this script is being prepared, the first image release has shown a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S002-C02",
+      "text": "major impact feature and other unexpected details.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S003-C01",
+      "text": "It has not yet answered every question about the asteroid's mass, internal",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P037-S003-C02",
+      "text": "structure or the exact physics of the collision.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S001-C01",
+      "text": "That is how a scientific mission often works.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S002-C01",
+      "text": "The first observations do not close the case.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S003-C01",
+      "text": "They narrow the possibilities, reveal unexpected features and define what needs to",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P038-S003-C02",
+      "text": "be measured next.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S001-C01",
+      "text": "The importance of DART and Hera lies in the development of planetary defence.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S002-C01",
+      "text": "DART demonstrated that a spacecraft impact can change the orbit of a small",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S002-C02",
+      "text": "asteroid moonlet.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S003-C01",
+      "text": "Hera is investigating the physical response so that scientists can better",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S003-C02",
+      "text": "understand how efficient the technique was and how it might behave under different",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P039-S003-C03",
+      "text": "conditions.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S001-C01",
+      "text": "But this does not mean Earth is now completely protected from asteroid impacts.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S002-C01",
+      "text": "A real deflection effort would require early detection, accurate orbit",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S002-C02",
+      "text": "calculations, enough warning time and a detailed understanding of the target.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S003-C01",
+      "text": "The outcome would depend on the asteroid's size, mass, composition, structure,",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P040-S003-C02",
+      "text": "velocity and the time available before a possible encounter.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S001-C01",
+      "text": "DART tested an important part of that problem.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S002-C01",
+      "text": "It did not solve every part.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S003-C01",
+      "text": "A kinetic impactor is not a magic last-minute solution.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S004-C01",
+      "text": "A small change in an asteroid's velocity can become significant over time if the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S004-C02",
+      "text": "intervention happens early enough.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S005-C01",
+      "text": "But the same technique may not work equally well for every target or every warning",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P041-S005-C02",
+      "text": "period.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S001-C01",
+      "text": "It is also important to remember that Didymos and Dimorphos were selected for a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S001-C02",
+      "text": "controlled experiment.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S002-C01",
+      "text": "They were not an asteroid pair threatening to collide with Earth.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S003-C01",
+      "text": "The purpose was to test a method in advance, so that future decisions could be",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P042-S003-C02",
+      "text": "based on measured science rather than guesswork.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S001-C01",
+      "text": "The experiment's value is therefore not that it guarantees success in every",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S001-C02",
+      "text": "emergency.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S002-C01",
+      "text": "Its value is that humanity has demonstrated one possible method and is now",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S002-C02",
+      "text": "studying the physics behind it.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S003-C01",
+      "text": "Planetary defence requires both the ability to act and the knowledge to predict",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P043-S003-C02",
+      "text": "what an action will do.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S001-C01",
+      "text": "The first images were the beginning of Hera's detailed investigation, not its",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S001-C02",
+      "text": "final report.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S002-C01",
+      "text": "ESA described plans for closer observations and the later use of CubeSats.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S003-C01",
+      "text": "JAXA's operations plan also outlined future phases for detailed characterization,",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P044-S003-C02",
+      "text": "close observation and deployment of the small spacecraft.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S001-C01",
+      "text": "The goal is to learn more about Dimorphos's mass, shape, rotation, surface",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S001-C02",
+      "text": "materials and internal structure.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S002-C01",
+      "text": "Scientists want to understand the size and geometry of the impact feature, how",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S002-C02",
+      "text": "much of the moonlet changed, and how the asteroid's material responded to the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P045-S002-C03",
+      "text": "collision.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S001-C01",
+      "text": "Those measurements will help test computer models of the DART impact.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S002-C01",
+      "text": "If the models can reproduce the observed crater, rotation and orbital change, they",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S002-C02",
+      "text": "will become more useful for planning future deflection missions.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S003-C01",
+      "text": "If they cannot, the models will need to be improved.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S004-C01",
+      "text": "Either outcome is valuable.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S005-C01",
+      "text": "A scientific experiment is not only a success when it confirms a prediction; it is",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P046-S005-C02",
+      "text": "also useful when it reveals where the prediction was incomplete.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S001-C01",
+      "text": "This is why the first images deserve attention without being treated as the final",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S001-C02",
+      "text": "answer.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S002-C01",
+      "text": "They provide a new view of a world that humans deliberately changed.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P047-S003-C01",
+      "text": "The next observations will help determine how much we can learn from that change.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S001-C01",
+      "text": "Return to the image that opened this story.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S002-C01",
+      "text": "Dimorphos, a moonlet about 151 metres across, has a vast impact feature on the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S002-C02",
+      "text": "side struck by DART.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S003-C01",
+      "text": "ESA describes it as stadium-sized.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S004-C01",
+      "text": "Hundreds of boulders have been observed around the binary system.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S005-C01",
+      "text": "The small asteroid is also reported to be tumbling in an irregular way.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S006-C01",
+      "text": "These are among the first close observations of the physical aftermath of the 2022",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P048-S006-C02",
+      "text": "experiment.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S001-C01",
+      "text": "DART shortened Dimorphos's orbital period around Didymos by about thirty-three",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S001-C02",
+      "text": "minutes.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S002-C01",
+      "text": "That result demonstrated that a kinetic impact can alter the motion of a small",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S002-C02",
+      "text": "asteroid body.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S003-C01",
+      "text": "But it did not prove that every asteroid would respond in the same way.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S004-C01",
+      "text": "Hera's role is to investigate the physical details behind the result and improve",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P049-S004-C02",
+      "text": "our understanding of the method.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P050-S001-C01",
+      "text": "Important questions remain.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P050-S002-C01",
+      "text": "The exact geometry of the impact feature, the asteroid's internal structure, the",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P050-S002-C02",
+      "text": "origin and movement of the surrounding boulders, and the full physical",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P050-S002-C03",
+      "text": "consequences of the collision all require further study.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P050-S003-C01",
+      "text": "The first Hera images should be understood as strong early findings from an",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P050-S003-C02",
+      "text": "ongoing investigation, not as the final answer.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P051-S001-C01",
+      "text": "The larger lesson is that planetary defence is not simply about sending a",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P051-S001-C02",
+      "text": "spacecraft to hit a rock.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P051-S002-C01",
+      "text": "Scientists must detect a potential threat early, understand its orbit, learn what",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P051-S002-C02",
+      "text": "the object is made of, predict how it may respond and measure the result of any",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P051-S002-C03",
+      "text": "intervention.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P051-S003-C01",
+      "text": "DART demonstrated a change in motion.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P051-S004-C01",
+      "text": "Hera is investigating the physics that made that change possible.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P052-S001-C01",
+      "text": "If an asteroid ever threatens Earth, the value of these missions will be measured",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P052-S001-C02",
+      "text": "in the knowledge they leave behind.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P052-S002-C01",
+      "text": "We will need more than a bold idea.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P052-S003-C01",
+      "text": "We will need tested models, measured outcomes and a clear understanding of what",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P052-S003-C02",
+      "text": "remains uncertain.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P053-S001-C01",
+      "text": "Every mystery has a story.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P053-S002-C01",
+      "text": "This one is about a crater on a distant asteroid—but also about humanity learning,",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P053-S002-C02",
+      "text": "for the first time, how to deliberately change the motion of another world.",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P054-S001-C01",
+      "text": "- ESA, 25 Nov 2026:",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P054-S001-C02",
+      "text": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P055-S001-C01",
+      "text": "- NASA DART mission: https://science.nasa.gov/mission/dart/",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P056-S001-C01",
+      "text": "- Nature, 2023: https://www.nature.com/articles/s41586-023-05805-2",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P057-S001-C01",
+      "text": "- NASA technical summary:",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P057-S001-C02",
+      "text": "https://www.nasa.gov/science-research/planetary-science/nasas-dart-data-validates-kinetic-impact-as-planetary-defense-method/",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P058-S001-C01",
+      "text": "- JAXA Hera-Japan: https://hera.isas.jaxa.jp/wp-hera/en/5117/",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P059-S001-C01",
+      "text": "- Reuters, 25 Nov 2026:",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P059-S001-C02",
+      "text": "https://www.reuters.com/science/new-images-reveal-crater-asteroid-struck-by-dart-spacecraft-2026-11-25/",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P060-S001-C01",
+      "text": "- ESA image release: same as",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P061-S001-C01",
+      "text": "- ESA image analysis: same as",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P062-S001-C01",
+      "text": "- JAXA instrument description: same as",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P063-S001-C01",
+      "text": "- JAXA operations plan: https://hera.isas.jaxa.jp/wp-hera/en/4827/",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    },
+    {
+      "draft_id": "P064-S001-C01",
+      "text": "- NASA and Reuters context: and",
+      "start_sec": null,
+      "end_sec": null,
+      "timing_status": "unresolved_until_final_narration",
+      "translation_review": "required"
+    }
+  ]
+}
