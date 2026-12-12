@@ -94,6 +94,7 @@ def validate_manifest(doc: dict, base: Path) -> list[str]:
         if not isinstance(scenes, list) or not scenes:
             errors.append(f"{lang}: at least one scene is required")
             continue
+        scene_total = 0.0
         for i, scene in enumerate(scenes, 1):
             if not isinstance(scene, dict):
                 errors.append(f"{lang}: scene {i} must be an object")
@@ -111,6 +112,13 @@ def validate_manifest(doc: dict, base: Path) -> list[str]:
             asset_id = scene.get("rights_asset_id")
             if not isinstance(asset_id, str) or not rights_doc or not any(a.get("asset_id") == asset_id and a.get("review_status") == "cleared" and a.get("commercial_use_allowed") is True for a in rights_doc.get("assets", []) if isinstance(a, dict)):
                 errors.append(f"{lang}: scene {i} has no matching cleared rights record")
+        if narration_duration and scenes:
+            expected = scene_total
+            for scene in scenes[1:]:
+                if isinstance(scene, dict) and scene.get("transition") == "DISSOLVE":
+                    expected -= min(0.6, expected / 4, float(scene.get("duration_sec", 0)) / 4)
+            if abs(expected - narration_duration) > 2.0:
+                errors.append(f"{lang}: scene timeline ({expected:.2f}s after dissolves) must match narration ({narration_duration:.2f}s) within 2s")
         stems = version.get("audio_stems")
         if not isinstance(stems, list) or not any(isinstance(s, dict) and s.get("kind") == "narration" for s in stems):
             errors.append(f"{lang}: narration audio stem is required")
