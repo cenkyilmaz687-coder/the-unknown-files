@@ -16,6 +16,9 @@ THE UNKNOWN FILES is an AI-assisted bilingual documentary project. The active pr
 - **Publishing:** manual only after owner review. No automatic YouTube upload or publishing.
 - **Cost policy:** free tools first. No paid service, model, storage or API plan without the owner's explicit approval.
 
+
+- **Stage 7 — visual production system:** the reusable visual rules, three topic-specific 14-scene plans, shot lists, TR/EN AI-illustration briefs and per-topic rights-register templates are documented. No asset is marked licensed or cleared yet; exact asset acquisition and rights verification remain mandatory.
+
 ## Long-form delivery specification
 
 | Property | Target |
@@ -42,6 +45,7 @@ Each language version is timed independently. Turkish and English narration dura
 - [Stage 6 — owner voice prototype action](docs/STAGE_6_OWNER_ACTION.md)
 - [Stage 6 — audio intake record](docs/STAGE_6_AUDIO_INTAKE.md)
 - [Stage 6 — audio quality-control protocol](docs/STAGE_6_QC_PROTOCOL.md)
+- [Stage 7 — visual production system](docs/STAGE_7_VISUAL_PRODUCTION_SYSTEM.md)
 - [Long-form production workspace](05_VIDEO_SCRIPTS/long_form/README.md)
 
 ## Production boundaries
