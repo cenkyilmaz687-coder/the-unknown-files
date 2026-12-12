@@ -1,7 +1,9 @@
 # THE UNKNOWN FILES — Long-form documentary architecture
 
-**Status:** Stages 2–5 complete (architecture, voice selection, voice direction and bilingual long-form script packages); Stage 6 short voice prototype pending owner approval  
+**Status:** Stages 2–5 complete; Stage 6 Wallaby prototype files reported generated/downloaded, awaiting binary intake, technical/listening review and owner approval.  
 **Scope:** 15–25 minute, 16:9 documentary production for the Turkish and Global channels  
+**Compatibility rule:** The existing 45–60 second Shorts pipeline remains intact and is not repurposed as the long-form renderer.
+
 **Compatibility rule:** The existing 45–60 second Shorts pipeline remains intact and is not repurposed as the long-form renderer.
 
 ## 1. Architecture decision
