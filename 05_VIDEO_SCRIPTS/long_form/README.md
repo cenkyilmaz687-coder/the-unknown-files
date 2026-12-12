@@ -1,7 +1,7 @@
 # Long-form production workspace
 
 **Active format:** 15–25 minute bilingual documentaries  
-**Status:** Stage 5 script packages prepared; Stage 6 short voice prototype is the next owner-approval gate.  
+**Status:** Stage 5 script packages complete. Stage 6 Wallaby TR/EN prototype MP3s are reported generated and downloaded; upload, technical review, listening review and owner approval are pending.  
 **Shorts boundary:** The existing Shorts pipeline remains in its original folders and is not used here.
 
 ## Approved topic order
@@ -17,7 +17,7 @@ Each topic directory contains:
 - `script_tr.md` / `script_en.md` — separate full-length language scripts.
 - `pronunciation_guide.md` — terms to verify during prototype listening.
 - `script_metadata.json` — measured word counts, pace-based runtime estimates and release gates.
-- `stage6_voice_prototype.md` — short bilingual sample excerpt for the next owner approval step.
+- `stage6_voice_prototype.md` — short bilingual sample excerpt for the owner-approved voice test.
 
 ## Current script lengths
 | Topic | Turkish words | English words |
@@ -26,15 +26,32 @@ Each topic directory contains:
 | Hera / DART (`t4ff6b5`) | 1,888 | 2,582 |
 | JWST Little Red Dot (`t4a109e`) | 1,893 | 2,368 |
 
-Word counts exclude headings, source markers and visual cues. At Stage 4 planning speeds, each Turkish script reaches at least 15 minutes when narrated in the lower, measured part of the approved pace range; English scripts have additional runtime margin. Actual generated audio duration must be measured in Stage 6.
+Word counts exclude headings, source markers and visual cues. At Stage 4 planning speeds, each Turkish script reaches at least 15 minutes when narrated in the lower, measured part of the approved pace range; English scripts have additional runtime margin. Actual generated audio duration must be measured before full narration.
 
-## Stage 6 gate
+## Stage 6 — current gate
 
-Owner action checklist: `docs/STAGE_6_OWNER_ACTION.md`.
-The first prototype is prepared for the first topic in the approved order: Wallaby (`t92b658`). Use the exact approved voices:
+The owner reports that both Wallaby prototype MP3s have been generated and downloaded. Their exact filenames and intake status are recorded in [Stage 6 audio intake](../../../docs/STAGE_6_AUDIO_INTAKE.md).
+
+Approved voices:
 - Turkish: Kadir Kayışçı — `j82ax9yhzfYwq9lDvRWL`
 - English: The Global Interpreter — `GxCDrXpL3fXbGD8904td`
 
-The ElevenLabs Free-plan API restriction for Voice Library voices remains in force (HTTP 402 `paid_plan_required`). Do not upgrade or substitute voices. Generate the short samples through the web interface using the approved voice entries, if the account's current UI access permits it. Save the model/settings shown by the interface and retain clean, separate TR and EN audio files.
+The ElevenLabs Free-plan API restriction for Voice Library voices remains in force (HTTP 402 `paid_plan_required`). No paid plan or voice substitution is authorized. No regeneration is currently requested.
 
-The owner must listen and explicitly approve both samples. Full-length narration remains blocked until that approval. If the account UI no longer allows the approved voices, stop and report the exact restriction; do not purchase a plan or change voices.
+Remaining steps:
+1. Receive both original MP3 files when conversation attachment is available.
+2. Inspect technical metadata and file integrity.
+3. Compare each full sample with the exact prototype script and Stage 3/4 standards.
+4. Present separate TR and EN pass/fail findings.
+5. Obtain the owner's explicit approval for both samples.
+
+Detailed references:
+- [Owner action and review gate](../../../docs/STAGE_6_OWNER_ACTION.md)
+- [Audio intake record](../../../docs/STAGE_6_AUDIO_INTAKE.md)
+- [Quality-control protocol](../../../docs/STAGE_6_QC_PROTOCOL.md)
+
+Full-length narration remains blocked until both samples pass review and the owner explicitly approves them. Commercial-use rights, attribution, quota and full-length generation access are separate pre-production checks.
+
+## Audio storage boundary
+
+The Stage 3 voice standard prohibits committing audio binaries to the Git repository. Keep original MP3s unchanged in approved media/artifact storage; record metadata, hashes, review findings and storage references in Git.
