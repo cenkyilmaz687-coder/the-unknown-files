@@ -96,4 +96,4 @@ def test_render_command_maps_two_selectable_subtitles(tmp_path):
     joined = " ".join(cmd)
     assert "-c:s mov_text" in joined
     assert "-shortest" in joined
-    assert "1920x1080" in joined
+    assert "1920:1080" in joined
