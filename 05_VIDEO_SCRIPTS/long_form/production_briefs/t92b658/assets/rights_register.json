@@ -1,0 +1,29 @@
+{
+  "topic_id": "t92b658",
+  "status": "template_only_no_assets_cleared",
+  "assets": [],
+  "required_fields": [
+    "asset_id",
+    "scene_ids",
+    "local_path",
+    "asset_type",
+    "source_page_url",
+    "direct_asset_url",
+    "creator_or_rights_holder",
+    "original_title_or_caption",
+    "license_name_and_version",
+    "license_evidence_path",
+    "access_date",
+    "commercial_use_allowed",
+    "modification_allowed",
+    "attribution_text",
+    "restrictions",
+    "authenticity_class",
+    "on_screen_credit",
+    "end_credit",
+    "review_status"
+  ],
+  "review_status_values": ["unverified", "cleared", "restricted", "rejected"],
+  "authenticity_class_values": ["authentic_evidence", "illustrative_stock", "ai_generated_reconstruction", "original_graphic"],
+  "rule": "No asset is cleared until exact asset-level rights and attribution have been reviewed."
+}
