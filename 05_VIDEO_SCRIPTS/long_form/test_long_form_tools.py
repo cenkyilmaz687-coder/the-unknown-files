@@ -58,3 +58,42 @@ def test_subtitle_srt_roundtrip(tmp_path):
     parsed = subtitles.parse_srt(path)
     assert parsed[0]["text"] == "Merhaba dünya"
     assert parsed[0]["end_sec"] == 2.5
+
+
+def test_render_path_traversal_is_rejected(tmp_path):
+    import render
+    assert render.safe_path(tmp_path, "../outside.mp4") is None
+
+
+def test_render_manifest_cannot_bypass_owner_gate():
+    import render
+    errors = render.validate_manifest({"topic_id": "t92b658", "owner_final_approval": False, "versions": {}}, Path("."))
+    assert any("Owner final approval" in e for e in errors)
+
+
+def test_video_filter_uses_dissolve_and_dip_to_black(tmp_path):
+    import render
+    scenes = [
+        {"path": "a.png", "duration_sec": 4, "motion": "SLOW_PUSH", "media_type": "image", "transition": "CUT"},
+        {"path": "b.png", "duration_sec": 4, "motion": "STATIC_HOLD", "media_type": "image", "transition": "DISSOLVE"},
+        {"path": "c.png", "duration_sec": 4, "motion": "STATIC_HOLD", "media_type": "image", "transition": "DIP_TO_BLACK"},
+    ]
+    graph = render.build_video_filter(scenes, tmp_path)
+    assert "xfade=transition=fade" in graph
+    assert "fade=t=out" in graph and "fade=t=in" in graph
+
+
+def test_render_command_maps_two_selectable_subtitles(tmp_path):
+    import render
+    for name in ("still.png", "voice.wav", "tr.srt", "en.srt"):
+        (tmp_path / name).touch()
+    version = {
+        "scenes": [{"path": "still.png", "duration_sec": 4, "media_type": "image", "motion": "STATIC_HOLD", "transition": "CUT"}],
+        "audio_stems": [{"kind": "narration", "path": "voice.wav", "gain_db": 0}],
+        "subtitles": {"native": "tr.srt", "alternate": "en.srt"},
+    }
+    cmd = render.build_command(version, tmp_path, tmp_path / "out.mp4")
+    joined = " ".join(cmd)
+    assert "-c:s mov_text" in joined
+    assert "-shortest" in joined
+    assert "1920x1080" in joined
