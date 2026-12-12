@@ -175,3 +175,28 @@ def test_subtitle_draft_excludes_topic_metadata():
     draft = subtitle_draft.build_draft(sample, "en")
     texts = [cue["text"] for cue in draft["cues"]]
     assert texts == ["This is spoken narration."]
+
+
+def test_all_topic_subtitle_drafts_are_untimed_and_metadata_free():
+    import json
+    root = Path(__file__).parent / "production_briefs"
+    for topic_id in ("t92b658", "t4ff6b5", "t4a109e"):
+        for language in ("tr", "en"):
+            path = root / topic_id / "subtitles" / f"draft_{language}.json"
+            draft = json.loads(path.read_text(encoding="utf-8"))
+            assert draft["topic_id"] == topic_id
+            assert draft["language"] == language
+            assert draft["cue_count"] == len(draft["cues"]) > 0
+            assert all(cue["start_sec"] is None and cue["end_sec"] is None for cue in draft["cues"])
+            assert not any(cue["text"].startswith("**Topic ID:") for cue in draft["cues"])
+
+
+def test_all_topic_audio_rights_registers_start_uncleared():
+    import json
+    root = Path(__file__).parent / "production_briefs"
+    for topic_id in ("t92b658", "t4ff6b5", "t4a109e"):
+        path = root / topic_id / "audio" / "audio_rights_register.json"
+        register = json.loads(path.read_text(encoding="utf-8"))
+        assert register["topic_id"] == topic_id
+        assert register["assets"] == []
+        assert register["status"] == "template_only_no_audio_assets_cleared"
