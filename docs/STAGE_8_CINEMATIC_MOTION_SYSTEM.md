@@ -1,6 +1,6 @@
 # THE UNKNOWN FILES — Stage 8 Cinematic Motion & Transition System
 
-**Status:** MOTION LANGUAGE, TRANSITION RULES AND THREE TOPIC MOTION PLANS COMPLETE. Actual animation/render implementation belongs to Stage 10.  
+**Status:** MOTION LANGUAGE, TRANSITION RULES AND THREE TOPIC MOTION PLANS COMPLETE. Basic still-image camera moves and renderer-side motion validation are implemented. Complex authored graphic/video assets remain pending.  
 **Target:** 1920×1080, 16:9, constant 30 fps; Turkish and English edits timed independently.  
 **Boundary:** No changes to the Shorts pipeline. No paid tools or services without explicit owner approval.
 
@@ -88,15 +88,15 @@ Each shot's Stage 8 motion plan records:
 
 The topic-specific files in each `storyboard/motion_plan.md` map all 14 Stage 7 shots to this schema. They do not supersede the visual plan, evidence ledger or rights register.
 
-## 9. Stage 10 implementation acceptance
+## 9. Renderer integration (implemented safeguards)
 
-The long-form renderer must later:
-- Read these motion tokens from a validated manifest; reject unknown tokens.
-- Render deterministic 30 fps output and independently resolve TR/EN durations.
+The long-form renderer now:
+- Reads motion tokens from a validated manifest and rejects unknown tokens; all shot tokens in the three topic plans are checked by CI.
+- Renders deterministic 30 fps output; TR/EN scene durations are independently declared and checked against measured narration duration.
 - Preserve original image geometry, labels, credits, data and aspect ratio.
-- Clamp pan/zoom to valid bounds; prevent exposed edges and unintended black frames.
+- Implements still-image push/pull and controlled pan/tilt moves; complex graphic tokens are rejected on stills and require pre-rendered video assets.
 - Apply transitions only where explicitly specified.
-- Produce a motion/transition QC report and a low-resolution preview before final render.
+- Applies explicitly declared cut/dissolve/dip-to-black transitions. Full motion QC preview and actual graphic assets remain to be completed with the visual media package.
 - Leave the existing Shorts renderer/workflows untouched.
 
 ## 10. Stage 8 completion
