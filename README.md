@@ -18,7 +18,10 @@ THE UNKNOWN FILES is an AI-assisted bilingual documentary project. The active pr
 
 
 - **Stage 7 — visual production system:** complete. Reusable visual rules and three 14-scene topic plans, shot lists, TR/EN illustration briefs and rights-register templates are documented. Asset acquisition and exact-file rights checks remain pending.
-- **Stage 8 — cinematic motion and transitions:** complete at planning/specification level. Shared camera-motion and transition rules plus 14-shot motion plans for all three topics are documented. Actual animation/render implementation is Stage 10.
+- **Stage 8 — cinematic motion and transitions:** planning complete for all three topics.
+- **Stage 9 — sound design:** complete at system/cue-plan level. Music, ambience, SFX, mix targets and per-topic cue maps are documented; no audio assets have been cleared.
+- **Stage 10 — long-form renderer:** separate FFmpeg renderer, manifest/rights/voice gates, transitions, two selectable subtitle tracks, output QC, tests and manual-only workflow are implemented. Real renders are blocked pending approved narration and cleared assets.
+- **Stage 11 — subtitles:** bilingual SRT authoring/validation tools and track-muxing standard are implemented. Final timed subtitle files remain pending final narration.
 
 ## Long-form delivery specification
 
@@ -48,6 +51,9 @@ Each language version is timed independently. Turkish and English narration dura
 - [Stage 6 — audio quality-control protocol](docs/STAGE_6_QC_PROTOCOL.md)
 - [Stage 7 — visual production system](docs/STAGE_7_VISUAL_PRODUCTION_SYSTEM.md)
 - [Stage 8 — cinematic motion and transitions](docs/STAGE_8_CINEMATIC_MOTION_SYSTEM.md)
+- [Stage 9 — sound design and mix system](docs/STAGE_9_SOUND_DESIGN_SYSTEM.md)
+- [Stage 10 — long-form renderer](docs/STAGE_10_LONG_FORM_RENDERER.md)
+- [Stage 11 — bilingual subtitle system](docs/STAGE_11_SUBTITLE_SYSTEM.md)
 - [Long-form production workspace](05_VIDEO_SCRIPTS/long_form/README.md)
 
 ## Production boundaries
@@ -67,4 +73,4 @@ The owner has approved Kadir Kayışçı for Turkish and The Global Interpreter 
 
 ## Next work
 
-Stage 9 — music, ambience, sound effects and audio mix design. Stage 6 remains an independent release gate: the two already-generated Wallaby prototype MP3s still require binary intake, technical/listening QC and explicit owner approval before full-length narration. Before full generation, verify commercial-use rights, attribution requirements, account quota and full-length generation access. The first complete pilot must be tested before scaling production.
+Stage 12 — first long-form test production, once the Stage 6 and asset-rights gates are cleared. Stages 9–11 are implemented at system/tooling level. Stage 6 remains an independent release gate: the two already-generated Wallaby prototype MP3s still require binary intake, technical/listening QC and explicit owner approval before full-length narration. Before full generation, verify commercial-use rights, attribution requirements, account quota and full-length generation access. The first complete pilot must be tested before scaling production.
