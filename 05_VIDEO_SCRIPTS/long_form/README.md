@@ -88,3 +88,38 @@ Topic plans:
 - [JWST Little Red Dot motion plan](production_briefs/t4a109e/storyboard/motion_plan.md)
 
 The plans define movement, intensity, transition in/out, parallax policy and factual guardrails per shot. Turkish and English timings remain independent. The existing Shorts pipeline is unchanged.
+
+
+## Stage 9 — sound design and mix system
+
+**Status:** Shared sound palette, rights/provenance rules, mix targets, ducking workflow and topic-specific cue maps are documented. No score, ambience or SFX asset is marked cleared.
+
+Shared standard: [Stage 9 sound design system](../../../docs/STAGE_9_SOUND_DESIGN_SYSTEM.md)
+
+Topic cue plans:
+- [Wallaby sound cue plan](production_briefs/t92b658/audio/sound_design.md)
+- [Hera / DART sound cue plan](production_briefs/t4ff6b5/audio/sound_design.md)
+- [JWST Little Red Dot sound cue plan](production_briefs/t4a109e/audio/sound_design.md)
+
+## Stage 10 — long-form renderer
+
+**Status:** Separate FFmpeg renderer, manifest validation, rights/voice/owner gates, 1080p output, shot motion, cut/dissolve/dip-to-black transitions, audio ducking/mix, selectable subtitle muxing, post-render QC and manual workflow are implemented. No real long-form MP4 has been rendered.
+
+- [Stage 10 renderer specification](../../../docs/STAGE_10_LONG_FORM_RENDERER.md)
+- [Renderer source](../../long_form/render.py)
+- [Audio mixer source](../../long_form/audio_mix.py)
+- [Manual GitHub Actions workflow](../../../.github/workflows/long-form-render.yml)
+
+Each topic has a `render/long_form_manifest.example.json` template. Copy it to `render/long_form_manifest.json` only after the real narration, cleared visual/audio assets, exact rights records, subtitles and approvals are available. The example is deliberately blocked by placeholder values.
+
+## Stage 11 — bilingual subtitle system
+
+**Status:** SRT generation/validation, reading-speed and line-length checks, timing checks and selectable-track muxing are implemented. Final cue timing is pending measured final narration and translation review.
+
+- [Stage 11 subtitle system](../../../docs/STAGE_11_SUBTITLE_SYSTEM.md)
+- [Subtitle tool](../../long_form/subtitles.py)
+- [Long-form tests](../../long_form/test_long_form_tools.py)
+
+Every TR and EN master carries both language tracks. Keep the separate UTF-8 SRT files for YouTube upload and corrections. The Shorts caption tools remain unchanged.
+
+**Next:** Stage 12 — first pilot production, after Stage 6 voice approval and exact-file media rights clearance.
