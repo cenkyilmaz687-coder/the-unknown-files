@@ -173,3 +173,10 @@ Automated checks must verify duration (900–1500 seconds), 1920×1080, 16:9, 30
 ## 11. Stage 2 acceptance criteria
 
 Stage 2 is complete when the architecture is documented, the existing Shorts renderer is explicitly protected, the long-form package/timeline/audio/visual/subtitle/render boundaries are defined, and no voice engine or paid service is prematurely selected. This document is a design specification, not a claim that the long-form renderer has already been implemented.
+
+
+## Stage 7 — visual production system
+
+The visual production rules and first three topic packages are documented in [Stage 7 visual production system](STAGE_7_VISUAL_PRODUCTION_SYSTEM.md). Each topic includes a 14-scene visual plan, shot list, Turkish and English visual-generation briefs, and an asset-rights register template. The plans distinguish authentic evidence from stock, original graphics and AI-generated illustration.
+
+No media asset is presumed licensed or cleared by the existence of a plan. Exact-file sourcing, licence/attribution verification and final visual approval remain required before an asset enters a release edit. No paid asset source is authorized.
