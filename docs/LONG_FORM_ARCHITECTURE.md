@@ -1,6 +1,6 @@
 # THE UNKNOWN FILES — Long-form documentary architecture
 
-**Status:** Stages 2–5 complete; Stage 6 Wallaby prototype files reported generated/downloaded, awaiting binary intake, technical/listening review and owner approval.  
+**Status:** Stages 2–5 complete; Stage 6 Wallaby prototype files reported generated/downloaded, awaiting binary intake, technical/listening review and owner approval; Stages 7–8 planning specifications complete.  
 **Scope:** 15–25 minute, 16:9 documentary production for the Turkish and Global channels  
 **Compatibility rule:** The existing 45–60 second Shorts pipeline remains intact and is not repurposed as the long-form renderer.
 
@@ -170,7 +170,7 @@ Automated checks must verify duration (900–1500 seconds), 1920×1080, 16:9, 30
 6. Stage 10–11: implement montage/rendering and bilingual subtitles.
 7. Stage 12 onward: produce one complete TR/EN pilot, perform QC, rights review and owner approval.
 
-## 11. Stage 2 acceptance criteria
+## 12. Stage 2 acceptance criteria
 
 Stage 2 is complete when the architecture is documented, the existing Shorts renderer is explicitly protected, the long-form package/timeline/audio/visual/subtitle/render boundaries are defined, and no voice engine or paid service is prematurely selected. This document is a design specification, not a claim that the long-form renderer has already been implemented.
 
@@ -180,3 +180,12 @@ Stage 2 is complete when the architecture is documented, the existing Shorts ren
 The visual production rules and first three topic packages are documented in [Stage 7 visual production system](STAGE_7_VISUAL_PRODUCTION_SYSTEM.md). Each topic includes a 14-scene visual plan, shot list, Turkish and English visual-generation briefs, and an asset-rights register template. The plans distinguish authentic evidence from stock, original graphics and AI-generated illustration.
 
 No media asset is presumed licensed or cleared by the existence of a plan. Exact-file sourcing, licence/attribution verification and final visual approval remain required before an asset enters a release edit. No paid asset source is authorized.
+
+
+## 11. Stage 8 — cinematic motion and transitions
+
+The shared motion vocabulary, 2.5D/parallax restrictions, transition grammar, timing and accessibility rules are defined in [Stage 8 cinematic motion system](STAGE_8_CINEMATIC_MOTION_SYSTEM.md). Each of the three approved topics has a shot-by-shot `storyboard/motion_plan.md` mapping its 14 shots to motion, transition and factual-safety instructions.
+
+Stage 8 is a design/planning completion only. Actual filters, animation, transition rendering, frame-boundary checks and motion QC are implemented and tested in Stage 10. TR and EN edits are timed independently. The Shorts renderer and workflows remain untouched.
+
+**Next stage:** Stage 9 — music, ambience, sound effects and audio mix design.
