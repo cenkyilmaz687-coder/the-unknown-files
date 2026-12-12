@@ -272,6 +272,6 @@ def test_all_topic_motion_plan_tokens_are_supported_by_renderer():
     for topic_id in ('t92b658', 't4ff6b5', 't4a109e'):
         plan = root / topic_id / 'storyboard' / 'motion_plan.md'
         text = plan.read_text(encoding='utf-8')
-        tokens = re.findall(r'^\\|\\s*[A-Z]{3}-S\\d+-SH\\d+\\s*\\|\\s*([A-Z0-9_]+)\\s*\\|', text, re.MULTILINE)
+        tokens = re.findall(r'^\|\s*[A-Z]{3}-S\d+-SH\d+\s*\|\s*([A-Z0-9_]+)\s*\|', text, re.MULTILINE)
         assert tokens, f'No shot motion tokens found in {plan}'
         assert all(token in render.MOTION for token in tokens), f'Unsupported motion token in {plan}: {tokens}'
