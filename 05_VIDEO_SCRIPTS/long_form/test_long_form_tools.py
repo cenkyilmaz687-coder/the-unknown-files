@@ -153,7 +153,8 @@ def test_rights_audit_rejects_uncleared_claim_without_exact_urls(tmp_path):
 
 def test_subtitle_draft_has_no_fabricated_timing():
     import subtitle_draft
-    draft = subtitle_draft.build_draft("# Title\\n\\nThis is the first sentence. This is the second sentence.\\n\\n[VISUAL CUE: not spoken] A final line.", "en")
+    sample = "# Title" + chr(10) * 2 + "This is the first sentence. This is the second sentence." + chr(10) * 2 + "[VISUAL CUE: not spoken] A final line."
+    draft = subtitle_draft.build_draft(sample, "en")
     assert draft["cue_count"] >= 3
     assert all(cue["start_sec"] is None and cue["end_sec"] is None for cue in draft["cues"])
     assert all(cue["timing_status"] == "unresolved_until_final_narration" for cue in draft["cues"])
