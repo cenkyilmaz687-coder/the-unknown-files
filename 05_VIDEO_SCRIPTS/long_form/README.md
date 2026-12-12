@@ -103,7 +103,7 @@ Topic cue plans:
 
 ## Stage 10 — long-form renderer
 
-**Status:** Separate FFmpeg renderer, manifest validation, rights/voice/owner gates, 1080p output, shot motion, cut/dissolve/dip-to-black transitions, audio ducking/mix, selectable subtitle muxing, post-render QC and manual workflow are implemented. No real long-form MP4 has been rendered.
+**Status:** Separate FFmpeg renderer, manifest validation, rights/voice/owner gates, 1080p output, supported still motion, cut/dissolve/dip-to-black transitions, audio ducking/mix, selectable subtitle muxing, post-render QC and manual workflow are implemented. All 12 long-form unit tests passed in GitHub Actions. No real long-form MP4 has been rendered.
 
 - [Stage 10 renderer specification](../../../docs/STAGE_10_LONG_FORM_RENDERER.md)
 - [Renderer source](../../long_form/render.py)
