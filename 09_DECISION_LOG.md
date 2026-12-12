@@ -105,3 +105,11 @@ Karar 014 — Aşama 4 seslendirme standardı:
 - Konu bazlı telaffuz sözlüğü, paragraf bazlı üretim ve ses parçaları arasında anlatım devamlılığı zorunludur.
 - Ayrıntılı uygulama standardı: `docs/STAGE_4_VOICE_DIRECTION.md`.
 - Tam seslendirmeden önce Aşama 6 kısa prototipinin proje sahibi tarafından onaylanması gerekir.
+
+
+Karar 015 — Aşama 5 uzun form senaryo paketleri:
+- Ortak uzlaşı kaydındaki üç konu korunur: Wallaby (`t92b658`), Hera/DART (`t4ff6b5`) ve JWST Little Red Dot (`t4a109e`). Konu değiştirilmez.
+- Her konu için ayrı Türkçe ve İngilizce 15–25 dakikalık belgesel senaryo taslağı, kanıt-kaynak çizelgesi, telaffuz rehberi ve Aşama 6 kısa prototip metni hazırlanmıştır.
+- Senaryo taslakları proje sahibinin dinleme/nihai yayın onayı yerine geçmez.
+- Aşama 6'da önce uzlaşı listesindeki ilk konu Wallaby için kısa TR/EN prototip hazırlanır. Kadir Kayışçı ve The Global Interpreter sesleri değiştirilmez.
+- ElevenLabs Free API kısıtı nedeniyle ücretli plan veya ses değişimi yapılmaz. Hesabın web arayüzü izin veriyorsa örnekler oradan üretilir; proje sahibi iki örneği dinleyip açıkça onaylamadan tam seslendirme başlamaz.
