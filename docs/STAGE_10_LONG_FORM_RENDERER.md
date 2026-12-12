@@ -1,6 +1,6 @@
 # THE UNKNOWN FILES — Stage 10 Long-Form Renderer
 
-**Status:** Separate long-form FFmpeg renderer, manifest validation, automated tests and manual workflow implemented. Actual programme renders remain blocked until narration approval, exact assets and rights are supplied.
+**Status:** Separate long-form FFmpeg renderer, manifest validation, automated tests and manual workflow implemented. Timeline duration accounting and storyboard motion validation were corrected and covered by CI. Actual programme renders remain blocked until narration approval, exact assets and rights are supplied.
 **Boundary:** This renderer lives under `05_VIDEO_SCRIPTS/long_form/`; it does not import, edit or call the Shorts renderer.
 
 ## 1. Runtime
@@ -24,7 +24,7 @@ Preflight rejects path traversal, missing files, placeholder source/rights recor
 
 ## 3. Render behaviour
 
-- Stills support static hold, slow push/pull and controlled horizontal/vertical pan. Video clips are normalized to 30 fps and 1080p. Complex authored reveals (map/data/timeline/orbit builds, split reveals and 2.5D parallax) must arrive as pre-rendered, rights-cleared video assets; the renderer rejects those tokens on a still rather than pretending to animate them.
+- Stills support static hold, slow push/pull, controlled horizontal/vertical pan and the storyboard alias `SLOW_DOLLY` (normalized to slow push). `MATCH_CUT` is treated as a static hold; it remains an edit instruction rather than a fake camera effect. Video clips are normalized to 30 fps and 1080p. Complex authored reveals (map/data/timeline/orbit builds, split reveals and 2.5D parallax) must arrive as pre-rendered, rights-cleared video assets; preflight rejects these tokens on still images.
 - Scene sequence is narration-led. Cut is default; cross-dissolve is used only when explicitly declared.
 - Audio is mixed from separate stems. Music is sidechain-ducked under narration; output is limited and loudness-normalized.
 - Both subtitle languages are muxed as selectable MP4 text tracks (`mov_text`), not burned into the master picture.
@@ -39,7 +39,7 @@ Preflight rejects path traversal, missing files, placeholder source/rights recor
 
 ## 5. Tests and limits
 
-The separate long-form test workflow completed successfully: **12 tests passed** (run 49040769313, 0.06 seconds). Unit tests cover audio-mix gates/ducking, SRT wrapping/overlap/CPS/round-trip, path traversal, owner approval, transition filters, selectable subtitle mapping and controlled pan. A real full-length render still needs a host with FFmpeg plus the cleared media package. The render workflow is manual-only and does not publish.
+The separate long-form test workflow completed successfully: **25 tests passed** (run 49042848892, 0.07 seconds). A later motion-plan compatibility test is being run on the current commit; update this count only after its result is confirmed. Unit tests cover audio-mix gates/ducking, SRT wrapping/overlap/CPS/round-trip, path traversal, owner approval, transition filters, selectable subtitle mapping, controlled pan, per-transition timeline accounting, storyboard motion-token compatibility and pre-rendered-graphic enforcement. A real full-length render still needs a host with FFmpeg plus the cleared media package. The render workflow is manual-only and does not publish.
 
 - [Successful long-form test run](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/49040769313)
 
