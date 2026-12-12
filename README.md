@@ -11,7 +11,7 @@ THE UNKNOWN FILES is an AI-assisted bilingual documentary project. The active pr
 - **Stage 3 — Voice selection:** complete. Turkish: Kadir Kayışçı. English: The Global Interpreter. Both audition samples were approved by the owner.
 - **Stage 4 — Voice direction:** complete. Delivery modes, pacing, pauses, emphasis, pronunciation and chunk-continuity standards are documented.
 - **Stage 5 — Long-form scripts:** complete. Three jointly selected topics now have full Turkish and English script drafts, research evidence ledgers, pronunciation guides and Stage 6 prototype excerpts.
-- **Current focus:** build the separate long-form production pipeline and produce one complete bilingual pilot.
+- **Stage 6 — prototype audio:** the owner reports that the Wallaby Turkish and English MP3 samples have been generated and downloaded; binary intake, technical/listening review and explicit approval are pending.
 - **Shorts:** paused for now. Existing Shorts code, workflows and assets remain in the repository; they are not the active production target and must not be deleted or repurposed as the long-form renderer.
 - **Publishing:** manual only after owner review. No automatic YouTube upload or publishing.
 - **Cost policy:** free tools first. No paid service, model, storage or API plan without the owner's explicit approval.
@@ -40,6 +40,8 @@ Each language version is timed independently. Turkish and English narration dura
 - [Stage 4 — voice direction and pronunciation standard](docs/STAGE_4_VOICE_DIRECTION.md)
 - [Stage 5 — long-form script completion report](docs/STAGE_5_SCRIPT_REPORT.md)
 - [Stage 6 — owner voice prototype action](docs/STAGE_6_OWNER_ACTION.md)
+- [Stage 6 — audio intake record](docs/STAGE_6_AUDIO_INTAKE.md)
+- [Stage 6 — audio quality-control protocol](docs/STAGE_6_QC_PROTOCOL.md)
 - [Long-form production workspace](05_VIDEO_SCRIPTS/long_form/README.md)
 
 ## Production boundaries
@@ -59,4 +61,4 @@ The owner has approved Kadir Kayışçı for Turkish and The Global Interpreter 
 
 ## Next work
 
-Proceed with Stage 6 — create and listen to the short Turkish and English narration prototype using the approved voices. Full-length narration remains blocked until the owner explicitly approves both samples. The first complete pilot must be tested before scaling production.
+Complete Stage 6 by receiving and inspecting the two already-generated Wallaby prototype MP3s, then obtain the owner's explicit approval for both languages. Full-length narration remains blocked until both samples are approved. Before full generation, verify commercial-use rights, attribution requirements, account quota and full-length generation access. The first complete pilot must be tested before scaling production.
