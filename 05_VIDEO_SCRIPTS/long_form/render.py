@@ -116,8 +116,8 @@ def validate_manifest(doc: dict, base: Path) -> list[str]:
         if narration_duration and scenes:
             expected = scene_total
             for scene in scenes[1:]:
-                if isinstance(scene, dict) and scene.get("transition") == "DISSOLVE":
-                    expected -= min(0.6, expected / 4, float(scene.get("duration_sec", 0)) / 4)
+                if isinstance(scene, dict) and scene.get("transition") == "DISSOLVE" and isinstance(scene.get("duration_sec"), (int, float)):
+                    expected -= min(0.6, expected / 4, float(scene["duration_sec"]) / 4)
             if abs(expected - narration_duration) > 2.0:
                 errors.append(f"{lang}: scene timeline ({expected:.2f}s after dissolves) must match narration ({narration_duration:.2f}s) within 2s")
         stems = version.get("audio_stems")
@@ -233,7 +233,22 @@ def build_command(version: dict, base: Path, output: Path, ffmpeg: str = "ffmpeg
     return cmd
 
 
-def verify_output(path: Path, ffprobe: str = "ffprobe") -> dict:
+def measure_loudness(path: Path, ffmpeg: str = "ffmpeg") -> dict:
+    result = subprocess.run([ffmpeg, "-hide_banner", "-i", str(path), "-map", "0:a:0", "-af", "ebur128=framelog=verbose", "-f", "null", "-"], capture_output=True, text=True, check=True)
+    log = result.stderr
+    integrated = re.search(r"Integrated loudness:\\s+I:\\s*(-?\\d+(?:\\.\\d+)?)\\s+LUFS", log)
+    peak = re.search(r"True peak:\\s+Peak:\\s*(-?\\d+(?:\\.\\d+)?)\\s+dBFS", log)
+    if not integrated or not peak:
+        raise RenderError("FFmpeg ebur128 did not return integrated loudness and true-peak measurements")
+    lufs, dbfs = float(integrated.group(1)), float(peak.group(1))
+    if not -17.0 <= lufs <= -15.0:
+        raise RenderError(f"Integrated loudness {lufs:.1f} LUFS is outside the -16 ±1 LU target")
+    if dbfs > -1.5:
+        raise RenderError(f"True peak {dbfs:.1f} dBFS exceeds the -1.5 dBFS ceiling")
+    return {"integrated_lufs": lufs, "true_peak_dbfs": dbfs}
+
+
+def verify_output(path: Path, ffprobe: str = "ffprobe", ffmpeg: str = "ffmpeg") -> dict:
     result = subprocess.run([ffprobe, "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)], capture_output=True, text=True, check=True)
     info = json.loads(result.stdout)
     streams = info.get("streams", [])
@@ -247,7 +262,8 @@ def verify_output(path: Path, ffprobe: str = "ffprobe") -> dict:
     if audio.get("codec_name") != "aac" or audio.get("sample_rate") != "48000" or audio.get("channels") != 2: errors.append("audio must be AAC stereo/48 kHz")
     if len(subs) != 2: errors.append("exactly two selectable subtitle tracks are required")
     if errors: raise RenderError("; ".join(errors))
-    return {"file": path.name, "duration_sec": float(info["format"]["duration"]), "subtitle_tracks": len(subs), "size_bytes": path.stat().st_size}
+    loudness = measure_loudness(path, ffmpeg)
+    return {"file": path.name, "duration_sec": float(info["format"]["duration"]), "subtitle_tracks": len(subs), "size_bytes": path.stat().st_size, **loudness}
 
 
 def render(manifest_path: Path, output_dir: Path, ffmpeg: str = "ffmpeg", ffprobe: str = "ffprobe") -> list[Path]:
@@ -261,7 +277,7 @@ def render(manifest_path: Path, output_dir: Path, ffmpeg: str = "ffmpeg", ffprob
         version = doc["versions"][lang]
         out = output_dir / f"{lang.upper()}_REVIEW.mp4"
         subprocess.run(build_command(version, manifest_path.parent, out, ffmpeg), check=True)
-        verify_output(out, ffprobe)
+        verify_output(out, ffprobe, ffmpeg)
         outputs.append(out)
     return outputs
 
