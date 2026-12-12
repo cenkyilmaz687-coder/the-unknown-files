@@ -33,5 +33,7 @@ jobs:
           python-version: '3.12'
       - name: Install pytest
         run: python -m pip install --upgrade pip pytest
+      - name: Compile long-form Python tools
+        run: python -m compileall -q 05_VIDEO_SCRIPTS/long_form
       - name: Run long-form unit tests
         run: python -m pytest -q 05_VIDEO_SCRIPTS/long_form/test_long_form_tools.py
