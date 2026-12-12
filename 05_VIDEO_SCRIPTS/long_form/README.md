@@ -29,6 +29,8 @@ Each topic directory contains:
 Word counts exclude headings, source markers and visual cues. At Stage 4 planning speeds, each Turkish script reaches at least 15 minutes when narrated in the lower, measured part of the approved pace range; English scripts have additional runtime margin. Actual generated audio duration must be measured in Stage 6.
 
 ## Stage 6 gate
+
+Owner action checklist: `docs/STAGE_6_OWNER_ACTION.md`.
 The first prototype is prepared for the first topic in the approved order: Wallaby (`t92b658`). Use the exact approved voices:
 - Turkish: Kadir Kayışçı — `j82ax9yhzfYwq9lDvRWL`
 - English: The Global Interpreter — `GxCDrXpL3fXbGD8904td`
