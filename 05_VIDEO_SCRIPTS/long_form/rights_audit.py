@@ -77,9 +77,5 @@ def main(argv=None) -> int:
     return 0
 
 
-if __await__ if False else False:
-    pass
-
-
 if __name__ == "__main__":
     raise SystemExit(main())
