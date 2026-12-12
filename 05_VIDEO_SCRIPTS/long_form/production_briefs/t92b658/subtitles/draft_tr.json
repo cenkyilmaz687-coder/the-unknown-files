@@ -2,67 +2,11 @@
   "topic_id": "t92b658",
   "language": "tr",
   "source_type": "script_text_draft_not_final_subtitles",
-  "cue_count": 274,
+  "cue_count": 267,
   "timing_status": "unresolved",
   "cues": [
     {
       "draft_id": "P001-S001-C01",
-      "text": "**Topic ID:** t92b658",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P002-S001-C01",
-      "text": "**Dil:** Türkçe",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P003-S001-C01",
-      "text": "**Format:** 15–25 dakika uzun belgesel",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P004-S001-C01",
-      "text": "**Sürüm:** Stage 5 araştırma taslağı — 12 Aralık 2026",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P005-S001-C01",
-      "text": "**Anlatıcı:** Kadir Kayışçı",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P006-S001-C01",
-      "text": "**Not:** Köşeli parantezli mod ve kaynak işaretleri okunmayacak; görsel notları",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P006-S001-C02",
-      "text": "seslendirme metni değildir.",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P007-S001-C01",
       "text": "Yaklaşık kırk iki bin yıl önce, Endonezya takımadalarının doğusunda, denizin",
       "start_sec": null,
       "end_sec": null,
@@ -70,7 +14,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P007-S001-C02",
+      "draft_id": "P001-S001-C02",
       "text": "ortasında yer alan bir adada insanlar yaşıyordu.",
       "start_sec": null,
       "end_sec": null,
@@ -78,7 +22,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P007-S002-C01",
+      "draft_id": "P001-S002-C01",
       "text": "Bugün o adada wallaby görmüyoruz.",
       "start_sec": null,
       "end_sec": null,
@@ -86,7 +30,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P007-S003-C01",
+      "draft_id": "P001-S003-C01",
       "text": "Tarihî kayıtlarda da bu hayvanların orada yaşadığına dair bir iz yok.",
       "start_sec": null,
       "end_sec": null,
@@ -94,7 +38,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P007-S004-C01",
+      "draft_id": "P001-S004-C01",
       "text": "Fakat adanın eski bir kaya sığınağında bulunan kemikler, çok daha farklı bir",
       "start_sec": null,
       "end_sec": null,
@@ -102,7 +46,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P007-S004-C02",
+      "draft_id": "P001-S004-C02",
       "text": "geçmişe işaret ediyor.",
       "start_sec": null,
       "end_sec": null,
@@ -110,7 +54,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P008-S001-C01",
+      "draft_id": "P002-S001-C01",
       "text": "Araştırmacılar, Fordata Adası'ndaki Elivavan kaya sığınağında iki farklı wallaby",
       "start_sec": null,
       "end_sec": null,
@@ -118,7 +62,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P008-S001-C02",
+      "draft_id": "P002-S001-C02",
       "text": "grubuna ait kalıntılar buldu.",
       "start_sec": null,
       "end_sec": null,
@@ -126,7 +70,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P008-S002-C01",
+      "draft_id": "P002-S002-C01",
       "text": "Bunlardan biri çevik wallaby, bilimsel adıyla Notamacropus agilis.",
       "start_sec": null,
       "end_sec": null,
@@ -134,7 +78,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P008-S003-C01",
+      "draft_id": "P002-S003-C01",
       "text": "Diğeri ise Thylogale cinsine ait bir pademelon.",
       "start_sec": null,
       "end_sec": null,
@@ -142,7 +86,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P008-S004-C01",
+      "draft_id": "P002-S004-C01",
       "text": "Kalıntıların bulunduğu arkeolojik katmanlar yaklaşık kırk iki bin yıl öncesine",
       "start_sec": null,
       "end_sec": null,
@@ -150,7 +94,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P008-S004-C02",
+      "draft_id": "P002-S004-C02",
       "text": "tarihleniyor.",
       "start_sec": null,
       "end_sec": null,
@@ -158,7 +102,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P008-S005-C01",
+      "draft_id": "P002-S005-C01",
       "text": "Üstelik bu katmanlar, adadaki bilinen en erken insan yerleşimiyle ilişkili.",
       "start_sec": null,
       "end_sec": null,
@@ -166,7 +110,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P009-S001-C01",
+      "draft_id": "P003-S001-C01",
       "text": "Bu keşfin asıl şaşırtıcı tarafı yalnızca wallaby kemiklerinin bulunması değil.",
       "start_sec": null,
       "end_sec": null,
@@ -174,7 +118,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P009-S002-C01",
+      "draft_id": "P003-S002-C01",
       "text": "Bu hayvanların doğal yaşam alanı, o dönemde Fordata'dan açık denizle ayrılan Sahul",
       "start_sec": null,
       "end_sec": null,
@@ -182,7 +126,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P009-S002-C02",
+      "draft_id": "P003-S002-C02",
       "text": "bölgesiydi.",
       "start_sec": null,
       "end_sec": null,
@@ -190,7 +134,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P009-S003-C01",
+      "draft_id": "P003-S003-C01",
       "text": "Araştırmacıların değerlendirmesine göre aradaki su mesafesi yüz kilometreden",
       "start_sec": null,
       "end_sec": null,
@@ -198,7 +142,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P009-S003-C02",
+      "draft_id": "P003-S003-C02",
       "text": "fazlaydı.",
       "start_sec": null,
       "end_sec": null,
@@ -206,7 +150,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P009-S004-C01",
+      "draft_id": "P003-S004-C01",
       "text": "Wallabyler uzun mesafeli deniz yüzücüleri olarak bilinmiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -214,7 +158,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P009-S005-C01",
+      "draft_id": "P003-S005-C01",
       "text": "İki farklı türün aynı uzak adada ortaya çıkması, doğal yollarla gerçekleşmiş bir",
       "start_sec": null,
       "end_sec": null,
@@ -222,7 +166,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P009-S005-C02",
+      "draft_id": "P003-S005-C02",
       "text": "göçü daha da düşük olasılıklı hâle getiriyor.",
       "start_sec": null,
       "end_sec": null,
@@ -230,7 +174,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P010-S001-C01",
+      "draft_id": "P004-S001-C01",
       "text": "Peki, kırk iki bin yıl önce insanlar bu hayvanları gerçekten denizin ötesine mi",
       "start_sec": null,
       "end_sec": null,
@@ -238,7 +182,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P010-S001-C02",
+      "draft_id": "P004-S001-C02",
       "text": "taşıdı?",
       "start_sec": null,
       "end_sec": null,
@@ -246,7 +190,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P010-S002-C01",
+      "draft_id": "P004-S002-C01",
       "text": "Eğer öyleyse, onları neden yanlarında götürdüler?",
       "start_sec": null,
       "end_sec": null,
@@ -254,7 +198,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P010-S003-C01",
+      "draft_id": "P004-S003-C01",
       "text": "Nasıl bir araç kullandılar?",
       "start_sec": null,
       "end_sec": null,
@@ -262,7 +206,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P010-S004-C01",
+      "draft_id": "P004-S004-C01",
       "text": "Ve bu yolculuk bize insanlığın denizcilik geçmişi hakkında ne söylüyor?",
       "start_sec": null,
       "end_sec": null,
@@ -270,7 +214,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P011-S001-C01",
+      "draft_id": "P005-S001-C01",
       "text": "Bu belgeselde, önce bulunan kanıtları inceleyeceğiz.",
       "start_sec": null,
       "end_sec": null,
@@ -278,7 +222,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P011-S002-C01",
+      "draft_id": "P005-S002-C01",
       "text": "Ardından araştırmacıların bu kanıtlardan nasıl bir sonuca ulaştığını, hangi",
       "start_sec": null,
       "end_sec": null,
@@ -286,7 +230,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P011-S002-C02",
+      "draft_id": "P005-S002-C02",
       "text": "noktaların güçlü olduğunu ve hangi soruların hâlâ cevapsız kaldığını ayıracağız.",
       "start_sec": null,
       "end_sec": null,
@@ -294,7 +238,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P011-S003-C01",
+      "draft_id": "P005-S003-C01",
       "text": "Çünkü arkeolojide en heyecan verici hikâye, bazen bulduğumuz şey kadar, o şeyin",
       "start_sec": null,
       "end_sec": null,
@@ -302,7 +246,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P011-S003-C02",
+      "draft_id": "P005-S003-C02",
       "text": "bize kesin olarak söyleyemediği şeydir.",
       "start_sec": null,
       "end_sec": null,
@@ -310,7 +254,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P012-S001-C01",
+      "draft_id": "P006-S001-C01",
       "text": "Bu hikâyeyi anlayabilmek için önce haritaya bakmamız gerekiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -318,7 +262,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P012-S002-C01",
+      "draft_id": "P006-S002-C01",
       "text": "Bugün Avustralya, Yeni Gine ve çevredeki bazı adaları ayrı kara parçaları olarak",
       "start_sec": null,
       "end_sec": null,
@@ -326,7 +270,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P012-S002-C02",
+      "draft_id": "P006-S002-C02",
       "text": "görüyoruz.",
       "start_sec": null,
       "end_sec": null,
@@ -334,7 +278,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P012-S003-C01",
+      "draft_id": "P006-S003-C01",
       "text": "Ancak Buzul Çağı'nın belirli dönemlerinde deniz seviyesi daha düşüktü.",
       "start_sec": null,
       "end_sec": null,
@@ -342,7 +286,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P012-S004-C01",
+      "draft_id": "P006-S004-C01",
       "text": "Bu durum, günümüzde su altında kalan bazı sığ alanların kara hâline gelmesine ve",
       "start_sec": null,
       "end_sec": null,
@@ -350,7 +294,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P012-S004-C02",
+      "draft_id": "P006-S004-C02",
       "text": "geniş kara kütlelerinin birbirine yaklaşmasına yol açtı.",
       "start_sec": null,
       "end_sec": null,
@@ -358,7 +302,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P012-S005-C01",
+      "draft_id": "P006-S005-C01",
       "text": "Araştırmacıların Sahul dediği eski kara alanı, Avustralya'yı, Yeni Gine'yi ve Aru",
       "start_sec": null,
       "end_sec": null,
@@ -366,7 +310,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P012-S005-C02",
+      "draft_id": "P006-S005-C02",
       "text": "Adaları'nı birbirine bağlıyordu.",
       "start_sec": null,
       "end_sec": null,
@@ -374,7 +318,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S001-C01",
+      "draft_id": "P007-S001-C01",
       "text": "Fakat bu, bölgenin tamamının yürüyerek geçilebilen tek bir kara parçası olduğu",
       "start_sec": null,
       "end_sec": null,
@@ -382,7 +326,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S001-C02",
+      "draft_id": "P007-S001-C02",
       "text": "anlamına gelmiyordu.",
       "start_sec": null,
       "end_sec": null,
@@ -390,7 +334,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S002-C01",
+      "draft_id": "P007-S002-C01",
       "text": "Sahul'un batısındaki adalarla doğudaki kara kütlesi arasında derin deniz geçişleri",
       "start_sec": null,
       "end_sec": null,
@@ -398,7 +342,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S002-C02",
+      "draft_id": "P007-S002-C02",
       "text": "vardı.",
       "start_sec": null,
       "end_sec": null,
@@ -406,7 +350,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S003-C01",
+      "draft_id": "P007-S003-C01",
       "text": "Bu adalar kuşağı, bugün Wallacea olarak anılan coğrafyanın parçasıdır.",
       "start_sec": null,
       "end_sec": null,
@@ -414,7 +358,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S004-C01",
+      "draft_id": "P007-S004-C01",
       "text": "İnsanların bu bölgeye yayılması, yalnızca bir kıyı boyunca yürümekten ibaret",
       "start_sec": null,
       "end_sec": null,
@@ -422,7 +366,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S004-C02",
+      "draft_id": "P007-S004-C02",
       "text": "değildi.",
       "start_sec": null,
       "end_sec": null,
@@ -430,7 +374,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P013-S005-C01",
+      "draft_id": "P007-S005-C01",
       "text": "Bazı noktalarda açık denizi aşmak gerekiyordu.",
       "start_sec": null,
       "end_sec": null,
@@ -438,7 +382,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S001-C01",
+      "draft_id": "P008-S001-C01",
       "text": "Fordata, Tanimbar Adaları'nın içinde yer alır.",
       "start_sec": null,
       "end_sec": null,
@@ -446,7 +390,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S002-C01",
+      "draft_id": "P008-S002-C01",
       "text": "Araştırmanın önemli coğrafi noktası, Fordata'nın Sahul'un batı kenarından denizle",
       "start_sec": null,
       "end_sec": null,
@@ -454,7 +398,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S002-C02",
+      "draft_id": "P008-S002-C02",
       "text": "ayrılmış olmasıdır.",
       "start_sec": null,
       "end_sec": null,
@@ -462,7 +406,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S003-C01",
+      "draft_id": "P008-S003-C01",
       "text": "Çalışmanın yazarları, ilgili dönemde bu mesafeyi yüz kilometreden fazla olarak",
       "start_sec": null,
       "end_sec": null,
@@ -470,7 +414,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S003-C02",
+      "draft_id": "P008-S003-C02",
       "text": "tanımlıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -478,7 +422,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S004-C01",
+      "draft_id": "P008-S004-C01",
       "text": "Burada dikkat etmemiz gereken şey, bu sayının bugünkü haritada cetvelle ölçülen",
       "start_sec": null,
       "end_sec": null,
@@ -486,7 +430,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S004-C02",
+      "draft_id": "P008-S004-C02",
       "text": "basit bir uzaklık olmadığıdır.",
       "start_sec": null,
       "end_sec": null,
@@ -494,7 +438,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S005-C01",
+      "draft_id": "P008-S005-C01",
       "text": "Eski deniz seviyeleri ve kıyı çizgileri değiştiği için, geçmişteki coğrafyayı",
       "start_sec": null,
       "end_sec": null,
@@ -502,7 +446,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S005-C02",
+      "draft_id": "P008-S005-C02",
       "text": "yeniden kurmak gerekir.",
       "start_sec": null,
       "end_sec": null,
@@ -510,7 +454,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S006-C01",
+      "draft_id": "P008-S006-C01",
       "text": "Bu yüzden belgeselde mesafeyi araştırmacıların çalışmada verdiği yaklaşık değer",
       "start_sec": null,
       "end_sec": null,
@@ -518,7 +462,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P014-S006-C02",
+      "draft_id": "P008-S006-C02",
       "text": "olarak kullanıyoruz; her olası güzergâh için kesin bir sayı gibi sunmuyoruz.",
       "start_sec": null,
       "end_sec": null,
@@ -526,7 +470,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P015-S001-C01",
+      "draft_id": "P009-S001-C01",
       "text": "İnsanların bu adalara ulaşabilmiş olması başlı başına önemli.",
       "start_sec": null,
       "end_sec": null,
@@ -534,7 +478,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P015-S002-C01",
+      "draft_id": "P009-S002-C01",
       "text": "Çünkü açık deniz geçişi, karayı gözden kaybedebileceğiniz, rüzgârın ve akıntıların",
       "start_sec": null,
       "end_sec": null,
@@ -542,7 +486,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P015-S002-C02",
+      "draft_id": "P009-S002-C02",
       "text": "yön değiştirebildiği bir yolculuk demek.",
       "start_sec": null,
       "end_sec": null,
@@ -550,7 +494,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P015-S003-C01",
+      "draft_id": "P009-S003-C01",
       "text": "Ancak bu keşif bize belirli bir tekne tasarımını, yelken kullanımını ya da",
       "start_sec": null,
       "end_sec": null,
@@ -558,7 +502,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P015-S003-C02",
+      "draft_id": "P009-S003-C02",
       "text": "yolculuğun kaç gün sürdüğünü göstermiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -566,7 +510,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P015-S004-C01",
+      "draft_id": "P009-S004-C01",
       "text": "Bunlar hakkında elimizde doğrudan kanıt yok.",
       "start_sec": null,
       "end_sec": null,
@@ -574,7 +518,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P015-S005-C01",
+      "draft_id": "P009-S005-C01",
       "text": "Buluntu, deniz yolculuğunun varlığına ilişkin daha geniş tartışmaya yeni bir parça",
       "start_sec": null,
       "end_sec": null,
@@ -582,7 +526,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P015-S005-C02",
+      "draft_id": "P009-S005-C02",
       "text": "ekliyor; tek başına ayrıntılı bir denizcilik teknolojisi kataloğu sunmuyor.",
       "start_sec": null,
       "end_sec": null,
@@ -590,7 +534,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P016-S001-C01",
+      "draft_id": "P010-S001-C01",
       "text": "Araştırmanın merkezindeki yer, Fordata Adası'ndaki Elivavan kaya sığınağı.",
       "start_sec": null,
       "end_sec": null,
@@ -598,7 +542,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P016-S002-C01",
+      "draft_id": "P010-S002-C01",
       "text": "Araştırma ekibi, 2022 yılında burada kazı çalışması yürüttü.",
       "start_sec": null,
       "end_sec": null,
@@ -606,7 +550,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P016-S003-C01",
+      "draft_id": "P010-S003-C01",
       "text": "Science News'in aktardığına göre ekip, kaya çıkıntısının altındaki alanda bir",
       "start_sec": null,
       "end_sec": null,
@@ -614,7 +558,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P016-S003-C02",
+      "draft_id": "P010-S003-C02",
       "text": "metrekarelik bir kazı açtı ve çok sayıda parçalanmış kemik kalıntısıyla",
       "start_sec": null,
       "end_sec": null,
@@ -622,7 +566,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P016-S003-C03",
+      "draft_id": "P010-S003-C03",
       "text": "karşılaştı.",
       "start_sec": null,
       "end_sec": null,
@@ -630,7 +574,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P016-S004-C01",
+      "draft_id": "P010-S004-C01",
       "text": "İlk bakışta bu parçaların hangi hayvana ait olduğunu anlamak kolay değildi.",
       "start_sec": null,
       "end_sec": null,
@@ -638,7 +582,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P016-S005-C01",
+      "draft_id": "P010-S005-C01",
       "text": "Bazı dişler ortaya çıktığında araştırmacılar, bunların sıradan evcil hayvan",
       "start_sec": null,
       "end_sec": null,
@@ -646,7 +590,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P016-S005-C02",
+      "draft_id": "P010-S005-C02",
       "text": "kalıntıları olmadığını fark etti.",
       "start_sec": null,
       "end_sec": null,
@@ -654,7 +598,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P017-S001-C01",
+      "draft_id": "P011-S001-C01",
       "text": "Kemik ve dişlerin incelenmesi, iki farklı wallaby grubuna işaret etti: çevik",
       "start_sec": null,
       "end_sec": null,
@@ -662,7 +606,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P017-S001-C02",
+      "draft_id": "P011-S001-C02",
       "text": "wallaby ve pademelon.",
       "start_sec": null,
       "end_sec": null,
@@ -670,7 +614,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P017-S002-C01",
+      "draft_id": "P011-S002-C01",
       "text": "Bilimsel makalede bu kalıntılar Notamacropus agilis ve Thylogale sp.",
       "start_sec": null,
       "end_sec": null,
@@ -678,7 +622,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P017-S003-C01",
+      "draft_id": "P011-S003-C01",
       "text": "olarak tanımlanıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -686,7 +630,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P017-S004-C01",
+      "draft_id": "P011-S004-C01",
       "text": "Buradaki \"sp.\" ifadesi, ikinci grubun cins düzeyinde tanımlandığını, tür adının bu",
       "start_sec": null,
       "end_sec": null,
@@ -694,7 +638,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P017-S004-C02",
+      "draft_id": "P011-S004-C02",
       "text": "kayıtta kesinleştirilmediğini gösterir.",
       "start_sec": null,
       "end_sec": null,
@@ -702,7 +646,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P017-S005-C01",
+      "draft_id": "P011-S005-C01",
       "text": "Bu ayrıntı küçük görünebilir; ancak bilimsel anlatımda tanımlamanın sınırını doğru",
       "start_sec": null,
       "end_sec": null,
@@ -710,7 +654,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P017-S005-C02",
+      "draft_id": "P011-S005-C02",
       "text": "korumak önemlidir.",
       "start_sec": null,
       "end_sec": null,
@@ -718,7 +662,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S001-C01",
+      "draft_id": "P012-S001-C01",
       "text": "Kalıntıların tarihlendirilmesi yaklaşık kırk iki bin yıllık bir döneme işaret",
       "start_sec": null,
       "end_sec": null,
@@ -726,7 +670,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S001-C02",
+      "draft_id": "P012-S001-C02",
       "text": "ediyor.",
       "start_sec": null,
       "end_sec": null,
@@ -734,7 +678,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S002-C01",
+      "draft_id": "P012-S002-C01",
       "text": "Araştırmacılar bunları Fordata'daki bilinen en erken insan yerleşimi katmanlarıyla",
       "start_sec": null,
       "end_sec": null,
@@ -742,7 +686,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S002-C02",
+      "draft_id": "P012-S002-C02",
       "text": "ilişkilendiriyor.",
       "start_sec": null,
       "end_sec": null,
@@ -750,7 +694,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S003-C01",
+      "draft_id": "P012-S003-C01",
       "text": "Bu ilişki, insanlarla wallabylerin aynı geniş arkeolojik dönemde adada bulunduğunu",
       "start_sec": null,
       "end_sec": null,
@@ -758,7 +702,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S003-C02",
+      "draft_id": "P012-S003-C02",
       "text": "düşündürüyor.",
       "start_sec": null,
       "end_sec": null,
@@ -766,7 +710,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S004-C01",
+      "draft_id": "P012-S004-C01",
       "text": "Fakat bu buluntular, bir insanın elinde wallaby taşıdığı anı gösteren doğrudan bir",
       "start_sec": null,
       "end_sec": null,
@@ -774,7 +718,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S004-C02",
+      "draft_id": "P012-S004-C02",
       "text": "görüntü değil.",
       "start_sec": null,
       "end_sec": null,
@@ -782,7 +726,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S005-C01",
+      "draft_id": "P012-S005-C01",
       "text": "Arkeolojik çıkarım, kalıntıların yaşı, konumu, türlerin doğal dağılımı ve",
       "start_sec": null,
       "end_sec": null,
@@ -790,7 +734,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P018-S005-C02",
+      "draft_id": "P012-S005-C02",
       "text": "hayvanların deniz aşma kapasitesi birlikte değerlendirilerek kuruluyor.",
       "start_sec": null,
       "end_sec": null,
@@ -798,7 +742,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S001-C01",
+      "draft_id": "P013-S001-C01",
       "text": "Bu nedenle iki ayrı soruyu birbirinden ayırmalıyız.",
       "start_sec": null,
       "end_sec": null,
@@ -806,7 +750,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S002-C01",
+      "draft_id": "P013-S002-C01",
       "text": "Birincisi: Fordata'da yaklaşık kırk iki bin yıl önce bu iki wallaby grubunun",
       "start_sec": null,
       "end_sec": null,
@@ -814,7 +758,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S002-C02",
+      "draft_id": "P013-S002-C02",
       "text": "kalıntıları var mıydı?",
       "start_sec": null,
       "end_sec": null,
@@ -822,7 +766,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S003-C01",
+      "draft_id": "P013-S003-C01",
       "text": "Bilimsel makalenin yanıtı evet.",
       "start_sec": null,
       "end_sec": null,
@@ -830,7 +774,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S004-C01",
+      "draft_id": "P013-S004-C01",
       "text": "İkincisi: Bu hayvanları oraya insanlar mı taşıdı?",
       "start_sec": null,
       "end_sec": null,
@@ -838,7 +782,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S005-C01",
+      "draft_id": "P013-S005-C01",
       "text": "Araştırmacıların en güçlü açıklaması bu; ancak bu sonuç, kemiklerin kendisinde",
       "start_sec": null,
       "end_sec": null,
@@ -846,7 +790,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S005-C02",
+      "draft_id": "P013-S005-C02",
       "text": "yazılı bir bilgi değil, birden fazla kanıtın birlikte değerlendirilmesinden doğan",
       "start_sec": null,
       "end_sec": null,
@@ -854,7 +798,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P019-S005-C03",
+      "draft_id": "P013-S005-C03",
       "text": "bilimsel çıkarım.",
       "start_sec": null,
       "end_sec": null,
@@ -862,7 +806,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P020-S001-C01",
+      "draft_id": "P014-S001-C01",
       "text": "Wallabyler kangurugiller ailesinden keseli memelilerdir.",
       "start_sec": null,
       "end_sec": null,
@@ -870,7 +814,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P020-S002-C01",
+      "draft_id": "P014-S002-C01",
       "text": "Bazı türler farklı ortamlarda yaşayabilir; ancak bu araştırmanın odaklandığı",
       "start_sec": null,
       "end_sec": null,
@@ -878,7 +822,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P020-S002-C02",
+      "draft_id": "P014-S002-C02",
       "text": "hayvanlar, açık denizde yüzlerce kilometre yol alabilen deniz memelileri değildir.",
       "start_sec": null,
       "end_sec": null,
@@ -886,7 +830,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P020-S003-C01",
+      "draft_id": "P014-S003-C01",
       "text": "Çalışmanın yazarları, bu taksonların Sahul'a özgü olduğunu ve su engellerini kendi",
       "start_sec": null,
       "end_sec": null,
@@ -894,7 +838,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P020-S003-C02",
+      "draft_id": "P014-S003-C02",
       "text": "başlarına aşma yeteneklerinin zayıf olduğunu belirtiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -902,7 +846,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P020-S004-C01",
+      "draft_id": "P014-S004-C01",
       "text": "Bu yüzden Fordata'daki varlıkları, doğal yayılışla açıklanması zor bir bulgu",
       "start_sec": null,
       "end_sec": null,
@@ -910,7 +854,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P020-S004-C02",
+      "draft_id": "P014-S004-C02",
       "text": "olarak değerlendiriliyor.",
       "start_sec": null,
       "end_sec": null,
@@ -918,7 +862,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P021-S001-C01",
+      "draft_id": "P015-S001-C01",
       "text": "Bir hayvanın denizde yüzebilmesi ile açık deniz bariyerini aşarak yeni bir adada",
       "start_sec": null,
       "end_sec": null,
@@ -926,7 +870,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P021-S001-C02",
+      "draft_id": "P015-S001-C02",
       "text": "kalıcı nüfus oluşturması aynı şey değildir.",
       "start_sec": null,
       "end_sec": null,
@@ -934,7 +878,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P021-S002-C01",
+      "draft_id": "P015-S002-C01",
       "text": "Tek bir hayvanın tesadüfen kıyıya ulaşması bile, bir popülasyonun devam etmesi",
       "start_sec": null,
       "end_sec": null,
@@ -942,7 +886,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P021-S002-C02",
+      "draft_id": "P015-S002-C02",
       "text": "için yeterli olmayabilir.",
       "start_sec": null,
       "end_sec": null,
@@ -950,7 +894,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P021-S003-C01",
+      "draft_id": "P015-S003-C01",
       "text": "Araştırmacıların değerlendirmesinde önemli olan noktalardan biri de iki ayrı",
       "start_sec": null,
       "end_sec": null,
@@ -958,7 +902,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P021-S003-C02",
+      "draft_id": "P015-S003-C02",
       "text": "wallaby grubunun varlığıdır.",
       "start_sec": null,
       "end_sec": null,
@@ -966,7 +910,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P021-S004-C01",
+      "draft_id": "P015-S004-C01",
       "text": "Her iki grubun da doğal yollarla aynı uzak adaya ulaşmış olması, olasılığı daha",
       "start_sec": null,
       "end_sec": null,
@@ -974,7 +918,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P021-S004-C02",
+      "draft_id": "P015-S004-C02",
       "text": "karmaşık hâle getirir.",
       "start_sec": null,
       "end_sec": null,
@@ -982,7 +926,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P022-S001-C01",
+      "draft_id": "P016-S001-C01",
       "text": "ANU'nun araştırma ekibi açıklamasında, wallabylerin adaya canlı ve iki türün de",
       "start_sec": null,
       "end_sec": null,
@@ -990,7 +934,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P022-S001-C02",
+      "draft_id": "P016-S001-C02",
       "text": "üreyebileceği yeterli sayıda ulaşmış olması gerektiği yorumu yer alıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -998,7 +942,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P022-S002-C01",
+      "draft_id": "P016-S002-C01",
       "text": "Bu, yolculuğun yalnızca bir hayvanın denize düşüp sürüklenmesiyle",
       "start_sec": null,
       "end_sec": null,
@@ -1006,7 +950,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P022-S002-C02",
+      "draft_id": "P016-S002-C02",
       "text": "açıklanamayacağını düşündürüyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1014,7 +958,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P022-S003-C01",
+      "draft_id": "P016-S003-C01",
       "text": "Ancak burada da dikkatli olmak gerekiyor: kalıntılar, taşınan hayvanların sayısını",
       "start_sec": null,
       "end_sec": null,
@@ -1022,7 +966,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P022-S003-C02",
+      "draft_id": "P016-S003-C02",
       "text": "doğrudan vermiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1030,7 +974,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P022-S004-C01",
+      "draft_id": "P016-S004-C01",
       "text": "Üreme popülasyonu çıkarımı, hayvanların adada uzun süre var olmuş olabileceği",
       "start_sec": null,
       "end_sec": null,
@@ -1038,7 +982,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P022-S004-C02",
+      "draft_id": "P016-S004-C02",
       "text": "düşüncesiyle ilişkilendiriliyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1046,7 +990,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S001-C01",
+      "draft_id": "P017-S001-C01",
       "text": "Science News'in haberinde farklı bir görüş de aktarılıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1054,7 +998,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S002-C01",
+      "draft_id": "P017-S002-C01",
       "text": "Flinders Üniversitesi'nden ekolojist Corey Bradshaw, geçmişte deniz seviyesinin",
       "start_sec": null,
       "end_sec": null,
@@ -1062,7 +1006,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S002-C02",
+      "draft_id": "P017-S002-C02",
       "text": "daha düşük olmasının, gerçek su mesafesini bazı modellerde kısaltmış olabileceğine",
       "start_sec": null,
       "end_sec": null,
@@ -1070,7 +1014,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S002-C03",
+      "draft_id": "P017-S002-C03",
       "text": "dikkat çekiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1078,7 +1022,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S003-C01",
+      "draft_id": "P017-S003-C01",
       "text": "Bu nedenle wallabylerin yolculuğunun araştırmacıların düşündüğünden daha kısa",
       "start_sec": null,
       "end_sec": null,
@@ -1086,7 +1030,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S003-C02",
+      "draft_id": "P017-S003-C02",
       "text": "olabileceği ihtimali tartışılıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1094,7 +1038,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S004-C01",
+      "draft_id": "P017-S004-C01",
       "text": "Haberde, hayvanların kendi başlarına yüzmüş olma olasılığı da tamamen dışlanmıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1102,7 +1046,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S005-C01",
+      "draft_id": "P017-S005-C01",
       "text": "Bu görüş, makalenin ana yorumunu ortadan kaldırmıyor; ancak bilimsel tartışmanın",
       "start_sec": null,
       "end_sec": null,
@@ -1110,7 +1054,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P023-S005-C02",
+      "draft_id": "P017-S005-C02",
       "text": "tek sesli olmadığını gösteriyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1118,7 +1062,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P024-S001-C01",
+      "draft_id": "P018-S001-C01",
       "text": "Bu karşı görüşü saklamak yerine anlatının içine yerleştirmek gerekiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1126,7 +1070,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P024-S002-C01",
+      "draft_id": "P018-S002-C01",
       "text": "Güçlü belgesel, yalnızca en çarpıcı sonucu söylemez.",
       "start_sec": null,
       "end_sec": null,
@@ -1134,7 +1078,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P024-S003-C01",
+      "draft_id": "P018-S003-C01",
       "text": "Sonucun hangi kanıta dayandığını, hangi varsayımları içerdiğini ve hangi",
       "start_sec": null,
       "end_sec": null,
@@ -1142,7 +1086,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P024-S003-C02",
+      "draft_id": "P018-S003-C02",
       "text": "alternatiflerin hâlâ tartışıldığını da açıklar.",
       "start_sec": null,
       "end_sec": null,
@@ -1150,7 +1094,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P025-S001-C01",
+      "draft_id": "P019-S001-C01",
       "text": "İnsanların bir adaya ulaşması ile o adaya başka canlıları da götürmesi arasında",
       "start_sec": null,
       "end_sec": null,
@@ -1158,7 +1102,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P025-S001-C02",
+      "draft_id": "P019-S001-C02",
       "text": "önemli bir fark var.",
       "start_sec": null,
       "end_sec": null,
@@ -1166,7 +1110,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P025-S002-C01",
+      "draft_id": "P019-S002-C01",
       "text": "İlk durumda, insanlar yeni bir çevreye girer ve oradaki kaynakları kullanır.",
       "start_sec": null,
       "end_sec": null,
@@ -1174,7 +1118,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P025-S003-C01",
+      "draft_id": "P019-S003-C01",
       "text": "İkinci durumda ise çevreye kendi ihtiyaçlarına göre yeni bir canlı türü taşımış",
       "start_sec": null,
       "end_sec": null,
@@ -1182,7 +1126,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P025-S003-C02",
+      "draft_id": "P019-S003-C02",
       "text": "olurlar.",
       "start_sec": null,
       "end_sec": null,
@@ -1190,7 +1134,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P025-S004-C01",
+      "draft_id": "P019-S004-C01",
       "text": "Araştırmacılar bu bulguyu, erken Homo sapiens topluluklarının yalnızca hareket",
       "start_sec": null,
       "end_sec": null,
@@ -1198,7 +1142,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P025-S004-C02",
+      "draft_id": "P019-S004-C02",
       "text": "etmediğine, yerleştikleri çevreleri de aktif biçimde değiştirmiş olabileceğine",
       "start_sec": null,
       "end_sec": null,
@@ -1206,7 +1150,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P025-S004-C03",
+      "draft_id": "P019-S004-C03",
       "text": "dair bir işaret olarak yorumluyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1214,7 +1158,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P026-S001-C01",
+      "draft_id": "P020-S001-C01",
       "text": "Küçük ve kaynakları sınırlı adalarda yiyecek bulmak zor olabilir.",
       "start_sec": null,
       "end_sec": null,
@@ -1222,7 +1166,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P026-S002-C01",
+      "draft_id": "P020-S002-C01",
       "text": "İnsan toplulukları, yeni bir yere yerleşirken yanlarında tohum, bitki veya hayvan",
       "start_sec": null,
       "end_sec": null,
@@ -1230,7 +1174,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P026-S002-C02",
+      "draft_id": "P020-S002-C02",
       "text": "taşımayı tercih etmiş olabilir.",
       "start_sec": null,
       "end_sec": null,
@@ -1238,7 +1182,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P026-S003-C01",
+      "draft_id": "P020-S003-C01",
       "text": "ANU'dan araştırmacılar, wallabylerin taşınmasının yeni adaları yaşanabilir kılmak",
       "start_sec": null,
       "end_sec": null,
@@ -1246,7 +1190,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P026-S003-C02",
+      "draft_id": "P020-S003-C02",
       "text": "için kaynak götürme stratejisinin parçası olabileceğini öne sürüyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1254,7 +1198,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P026-S004-C01",
+      "draft_id": "P020-S004-C01",
       "text": "Ancak bu, belirli bir grubun kesin olarak hangi planı yaptığını bildiğimiz",
       "start_sec": null,
       "end_sec": null,
@@ -1262,7 +1206,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P026-S004-C02",
+      "draft_id": "P020-S004-C02",
       "text": "anlamına gelmez.",
       "start_sec": null,
       "end_sec": null,
@@ -1270,7 +1214,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P027-S001-C01",
+      "draft_id": "P021-S001-C01",
       "text": "Wallabylerin adada binlerce yıl yaşadığı ve daha sonra Tanimbar'da ortadan",
       "start_sec": null,
       "end_sec": null,
@@ -1278,7 +1222,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P027-S001-C02",
+      "draft_id": "P021-S001-C02",
       "text": "kaybolduğu belirtiliyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1286,7 +1230,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P027-S002-C01",
+      "draft_id": "P021-S002-C01",
       "text": "ANU açıklaması, yok oluşun muhtemelen on yedinci ile on dokuzuncu yüzyıllar",
       "start_sec": null,
       "end_sec": null,
@@ -1294,7 +1238,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P027-S002-C02",
+      "draft_id": "P021-S002-C02",
       "text": "arasında gerçekleştiğini aktarıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1302,7 +1246,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P027-S003-C01",
+      "draft_id": "P021-S003-C01",
       "text": "Bu tarih aralığı kesin bir yok oluş tarihi değil; araştırmacıların mevcut kayıtlar",
       "start_sec": null,
       "end_sec": null,
@@ -1310,7 +1254,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P027-S003-C02",
+      "draft_id": "P021-S003-C02",
       "text": "üzerinden yaptığı yaklaşık değerlendirme.",
       "start_sec": null,
       "end_sec": null,
@@ -1318,7 +1262,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S001-C01",
+      "draft_id": "P022-S001-C01",
       "text": "Bu uzun zaman aralığı, taşınmanın yalnızca kısa süreli bir ziyaretle sınırlı",
       "start_sec": null,
       "end_sec": null,
@@ -1326,7 +1270,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S001-C02",
+      "draft_id": "P022-S001-C02",
       "text": "olmayabileceğini düşündürüyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1334,7 +1278,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S002-C01",
+      "draft_id": "P022-S002-C01",
       "text": "Eğer hayvanlar adada üreyen bir popülasyon oluşturduysa, insanların taşıdığı",
       "start_sec": null,
       "end_sec": null,
@@ -1342,7 +1286,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S002-C02",
+      "draft_id": "P022-S002-C02",
       "text": "canlılar yeni bir ekolojik tarihin parçası hâline gelmiş demektir.",
       "start_sec": null,
       "end_sec": null,
@@ -1350,7 +1294,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S003-C01",
+      "draft_id": "P022-S003-C01",
       "text": "Fakat bunun ada ekosistemine etkisini ayrıntılı biçimde anlatmak için elimizdeki",
       "start_sec": null,
       "end_sec": null,
@@ -1358,7 +1302,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S003-C02",
+      "draft_id": "P022-S003-C02",
       "text": "kaynaklar yeterli değil.",
       "start_sec": null,
       "end_sec": null,
@@ -1366,7 +1310,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S004-C01",
+      "draft_id": "P022-S004-C01",
       "text": "Bu yüzden wallabylerin adadaki bitki örtüsünü değiştirdiğini, başka türleri yok",
       "start_sec": null,
       "end_sec": null,
@@ -1374,7 +1318,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P028-S004-C02",
+      "draft_id": "P022-S004-C02",
       "text": "ettiğini ya da belirli bir çevresel sonuç doğurduğunu söylemeyeceğiz.",
       "start_sec": null,
       "end_sec": null,
@@ -1382,7 +1326,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P029-S001-C01",
+      "draft_id": "P023-S001-C01",
       "text": "Belki de hikâyenin en ilgi çekici sorusu bu: İnsanlar neden wallabyleri yanlarında",
       "start_sec": null,
       "end_sec": null,
@@ -1390,7 +1334,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P029-S001-C02",
+      "draft_id": "P023-S001-C02",
       "text": "götürmek istedi?",
       "start_sec": null,
       "end_sec": null,
@@ -1398,7 +1342,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P030-S001-C01",
+      "draft_id": "P024-S001-C01",
       "text": "Bir olasılık, hayvanların yiyecek kaynağı olarak düşünülmüş olması.",
       "start_sec": null,
       "end_sec": null,
@@ -1406,7 +1350,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P030-S002-C01",
+      "draft_id": "P024-S002-C01",
       "text": "Science News'in aktardığı araştırmacı yorumlarından biri, wallabylerin adadaki",
       "start_sec": null,
       "end_sec": null,
@@ -1414,7 +1358,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P030-S002-C02",
+      "draft_id": "P024-S002-C02",
       "text": "sınırlı kaynaklara ek olarak güvenilir bir et kaynağı oluşturmak amacıyla taşınmış",
       "start_sec": null,
       "end_sec": null,
@@ -1422,7 +1366,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P030-S002-C03",
+      "draft_id": "P024-S002-C03",
       "text": "olabileceğini öne sürüyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1430,7 +1374,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P030-S003-C01",
+      "draft_id": "P024-S003-C01",
       "text": "Kemiklerin parçalanma biçimi, kemik iliğine ulaşmak için kırılmış olabilecekleri",
       "start_sec": null,
       "end_sec": null,
@@ -1438,7 +1382,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P030-S003-C02",
+      "draft_id": "P024-S003-C02",
       "text": "düşüncesini de gündeme getiriyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1446,7 +1390,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P030-S004-C01",
+      "draft_id": "P024-S004-C01",
       "text": "Ancak bu, taşınmanın kesin amacını kanıtlamaz.",
       "start_sec": null,
       "end_sec": null,
@@ -1454,7 +1398,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S001-C01",
+      "draft_id": "P025-S001-C01",
       "text": "Başka bir olasılık, hayvanların yalnızca yiyecek olarak değil, yeni bir çevrede",
       "start_sec": null,
       "end_sec": null,
@@ -1462,7 +1406,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S001-C02",
+      "draft_id": "P025-S001-C02",
       "text": "kullanılabilecek bir kaynak olarak görülmesidir.",
       "start_sec": null,
       "end_sec": null,
@@ -1470,7 +1414,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S002-C01",
+      "draft_id": "P025-S002-C01",
       "text": "İnsan toplulukları, bir adaya yerleşirken gelecekteki ihtiyaçlarını düşünmüş",
       "start_sec": null,
       "end_sec": null,
@@ -1478,7 +1422,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S002-C02",
+      "draft_id": "P025-S002-C02",
       "text": "olabilir.",
       "start_sec": null,
       "end_sec": null,
@@ -1486,7 +1430,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S003-C01",
+      "draft_id": "P025-S003-C01",
       "text": "Fakat \"geleceği planladılar\" ifadesi de dikkatle kullanılmalı.",
       "start_sec": null,
       "end_sec": null,
@@ -1494,7 +1438,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S004-C01",
+      "draft_id": "P025-S004-C01",
       "text": "Araştırma, bu toplulukların zihninden geçenleri veya taşıma kararının gerekçesini",
       "start_sec": null,
       "end_sec": null,
@@ -1502,7 +1446,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S004-C02",
+      "draft_id": "P025-S004-C02",
       "text": "doğrudan kaydetmiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1510,7 +1454,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S005-C01",
+      "draft_id": "P025-S005-C01",
       "text": "Yalnızca hayvanların varlığı ve bu varlığın doğal yollarla açıklanmasının güçlüğü",
       "start_sec": null,
       "end_sec": null,
@@ -1518,7 +1462,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P031-S005-C02",
+      "draft_id": "P025-S005-C02",
       "text": "üzerinden bir yorum yapmamıza izin veriyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1526,7 +1470,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S001-C01",
+      "draft_id": "P026-S001-C01",
       "text": "Bir başka soru da hayvanların nasıl taşındığı.",
       "start_sec": null,
       "end_sec": null,
@@ -1534,7 +1478,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S002-C01",
+      "draft_id": "P026-S002-C01",
       "text": "Bir sal mı kullanıldı?",
       "start_sec": null,
       "end_sec": null,
@@ -1542,7 +1486,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S003-C01",
+      "draft_id": "P026-S003-C01",
       "text": "Bir tür tekne mi vardı?",
       "start_sec": null,
       "end_sec": null,
@@ -1550,7 +1494,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S004-C01",
+      "draft_id": "P026-S004-C01",
       "text": "Hayvanlar nasıl beslendi, yolculuk boyunca nasıl sakin tutuldu, deniz tutmasına",
       "start_sec": null,
       "end_sec": null,
@@ -1558,7 +1502,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S004-C02",
+      "draft_id": "P026-S004-C02",
       "text": "veya yaralanmaya karşı ne yapıldı?",
       "start_sec": null,
       "end_sec": null,
@@ -1566,7 +1510,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S005-C01",
+      "draft_id": "P026-S005-C01",
       "text": "Bu soruların hiçbiri için doğrudan arkeolojik kanıt bulunmuyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1574,7 +1518,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S006-C01",
+      "draft_id": "P026-S006-C01",
       "text": "Görsel canlandırmalarda bir tekne göstermek zorunda kalırsak, bunun temsili bir",
       "start_sec": null,
       "end_sec": null,
@@ -1582,7 +1526,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S006-C02",
+      "draft_id": "P026-S006-C02",
       "text": "varsayım olduğunu açıkça belirteceğiz.",
       "start_sec": null,
       "end_sec": null,
@@ -1590,7 +1534,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P032-S007-C01",
+      "draft_id": "P026-S007-C01",
       "text": "Belirli bir tekne türünü gerçekmiş gibi tasvir etmeyeceğiz.",
       "start_sec": null,
       "end_sec": null,
@@ -1598,7 +1542,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P033-S001-C01",
+      "draft_id": "P027-S001-C01",
       "text": "Aynı şekilde yolculuğun hangi kıyıdan başladığını, tam olarak hangi adalar",
       "start_sec": null,
       "end_sec": null,
@@ -1606,7 +1550,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P033-S001-C02",
+      "draft_id": "P027-S001-C02",
       "text": "üzerinden ilerlediğini veya kaç kişinin katıldığını da bilmiyoruz.",
       "start_sec": null,
       "end_sec": null,
@@ -1614,7 +1558,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P033-S002-C01",
+      "draft_id": "P027-S002-C01",
       "text": "Bir harita üzerinde olası bir güzergâh çizmek, izleyiciye kesin rota bulunduğu",
       "start_sec": null,
       "end_sec": null,
@@ -1622,7 +1566,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P033-S002-C02",
+      "draft_id": "P027-S002-C02",
       "text": "izlenimini verebilir.",
       "start_sec": null,
       "end_sec": null,
@@ -1630,7 +1574,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P033-S003-C01",
+      "draft_id": "P027-S003-C01",
       "text": "Bu nedenle görselde yalnızca Sahul ile Fordata arasındaki genel coğrafi ilişkiyi",
       "start_sec": null,
       "end_sec": null,
@@ -1638,7 +1582,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P033-S003-C02",
+      "draft_id": "P027-S003-C02",
       "text": "göstereceğiz; bilinmeyen rotayı kesin bir çizgiyle işaretlemeyeceğiz.",
       "start_sec": null,
       "end_sec": null,
@@ -1646,7 +1590,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P034-S001-C01",
+      "draft_id": "P028-S001-C01",
       "text": "Bu keşfin önemi, daha önce bilinen hayvan taşıma örneklerinin zaman çizelgesini",
       "start_sec": null,
       "end_sec": null,
@@ -1654,7 +1598,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P034-S001-C02",
+      "draft_id": "P028-S001-C02",
       "text": "geriye götürmesinde yatıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1662,7 +1606,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P034-S002-C01",
+      "draft_id": "P028-S002-C01",
       "text": "ANU, bulgunun deniz yoluyla hayvan taşımaya ilişkin bilinen en eski kanıtı",
       "start_sec": null,
       "end_sec": null,
@@ -1670,7 +1614,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P034-S002-C02",
+      "draft_id": "P028-S002-C02",
       "text": "yaklaşık yirmi bin yıl geriye ittiğini belirtiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1678,7 +1622,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P034-S003-C01",
+      "draft_id": "P028-S003-C01",
       "text": "Science News de daha önce bilinen örnekler arasında Yeni İrlanda'ya götürülen",
       "start_sec": null,
       "end_sec": null,
@@ -1686,7 +1630,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P034-S003-C02",
+      "draft_id": "P028-S003-C02",
       "text": "kuskusları ve Okinawa'ya taşınan yaban domuzlarını anıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1694,7 +1638,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P034-S004-C01",
+      "draft_id": "P028-S004-C01",
       "text": "Bu karşılaştırma, çalışmanın neden dikkat çektiğini açıklıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1702,7 +1646,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P035-S001-C01",
+      "draft_id": "P029-S001-C01",
       "text": "Ancak \"bilinen en eski kanıt\" ifadesi, insanlığın daha önce hiçbir hayvan",
       "start_sec": null,
       "end_sec": null,
@@ -1710,7 +1654,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P035-S001-C02",
+      "draft_id": "P029-S001-C02",
       "text": "taşımadığı anlamına gelmez.",
       "start_sec": null,
       "end_sec": null,
@@ -1718,7 +1662,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P035-S002-C01",
+      "draft_id": "P029-S002-C01",
       "text": "Arkeolojik kayıt, geçmişte yaşanan her şeyi korumaz.",
       "start_sec": null,
       "end_sec": null,
@@ -1726,7 +1670,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P035-S003-C01",
+      "draft_id": "P029-S003-C01",
       "text": "Kemikler parçalanabilir, yerleşim alanları su altında kalabilir, kazılar henüz",
       "start_sec": null,
       "end_sec": null,
@@ -1734,7 +1678,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P035-S003-C02",
+      "draft_id": "P029-S003-C02",
       "text": "yapılmamış olabilir.",
       "start_sec": null,
       "end_sec": null,
@@ -1742,7 +1686,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P035-S004-C01",
+      "draft_id": "P029-S004-C01",
       "text": "Bir buluntunun bugüne kadar bilinen en eski örnek olması, daha eski bir örneğin",
       "start_sec": null,
       "end_sec": null,
@@ -1750,7 +1694,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P035-S004-C02",
+      "draft_id": "P029-S004-C02",
       "text": "hiçbir yerde bulunamayacağı anlamına gelmez.",
       "start_sec": null,
       "end_sec": null,
@@ -1758,7 +1702,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P036-S001-C01",
+      "draft_id": "P030-S001-C01",
       "text": "Ayrıca bu keşif, insanların deniz yolculuğuna dair bütün soruları çözmüyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1766,7 +1710,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P036-S002-C01",
+      "draft_id": "P030-S002-C01",
       "text": "İnsanların Sahul'a ve çevredeki adalara ne zaman, hangi güzergâhlarla ve hangi",
       "start_sec": null,
       "end_sec": null,
@@ -1774,7 +1718,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P036-S002-C02",
+      "draft_id": "P030-S002-C02",
       "text": "topluluklar hâlinde ulaştığı geniş bir araştırma alanı.",
       "start_sec": null,
       "end_sec": null,
@@ -1782,7 +1726,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P036-S003-C01",
+      "draft_id": "P030-S003-C01",
       "text": "Wallaby kalıntıları bu büyük tartışmanın yalnızca bir parçası.",
       "start_sec": null,
       "end_sec": null,
@@ -1790,7 +1734,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P036-S004-C01",
+      "draft_id": "P030-S004-C01",
       "text": "Fakat önemli bir parça; çünkü deniz yolculuğunun sadece insanları değil,",
       "start_sec": null,
       "end_sec": null,
@@ -1798,7 +1742,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P036-S004-C02",
+      "draft_id": "P030-S004-C02",
       "text": "insanlarla birlikte taşınan hayvanları da kapsayabildiğini gösteriyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1806,7 +1750,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P037-S001-C01",
+      "draft_id": "P031-S001-C01",
       "text": "Bu nedenle bulgunun en güçlü sonucu, eski insanların modern anlamda gemi inşa",
       "start_sec": null,
       "end_sec": null,
@@ -1814,7 +1758,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P037-S001-C02",
+      "draft_id": "P031-S001-C02",
       "text": "ettiklerini kanıtlamak değil.",
       "start_sec": null,
       "end_sec": null,
@@ -1822,7 +1766,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P037-S002-C01",
+      "draft_id": "P031-S002-C01",
       "text": "Daha ölçülü ve daha sağlam sonuç şu: yaklaşık kırk iki bin yıl önce, Fordata'da",
       "start_sec": null,
       "end_sec": null,
@@ -1830,7 +1774,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P037-S002-C02",
+      "draft_id": "P031-S002-C02",
       "text": "bulunan iki wallaby grubunun varlığı, insanların hayvanları açık deniz üzerinden",
       "start_sec": null,
       "end_sec": null,
@@ -1838,7 +1782,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P037-S002-C03",
+      "draft_id": "P031-S002-C03",
       "text": "yeni adalara taşıdığı yorumunu güçlü biçimde destekliyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1846,7 +1790,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P037-S003-C01",
+      "draft_id": "P031-S003-C01",
       "text": "Bu, erken toplulukların çevreleriyle kurduğu ilişkinin düşündüğümüzden daha",
       "start_sec": null,
       "end_sec": null,
@@ -1854,7 +1798,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P037-S003-C02",
+      "draft_id": "P031-S003-C02",
       "text": "karmaşık olabileceğini gösteriyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1862,7 +1806,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S001-C01",
+      "draft_id": "P032-S001-C01",
       "text": "Başlangıçtaki soruya geri dönelim.",
       "start_sec": null,
       "end_sec": null,
@@ -1870,7 +1814,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S002-C01",
+      "draft_id": "P032-S002-C01",
       "text": "Fordata Adası'nda, yaklaşık kırk iki bin yıl öncesine tarihlenen arkeolojik",
       "start_sec": null,
       "end_sec": null,
@@ -1878,7 +1822,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S002-C02",
+      "draft_id": "P032-S002-C02",
       "text": "katmanlarda iki wallaby grubunun kalıntıları bulundu.",
       "start_sec": null,
       "end_sec": null,
@@ -1886,7 +1830,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S003-C01",
+      "draft_id": "P032-S003-C01",
       "text": "Bu hayvanların doğal yayılışı Sahul ile ilişkiliydi ve aradaki derin deniz",
       "start_sec": null,
       "end_sec": null,
@@ -1894,7 +1838,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S003-C02",
+      "draft_id": "P032-S003-C02",
       "text": "engelini kendi başlarına aşmaları araştırmacılara göre düşük olasılıklıydı.",
       "start_sec": null,
       "end_sec": null,
@@ -1902,7 +1846,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S004-C01",
+      "draft_id": "P032-S004-C01",
       "text": "Bu nedenle bilim insanları, insanların onları adaya bilinçli biçimde taşımış",
       "start_sec": null,
       "end_sec": null,
@@ -1910,7 +1854,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S004-C02",
+      "draft_id": "P032-S004-C02",
       "text": "olabileceği sonucuna ulaşıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1918,7 +1862,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P039-S001-C01",
+      "draft_id": "P033-S001-C01",
       "text": "Bu sonuç güçlü; ama sınırsız değil.",
       "start_sec": null,
       "end_sec": null,
@@ -1926,7 +1870,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P039-S002-C01",
+      "draft_id": "P033-S002-C01",
       "text": "Hayvanların hangi araçla taşındığını bilmiyoruz.",
       "start_sec": null,
       "end_sec": null,
@@ -1934,7 +1878,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P039-S003-C01",
+      "draft_id": "P033-S003-C01",
       "text": "Onları taşıyan insanların kim olduğunu bilmiyoruz.",
       "start_sec": null,
       "end_sec": null,
@@ -1942,7 +1886,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P039-S004-C01",
+      "draft_id": "P033-S004-C01",
       "text": "Yolculuğun tam rotasını bilmiyoruz.",
       "start_sec": null,
       "end_sec": null,
@@ -1950,7 +1894,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P039-S005-C01",
+      "draft_id": "P033-S005-C01",
       "text": "Hayvanların yiyecek, başka bir kaynak veya farklı bir amaç için götürülüp",
       "start_sec": null,
       "end_sec": null,
@@ -1958,7 +1902,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P039-S005-C02",
+      "draft_id": "P033-S005-C02",
       "text": "götürülmediğini bilmiyoruz.",
       "start_sec": null,
       "end_sec": null,
@@ -1966,7 +1910,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P039-S006-C01",
+      "draft_id": "P033-S006-C01",
       "text": "Deniz seviyesinin geçmişteki değişiminin yolculuk mesafesini nasıl etkilediği",
       "start_sec": null,
       "end_sec": null,
@@ -1974,7 +1918,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P039-S006-C02",
+      "draft_id": "P033-S006-C02",
       "text": "konusunda da tartışma sürüyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1982,7 +1926,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P040-S001-C01",
+      "draft_id": "P034-S001-C01",
       "text": "Yine de küçük bir kaya sığınağından çıkan kemikler, insanlık tarihine dair büyük",
       "start_sec": null,
       "end_sec": null,
@@ -1990,7 +1934,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P040-S001-C02",
+      "draft_id": "P034-S001-C02",
       "text": "bir soruyu yeniden düşünmemizi sağlıyor.",
       "start_sec": null,
       "end_sec": null,
@@ -1998,7 +1942,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P040-S002-C01",
+      "draft_id": "P034-S002-C01",
       "text": "İnsanlar yalnızca yeni topraklara ulaşan yolcular mıydı?",
       "start_sec": null,
       "end_sec": null,
@@ -2006,7 +1950,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P040-S003-C01",
+      "draft_id": "P034-S003-C01",
       "text": "Yoksa yanlarında taşıdıkları canlılarla birlikte, yerleştikleri adaların",
       "start_sec": null,
       "end_sec": null,
@@ -2014,7 +1958,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P040-S003-C02",
+      "draft_id": "P034-S003-C02",
       "text": "geleceğini de şekillendiren topluluklar mıydı?",
       "start_sec": null,
       "end_sec": null,
@@ -2022,7 +1966,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P041-S001-C01",
+      "draft_id": "P035-S001-C01",
       "text": "Bu keşif bize kesin bir tekne çizimi, bir yolculuk günlüğü veya bir tanığın",
       "start_sec": null,
       "end_sec": null,
@@ -2030,7 +1974,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P041-S001-C02",
+      "draft_id": "P035-S001-C02",
       "text": "anlatımını vermiyor.",
       "start_sec": null,
       "end_sec": null,
@@ -2038,7 +1982,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P041-S002-C01",
+      "draft_id": "P035-S002-C01",
       "text": "Onun yerine daha sessiz bir kanıt sunuyor: binlerce yıl sonra toprağın içinden",
       "start_sec": null,
       "end_sec": null,
@@ -2046,7 +1990,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P041-S002-C02",
+      "draft_id": "P035-S002-C02",
       "text": "çıkarılan kemikler.",
       "start_sec": null,
       "end_sec": null,
@@ -2054,7 +1998,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P041-S003-C01",
+      "draft_id": "P035-S003-C01",
       "text": "Ve bu kemikler, insanlarla wallabylerin bir zamanlar bugün aralarında açık deniz",
       "start_sec": null,
       "end_sec": null,
@@ -2062,7 +2006,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P041-S003-C02",
+      "draft_id": "P035-S003-C02",
       "text": "bulunan iki coğrafya arasında bağlantı kurmuş olabileceğini gösteriyor.",
       "start_sec": null,
       "end_sec": null,
@@ -2070,7 +2014,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P042-S001-C01",
+      "draft_id": "P036-S001-C01",
       "text": "Belki de en önemli ayrıntı, bu yolculuğun nasıl yapıldığını henüz bilmememiz.",
       "start_sec": null,
       "end_sec": null,
@@ -2078,7 +2022,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P042-S002-C01",
+      "draft_id": "P036-S002-C01",
       "text": "Çünkü yeni kazılar, yeni tarihlendirmeler ve yeni karşılaştırmalar, bugünkü",
       "start_sec": null,
       "end_sec": null,
@@ -2086,7 +2030,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P042-S002-C02",
+      "draft_id": "P036-S002-C02",
       "text": "açıklamayı değiştirebilir.",
       "start_sec": null,
       "end_sec": null,
@@ -2094,7 +2038,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P042-S003-C01",
+      "draft_id": "P036-S003-C01",
       "text": "Bilimsel araştırmanın gücü de burada: bir hikâyeyi kesinleştirmekten çok, kanıt",
       "start_sec": null,
       "end_sec": null,
@@ -2102,7 +2046,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P042-S003-C02",
+      "draft_id": "P036-S003-C02",
       "text": "geldikçe daha doğru hâle getirmek.",
       "start_sec": null,
       "end_sec": null,
@@ -2110,7 +2054,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P043-S001-C01",
+      "draft_id": "P037-S001-C01",
       "text": "Her sırrın bir hikâyesi vardır.",
       "start_sec": null,
       "end_sec": null,
@@ -2118,7 +2062,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P043-S002-C01",
+      "draft_id": "P037-S002-C01",
       "text": "Bu hikâyede ise denizi aşanların yalnızca insanlar olmayabileceğini, onların",
       "start_sec": null,
       "end_sec": null,
@@ -2126,7 +2070,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P043-S002-C02",
+      "draft_id": "P037-S002-C02",
       "text": "yanında başka canlıların da yolculuk etmiş olabileceğini görüyoruz.",
       "start_sec": null,
       "end_sec": null,
@@ -2134,7 +2078,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P044-S001-C01",
+      "draft_id": "P038-S001-C01",
       "text": "- Kaharudin et al., Science (2026), PubMed abstract:",
       "start_sec": null,
       "end_sec": null,
@@ -2142,7 +2086,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P044-S001-C02",
+      "draft_id": "P038-S001-C02",
       "text": "https://pubmed.ncbi.nlm.nih.gov/43131359/",
       "start_sec": null,
       "end_sec": null,
@@ -2150,7 +2094,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P045-S001-C01",
+      "draft_id": "P039-S001-C01",
       "text": "- Australian National University, 4 Dec 2026:",
       "start_sec": null,
       "end_sec": null,
@@ -2158,7 +2102,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P045-S001-C02",
+      "draft_id": "P039-S001-C02",
       "text": "https://www.anu.edu.au/news/all-news/wallabies-the-first-animals-humans-carried-across-the-sea-42000-years-ago",
       "start_sec": null,
       "end_sec": null,
@@ -2166,7 +2110,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P046-S001-C01",
+      "draft_id": "P040-S001-C01",
       "text": "- Science News, 4 Dec 2026:",
       "start_sec": null,
       "end_sec": null,
@@ -2174,7 +2118,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P046-S001-C02",
+      "draft_id": "P040-S001-C02",
       "text": "https://www.sciencenews.org/article/earliest-animal-transport-wallabies-sea",
       "start_sec": null,
       "end_sec": null,
@@ -2182,7 +2126,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P047-S001-C01",
+      "draft_id": "P041-S001-C01",
       "text": "- Science News report of alternative sea-level interpretation: same article, see",
       "start_sec": null,
       "end_sec": null,
@@ -2190,7 +2134,7 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P047-S001-C02",
+      "draft_id": "P041-S001-C02",
       "text": "research evidence ledger.",
       "start_sec": null,
       "end_sec": null,
