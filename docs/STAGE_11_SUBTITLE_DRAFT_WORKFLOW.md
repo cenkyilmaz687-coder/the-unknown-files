@@ -33,3 +33,14 @@ Direct draft files:
 - Every cue still requires human phrase-boundary, translation, names/numbers and factual-caveat review.
 - Once final narration is available, resolve each cue against the audio waveform and use `subtitles.py` to generate and validate timed SRT files.
 - Keep both language tracks for each video version; the Shorts caption workflow is untouched.
+
+
+## Structural validation (added)
+
+Each existing untimed draft can now be checked without narration using:
+
+```bash
+python 05_VIDEO_SCRIPTS/long_form/subtitle_draft.py --validate-draft 05_VIDEO_SCRIPTS/long_form/production_briefs/t92b658/subtitles/draft_tr.json
+```
+
+The validator checks language and draft type, non-empty cues, unique stable cue IDs, the 82-character segmentation limit, cue-count consistency, translation-review flags and unresolved timing metadata. It rejects timestamps added before final narration is available. It does not replace human translation/factual review and does not generate timed SRT files.
