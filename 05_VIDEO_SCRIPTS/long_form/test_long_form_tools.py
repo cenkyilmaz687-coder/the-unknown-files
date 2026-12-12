@@ -263,3 +263,15 @@ def test_subtitle_draft_validation_rejects_fabricated_timing():
     draft = subtitle_draft.build_draft('A sentence.', 'tr')
     draft['cues'][0]['start_sec'] = 0
     assert any('remain untimed' in error for error in subtitle_draft.validate_draft(draft))
+
+
+def test_all_topic_motion_plan_tokens_are_supported_by_renderer():
+    import re
+    import render
+    root = Path(__file__).parent / 'production_briefs'
+    for topic_id in ('t92b658', 't4ff6b5', 't4a109e'):
+        plan = root / topic_id / 'storyboard' / 'motion_plan.md'
+        text = plan.read_text(encoding='utf-8')
+        tokens = re.findall(r'^\\|\\s*[A-Z]{3}-S\\d+-SH\\d+\\s*\\|\\s*([A-Z0-9_]+)\\s*\\|', text, re.MULTILINE)
+        assert tokens, f'No shot motion tokens found in {plan}'
+        assert all(token in render.MOTION for token in tokens), f'Unsupported motion token in {plan}: {tokens}'
