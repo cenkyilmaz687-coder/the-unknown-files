@@ -20,6 +20,11 @@ The initial untimed drafts have already been generated and committed for all thr
 
 These are draft text segments only; the cue counts are not timing or approval metrics.
 
+Direct draft files:
+- Wallaby: [TR](../05_VIDEO_SCRIPTS/long_form/production_briefs/t92b658/subtitles/draft_tr.json) · [EN](../05_VIDEO_SCRIPTS/long_form/production_briefs/t92b658/subtitles/draft_en.json)
+- Hera / DART: [TR](../05_VIDEO_SCRIPTS/long_form/production_briefs/t4ff6b5/subtitles/draft_tr.json) · [EN](../05_VIDEO_SCRIPTS/long_form/production_briefs/t4ff6b5/subtitles/draft_en.json)
+- JWST Little Red Dot: [TR](../05_VIDEO_SCRIPTS/long_form/production_briefs/t4a109e/subtitles/draft_tr.json) · [EN](../05_VIDEO_SCRIPTS/long_form/production_briefs/t4a109e/subtitles/draft_en.json)
+
 ## Important limitations
 
 - The output is a text segmentation draft, not an SRT and not renderable.
