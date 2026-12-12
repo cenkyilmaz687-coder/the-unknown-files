@@ -53,6 +53,10 @@ Araştırmacılar, nesnenin tayfında V biçimli bir süreklilik dönüşü de g
 
 Burada önemli bir ayrım var. Spektrumda görülen bir özellik, bir fiziksel açıklamayı destekleyebilir; ancak tek başına o açıklamayı kanıtlamayabilir. Araştırmacılar, birden fazla işareti birlikte değerlendirir ve alternatif açıklamaların aynı veriyi ne kadar iyi açıklayabildiğine bakar.
 
+Spektrumda yer alan bu iki özellik, farklı fiziksel süreçleri anlamamıza yardım eder. Lyman-alfa kırılması, hidrojen atomuyla ilişkili belirli bir dalga boyunun ötesinde ışığın nasıl azaldığına dair bir işarettir. Çok uzak kaynaklarda bu özellik, ışığın yolculuğu sırasında araya giren nötr hidrojen gazıyla da bağlantılıdır. Araştırmacılar, bu kesilmenin konumunu ve diğer spektral çizgileri birlikte kullanarak kırmızıya kaymayı sınırlar. Tek bir çizgiye bakmak yerine, birbiriyle tutarlı işaretlerin aynı değeri destekleyip desteklemediğine bakarlar. [R2]
+
+Balmer sınırı ise hidrojen atomunun farklı enerji düzeyleri arasındaki geçişlerle bağlantılıdır. Little Red Dot araştırmalarında, süreklilik spektrumunun bu bölge yakınında nasıl şekillendiği sınıflandırma açısından önem taşır. CW-LRD-z10 için görülen V biçimli dönüş, nesnenin bu popülasyona benzer özellikler taşıdığını düşündürüyor. Fakat bir spektral şeklin benzer olması, fiziksel yapının kesin olarak aynı olduğu anlamına gelmez. Bu nedenle araştırmacılar, çizgilerin genişliğini ve diğer dalga boylarında nasıl davrandığını da ölçmek istiyor. [R2][R4]
+
 ## 6. Kara delik mi, başka bir şey mi? [CONTRAST]
 CW-LRD-z10'un en ilgi çekici tarafı, uzaklığının ölçülmüş olmasına rağmen fiziksel sınıflandırmasının tamamlanmamış olması. Araştırma ekibi, nesnenin Little Red Dot özellikleri taşıdığına dair güçlü kanıtlar sundu. Ancak makale, geniş Balmer emisyon çizgilerinin henüz spektroskopik olarak doğrulanmadığını ve bu nedenle LRD niteliğinin kesinleşmediğini açıkça belirtiyor. [R2][R5]
 
