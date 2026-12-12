@@ -1,6 +1,6 @@
 # THE UNKNOWN FILES — Long-form documentary architecture
 
-**Status:** Stages 2–5 complete; Stage 6 Wallaby prototype files reported generated/downloaded, awaiting binary intake, technical/listening review and owner approval; Stages 7–8 planning specifications complete.  
+**Status:** Stages 2–5 complete; Stage 6 prototype files reported generated/downloaded, awaiting binary intake and owner approval; Stages 7–11 system/planning and tooling completed. Real production renders remain gated by narration and exact-file rights.  
 **Scope:** 15–25 minute, 16:9 documentary production for the Turkish and Global channels  
 **Compatibility rule:** The existing 45–60 second Shorts pipeline remains intact and is not repurposed as the long-form renderer.
 
@@ -166,9 +166,11 @@ Automated checks must verify duration (900–1500 seconds), 1920×1080, 16:9, 30
 2. Stage 4: **complete** — language-specific voice direction, pacing, pause, emphasis, pronunciation and chunk-continuity rules are documented in `docs/STAGE_4_VOICE_DIRECTION.md`.
 3. Stage 5: **complete** — full Turkish and English long-form script drafts, claim-to-source ledgers, pronunciation guides, metadata and prototype excerpts are prepared for all three jointly selected topics. See `docs/STAGE_5_SCRIPT_REPORT.md` and `05_VIDEO_SCRIPTS/long_form/README.md`.
 4. Stage 6: **prepared; owner action pending** — the first Wallaby prototype texts and recording instructions are ready in `docs/STAGE_6_OWNER_ACTION.md` and the topic package. Listen to both approved voices and obtain explicit owner approval before full narration.
-5. Stage 7–9: implement visual assets, cinematic movement/transitions and multi-stem sound design.
-6. Stage 10–11: implement montage/rendering and bilingual subtitles.
-7. Stage 12 onward: produce one complete TR/EN pilot, perform QC, rights review and owner approval.
+5. Stages 7–8: **planning complete** — visual system and motion/transition plans are documented; asset acquisition and rights clearance remain open.
+6. Stage 9: **system complete** — sound palette, cue plans, mix/ducking targets and rights/QC rules are documented; no audio asset is yet cleared.
+7. Stage 10: **renderer implemented** — separate FFmpeg renderer, manifest/rights gates, motion and transition filters, multi-stem mix, two selectable subtitle tracks, post-render QC, tests and manual workflow are present. Real render awaits cleared media and approved narration.
+8. Stage 11: **tooling implemented** — bilingual SRT generation/validation and selectable subtitle muxing are present. Final subtitle cues await measured narration and human review.
+9. Stage 12 onward: produce one complete TR/EN pilot, perform QC, rights review and owner approval.
 
 ## 12. Stage 2 acceptance criteria
 
@@ -189,3 +191,18 @@ The shared motion vocabulary, 2.5D/parallax restrictions, transition grammar, ti
 Stage 8 is a design/planning completion only. Actual filters, animation, transition rendering, frame-boundary checks and motion QC are implemented and tested in Stage 10. TR and EN edits are timed independently. The Shorts renderer and workflows remain untouched.
 
 **Next stage:** Stage 9 — music, ambience, sound effects and audio mix design.
+
+
+## Stage 9 — sound design
+
+See [Stage 9 sound design system](STAGE_9_SOUND_DESIGN_SYSTEM.md) and the three topic-local `audio/sound_design.md` cue maps. The separate `audio_mix.py` utility supports stem gain, narration-sidechain music ducking, limiting and loudness normalization. No audio asset is cleared by the cue plan.
+
+## Stage 10 — long-form renderer implementation
+
+The separate renderer is `05_VIDEO_SCRIPTS/long_form/render.py`; it does not import or modify `render_short.py`. It validates path containment, narration length, owner/voice approval, source and asset-level rights, shot timeline, motion/transition tokens, both SRT tracks and audio-stem rights. It produces independent TR and EN 1080p review MP4s with two selectable subtitle tracks. The manual workflow is `.github/workflows/long-form-render.yml`; it has no publishing step. Tests are in `test_long_form_tools.py`.
+
+The three `render/long_form_manifest.example.json` files are intentionally incomplete templates. A real manifest must not be enabled until Stage 6 voice approval, commercial-use entitlement and exact-file visual/audio rights are documented. No real render is claimed.
+
+## Stage 11 — subtitle implementation
+
+`05_VIDEO_SCRIPTS/long_form/subtitles.py` writes and validates UTF-8 SRT from measured timecoded cues, checking overlap, duration, line count, line length and reading speed. The renderer muxes native and alternate tracks as selectable MP4 text tracks. Final subtitle timing and translation review remain editorial gates.
