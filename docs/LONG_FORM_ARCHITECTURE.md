@@ -163,7 +163,7 @@ Automated checks must verify duration (900–1500 seconds), 1920×1080, 16:9, 30
 1. Stage 3: **complete** — the owner auditioned and approved Kadir Kayışçı (Turkish) and The Global Interpreter (English). See `docs/STAGE_3_VOICE_STANDARD.md`.
 2. Stage 4: **complete** — language-specific voice direction, pacing, pause, emphasis, pronunciation and chunk-continuity rules are documented in `docs/STAGE_4_VOICE_DIRECTION.md`.
 3. Stage 5: **complete** — full Turkish and English long-form script drafts, claim-to-source ledgers, pronunciation guides, metadata and prototype excerpts are prepared for all three jointly selected topics. See `docs/STAGE_5_SCRIPT_REPORT.md` and `05_VIDEO_SCRIPTS/long_form/README.md`.
-4. Stage 6: prepare and listen to a short narration prototype with the approved voices; owner approval is required before full narration.
+4. Stage 6: **prepared; owner action pending** — the first Wallaby prototype texts and recording instructions are ready in `docs/STAGE_6_OWNER_ACTION.md` and the topic package. Listen to both approved voices and obtain explicit owner approval before full narration.
 5. Stage 7–9: implement visual assets, cinematic movement/transitions and multi-stem sound design.
 6. Stage 10–11: implement montage/rendering and bilingual subtitles.
 7. Stage 12 onward: produce one complete TR/EN pilot, perform QC, rights review and owner approval.
