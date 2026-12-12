@@ -39,6 +39,7 @@ Each language version is timed independently. Turkish and English narration dura
 - [Stage 3 — approved voice standard](docs/STAGE_3_VOICE_STANDARD.md)
 - [Stage 4 — voice direction and pronunciation standard](docs/STAGE_4_VOICE_DIRECTION.md)
 - [Stage 5 — long-form script completion report](docs/STAGE_5_SCRIPT_REPORT.md)
+- [Stage 6 — owner voice prototype action](docs/STAGE_6_OWNER_ACTION.md)
 - [Long-form production workspace](05_VIDEO_SCRIPTS/long_form/README.md)
 
 ## Production boundaries
