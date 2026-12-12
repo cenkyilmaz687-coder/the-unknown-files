@@ -4,9 +4,13 @@ on:
   push:
     paths:
       - '05_VIDEO_SCRIPTS/long_form/**'
+      - 'docs/STAGE_6_MEDIA_INTAKE_TOOL.md'
+      - 'docs/STAGE_7_ASSET_ACQUISITION_CHECKLIST.md'
       - 'docs/STAGE_9_SOUND_DESIGN_SYSTEM.md'
+      - 'docs/STAGE_9_AUDIO_ASSET_CHECKLIST.md'
       - 'docs/STAGE_10_LONG_FORM_RENDERER.md'
       - 'docs/STAGE_11_SUBTITLE_SYSTEM.md'
+      - 'docs/STAGE_11_SUBTITLE_DRAFT_WORKFLOW.md'
       - '.github/workflows/long-form-tests.yml'
   pull_request:
     paths:
