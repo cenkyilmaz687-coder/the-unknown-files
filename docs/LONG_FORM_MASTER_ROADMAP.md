@@ -68,6 +68,10 @@ A stage is complete only when its acceptance criteria are met. A plan, prompt, c
 
 The first pilot should be Wallaby unless the owner changes the approved order.
 
+## Work separation: audio blockers do not stop stages 8–11
+
+Stage 7 prototype MP3 intake is a separate owner-file gate. It must not be used to defer visual planning, renderer engineering, audio-system code, subtitle draft validation or other independent work. Only actual narration-dependent work (Stage 7 approval and Stage 11 final timing) and actual music/ambience/SFX acquisition (Stage 10) require audio files. Stage 8 visual assets and exact-file licences remain a separate non-audio dependency. Binary media storage has not been approved, so media files must not be committed to Git.
+
 ## Current hard blockers
 
 1. Attach the two already-generated Wallaby prototype MP3s in the conversation. Do not regenerate them just to repeat the work.
