@@ -160,8 +160,8 @@ Automated checks must verify duration (900–1500 seconds), 1920×1080, 16:9, 30
 
 ## 10. Implementation sequence after this architecture stage
 
-1. Stage 3: compare voice engines and create short Turkish/English audition samples; owner selects the voice character.
-2. Stage 4: document the selected voice style and pronunciation rules.
+1. Stage 3: **complete** — the owner auditioned and approved Kadir Kayışçı (Turkish) and The Global Interpreter (English). See `docs/STAGE_3_VOICE_STANDARD.md`.
+2. Stage 4: document detailed voice style and pronunciation rules for production scripts.
 3. Stage 5: establish the 15–25 minute script structure and script package.
 4. Stage 6: approve a short narration prototype before generating full narration.
 5. Stage 7–9: implement visual assets, cinematic movement/transitions and multi-stem sound design.
