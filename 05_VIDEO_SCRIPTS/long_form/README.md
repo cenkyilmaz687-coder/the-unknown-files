@@ -103,7 +103,7 @@ Topic cue plans:
 
 ## Stage 10 — long-form renderer
 
-**Status:** Separate FFmpeg renderer, manifest validation, rights/voice/owner gates, 1080p output, supported still motion, cut/dissolve/dip-to-black transitions, audio ducking/mix, selectable subtitle muxing, post-render QC and manual workflow are implemented. All 12 long-form unit tests passed in GitHub Actions. No real long-form MP4 has been rendered.
+**Status:** Separate FFmpeg renderer, manifest validation, rights/voice/owner gates, 1080p output, supported still motion, cut/dissolve/dip-to-black transitions, audio ducking/mix, selectable subtitle muxing, post-render QC and manual workflow are implemented. All 18 long-form unit tests passed in GitHub Actions. No real long-form MP4 has been rendered.
 
 - [Stage 10 renderer specification](../../../docs/STAGE_10_LONG_FORM_RENDERER.md)
 - [Renderer source](../../long_form/render.py)
@@ -129,5 +129,5 @@ Every TR and EN master carries both language tracks. Keep the separate UTF-8 SRT
 
 - Stage 6: `audio_intake.py` records original-file metadata, SHA-256 and full-decode status without modifying the MP3. It cannot replace listening review or rights verification. See [audio intake guide](../../../docs/STAGE_6_MEDIA_INTAKE_TOOL.md).
 - Stage 7/9: `rights_audit.py` checks exact-file visual/audio register completeness and blocks structurally incomplete `cleared` records. It does not grant or independently verify licences. See [visual asset checklist](../../../docs/STAGE_7_ASSET_ACQUISITION_CHECKLIST.md) and [audio asset checklist](../../../docs/STAGE_9_AUDIO_ASSET_CHECKLIST.md). Each topic now has an audio rights register template.
-- Stage 11: `subtitle_draft.py` creates phrase-sized, untimed text drafts from scripts. Start/end times remain null until final narration exists; output is not an SRT. See [subtitle draft workflow](../../../docs/STAGE_11_SUBTITLE_DRAFT_WORKFLOW.md).
+- Stage 11: `subtitle_draft.py` creates phrase-sized, untimed text drafts from scripts. Start/end times remain null until final narration exists; output is not an SRT. Drafts now exist for all three topics in both languages (Wallaby: 267 TR / 291 EN cues; Hera/DART: 274 TR / 294 EN; JWST: 260 TR / 265 EN). See [subtitle draft workflow](../../../docs/STAGE_11_SUBTITLE_DRAFT_WORKFLOW.md).
 - New automated tests cover these preflight tools. No media binaries are stored in Git; Shorts tooling remains unchanged.
