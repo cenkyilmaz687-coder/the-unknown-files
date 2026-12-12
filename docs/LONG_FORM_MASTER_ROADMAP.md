@@ -1,0 +1,92 @@
+# THE UNKNOWN FILES — Long-form Production Master Roadmap
+
+**Scope:** End-to-end production of 15–25 minute, 16:9, 1080p bilingual documentaries for the Turkish and English channels.
+**Delivery:** Two independent masters (TR narration and EN narration); each master has selectable Turkish and English subtitle tracks.
+**Publishing:** Manual only, after explicit owner approval.
+**Cost:** Free-first. No paid plan, model, media library, API or storage without explicit owner approval.
+**Boundary:** The existing Shorts pipeline remains separate and unchanged.
+
+## Definition of completion
+
+A stage is complete only when its acceptance criteria are met. A plan, prompt, code file or passing unit test does not by itself mean a real asset, finished video or publication is complete.
+
+## 20-stage master plan
+
+| # | Stage | Required work | Acceptance / exit gate |
+|---:|---|---|---|
+| 1 | Project audit and technical foundation | Audit repository, Shorts boundary, tools, dependencies, source controls, file layout, security and free/paid constraints. | Baseline documented; long-form changes isolated; no destructive Shorts changes. |
+| 2 | Long-form architecture | Define output specifications, topic package, bilingual timeline, separate stems, assets, subtitles, render manifests, QC and approval gates. | Architecture and folder contracts documented. |
+| 3 | Voice selection | Audition and select Turkish and English voices; record IDs and constraints. | Owner-approved voice identity for each language. |
+| 4 | Voice direction and narration standard | Define tone, pace, pauses, emphasis, pronunciation, chunking and continuity per language. | Voice direction standards and pronunciation guides ready. |
+| 5 | Topic research and evidence | Score topic candidates; verify material claims with at least two independent reliable sources; distinguish fact, interpretation and unresolved theory. | Topic approved; evidence ledger and factual guardrails complete. |
+| 6 | Script and editorial package | Write and review full TR/EN scripts, hook, chapter structure, transitions, conclusion, metadata and prototype excerpts. | Both language scripts fact-checked and editorially approved; target runtime plausible. |
+| 7 | Voice prototype and full narration | Intake existing prototypes; check file integrity, technical metadata, script fidelity, pronunciation, pace, naturalness and voice match; obtain owner approval; verify commercial rights, quota and full-length access; generate full language-specific narration. | TR and EN prototype approvals recorded; full narration files pass QC; separate voice stems stored safely. |
+| 8 | Visual storyboarding and asset acquisition | Create scene/shot plans, prompts and continuity rules; acquire or create visuals; verify each exact file's source, licence, commercial use, modification and attribution; disclose AI reconstructions. | Every planned shot has a usable asset or approved graphic treatment and exact-file rights record. |
+| 9 | Cinematic motion and graphics | Implement shot movement, maps, diagrams, data/timeline/orbit builds, transitions and continuity; distinguish genuine source imagery from illustration/reconstruction. | Visual sequence is complete, legible, consistent and factually non-misleading. |
+| 10 | Music, ambience and sound effects | Prepare separate music/ambience/SFX stems; record exact-file rights; create topic cue maps; mix under narration with ducking and loudness/true-peak controls. | Every sound asset cleared; TR/EN mixes pass listening and technical QC. |
+| 11 | Bilingual subtitle preparation | Prepare TR/EN text drafts, review translation and names/numbers, time each language against its own final narration, validate reading speed and overlap, export separate SRTs. | Both subtitle tracks are synchronized for each language master and pass validation. |
+| 12 | Editing and timeline assembly | Assemble narration-led scenes, visuals, motion, transitions, sound stems and language-specific timing in the long-form pipeline. | Complete TR and EN review timelines; no placeholders or missing media. |
+| 13 | Render and technical validation | Render 1920×1080, 16:9, 30 fps H.264/yuv420p MP4 fast-start, AAC 48 kHz stereo; probe codec, dimensions, duration, audio, subtitles and integrity. | Both masters render successfully and meet delivery specification. |
+| 14 | Editorial and audience QC | Review full videos end-to-end for factual accuracy, pacing, retention, pronunciation, subtitle readability, visual continuity, audio balance, black/silent gaps and disclosure. | Issues logged, corrected and rechecked; independent language reviews complete. |
+| 15 | Copyright, source and compliance audit | Recheck every visual/audio asset, licences, attribution, source citations, AI disclosures, music rights, voice commercial terms and platform policy risks. | No unresolved rights or material source issue; evidence archived. |
+| 16 | Publishing package | Prepare TR/EN titles, descriptions, chapters, thumbnails, tags, subtitles, credits, source notes, pinned comment and upload checklist. | Two complete, internally consistent upload packages ready. |
+| 17 | Owner final approval | Present both full masters, QC reports, rights report and publishing packages to the owner. | Explicit approval for each language version. Rejection returns to the relevant correction stage. |
+| 18 | Manual YouTube publication | Owner uploads each approved version, attaches both subtitle tracks, checks language/visibility/thumbnail/description and publishes or schedules manually. | Public/unlisted video links and publication metadata recorded; no automation bypasses approval. |
+| 19 | Post-publication monitoring | Check processing, subtitles, playback, copyright claims, restrictions, comments and early audience signals; fix errors with controlled revisions. | No unresolved publication defect; changes and outcomes recorded. |
+| 20 | Archive, learn and scale | Archive final masters, source files, hashes, licences, prompts, scripts, subtitles, QC and analytics; update templates and lessons learned before the next topic. | Reproducible production archive and approved improvements; next episode enters Stage 5. |
+
+## Current project status (verified against the repository)
+
+| Stage | Status | What is true now |
+|---:|---|---|
+| 1 | Complete | Technical baseline and separation from Shorts established. |
+| 2 | Complete | Long-form architecture and delivery contract documented. |
+| 3 | Complete | Owner auditioned and approved Kadir Kayışçı (TR) and The Global Interpreter (EN). |
+| 4 | Complete | Language-specific voice direction and pronunciation standards documented. |
+| 5 | Complete for current three topics | Wallaby, Hera/DART and JWST Little Red Dot research packages and evidence ledgers prepared. |
+| 6 | Complete for current scripts | TR/EN long-form scripts, metadata, pronunciation guides and prototype excerpts prepared. |
+| 7 | **Blocked — owner file intake and approval** | Existing TR/EN Wallaby prototype MP3s are reported downloaded, but are not attached for inspection. Technical/listening QC and explicit owner approval remain open. ElevenLabs commercial-use terms, quota and full-length access must also be checked. |
+| 8 | Planning complete; production pending | Three 14-scene visual plans, shot lists and bilingual prompts exist. Actual asset acquisition/creation and exact-file rights clearance are not complete. |
+| 9 | Planning complete; implementation pending | Motion/transition plans exist. Actual animated graphics, maps and shot media are not complete. |
+| 10 | System complete; media pending | Sound design/cue plans, mix tool and rights-register templates exist. No music, ambience or SFX file is cleared. |
+| 11 | Tooling and draft preparation complete; final subtitles pending | SRT tool/validation exists. Untimed subtitle text drafts exist for all three topics in both languages. Timing and translation review await final narration. |
+| 12 | Code complete; real production pending | Separate FFmpeg renderer, manifest gates and manual render workflow exist. No real long-form master has been rendered. |
+| 13 | Not started | Full rendered-video technical validation awaits Stage 12. |
+| 14 | Not started | End-to-end editorial QC awaits rendered masters. |
+| 15 | Not started | Final exact-file rights audit awaits acquired assets and full narration. |
+| 16 | Not started | Upload packages await approved final masters. |
+| 17 | Not started | Owner approval of finished videos is mandatory. |
+| 18 | Not started | Manual upload only. |
+| 19 | Not started | Monitoring begins after publication. |
+| 20 | Not started | Archive and improvement cycle follows first release. |
+
+## Current approved topic order
+
+1. Wallaby — `t92b658`
+2. Hera / DART — `t4ff6b5`
+3. JWST Little Red Dot — `t4a109e`
+
+The first pilot should be Wallaby unless the owner changes the approved order.
+
+## Current hard blockers
+
+1. Attach the two already-generated Wallaby prototype MP3s in the conversation. Do not regenerate them just to repeat the work.
+2. Complete technical and listening review, then obtain explicit owner approval for both voices.
+3. Verify current commercial-use rights, attribution terms, generation quota and full-length generation access before creating full narration.
+4. Acquire/create visual and audio assets and clear rights for each exact file.
+5. Only then create the first complete TR/EN pilot render.
+
+## Existing implementation and test boundary
+
+The long-form renderer, audio mix helper, subtitle generator/validator, audio intake, rights-register audit and subtitle-draft helper are separate from Shorts. The latest long-form GitHub Actions unit-test run recorded 20 passing tests. These tests validate code paths and data structures only; they do not certify a finished video, asset licence, voice performance or publication.
+
+## Project-wide non-negotiable rules
+
+- Never publish automatically.
+- Never use paid services without explicit owner permission.
+- Never treat a source thumbnail, general website licence or “free download” label as clearance for an exact asset.
+- Never present AI reconstructions as authentic evidence.
+- Never fabricate documents, data, quotes, scientific imagery or recordings.
+- Keep TR and EN narration/subtitle timings independent.
+- Keep media binaries out of Git unless a specific storage decision is approved.
+- Keep the Shorts pipeline untouched.
