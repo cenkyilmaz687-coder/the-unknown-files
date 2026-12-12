@@ -90,3 +90,18 @@ Nihai üç konu yalnızca liste kesişiminden belirlenmez. Her nihai konu iki mo
 
 Puanlama eşiği:
 topic_selection/scoring_criteria.json dosyasında tanımlanan 3.5 minimum ağırlıklı puan eşiği geçerlidir; değerlendirme paketi bu kuralı taşır.
+
+
+### Uzun belgesel ses kararları — 12.12.2026
+
+Karar 013 — Onaylı anlatıcı sesleri:
+- Türkçe: Kadir Kayışçı — Voice ID: `j82ax9yhzfYwq9lDvRWL`.
+- İngilizce: The Global Interpreter — Voice ID: `GxCDrXpL3fXbGD8904td`.
+- Proje sahibi iki deneme kaydını dinleyerek onayladı. Bu karar ses kimliğini sabitler; ticari kullanım hakkını, API erişimini veya tam uzunluk üretim kapasitesini otomatik olarak onaylamaz.
+
+Karar 014 — Aşama 4 seslendirme standardı:
+- Belgesel anlatımı ciddi, doğal, tok, ölçülü ve güvenilir olacak; abartılı fragman anlatımı kullanılmayacak.
+- Türkçe ve İngilizce için ayrı tempo ve telaffuz kuralları uygulanacak; iki dilin süreleri eşitlenmeye zorlanmayacak.
+- Konu bazlı telaffuz sözlüğü, paragraf bazlı üretim ve ses parçaları arasında anlatım devamlılığı zorunludur.
+- Ayrıntılı uygulama standardı: `docs/STAGE_4_VOICE_DIRECTION.md`.
+- Tam seslendirmeden önce Aşama 6 kısa prototipinin proje sahibi tarafından onaylanması gerekir.
