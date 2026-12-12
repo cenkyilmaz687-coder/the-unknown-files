@@ -112,3 +112,57 @@ def test_advanced_graphic_motion_requires_pre_rendered_video(tmp_path):
     scene = {"path": "diagram.png", "duration_sec": 4, "motion": "ORBIT_TRACE", "media_type": "image"}
     assert scene["motion"] in render.PRECOMPOSED_MOTION
     assert scene["media_type"] != "video"
+
+
+def test_audio_intake_hash_is_stable(tmp_path):
+    import audio_intake
+    source = tmp_path / "sample.mp3"
+    source.write_bytes(b"test-audio-bytes")
+    first = audio_intake.sha256_file(source)
+    second = audio_intake.sha256_file(source)
+    assert first == second
+    assert len(first) == 64
+
+
+def test_rights_audit_accepts_empty_template(tmp_path):
+    import json
+    import rights_audit
+    register = tmp_path / "rights_register.json"
+    register.write_text(json.dumps({"topic_id": "test", "assets": []}), encoding="utf-8")
+    assert rights_audit.audit_register(register) == []
+
+
+def test_rights_audit_rejects_uncleared_claim_without_exact_urls(tmp_path):
+    import json
+    import rights_audit
+    register = tmp_path / "rights_register.json"
+    register.write_text(json.dumps({
+        "assets": [{
+            "asset_id": "A1", "asset_type": "music", "exact_local_path": "missing.wav",
+            "source_page_url": "", "direct_asset_url": "", "creator_or_rightsholder": "unknown",
+            "asset_title": "unknown", "license_name_and_version": "unknown",
+            "license_evidence": "", "access_date": "unknown", "commercial_use_allowed": False,
+            "modification_allowed": False, "attribution_text": "unknown", "restrictions": "unknown",
+            "authenticity_class": "stock", "review_status": "cleared"
+        }]
+    }), encoding="utf-8")
+    errors = rights_audit.audit_register(register)
+    assert any("source_page_url" in error for error in errors)
+    assert any("commercial_use_allowed=true" in error for error in errors)
+
+
+def test_subtitle_draft_has_no_fabricated_timing():
+    import subtitle_draft
+    draft = subtitle_draft.build_draft("# Title\\n\\nThis is the first sentence. This is the second sentence.\\n\\n[VISUAL CUE: not spoken] A final line.", "en")
+    assert draft["cue_count"] >= 3
+    assert all(cue["start_sec"] is None and cue["end_sec"] is None for cue in draft["cues"])
+    assert all(cue["timing_status"] == "unresolved_until_final_narration" for cue in draft["cues"])
+
+
+def test_subtitle_draft_removes_bracketed_source_and_visual_notes():
+    import subtitle_draft
+    text = subtitle_draft.extract_narration("A factual claim. [W1][VISUAL CUE: map] Another claim.")
+    assert "VISUAL CUE" not in text
+    assert "[W1]" not in text
+    assert "A factual claim." in text
+    assert "Another claim." in text
