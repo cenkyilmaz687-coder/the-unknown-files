@@ -17,14 +17,14 @@ Each topic contains `render/long_form_manifest.json`. It declares:
 - `topic_id`, `owner_final_approval` (must remain false until explicit owner approval).
 - `sources_file` and a complete asset-level `rights_register_file`.
 - `versions.tr` and `versions.en`: language-specific narration, two subtitle files (native and alternate), scenes and audio stems.
-- Every scene has a path, duration, visual type, motion token and transition token.
+- Every scene has a path, duration, visual type, motion token, transition token and a matching cleared asset ID. Still-image motion is limited to implemented crop moves; complex graphic animation must be supplied as a pre-rendered video asset.
 - Every audio stem has path, kind, gain dB and rights-record ID.
 
 Preflight rejects path traversal, missing files, placeholder source/rights records, uncleared commercial use, unapproved voice status, absent subtitles, unknown motion/transition tokens and invalid durations. A design document or blank template never counts as clearance.
 
 ## 3. Render behaviour
 
-- Stills use restrained motion tokens from Stage 8; video clips are normalized to 30 fps and 1080p.
+- Stills support static hold, slow push/pull and controlled horizontal/vertical pan. Video clips are normalized to 30 fps and 1080p. Complex authored reveals (map/data/timeline/orbit builds, split reveals and 2.5D parallax) must arrive as pre-rendered, rights-cleared video assets; the renderer rejects those tokens on a still rather than pretending to animate them.
 - Scene sequence is narration-led. Cut is default; cross-dissolve is used only when explicitly declared.
 - Audio is mixed from separate stems. Music is sidechain-ducked under narration; output is limited and loudness-normalized.
 - Both subtitle languages are muxed as selectable MP4 text tracks (`mov_text`), not burned into the master picture.
