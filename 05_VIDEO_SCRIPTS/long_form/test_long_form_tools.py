@@ -248,3 +248,18 @@ def test_timeline_duration_counts_all_scenes_and_dissolves():
         {'duration_sec': 10, 'transition': 'CUT'},
     ]
     assert render.calculate_timeline_duration(scenes) == 29.4
+
+
+def test_subtitle_draft_validation_checks_metadata_and_unique_ids():
+    import subtitle_draft
+    draft = subtitle_draft.build_draft('First sentence. Second sentence.', 'en')
+    assert subtitle_draft.validate_draft(draft) == []
+    draft['cues'][1]['draft_id'] = draft['cues'][0]['draft_id']
+    assert any('duplicate draft_id' in error for error in subtitle_draft.validate_draft(draft))
+
+
+def test_subtitle_draft_validation_rejects_fabricated_timing():
+    import subtitle_draft
+    draft = subtitle_draft.build_draft('A sentence.', 'tr')
+    draft['cues'][0]['start_sec'] = 0
+    assert any('remain untimed' in error for error in subtitle_draft.validate_draft(draft))
