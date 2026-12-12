@@ -39,6 +39,8 @@ Preflight rejects path traversal, missing files, placeholder source/rights recor
 
 ## 5. Tests and limits
 
-Unit tests use temporary files and mocked FFmpeg/FFprobe calls. They verify path containment, gates, accepted/rejected manifest tokens, subtitle mapping and output command structure. A real full-length render still needs a host with FFmpeg plus the cleared media package. GitHub Actions workflow is manual-only and does not publish.
+The separate long-form test workflow completed successfully: **12 tests passed** (run 49040769313, 0.06 seconds). Unit tests cover audio-mix gates/ducking, SRT wrapping/overlap/CPS/round-trip, path traversal, owner approval, transition filters, selectable subtitle mapping and controlled pan. A real full-length render still needs a host with FFmpeg plus the cleared media package. The render workflow is manual-only and does not publish.
+
+- [Successful long-form test run](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/49040769313)
 
 **Completion boundary:** Code and tests are implemented; the first real render is not complete until the owner-approved narration, cleared media and a valid manifest are supplied.
