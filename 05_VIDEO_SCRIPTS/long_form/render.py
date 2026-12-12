@@ -9,7 +9,8 @@ from pathlib import Path
 
 import subtitles
 
-MOTION = {"STATIC_HOLD", "SLOW_PUSH", "SLOW_PULL", "CONTROLLED_PAN_LR", "CONTROLLED_PAN_RL", "MAP_REVEAL", "DATA_BUILD", "TIMELINE_BUILD", "LAYER_REVEAL", "SPLIT_COMPARE", "ORBIT_TRACE", "FOCUS_HIGHLIGHT", "PARTICLE_DRIFT_SCHEMATIC", "STEP_REVEAL", "TRACE_REVEAL", "RANGE_HIGHLIGHT"}
+MOTION = {"STATIC_HOLD", "SLOW_PUSH", "SLOW_PULL", "CONTROLLED_PAN_LR", "CONTROLLED_PAN_RL", "CONTROLLED_TILT", "PARALLAX_2P5D", "MAP_REVEAL", "DATA_BUILD", "TIMELINE_BUILD", "LAYER_REVEAL", "SPLIT_COMPARE", "ORBIT_TRACE", "FOCUS_HIGHLIGHT", "PARTICLE_DRIFT_SCHEMATIC", "STEP_REVEAL", "TRACE_REVEAL", "RANGE_HIGHLIGHT"}
+PRECOMPOSED_MOTION = {"PARALLAX_2P5D", "MAP_REVEAL", "DATA_BUILD", "TIMELINE_BUILD", "LAYER_REVEAL", "SPLIT_COMPARE", "ORBIT_TRACE", "FOCUS_HIGHLIGHT", "PARTICLE_DRIFT_SCHEMATIC", "STEP_REVEAL", "TRACE_REVEAL", "RANGE_HIGHLIGHT"}
 TRANSITIONS = {"CUT", "DISSOLVE", "DIP_TO_BLACK"}
 AUDIO_KINDS = {"narration", "music", "ambience", "sfx"}
 TOPIC_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
@@ -152,9 +153,18 @@ def build_video_filter(scenes: list[dict], base: Path) -> str:
         duration = float(scene["duration_sec"])
         frames = max(1, round(duration * 30))
         motion = scene.get("motion", "STATIC_HOLD")
-        if scene.get("media_type", "image") == "image" and motion in {"SLOW_PUSH", "SLOW_PULL"}:
-            z = f"min(1+on/{frames}*0.06,1.06)" if motion == "SLOW_PUSH" else f"max(1.06-on/{frames}*0.06,1)"
-            filters.append(f"[{i}:v]scale=2200:1238:force_original_aspect_ratio=increase,crop=2200:1238,zoompan=z='{z}':d=1:s=1920x1080:fps=30,trim=duration={duration},setpts=PTS-STARTPTS,settb=AVTB,setsar=1,format=yuv420p[{label}]")
+        if scene.get("media_type", "image") == "image" and motion in {"SLOW_PUSH", "SLOW_PULL", "CONTROLLED_PAN_LR", "CONTROLLED_PAN_RL", "CONTROLLED_TILT"}:
+            if motion == "SLOW_PUSH":
+                z, x, y = f"min(1+on/{frames}*0.06,1.06)", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+            elif motion == "SLOW_PULL":
+                z, x, y = f"max(1.06-on/{frames}*0.06,1)", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+            elif motion == "CONTROLLED_PAN_LR":
+                z, x, y = "1.06", f"(iw-iw/zoom)*on/{frames}", "ih/2-(ih/zoom/2)"
+            elif motion == "CONTROLLED_PAN_RL":
+                z, x, y = "1.06", f"(iw-iw/zoom)*(1-on/{frames})", "ih/2-(ih/zoom/2)"
+            else:
+                z, x, y = "1.06", "iw/2-(iw/zoom/2)", f"(ih-ih/zoom)*on/{frames}"
+            filters.append(f"[{i}:v]scale=2200:1238:force_original_aspect_ratio=increase,crop=2200:1238,zoompan=z='{z}':x='{x}':y='{y}':d=1:s=1920x1080:fps=30,trim=duration={duration},setpts=PTS-STARTPTS,settb=AVTB,setsar=1,format=yuv420p[{label}]")
         else:
             filters.append(f"[{i}:v]scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=30,trim=duration={duration},setpts=PTS-STARTPTS,settb=AVTB,setsar=1,format=yuv420p[{label}]")
     current = "v0"
