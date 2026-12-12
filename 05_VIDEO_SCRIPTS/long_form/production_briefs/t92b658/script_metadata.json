@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0",
+  "topic_id": "t92b658",
+  "stage": 5,
+  "status": "draft_ready_for_stage_6_voice_prototype",
+  "target_duration_minutes": [
+    15,
+    25
+  ],
+  "word_count_excludes": [
+    "titles",
+    "headings",
+    "source_markers",
+    "visual_cues"
+  ],
+  "word_counts": {
+    "tr": 1921,
+    "en": 2697
+  },
+  "planning_pace_wpm": {
+    "tr": [
+      115,
+      135
+    ],
+    "en": [
+      125,
+      145
+    ]
+  },
+  "estimated_runtime_minutes": {
+    "tr": [
+      14.23,
+      16.7
+    ],
+    "en": [
+      18.6,
+      21.58
+    ]
+  },
+  "voices": {
+    "tr": {
+      "name": "Kadir Kayışçı",
+      "voice_id": "j82ax9yhzfYwq9lDvRWL"
+    },
+    "en": {
+      "name": "The Global Interpreter",
+      "voice_id": "GxCDrXpL3fXbGD8904td"
+    }
+  },
+  "script_files": {
+    "tr": "script_tr.md",
+    "en": "script_en.md"
+  },
+  "research_file": "research_evidence.md",
+  "pronunciation_file": "pronunciation_guide.md",
+  "source_ids": [
+    "W1",
+    "W2",
+    "W5",
+    "W9"
+  ],
+  "gates": {
+    "owner_script_approval": "not_requested_in_stage_5",
+    "stage_6_short_voice_prototype": "required",
+    "full_narration": "blocked_until_owner_approves_stage_6_prototype",
+    "commercial_voice_rights": "must_be_checked_before_production",
+    "api_generation": "elevenlabs_free_plan_library_voice_api_restriction_recorded"
+  }
+}
