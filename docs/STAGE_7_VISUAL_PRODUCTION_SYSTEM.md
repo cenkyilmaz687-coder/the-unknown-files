@@ -1,6 +1,6 @@
 # THE UNKNOWN FILES — Stage 7 Visual Production System
 
-**Status:** DESIGN SYSTEM AND FIRST THREE TOPIC VISUAL PLANS COMPLETE; asset acquisition/generation and owner review remain pending.  
+**Status:** VISUAL SYSTEM AND TOPIC PLANNING COMPLETE; asset acquisition/generation and exact-file rights clearance remain outstanding.  
 **Scope:** 15–25 minute bilingual long-form documentaries; TR and EN versions use the same factual visual plan but independently timed edits.  
 **Format:** 1920×1080, 16:9, constant 30 fps.  
 **Boundary:** Shorts pipeline remains untouched. No paid image/video service or paid stock library without explicit owner approval.
