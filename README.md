@@ -42,6 +42,7 @@ Each language version is timed independently. Turkish and English narration dura
 
 ## Stage documents
 
+- [Long-form master roadmap — 20 stages, start to finish](docs/LONG_FORM_MASTER_ROADMAP.md)
 - [Long-form architecture](docs/LONG_FORM_ARCHITECTURE.md)
 - [Stage 3 — approved voice standard](docs/STAGE_3_VOICE_STANDARD.md)
 - [Stage 4 — voice direction and pronunciation standard](docs/STAGE_4_VOICE_DIRECTION.md)
