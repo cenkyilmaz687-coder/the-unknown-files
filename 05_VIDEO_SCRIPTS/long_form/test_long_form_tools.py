@@ -167,3 +167,10 @@ def test_subtitle_draft_removes_bracketed_source_and_visual_notes():
     assert "[W1]" not in text
     assert "A factual claim." in text
     assert "Another claim." in text
+
+
+def test_subtitle_draft_excludes_topic_metadata():
+    import subtitle_draft
+    draft = subtitle_draft.build_draft("## Title\\n**Topic ID:** t92b658\\n**Narrator:** Voice\\n\\nThis is spoken narration.", "en")
+    texts = [cue["text"] for cue in draft["cues"]]
+    assert texts == ["This is spoken narration."]
