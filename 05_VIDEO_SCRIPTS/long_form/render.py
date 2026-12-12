@@ -236,8 +236,8 @@ def build_command(version: dict, base: Path, output: Path, ffmpeg: str = "ffmpeg
 def measure_loudness(path: Path, ffmpeg: str = "ffmpeg") -> dict:
     result = subprocess.run([ffmpeg, "-hide_banner", "-i", str(path), "-map", "0:a:0", "-af", "ebur128=framelog=verbose", "-f", "null", "-"], capture_output=True, text=True, check=True)
     log = result.stderr
-    integrated = re.search(r"Integrated loudness:\\s+I:\\s*(-?\\d+(?:\\.\\d+)?)\\s+LUFS", log)
-    peak = re.search(r"True peak:\\s+Peak:\\s*(-?\\d+(?:\\.\\d+)?)\\s+dBFS", log)
+    integrated = re.search(r"Integrated loudness:\s+I:\s*(-?\d+(?:\.\d+)?)\s+LUFS", log)
+    peak = re.search(r"True peak:\s+Peak:\s*(-?\d+(?:\.\d+)?)\s+dBFS", log)
     if not integrated or not peak:
         raise RenderError("FFmpeg ebur128 did not return integrated loudness and true-peak measurements")
     lufs, dbfs = float(integrated.group(1)), float(peak.group(1))
