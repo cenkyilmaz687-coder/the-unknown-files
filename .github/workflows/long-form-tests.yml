@@ -1,0 +1,36 @@
+name: Long-form tooling tests
+
+on:
+  push:
+    paths:
+      - '05_VIDEO_SCRIPTS/long_form/**'
+      - 'docs/STAGE_9_SOUND_DESIGN_SYSTEM.md'
+      - 'docs/STAGE_10_LONG_FORM_RENDERER.md'
+      - 'docs/STAGE_11_SUBTITLE_SYSTEM.md'
+      - '.github/workflows/long-form-tests.yml'
+  pull_request:
+    paths:
+      - '05_VIDEO_SCRIPTS/long_form/**'
+      - 'docs/STAGE_9_SOUND_DESIGN_SYSTEM.md'
+      - 'docs/STAGE_10_LONG_FORM_RENDERER.md'
+      - 'docs/STAGE_11_SUBTITLE_SYSTEM.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg and pytest
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install --upgrade pip pytest
+      - name: Run long-form unit tests
+        run: python -m pytest -q 05_VIDEO_SCRIPTS/long_form/test_long_form_tools.py
