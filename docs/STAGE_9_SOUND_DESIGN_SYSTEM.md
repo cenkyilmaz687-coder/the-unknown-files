@@ -89,3 +89,8 @@ Unknown or ambiguous rights block use. A provider's general terms or a search re
 ## 7. Acceptance
 
 Stage 9 planning is complete when the shared rules, topic cue maps, rights schema, mixing targets and QC gates exist. Actual audio asset acquisition, licensing, mix rendering and listening approval remain production tasks. No paid service or owner decision was required for this design work.
+
+
+## Audio asset intake registers
+
+Each topic now has `audio/audio_rights_register.json`, initially empty and explicitly marked as no assets cleared. Follow the [Stage 9 audio asset clearance checklist](STAGE_9_AUDIO_ASSET_CHECKLIST.md) and run `05_VIDEO_SCRIPTS/long_form/rights_audit.py` against the register before any audio asset is considered for the mix.
