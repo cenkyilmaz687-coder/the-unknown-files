@@ -14,9 +14,9 @@ The initial untimed drafts have already been generated and committed for all thr
 
 | Topic | Turkish draft | English draft |
 |---|---:|---:|
-| Wallaby (`t92b658`) | 267 cues | 291 cues |
-| Hera / DART (`t4ff6b5`) | 274 cues | 294 cues |
-| JWST Little Red Dot (`t4a109e`) | 260 cues | 265 cues |
+| Wallaby (`t92b658`) | 264 cues | 288 cues |
+| Hera / DART (`t4ff6b5`) | 271 cues | 291 cues |
+| JWST Little Red Dot (`t4a109e`) | 257 cues | 262 cues |
 
 These are draft text segments only; the cue counts are not timing or approval metrics.
 
@@ -44,3 +44,6 @@ python 05_VIDEO_SCRIPTS/long_form/subtitle_draft.py --validate-draft 05_VIDEO_SC
 ```
 
 The validator checks language and draft type, non-empty cues, unique stable cue IDs, the 82-character segmentation limit, cue-count consistency, translation-review flags and unresolved timing metadata. It rejects timestamps added before final narration is available. It does not replace human translation/factual review and does not generate timed SRT files.
+
+
+The six drafts were regenerated after the extractor was updated to remove source URLs from spoken text. Current cue counts above reflect the cleaned drafts; URLs remain in the research/source records, not subtitle text.
