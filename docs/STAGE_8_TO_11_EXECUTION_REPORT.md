@@ -41,8 +41,8 @@
 
 ## Verification
 
-- GitHub Actions long-form tooling workflow: **26 tests passed**.
-- Run: https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/49043064439
+- GitHub Actions long-form tooling workflow: **26 tests passed**. All six committed subtitle drafts passed the new structural validator after source URLs were removed from spoken text.
+- Run: https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/49043378176
 - This verifies code and metadata only. It does not certify actual visual assets, licences, narration, sound files or a finished MP4.
 
 ## Remaining gates
