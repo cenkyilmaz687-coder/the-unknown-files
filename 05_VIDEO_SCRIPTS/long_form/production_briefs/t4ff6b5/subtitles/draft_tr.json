@@ -2,7 +2,7 @@
   "topic_id": "t4ff6b5",
   "language": "tr",
   "source_type": "script_text_draft_not_final_subtitles",
-  "cue_count": 274,
+  "cue_count": 271,
   "timing_status": "unresolved",
   "cues": [
     {
@@ -2094,16 +2094,8 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P042-S001-C02",
-      "text": "https://www.esa.int/articles/about-us/directorates/operations/space-safety/hera/hera-reveals-stadium-sized-asteroid-crater-left-after-spacecraft-impact",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
       "draft_id": "P043-S001-C01",
-      "text": "- NASA DART mission: https://science.nasa.gov/mission/dart/",
+      "text": "- NASA DART mission:",
       "start_sec": null,
       "end_sec": null,
       "timing_status": "unresolved_until_final_narration",
@@ -2111,7 +2103,7 @@
     },
     {
       "draft_id": "P044-S001-C01",
-      "text": "- Nature, 2023: https://www.nature.com/articles/s41586-023-05805-2",
+      "text": "- Nature, 2023:",
       "start_sec": null,
       "end_sec": null,
       "timing_status": "unresolved_until_final_narration",
@@ -2126,16 +2118,8 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P045-S001-C02",
-      "text": "https://www.nasa.gov/science-research/planetary-science/nasas-dart-data-validates-kinetic-impact-as-planetary-defense-method/",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
       "draft_id": "P046-S001-C01",
-      "text": "- JAXA Hera-Japan: https://hera.isas.jaxa.jp/wp-hera/en/5117/",
+      "text": "- JAXA Hera-Japan:",
       "start_sec": null,
       "end_sec": null,
       "timing_status": "unresolved_until_final_narration",
@@ -2144,14 +2128,6 @@
     {
       "draft_id": "P047-S001-C01",
       "text": "- Reuters, 25 Nov 2026:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P047-S001-C02",
-      "text": "https://www.reuters.com/science/new-images-reveal-crater-asteroid-struck-by-dart-spacecraft-2026-11-25/",
       "start_sec": null,
       "end_sec": null,
       "timing_status": "unresolved_until_final_narration",
@@ -2183,7 +2159,7 @@
     },
     {
       "draft_id": "P051-S001-C01",
-      "text": "- JAXA operations plan: https://hera.isas.jaxa.jp/wp-hera/en/4827/",
+      "text": "- JAXA operations plan:",
       "start_sec": null,
       "end_sec": null,
       "timing_status": "unresolved_until_final_narration",
