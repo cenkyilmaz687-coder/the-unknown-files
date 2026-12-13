@@ -1,3 +1,5 @@
+> **Status correction — 2026-12-14:** This README contains earlier stage notes that are now superseded in places. The canonical current status is [docs/PROJECT_STATUS_2026-12-14.md](../../../docs/PROJECT_STATUS_2026-12-14.md). In particular, 42 visuals, three motion previews, and six original music/ambience source loops have since been created and technically checked; final owner review, full edits/mixes, narration sync and final SRT timing remain open. The two Wallaby prototype MP3s have now been attached and technically inspected; see [Stage 6 audio intake](../../../docs/STAGE_6_AUDIO_INTAKE.md). Do not use older pending-upload statements below as current status.
+
 # Long-form production workspace
 
 **Active format:** 15–25 minute bilingual documentaries  
