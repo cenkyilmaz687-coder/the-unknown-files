@@ -2,65 +2,60 @@
 
 **Project:** THE UNKNOWN FILES  
 **Pilot topic:** Wallaby (`t92b658`)  
-**Status:** Owner reports that both prototype MP3s have been generated and downloaded. The binary files have not yet been attached to this workspace, so their contents and technical properties are not yet verified.  
-**Full narration gate:** BLOCKED until both prototype files are inspected and the owner explicitly approves both.
+**Updated:** 2026-12-14  
+**Status:** Both original MP3 attachments have now been received and passed technical file-integrity inspection. The owner's message identifies these as the project's chosen Turkish and English voice samples. Full narration remains blocked pending the unresolved editorial checks and commercial-use entitlement check.
 
-## Owner-reported files
+## Owner-selected voices and received files
 
-| Language | Exact local filename | Approved voice | Voice ID | Intake status |
-|---|---|---|---|---|
-| Turkish | `ElevenLabs_2026-12-12T09_30_31_Kadir Kayışçı - Deep, Mature and Soft_pvc_s50_sim75_v4.mp3` | Kadir Kayışçı | `j82ax9yhzfYwq9lDvRWL` | Reported downloaded; binary upload pending |
-| English | `ElevenLabs_2026-12-12T09_51_18_mw_multilingual_The Global Interpreter_gen_s50_sim75_v4.mp3` | The Global Interpreter | `GxCDrXpL3fXbGD8904td` | Reported downloaded; binary upload pending |
+| Language | Voice | Voice ID | Received file |
+|---|---|---|---|
+| Turkish | Kadir Kayışçı | `j82ax9yhzfYwq9lDvRWL` | `ElevenLabs_2026-12-12T09_30_31_Kadir Kayışçı - Deep, Mature and Soft_pvc_s50_sim75_v4.mp3` |
+| English | The Global Interpreter | `GxCDrXpL3fXbGD8904td` | `ElevenLabs_2026-12-12T09_51_18_mw_multilingual_The Global Interpreter_gen_s50_sim75_v4.mp3` |
 
-The filenames are owner-provided and are not proof of the actual embedded voice identity, model, duration, codec or settings. Do not infer settings from filename suffixes or from the historical API notebook.
+The filename is not proof of embedded voice identity, model or generation settings. Actual UI settings remain unknown unless supplied from the ElevenLabs generation screen.
 
-## Pending metadata (record only what the ElevenLabs UI actually displayed)
+## Technical intake — 2026-12-14
 
-- Generation date/time shown by the UI:
-- Model:
-- Voice name and selected voice entry:
-- Voice ID (if displayed):
-- Stability:
-- Similarity:
-- Style:
-- Speed:
-- Speaker boost:
-- Other visible settings:
-- Export format / sample rate (if displayed):
-- Commercial-use / plan entitlement verified: **No — separate pre-production rights check remains required.**
+| Check | Turkish | English |
+|---|---:|---:|
+| File size | 466,661 bytes | 880,440 bytes |
+| Duration | 28.108 sec | 53.969 sec |
+| Container / codec | MP3 / MPEG Layer III | MP3 / MPEG Layer III |
+| Sample rate | 44,100 Hz | 44,100 Hz |
+| Channels | Mono | Mono |
+| Audio bitrate | 128,000 bps | 128,000 bps |
+| Peak sample | 0.898 | 0.812 |
+| Samples at or above 0.999 | 0 | 0 |
+| Full decode | PASS | PASS |
+| SHA-256 | `ec55d1a609757bb4110a2e70dbe28853391c74bd285ce42338f48804aa02b678` | `df0bc8deeabff267ae4f760406d43ded8b9a3e49e28fd46ae06e525ee1e43916` |
 
-Unknown values must remain `unknown`; do not backfill guesses.
+No decode failure or sample clipping was detected. The original files were not modified, normalized or re-encoded.
 
-## Intake and review sequence
+## Editorial timing finding
 
-1. Receive both original MP3 files without re-encoding or normalization.
-2. Match each file to the owner-reported filename and language.
-3. Record file size and SHA-256 hash; retain originals unchanged.
-4. Inspect technical metadata: duration, codec, sample rate, channel count, bitrate and file integrity.
-5. Listen to each complete sample against the exact approved prototype text and the Stage 3/4 voice standards.
-6. Record pronunciation findings, delivery findings and any technical defects separately for TR and EN.
-7. Give each language a pass/fail result and list any corrections required.
-8. Ask the owner for explicit approval of both samples. Do not begin full narration before that approval.
+The approved Wallaby prototype text in `production_briefs/t92b658/stage6_voice_prototype.md` contains 95 Turkish words and 116 English words.
 
-## Binary storage rule
+- Turkish: 28.108 seconds would equal approximately 203 words/minute **if** the audio matches the complete approved text. This is materially faster than the Stage 4 target of 115–135 WPM and requires a slower re-recording or a confirmed longer source.
+- English: 53.969 seconds would equal approximately 129 words/minute **if** the audio matches the complete approved text. This is within the Stage 4 target of 125–145 WPM, but is slightly below the 60–90 second prototype duration target.
 
-The existing Stage 3 voice standard says original audio binaries must **not** be committed to the Git repository. Therefore this repository records filenames, metadata, hashes, review findings and storage references only. The original MP3s must remain in an approved media/artifact storage location; do not add them to a normal Git commit or silently introduce Git LFS.
+The audio-to-script comparison has not been machine-transcribed; exact wording, omissions, additions and pronunciation are therefore **not verified**. Voice identity cannot be proven from MP3 metadata alone.
 
-## Current gate
+## Remaining gates
 
-- [ ] Turkish MP3 received and integrity checked.
-- [ ] English MP3 received and integrity checked.
-- [ ] Metadata recorded from actual UI evidence.
-- [ ] Technical inspection completed.
-- [ ] Turkish listening review completed.
-- [ ] English listening review completed.
-- [ ] Owner explicitly approved Turkish prototype.
-- [ ] Owner explicitly approved English prototype.
-- [ ] Commercial-use rights and full-length generation capability checked before full narration.
+- [x] Turkish and English MP3 files received.
+- [x] File size and SHA-256 recorded.
+- [x] Codec, sample rate, channels, bitrate and duration recorded.
+- [x] Full-file decode passed.
+- [ ] Exact script fidelity and word-by-word comparison.
+- [ ] Human listening review for pronunciation, pacing, tone and artefacts.
+- [ ] Turkish prototype corrected if the 28-second duration reflects the full approved text.
+- [ ] Final owner approval of each prototype after the review findings.
+- [ ] ElevenLabs commercial-use rights, attribution conditions, quota and full-length export capability verified.
 
-**Current stop point:** waiting only for the two MP3 binaries to become attachable in the conversation. No regeneration is requested unless inspection identifies a defect.
+**Current decision:** retain both files as the chosen voice-reference samples. Do not mark the Stage 6 production gate complete and do not generate full-length narration until the remaining gates are resolved.
 
+## Storage rule
 
-## Automated preflight
+The repository's existing policy prohibits committing original audio binaries. The repository is currently public, so these MP3s have **not** been added as public Git objects. This record stores only filenames, technical metadata, hashes and review status. Keep the unchanged originals in approved private media storage. Do not introduce Git LFS or publish the samples without a separate project decision.
 
-The non-destructive `05_VIDEO_SCRIPTS/long_form/audio_intake.py` tool now records SHA-256, file size, container, duration, codec, sample rate, channels, bitrate and full-decode status. See [Stage 6 media intake guide](STAGE_6_MEDIA_INTAKE_TOOL.md). This does not replace listening, script comparison, voice identity review or commercial-rights checks.
+The automated intake tool is `05_VIDEO_SCRIPTS/long_form/audio_intake.py`. Technical intake does not replace listening review, script comparison, voice identity confirmation or commercial-rights verification.
