@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 NON_SPOKEN = re.compile(r"\[[^\]]*\]")
-URL = re.compile(r"https?://\\S+")
+URL = re.compile(r"https?://\S+")
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
 def extract_narration(markdown):
