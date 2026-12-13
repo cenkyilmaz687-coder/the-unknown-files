@@ -7,7 +7,7 @@
 ## Stage 8 — original visual assets created
 
 - Created **42 original 1920×1080 PNG explanatory graphics**: 14 scenes each for Wallaby, Hera/DART and JWST Little Red Dots.
-- The graphics are original programmatic schematics. They are not photographs, mission imagery, JWST observations, fossils, archaeological evidence or measured spectra.
+- The graphics are original programmatic schematics. All 42 PNG files passed a 1920×1080 dimension check. They are not photographs, mission imagery, JWST observations, fossils, archaeological evidence or measured spectra.
 - Every asset is registered per topic in `generated_media_register.json`, with exact filename, type, disclosure and owner-review status.
 - All assets are archived in the media pack in the user's ChatGPT Personal Library.
 - **Remaining:** owner visual review and replacing/augmenting schematic cards with authentic official evidence media where the editorial script specifically needs primary evidence. No third-party licences are claimed.
@@ -25,6 +25,7 @@
 - Format: WAV PCM, 16-bit, stereo, 48 kHz. No external samples, field recordings, telemetry, voice clips or borrowed melodies were used.
 - The ambience tracks are abstract sound textures, not literal recordings of the islands, spacecraft or outer space.
 - Every audio file has a SHA-256 entry in the topic's `generated_media_register.json`.
+- Technical QC confirmed all six WAV files are exactly 60 seconds, 48 kHz, stereo, 16-bit PCM, with no clipped samples and a measured peak of 0.68 full scale.
 - **Remaining:** owner listening approval, looping/arrangement to match the final edit, mix with approved narration, and final loudness/true-peak QC. These are source beds, not final mixes.
 
 ## Stage 11 — bilingual subtitle preparation and validation
