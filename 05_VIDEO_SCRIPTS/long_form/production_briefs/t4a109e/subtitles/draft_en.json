@@ -2,7 +2,7 @@
   "topic_id": "t4a109e",
   "language": "en",
   "source_type": "script_text_draft_not_final_subtitles",
-  "cue_count": 265,
+  "cue_count": 262,
   "timing_status": "unresolved",
   "cues": [
     {
@@ -2054,14 +2054,6 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P044-S001-C02",
-      "text": "https://aasnova.org/2026/12/04/have-we-found-the-earliest-little-red-dot-yet/",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
       "draft_id": "P045-S001-C01",
       "text": "- Tanaka et al., ApJL (2026):",
       "start_sec": null,
@@ -2070,16 +2062,8 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P045-S001-C02",
-      "text": "https://iopscience.iop.org/article/10.3847/2041-8213/aebc8d/meta",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
       "draft_id": "P046-S001-C01",
-      "text": "- University of Tokyo: https://www.s.u-tokyo.ac.jp/en/press/11294/",
+      "text": "- University of Tokyo:",
       "start_sec": null,
       "end_sec": null,
       "timing_status": "unresolved_until_final_narration",
@@ -2110,16 +2094,8 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P049-S001-C02",
-      "text": "https://www.livescience.com/space/astronomy/james-webb-telescope-discovers-earliest-little-red-dot-candidate-yet-just-450-million-years-after-the-big-bang",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
       "draft_id": "P050-S001-C01",
-      "text": "- Nature Astronomy review: https://www.nature.com/articles/s41550-026-02934-2",
+      "text": "- Nature Astronomy review:",
       "start_sec": null,
       "end_sec": null,
       "timing_status": "unresolved_until_final_narration",
