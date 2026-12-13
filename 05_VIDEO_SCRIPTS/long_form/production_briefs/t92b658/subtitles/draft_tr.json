@@ -2,7 +2,7 @@
   "topic_id": "t92b658",
   "language": "tr",
   "source_type": "script_text_draft_not_final_subtitles",
-  "cue_count": 267,
+  "cue_count": 264,
   "timing_status": "unresolved",
   "cues": [
     {
@@ -2086,14 +2086,6 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P038-S001-C02",
-      "text": "https://pubmed.ncbi.nlm.nih.gov/43131359/",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
       "draft_id": "P039-S001-C01",
       "text": "- Australian National University, 4 Dec 2026:",
       "start_sec": null,
@@ -2102,24 +2094,8 @@
       "translation_review": "required"
     },
     {
-      "draft_id": "P039-S001-C02",
-      "text": "https://www.anu.edu.au/news/all-news/wallabies-the-first-animals-humans-carried-across-the-sea-42000-years-ago",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
       "draft_id": "P040-S001-C01",
       "text": "- Science News, 4 Dec 2026:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P040-S001-C02",
-      "text": "https://www.sciencenews.org/article/earliest-animal-transport-wallabies-sea",
       "start_sec": null,
       "end_sec": null,
       "timing_status": "unresolved_until_final_narration",
