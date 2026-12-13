@@ -29,7 +29,15 @@
 
 ## Stage 11 — bilingual subtitle preparation and validation
 
-- Six untimed subtitle drafts exist for all three topics in Turkish and English.
+- Six untimed subtitle drafts exist for all three topics in Turkish and English:
+
+| Topic | Turkish cues | English cues |
+|---|---:|---:|
+| Wallaby | 264 | 288 |
+| Hera / DART | 271 | 291 |
+| JWST Little Red Dots | 257 | 262 |
+
+- Total: **1,633 subtitle cues**.
 - URL leakage was removed from the extraction process; all six drafts were regenerated.
 - The structural validator checks language, draft type, unique cue IDs, cue count, non-empty text, 82-character limit, translation-review flags and unresolved timing.
 - **26/26 long-form tooling tests pass**, including the six-draft validation and URL exclusion test: [GitHub Actions run](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/49043446310).
