@@ -1,0 +1,157 @@
+{
+  "topic_id": "t4ff6b5",
+  "topic": "Hera / DART",
+  "package_path": "/THE_UNKNOWN_FILES/THE_UNKNOWN_FILES_Stages_8_10_Original_Media_Pack_v3.zip",
+  "package_sha256": "a0c4e6626c014e96125a3cd66e79584c1f60c58b89cc722a8663619da8a8d65f",
+  "storage": "ChatGPT Personal Library; ZIP archive; extract before render",
+  "visuals": [
+    {
+      "shot_id": "HER-S001-SH01",
+      "file": "visuals/HER-S001-SH01.png",
+      "type": "original_explanatory_graphic",
+      "resolution": "1920x1080",
+      "status": "created_provenance_documented_owner_review_required",
+      "disclosure": "schematic; not primary evidence"
+    },
+    {
+      "shot_id": "HER-S002-SH01",
+      "file": "visuals/HER-S002-SH01.png",
+      "type": "original_explanatory_graphic",
+      "resolution": "1920x1080",
+      "status": "created_provenance_documented_owner_review_required",
+      "disclosure": "schematic; not primary evidence"
+    },
+    {
+      "shot_id": "HER-S003-SH01",
+      "file": "visuals/HER-S003-SH01.png",
+      "type": "original_explanatory_graphic",
+      "resolution": "1920x1080",
+      "status": "created_provenance_documented_owner_review_required",
+      "disclosure": "schematic; not primary evidence"
+    },
+    {
+      "shot_id": "HER-S004-SH01",
+      "file": "visuals/HER-S004-SH01.png",
+      "type": "original_explanatory_graphic",
+      "resolution": "1920x1080",
+      "status": "created_provenance_documented_owner_review_required",
+      "disclosure": "schematic; not primary evidence"
+    },
+    {
+      "shot_id": "HER-S005-SH01",
+      "file": "visuals/HER-S005-SH01.png",
+      "type": "original_explanatory_graphic",
+      "resolution": "1920x1080",
+      "status": "created_provenance_documented_owner_review_required",
+      "disclosure": "schematic; not primary evidence"
+    },
+    {
+      "shot_id": "HER-S006-SH01",
+      "file": "visuals/HER-S006-SH01.png",
+      "type": "original_explanatory_graphic",
+      "resolution": "1920x1080",
+      "status": "created_provenance_documented_owner_review_required",
+      "disclosure": "schematic; not primary evidence"
+    },
+    {
+      "shot_id": "HER-S007-SH01",
+      "file": "visuals/HER-S007-SH01.png",
+      "type": "original_explanatory_graphic",
+      "resolution": "1920x1080",
+      "status": "created_provenance_documented_owner_review_required",
+      "disclosure": "schematic; not primary evidence"
+    },
+    {
+      "shot_id": "HER-S008-SH01",
+      "file": "visuals/HER-S008-SH01.png",
+      "type": "original_explanatory_graphic",
+      "resolution": "1920x1080",
+      "status": "created_provenance_documented_owner_review_required",
+      "disclosure": "schematic; not primary evidence"
+    },
+    {
+      "shot_id": "HER-S009-SH01",
+      "file": "visuals/HER-S009-SH01.png",
+      "type": "original_explanatory_graphic",
+      "resolution": "1920x1080",
+      "status": "created_provenance_documented_owner_review_required",
+      "disclosure": "schematic; not primary evidence"
+    },
+    {
+      "shot_id": "HER-S010-SH01",
+      "file": "visuals/HER-S010-SH01.png",
+      "type": "original_explanatory_graphic",
+      "resolution": "1920x1080",
+      "status": "created_provenance_documented_owner_review_required",
+      "disclosure": "schematic; not primary evidence"
+    },
+    {
+      "shot_id": "HER-S011-SH01",
+      "file": "visuals/HER-S011-SH01.png",
+      "type": "original_explanatory_graphic",
+      "resolution": "1920x1080",
+      "status": "created_provenance_documented_owner_review_required",
+      "disclosure": "schematic; not primary evidence"
+    },
+    {
+      "shot_id": "HER-S012-SH01",
+      "file": "visuals/HER-S012-SH01.png",
+      "type": "original_explanatory_graphic",
+      "resolution": "1920x1080",
+      "status": "created_provenance_documented_owner_review_required",
+      "disclosure": "schematic; not primary evidence"
+    },
+    {
+      "shot_id": "HER-S013-SH01",
+      "file": "visuals/HER-S013-SH01.png",
+      "type": "original_explanatory_graphic",
+      "resolution": "1920x1080",
+      "status": "created_provenance_documented_owner_review_required",
+      "disclosure": "schematic; not primary evidence"
+    },
+    {
+      "shot_id": "HER-S014-SH01",
+      "file": "visuals/HER-S014-SH01.png",
+      "type": "original_explanatory_graphic",
+      "resolution": "1920x1080",
+      "status": "created_provenance_documented_owner_review_required",
+      "disclosure": "schematic; not primary evidence"
+    }
+  ],
+  "audio": [
+    {
+      "file": "audio/t4ff6b5_original_ambient_score_60s_loop.wav",
+      "type": "original_procedural_ambient_score",
+      "duration_sec": 60,
+      "format": "WAV PCM 16-bit stereo 48kHz",
+      "sha256": "2c232d77a3d36db1cb8ffaa568ae1b54ceb8fb9ad927cee2f9200d3b053f00f2",
+      "third_party_samples": false,
+      "status": "created_owner_listening_review_required"
+    },
+    {
+      "file": "audio/t4ff6b5_abstract_ambience_60s_loop.wav",
+      "type": "original_procedural_abstract_ambience",
+      "duration_sec": 60,
+      "format": "WAV PCM 16-bit stereo 48kHz",
+      "sha256": "a7cdc1ee1b95ddb117a3b0e3dbe08ab4736cfd8f7221abac94350707114cd394",
+      "third_party_samples": false,
+      "status": "created_owner_listening_review_required"
+    }
+  ],
+  "motion_preview": {
+    "file": "video_previews/t4ff6b5_motion_preview_28s.mp4",
+    "duration_sec": 28,
+    "codec": "H.264",
+    "resolution": "1920x1080",
+    "fps": 30,
+    "sha256": "8f36e4165047dde39c8cd71f0715cfeef34b1956a71b2c589ca3635940b7f124",
+    "status": "technical_preview_not_final_edit"
+  },
+  "restrictions": [
+    "No third-party images, video, audio samples or copyrighted melodies are included.",
+    "All visual cards are explanatory schematics, not authentic mission imagery, telescope images, fossils, archaeological photographs, measured spectra or primary evidence.",
+    "All audio is procedural synthesis; ambience is abstract, not a field recording.",
+    "Owner listening/visual review remains required before production use.",
+    "Narration-dependent timing, full-length looping, final mixing and subtitle timing remain open."
+  ]
+}
