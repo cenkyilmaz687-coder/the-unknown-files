@@ -189,6 +189,8 @@ def test_all_topic_subtitle_drafts_are_untimed_and_metadata_free():
             assert draft["cue_count"] == len(draft["cues"]) > 0
             assert all(cue["start_sec"] is None and cue["end_sec"] is None for cue in draft["cues"])
             assert not any(cue["text"].startswith("**Topic ID:") for cue in draft["cues"])
+            import subtitle_draft
+            assert subtitle_draft.validate_draft(draft) == []
 
 
 def test_all_topic_audio_rights_registers_start_uncleared():
