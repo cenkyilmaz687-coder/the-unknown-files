@@ -162,9 +162,10 @@ def test_subtitle_draft_has_no_fabricated_timing():
 
 def test_subtitle_draft_removes_bracketed_source_and_visual_notes():
     import subtitle_draft
-    text = subtitle_draft.extract_narration("A factual claim. [W1][VISUAL CUE: map] Another claim.")
+    text = subtitle_draft.extract_narration("A factual claim. [W1][VISUAL CUE: map] https://example.org/source Another claim.")
     assert "VISUAL CUE" not in text
     assert "[W1]" not in text
+    assert "https://" not in text
     assert "A factual claim." in text
     assert "Another claim." in text
 
