@@ -44,3 +44,10 @@ A generated file or passing technical test does not automatically pass editorial
 4. Approve the final bilingual pilot only after the final render and QC report are available.
 
 No automatic YouTube publishing is enabled.
+
+
+## Delegated execution update — 2026-12-14
+
+The two original Wallaby MP3 attachments have now been received and technically decoded. The user has designated the selected Turkish and English voices as the project's fixed narrator references and delegated independent production-preparation work. See the updated [Stage 6 intake](STAGE_6_AUDIO_INTAKE.md) and [Stage 6 execution record](STAGE_6_OWNER_ACTION.md).
+
+The evidence-based audit of roadmap Stages 1–11 is now recorded in [STAGE_1_TO_11_EXECUTION_AUDIT_2026-12-14.md](STAGE_1_TO_11_EXECUTION_AUDIT_2026-12-14.md). It distinguishes completed work from previews, drafts and unresolved release gates. In particular, full narration is not present, the two short MP3s are not full episodes, final subtitles cannot be timed without final narration, and the ElevenLabs Free-plan restriction and commercial-use evidence remain unresolved. Do not mark Stages 7–11 fully complete until their acceptance criteria are met.
