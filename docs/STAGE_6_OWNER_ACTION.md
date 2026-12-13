@@ -1,53 +1,35 @@
-# Stage 6 — Owner action required: prototype audio review
+# Stage 6 — prototype audio intake and delegated execution record
 
-**Current status:** The owner reports that both Wallaby prototype MP3s have already been generated and downloaded. Their filenames are recorded in `docs/STAGE_6_AUDIO_INTAKE.md`. The binary files have not yet been attached here, so technical inspection and listening review are pending.  
-**Pilot topic:** Wallaby (`t92b658`), first in the joint-consensus order.  
-**Do not proceed to full narration until both samples are inspected and explicitly approved.**
+**Pilot topic:** Wallaby (`t92b658`)  
+**Updated:** 2026-12-14  
+**Status:** Both original MP3s have been attached and technically inspected. The project owner has designated Kadir Kayışcı and The Global Interpreter as the fixed narrator references and delegated remaining independent preparation work.
 
-## Approved voices and exact source text
+## Fixed project voices
 
-Open `05_VIDEO_SCRIPTS/long_form/production_briefs/t92b658/stage6_voice_prototype.md`.
+- Turkish: **Kadir Kayışcı** — `j82ax9yhzfYwq9lDvRWL`
+- English: **The Global Interpreter** — `GxCDrXpL3fXbGD8904td`
 
-- Turkish voice: **Kadir Kayışçı** — `j82ax9yhzfYwq9lDvRWL`
-- English voice: **The Global Interpreter** — `GxCDrXpL3fXbGD8904td`
+Do not silently substitute another voice.
 
-The owner has reported these local files:
+## Received prototype files
 
-- TR: `ElevenLabs_2026-12-12T09_30_31_Kadir Kayışçı - Deep, Mature and Soft_pvc_s50_sim75_v4.mp3`
+- TR: `ElevenLabs_2026-12-12T09_30_31_Kadir Kayışcı - Deep, Mature and Soft_pvc_s50_sim75_v4.mp3`
 - EN: `ElevenLabs_2026-12-12T09_51_18_mw_multilingual_The Global Interpreter_gen_s50_sim75_v4.mp3`
 
-These names are owner-reported; they do not verify embedded voice identity, model, settings or file integrity.
+Measured technical results, byte sizes and SHA-256 hashes are in `docs/STAGE_6_AUDIO_INTAKE.md`. Both files fully decode; neither contains clipped samples. The original files were not altered.
 
-## Remaining owner action
+## Review boundary
 
-1. When file attachments are available, attach both original MP3 files in this conversation. Do not regenerate them unless inspection later identifies a defect.
-2. If you still have the ElevenLabs generation screen or its visible settings, share those details or a screenshot; unknown settings will remain marked unknown.
-3. Listen to both complete files and wait for the separate technical/editorial review.
-4. Explicitly approve or reject each language sample after reviewing the findings.
+The two MP3s are short voice-reference prototypes, not full episode narration. Their measured durations are 28.108 seconds (TR) and 53.969 seconds (EN). If they contain the complete approved 95-word Turkish and 116-word English excerpts, the resulting pace is approximately 203 WPM and 129 WPM respectively. The exact audio-to-script match and subjective pronunciation/tone review are not certified by technical metadata alone.
 
-No further generation step is currently requested. If a voice, model or setting is not visible in the UI record, it must not be guessed.
+The project may retain these as the fixed voice references. Do not claim that full narration is complete, and do not fabricate a script-match or listening-review result.
 
-## Review performed after upload
+## Full narration and commercial rights
 
-Each sample will be checked separately for:
-- File integrity, duration, codec, sample rate, channels, bitrate and clipping.
-- Match to the approved audition voice identity.
-- Exact script fidelity; no omissions, additions or repeated words.
-- Turkish/English pronunciation, pacing and natural pauses.
-- Documentary authority, restraint and emotional consistency.
-- Unnatural gaps, cut-off endings, artefacts and other audible defects.
+The repository records ElevenLabs Free-plan API responses of HTTP 402 `paid_plan_required` for these Voice Library voices. No paid plan is authorized. No full-length Turkish or English narration is present.
 
-The detailed review rubric is `docs/STAGE_6_QC_PROTOCOL.md`; intake status and metadata are tracked in `docs/STAGE_6_AUDIO_INTAKE.md`.
+Before full commercial production, the exact account/plan terms, commercial-use rights, attribution requirements, generation quota and full-length export capability must be evidenced. Do not assume permission or bypass the restriction by switching voices or using an unapproved paid service.
 
-## Important project storage rule
+## Storage
 
-The Stage 3 voice standard says audio binaries must not be committed to the Git repository. Keep the original MP3s unchanged in an approved media/artifact storage location; the repository records metadata, hashes, review results and storage references only. Do not add MP3s to a normal Git commit or introduce Git LFS without a separate project decision.
-
-## Separate production rights gate
-
-Stage 6 sample approval does not establish commercial-use rights, attribution requirements, quota availability or full-length generation access. These must be verified before full narration or publication. No paid plan or voice substitution is authorized.
-
-
-## Automated file intake is ready
-
-After attaching the two existing original MP3s to the conversation, their technical metadata and full-decode integrity can be recorded with `05_VIDEO_SCRIPTS/long_form/audio_intake.py`. See [Stage 6 automated audio intake](STAGE_6_MEDIA_INTAKE_TOOL.md). Do not upload these binaries to the Git repository and do not regenerate them unless review identifies a defect.
+The repository is public and its existing policy prohibits committing original audio binaries. The originals therefore remain unchanged in the conversation attachment store; GitHub stores their technical intake record and hashes only. Do not introduce Git LFS or publish the MP3 binaries without a separate storage-policy change.
