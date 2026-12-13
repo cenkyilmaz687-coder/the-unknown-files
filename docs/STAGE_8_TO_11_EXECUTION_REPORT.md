@@ -1,56 +1,54 @@
 # THE UNKNOWN FILES — Stages 8–11 execution report
 
-**Updated:** 2026-12-13
-**Scope:** All work that can be completed without the Stage 7 narration MP3s or actual music/ambience/SFX files.
+**Updated:** 2026-12-13  
+**Media pack:** `/THE_UNKNOWN_FILES/THE_UNKNOWN_FILES_Stages_8_10_Original_Media_Pack_v3.zip` in ChatGPT Personal Library  
+**ZIP SHA-256:** `a0c4e6626c014e96125a3cd66e79584c1f60c58b89cc722a8663619da8a8d65f`
 
-## Work completed and verified
+## Stage 8 — original visual assets created
 
-### Stage 8 — visual planning and asset preparation
-- Three topic visual plans, each with 14 scenes, are present.
-- Shot lists and bilingual visual prompts are present for Wallaby, Hera/DART and JWST Little Red Dot.
-- Exact-file rights-register templates and asset-acquisition checklist are present.
-- CI now reads all three topic motion plans and verifies every shot motion token against the renderer vocabulary.
-- **Not complete:** actual visual image/video assets have not been acquired or created, exact-file licences are not cleared, and a media storage location has not been approved. This is a separate non-audio blocker.
+- Created **42 original 1920×1080 PNG explanatory graphics**: 14 scenes each for Wallaby, Hera/DART and JWST Little Red Dots.
+- The graphics are original programmatic schematics. They are not photographs, mission imagery, JWST observations, fossils, archaeological evidence or measured spectra.
+- Every asset is registered per topic in `generated_media_register.json`, with exact filename, type, disclosure and owner-review status.
+- All assets are archived in the media pack in the user's ChatGPT Personal Library.
+- **Remaining:** owner visual review and replacing/augmenting schematic cards with authentic official evidence media where the editorial script specifically needs primary evidence. No third-party licences are claimed.
 
-### Stage 9 — cinematic motion and graphics
-- Shared motion vocabulary, transitions, timing rules, evidence safeguards and topic-specific shot motion plans are documented.
-- Still-image camera moves are implemented in the long-form renderer.
-- Storyboard token aliases are handled: `SLOW_DOLLY` maps to `SLOW_PUSH`; `MATCH_CUT` is treated as a static hold/edit instruction.
-- Complex map/data/timeline/orbit/split/layer/parallax reveals are explicitly required to be pre-rendered video assets. The renderer now rejects these tokens on still images instead of silently showing a static frame.
-- **Not complete:** actual animated graphic/video assets still need to be created and rights-cleared.
+## Stage 9 — motion and animation assets created
 
-### Stage 10 — sound design and audio
-- Topic-specific sound-design cue maps, mix specification, separate stem model, music sidechain ducking, loudness/true-peak checks and audio rights-register templates are present.
-- The actual mixer is implemented.
-- **Not complete by design:** no music, ambience or SFX file is marked cleared; no final audio mix can be made until exact audio files and their licences exist. This work is isolated from the visual and subtitle tooling.
+- Created **three silent 28-second H.264 motion previews**, one per topic, 1920×1080 at 30 fps.
+- Each preview moves through the 14 scene graphics with a slow push; this validates the visual rhythm and renderer-ready still assets.
+- Existing renderer motion safeguards, transition support and shot-token CI checks remain in place.
+- **Remaining:** final per-language scene timing, richer scene-specific animated diagrams (orbit traces, map builds, timeline/data reveals) and final edit transitions. The 28-second previews are not full documentary edits.
 
-### Stage 11 — bilingual subtitles
-- Six untimed draft files exist: TR and EN for all three approved topics.
-- A structural validator now checks language, draft type, unique cue IDs, cue count, non-empty text, 82-character limit, review flags and unresolved timing.
-- The validator rejects timestamps before final narration exists.
-- The final SRT generator validates cue duration, overlap, line wrapping and reading speed.
-- **Not complete by design:** translation/factual review and final timestamps must be checked against the approved narration independently for TR and EN.
+## Stage 10 — original music and ambience assets created
 
-## Engineering corrections made in this pass
+- Created **three original 60-second procedural ambient score loops** and **three original 60-second abstract ambience loops**.
+- Format: WAV PCM, 16-bit, stereo, 48 kHz. No external samples, field recordings, telemetry, voice clips or borrowed melodies were used.
+- The ambience tracks are abstract sound textures, not literal recordings of the islands, spacecraft or outer space.
+- Every audio file has a SHA-256 entry in the topic's `generated_media_register.json`.
+- **Remaining:** owner listening approval, looping/arrangement to match the final edit, mix with approved narration, and final loudness/true-peak QC. These are source beds, not final mixes.
 
-- Fixed the renderer's missing scene-duration accounting; timeline totals now include every scene and subtract each dissolve overlap separately.
-- Added strict motion/media compatibility validation so complex graphic animation cannot be misrepresented as an image pan or static hold.
-- Added compatibility handling for motion names already used in the three storyboards.
-- Added CI tests for timeline arithmetic, storyboard motion-token compatibility and pre-rendered graphic requirements.
-- Added structural validation for untimed subtitle drafts.
+## Stage 11 — bilingual subtitle preparation and validation
 
-## Verification
+- Six untimed subtitle drafts exist for all three topics in Turkish and English.
+- URL leakage was removed from the extraction process; all six drafts were regenerated.
+- The structural validator checks language, draft type, unique cue IDs, cue count, non-empty text, 82-character limit, translation-review flags and unresolved timing.
+- **26/26 long-form tooling tests pass**, including the six-draft validation and URL exclusion test: [GitHub Actions run](https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/49043446310).
+- **Remaining:** final human bilingual editorial review and timestamps aligned separately to the approved Turkish and English narration. No timing has been invented.
 
-- GitHub Actions long-form tooling workflow: **26 tests passed**. All six committed subtitle drafts passed the new structural validator after source URLs were removed from spoken text.
-- Run: https://github.com/cenkyilmaz687-coder/the-unknown-files/actions/runs/49043446310
-- This verifies code and metadata only. It does not certify actual visual assets, licences, narration, sound files or a finished MP4.
+## Media pack contents
 
-## Remaining gates
+- 42 PNG scene graphics.
+- 3 silent 28-second H.264 motion previews.
+- 3 original 60-second ambient score WAV loops.
+- 3 original 60-second abstract ambience WAV loops.
+- 42-shot motion manifest, visual asset register, audio provenance register and file-level SHA-256 ledger.
 
-1. Stage 7: inspect the two already-generated Wallaby prototype MP3s, complete listening/technical QC and obtain owner approval.
-2. Stage 8/9: acquire/create actual visual assets and exact-file rights records; choose an approved place to store media outside the Git source repository.
-3. Stage 10: acquire and clear exact music/ambience/SFX files before final mixes.
-4. Stage 11: complete human translation/factual review and time both subtitle languages against their own approved final narration.
-5. Only after these gates: assemble and render the real bilingual Wallaby pilot.
+## Important production gates
 
-**Important:** Stage 7 audio waiting must not block work on visual assets, renderer code, subtitle draft validation or other independent tasks. No automatic publishing is enabled.
+1. Stage 7 still requires the two existing Wallaby prototype MP3s for technical/listening QC and explicit owner approval; do not regenerate them.
+2. Full narration and its commercial-use rights/quota must be confirmed before final voice production.
+3. Owner review is required for all newly created visual and audio assets before they are used in a published programme.
+4. Stage 11 final timing cannot be completed until the approved final TR and EN narration tracks exist.
+5. Full bilingual pilot rendering, final editorial QC, publication package and manual owner approval remain later gates.
+
+**Status clarification:** stages 8–10 now have actual original media deliverables, not only plans. Their final editorial approvals and final programme integration remain open. Stage 11 has complete untimed subtitle drafts and passing structural validation; final audio-synced subtitles remain narration-dependent. No automatic publishing is enabled.
