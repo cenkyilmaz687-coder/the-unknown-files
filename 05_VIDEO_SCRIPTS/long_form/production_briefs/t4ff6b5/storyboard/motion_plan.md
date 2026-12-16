@@ -1,4 +1,4 @@
-# Hera / DART — Stage 8 Motion Plan
+# Hera / DART — Stage 9 Motion Plan
 
 **Topic:** `t4ff6b5` | **Prefix:** `HER`  
 **Rule:** DART changed Dimorphos's orbit; it did not destroy the moonlet. Target was not an Earth threat. Distinguish observation, simulation and schematic.
