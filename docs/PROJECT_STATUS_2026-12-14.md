@@ -44,7 +44,7 @@ The graphics are explanatory schematics, not authentic fossils, archaeological p
 
 - Long-form tooling tests: 28/28 passed.
 - Full repository test suite: 288/288 passed.
-- Automation workflow: success.
+- Automation workflow: **success** (2026-12-16); stale evaluations were ignored pending fresh model reviews.
 - Limited repository code search for common credential markers returned no matches; this is not a complete secret scan.
 
 ## Explicit exclusions and owner gates
