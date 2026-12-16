@@ -24,6 +24,7 @@ def fixture():
         "topic_count": len(topics),
         "criteria": {
             "criteria": criteria,
+            "source_rules": {"min_reliable_sources": 2},
             "selection": {"min_eligible_weighted_score": 3.5, "disagreement_gap_threshold": 2},
         },
         "rubric_status": "aligned",
@@ -42,7 +43,7 @@ def fixture():
                 "topic_id": topic["id"],
                 "scores": scores,
                 "source_veto": False,
-                "independent_source_count": 1,
+                "independent_source_count": 2,
                 "fact_status": "supported",
             })
         return {
@@ -95,5 +96,13 @@ def test_low_score_is_deferred():
     for criterion in WEIGHTS:
         claude["evaluations"][0]["scores"][criterion]["score"] = 2
     claude["preferred_top_three"] = ["T2", "T3", "T4"]
+    result = sc.select_common(package, chatgpt, claude)
+    assert "T1" in [row["topic_id"] for row in result["deferred_topics"]]
+
+
+def test_one_independent_source_is_deferred():
+    package, chatgpt, claude = fixture()
+    chatgpt["evaluations"][0]["independent_source_count"] = 1
+    chatgpt["evaluations"][0]["source_veto"] = True
     result = sc.select_common(package, chatgpt, claude)
     assert "T1" in [row["topic_id"] for row in result["deferred_topics"]]
