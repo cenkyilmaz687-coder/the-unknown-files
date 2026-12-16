@@ -72,17 +72,20 @@ The first pilot should be Wallaby unless the owner changes the approved order.
 
 Stage 7 voice prototype MP3s are an owner-only gate and are explicitly excluded from the current Stages 1–11 cleanup. Do not modify, regenerate, replace, review or commit those files. Stages 8–11 can progress independently through visual preparation, motion previews, sound-system documentation, rights-register tooling and subtitle draft validation. Final narration-dependent work, final audio mixing and subtitle timecodes must not be fabricated without approved source audio. Exact-file rights and owner visual/audio review remain separate release gates. Binary media stays outside this Public repository.
 
-## Current hard blockers
+## Remaining gates inside Stages 1–11 (excluding audio files)
 
-1. Attach the two already-generated Wallaby prototype MP3s in the conversation. Do not regenerate them just to repeat the work.
-2. Complete technical and listening review, then obtain explicit owner approval for both voices.
-3. Verify current commercial-use rights, attribution terms, generation quota and full-length generation access before creating full narration.
-4. Acquire/create visual and audio assets and clear rights for each exact file.
-5. Only then create the first complete TR/EN pilot render.
+1. Confirm the selected voice services' current commercial-use terms, attribution, quota and full-length access; no audio files are to be opened, reviewed, regenerated, replaced or committed in this cleanup.
+2. Complete exact-file provenance and rights evidence for every visual asset; obtain owner review and source imagery where a schematic is not sufficient.
+3. Expand the three motion previews into complete scene-specific visual sequences; previews alone do not pass Stage 9.
+4. Complete non-audio sound-design documentation and rights records without modifying or evaluating audio binaries. Final sound mixing remains outside this audio-file-excluded cleanup.
+5. Review all six subtitle drafts for translation, names and numbers. Timecodes remain blocked until approved narration is available; do not fabricate timings.
+6. Complete final editorial review of all six scripts and recheck two independent reliable sources for every material claim.
+
+These are genuine owner/external production gates, not code defects. No documentation edit can honestly mark them complete.
 
 ## Existing implementation and test boundary
 
-The long-form renderer, audio mix helper, subtitle generator/validator, audio intake, rights-register audit and subtitle-draft helper are separate from Shorts. The latest long-form GitHub Actions unit-test run recorded 20 passing tests. These tests validate code paths and data structures only; they do not certify a finished video, asset licence, voice performance or publication.
+The long-form renderer, audio mix helper, subtitle generator/validator, audio intake, rights-register audit and subtitle-draft helper are separate from Shorts. Verified on commit 2cbc9cf2bdf6a669f2b5a9d7533ef1392fbd5b51: long-form tooling tests passed 28/28, the full repository test suite passed 288/288, and the automation workflow succeeded. Tests validate code paths and data structures only; they do not certify a finished video, asset licence, voice performance or publication. These tests validate code paths and data structures only; they do not certify a finished video, asset licence, voice performance or publication.
 
 ## Project-wide non-negotiable rules
 
