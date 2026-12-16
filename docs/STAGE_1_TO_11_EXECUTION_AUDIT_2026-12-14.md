@@ -51,6 +51,13 @@ The graphics are explanatory schematics, not primary evidence. The motion previe
 4. Final editorial/translation review.
 5. Final subtitle timestamps aligned to approved Turkish and English narration.
 
+## Latest CI verification (2026-12-16)
+
+- Long-form tooling tests: 28 passed (GitHub Actions run 49848696443).
+- Full repository test suite: 288 passed (GitHub Actions run 49848696299).
+- Automation workflow: success (GitHub Actions run 49848696445).
+- A limited GitHub code search for common credential markers (ghp_, BEGIN PRIVATE KEY, AKIA, sk-) returned no matches. This is not a substitute for GitHub secret scanning or a complete security audit.
+
 ## Scope boundary
 
 No voice MP3 was modified, regenerated, replaced, reviewed or committed. No Stage 12–20 work was started. No final render or automatic publication was performed.
