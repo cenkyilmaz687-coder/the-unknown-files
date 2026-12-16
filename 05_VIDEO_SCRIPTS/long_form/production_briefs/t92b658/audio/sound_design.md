@@ -1,4 +1,4 @@
-# Wallaby — Stage 9 Sound Cue Plan
+# Wallaby — Stage 10 Sound Cue Plan
 
 **Topic:** `t92b658` | Sound design only; no assets acquired or cleared.
 
