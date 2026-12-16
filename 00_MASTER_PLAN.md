@@ -31,9 +31,9 @@ Yalnızca hazır değerlendirme paketinde bağımsız konu değerlendirmesi. Cla
 ### Çalışma kuralları
 - Öncelik ücretsiz araçlar.
 - Özgün içerik üretilecek.
-- Her önemli iddiayı doğrudan destekleyen en az bir güvenilir kaynak bulunacak; ikinci bağımsız kaynak zorunlu değil.
+- Her önemli olgusal iddia, birbirinden bağımsız en az iki güvenilir kaynakla doğrulanacak. Aynı basın bültenini tekrar eden yayınlar bağımsız kaynak sayılmaz.
 - Telif haklarına dikkat edilecek.
-- Ayrı insan kaynak/konu onayı yok; proje sahibi tamamlanmış videoları izleyip hangilerini yayınlayacağını seçer.
+- Konu, senaryo, görsel, ses ve yayın öncesi kalite kontrollerinde son onay proje sahibindedir. Otomatik yayın yapılmaz.
 - Ücretli işlemler için proje sahibinin onayı gerekecek.
 
 ### Ana hedef
