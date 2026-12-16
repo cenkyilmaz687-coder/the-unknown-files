@@ -200,9 +200,9 @@ def load_criteria(path) -> Criteria:
         "min_reliable_sources",
     )
 
-    if min_sources != 1:
+    if min_sources != 2:
         raise SchemaError(
-            "Bu projede en az 1 güvenilir kaynak zorunludur"
+            "Bu projede en az 2 bağımsız güvenilir kaynak zorunludur"
         )
 
     min_score = selection.get("min_eligible_weighted_score")
@@ -688,7 +688,7 @@ def final_source_check(
         approved_publishers.add(source.publisher.strip().casefold())
 
     approved_count = len(approved_publishers)
-    required = 1
+    required = criteria.min_independent_reliable_sources
 
     if approved_count >= required:
         return SourceCheck(
