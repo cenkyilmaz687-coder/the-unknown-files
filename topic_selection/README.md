@@ -23,7 +23,7 @@ A user-started Claude Project message is required because a web subscription can
 ## Technical gates
 - Package hash must match across both independent evaluations and joint consensus.
 - Every package topic must have exactly one evaluation from each model.
-- A preferred/final topic must have at least one reliable source directly supporting its core claim; one source is sufficient.
+- A preferred/final topic must have at least two independent reliable sources directly supporting its core claim; one source is not sufficient.
 - Either model's source veto, disputed/unverified fact status, score below 3.5, or criterion gap of 2 or more blocks that topic.
 - Exactly three unique IDs from the frozen package are required in the joint decision.
 - Both explicit confirmations and a substantive discussion record are mandatory.
