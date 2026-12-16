@@ -41,15 +41,15 @@ A stage is complete only when its acceptance criteria are met. A plan, prompt, c
 |---:|---|---|
 | 1 | Complete | Technical baseline and separation from Shorts established. |
 | 2 | Complete | Long-form architecture and delivery contract documented. |
-| 3 | Complete | Owner auditioned and approved Kadir Kayışçı (TR) and The Global Interpreter (EN). |
-| 4 | Complete | Language-specific voice direction and pronunciation standards documented. |
-| 5 | Complete for current three topics | Wallaby, Hera/DART and JWST Little Red Dot research packages and evidence ledgers prepared. |
-| 6 | Complete for current scripts | TR/EN long-form scripts, metadata, pronunciation guides and prototype excerpts prepared. |
-| 7 | **Blocked — owner file intake and approval** | Existing TR/EN Wallaby prototype MP3s are reported downloaded, but are not attached for inspection. Technical/listening QC and explicit owner approval remain open. ElevenLabs commercial-use terms, quota and full-length access must also be checked. |
-| 8 | Planning complete; production pending | Three 14-scene visual plans, shot lists and bilingual prompts exist. Actual asset acquisition/creation and exact-file rights clearance are not complete. |
-| 9 | Planning complete; implementation pending | Motion/transition plans exist. Actual animated graphics, maps and shot media are not complete. |
-| 10 | System complete; media pending | Sound design/cue plans, mix tool and rights-register templates exist. No music, ambience or SFX file is cleared. |
-| 11 | Tooling and draft preparation complete; final subtitles pending | SRT tool/validation exists. Untimed subtitle text drafts exist for all three topics in both languages. Timing and translation review await final narration. |
+| 3 | Selection recorded | Kadir Kayışçı (TR) and The Global Interpreter (EN) are the selected references; commercial-use entitlement, attribution, quota and full-length access remain unverified. |
+| 4 | Complete as standard | Language-specific voice direction and pronunciation standards documented; application requires later narration review. |
+| 5 | Prepared for current three topics | Wallaby, Hera/DART and CW-LRD-z10 Little Red Dot research packages and evidence ledgers prepared; recheck two independent sources per material claim before release. |
+| 6 | Prepared for current scripts | TR/EN long-form scripts, metadata, pronunciation guides and prototype excerpts prepared; final editorial sign-off remains. |
+| 7 | **HOLD — owner approval and rights** | Existing voice prototype MP3s are outside this execution and must not be modified, regenerated, replaced, reviewed or committed. Owner listening approval, commercial-use evidence and full-length generation access remain open. |
+| 8 | 42 explanatory graphics created | 14 original 1920×1080 schematics per topic are recorded in the separate media pack. Exact-file rights, authentic primary-source visuals where needed and owner review remain open. |
+| 9 | Three motion previews created | Three silent 28-second H.264 previews exist; full scene-specific animation, language-specific timing and final transitions remain open. |
+| 10 | Six original source loops created | Three 60-second score loops and three 60-second ambience loops exist. SFX, exact-file rights, owner listening and final mix remain open; no audio file is modified in this execution. |
+| 11 | Six untimed drafts prepared | Six TR/EN drafts contain 1,633 cues; structural validation does not certify translation quality. Translation review and timing against final narration remain open. |
 | 12 | Code complete; real production pending | Separate FFmpeg renderer, manifest gates and manual render workflow exist. No real long-form master has been rendered. |
 | 13 | Not started | Full rendered-video technical validation awaits Stage 12. |
 | 14 | Not started | End-to-end editorial QC awaits rendered masters. |
@@ -68,9 +68,9 @@ A stage is complete only when its acceptance criteria are met. A plan, prompt, c
 
 The first pilot should be Wallaby unless the owner changes the approved order.
 
-## Work separation: audio blockers do not stop stages 8–11
+## Work separation and execution boundary
 
-Stage 7 prototype MP3 intake is a separate owner-file gate. It must not be used to defer visual planning, renderer engineering, audio-system code, subtitle draft validation or other independent work. Only actual narration-dependent work (Stage 7 approval and Stage 11 final timing) and actual music/ambience/SFX acquisition (Stage 10) require audio files. Stage 8 visual assets and exact-file licences remain a separate non-audio dependency. Binary media storage has not been approved, so media files must not be committed to Git.
+Stage 7 voice prototype MP3s are an owner-only gate and are explicitly excluded from the current Stages 1–11 cleanup. Do not modify, regenerate, replace, review or commit those files. Stages 8–11 can progress independently through visual preparation, motion previews, sound-system documentation, rights-register tooling and subtitle draft validation. Final narration-dependent work, final audio mixing and subtitle timecodes must not be fabricated without approved source audio. Exact-file rights and owner visual/audio review remain separate release gates. Binary media stays outside this Public repository.
 
 ## Current hard blockers
 
