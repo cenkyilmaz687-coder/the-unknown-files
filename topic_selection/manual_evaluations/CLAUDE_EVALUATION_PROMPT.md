@@ -24,7 +24,7 @@ You MAY browse public web sources to open supplied URLs and independently verify
 RUBRIC STATUS: ALIGNED. The configured rubric exactly matches the owner's approved 7 criteria and weights: source 25%, hook 20%, Shorts fit 15%, visual potential 15%, originality 10%, bilingual fit 10%, risk 5%.
 
 ## Configured criteria (1–5)
-- source_verifiability | Kaynak doğrulanabilirliği | weight=0.25 | direction=higher_is_better | En az bir güvenilir kaynak temel iddiayı doğrudan destekliyor mu? İkinci bağımsız kaynak zorunlu değildir; kaynak vetosu ayrıca uygulanır.
+- source_verifiability | Kaynak doğrulanabilirliği | weight=0.25 | direction=higher_is_better | Her önemli iddiayı en az iki bağımsız güvenilir kaynak doğrudan destekliyor mu? Aynı basın bültenini yeniden yayımlayan siteler ayrı kaynak sayılmaz.
 - curiosity_hook | Merak ve ilk kanca | weight=0.2 | direction=higher_is_better | İlk 2 saniyede güçlü merak oluşturuyor mu; izleyiciyi izlemeye devam ettirecek özgün bir soru taşıyor mu?
 - shorts_fit | Shorts uyumu | weight=0.15 | direction=higher_is_better | 45–60 saniyede açık, sürükleyici ve tatmin edici biçimde anlatılabilir mi?
 - visual_potential | Görsel potansiyel | weight=0.15 | direction=higher_is_better | Özgün, lisansı uygun veya üretilebilir görsellerle etkili biçimde anlatılabilir mi?
