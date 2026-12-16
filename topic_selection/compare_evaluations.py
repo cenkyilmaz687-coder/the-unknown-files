@@ -2,10 +2,12 @@ from __future__ import annotations
 import argparse, json, hashlib
 from pathlib import Path
 
+MIN_INDEPENDENT_RELIABLE_SOURCES = 2
+
 def load(path):
     with Path(path).open("r",encoding="utf-8") as f: return json.load(f)
 
-def validate(doc,expected_model,topic_ids,criteria,expected_package_hash):
+def validate(doc,expected_model,topic_ids,criteria,expected_package_hash,min_independent_sources=MIN_INDEPENDENT_RELIABLE_SOURCES):
     if not isinstance(doc,dict) or doc.get("package_version")!="1.0": raise ValueError(f"{expected_model}: package_version geçersiz")
     if doc.get("package_hash")!=expected_package_hash: raise ValueError(f"{expected_model}: package_hash farklı; aynı konu paketi değerlendirilmemiş")
     if doc.get("model")!=expected_model: raise ValueError(f"Model etiketi {expected_model} olmalı")
@@ -34,12 +36,12 @@ def validate(doc,expected_model,topic_ids,criteria,expected_package_hash):
         count=row.get("independent_source_count")
         if not isinstance(count,int) or isinstance(count,bool) or count<0: raise ValueError(f"{tid}: independent_source_count geçersiz")
         if row.get("fact_status") not in {"supported","partially_supported","disputed","unverified"}: raise ValueError(f"{tid}: fact_status geçersiz")
-        if count == 0 and row["source_veto"] is not True: raise ValueError(f"{tid}: doğrulanmış güvenilir kaynak sayısı 0 ise source_veto=true olmalı")
+        if count < min_independent_sources and row["source_veto"] is not True: raise ValueError(f"{tid}: {min_independent_sources} bağımsız kaynak eşiğinin altındaysa source_veto=true olmalı")
         found[tid]=row
     if set(found)!=set(topic_ids): raise ValueError("Her konu için tam bir değerlendirme gerekli")
     eligible_ids=[]
     for tid,row in found.items():
-        if not row.get("source_veto") and row.get("independent_source_count",0)>=1 and row.get("fact_status") not in {"disputed","unverified"} and oriented_average(row,criteria)>=3.5:
+        if not row.get("source_veto") and row.get("independent_source_count",0)>=min_independent_sources and row.get("fact_status") not in {"disputed","unverified"} and oriented_average(row,criteria)>=3.5:
             eligible_ids.append(tid)
     expected_preferred_count=min(3,len(eligible_ids))
     if len(preferred)!=expected_preferred_count:
@@ -93,14 +95,18 @@ def compare(package,chatgpt,claude):
     expected_hash=package_fingerprint(package)
     if package.get("package_hash")!=expected_hash:
         raise ValueError("evaluation_package.json package_hash doğrulaması başarısız")
-    a=validate(chatgpt,"chatgpt",topic_ids,criteria,expected_hash)
-    b=validate(claude,"claude",topic_ids,criteria,expected_hash)
+    package_minimum = package.get("criteria", {}).get("source_rules", {}).get("min_reliable_sources", MIN_INDEPENDENT_RELIABLE_SOURCES)
+    if not isinstance(package_minimum, int) or isinstance(package_minimum, bool) or package_minimum < 1:
+        raise ValueError("min_reliable_sources geçersiz")
+    min_independent_sources = max(MIN_INDEPENDENT_RELIABLE_SOURCES, package_minimum)
+    a=validate(chatgpt,"chatgpt",topic_ids,criteria,expected_hash,min_independent_sources)
+    b=validate(claude,"claude",topic_ids,criteria,expected_hash,min_independent_sources)
     threshold=package["criteria"].get("selection",{}).get("disagreement_gap_threshold",2)
     results=[]
     for topic in topics:
         tid=topic["id"]; x=a[tid]; y=b[tid]
         gaps={k:abs(x["scores"][k]["score"]-y["scores"][k]["score"]) for k in criteria}
-        veto=x["source_veto"] or y["source_veto"] or x["independent_source_count"] < 1 or y["independent_source_count"] < 1
+        veto=x["source_veto"] or y["source_veto"] or x["independent_source_count"] < min_independent_sources or y["independent_source_count"] < min_independent_sources
         results.append({
             "topic_id":tid,"title":topic.get("title",""),
             "chatgpt_diagnostic_average":oriented_average(x,criteria),
@@ -114,7 +120,7 @@ def compare(package,chatgpt,claude):
         })
     return {"comparison_version":"1.2","rubric_status":"aligned","final_ranking_permitted":False,
     "final_top_three_selected":False,"preferred_top_three":{"chatgpt":chatgpt["preferred_top_three"],"claude":claude["preferred_top_three"]},
-    "disagreement_gap_threshold":threshold,"results":results,
+    "disagreement_gap_threshold":threshold,"min_independent_reliable_sources":min_independent_sources,"results":results,
     "mandatory_next_step":"ChatGPT and Claude must explicitly deliberate and agree on exactly three eligible topics. This comparison does not select topics or authorize production."}
 
 def render_markdown(doc):
@@ -124,7 +130,7 @@ def render_markdown(doc):
     for r in doc["results"]:
         lines.append("| "+r["topic_id"]+" | "+str(r["chatgpt_diagnostic_average"])+" | "+str(r["claude_diagnostic_average"])+" | "+
         str(r["source_veto"]["chatgpt"])+" | "+str(r["source_veto"]["claude"])+" | "+str(r["disagreement"])+" | "+r["decision_status"]+" |")
-    lines.extend(["","A veto from either model blocks a topic from consensus selection.",""])
+    lines.extend(["","A veto from either model blocks a topic from consensus selection. At least two independent reliable sources are required regardless of an older package rubric.",""])
     return "\n".join(lines)
 
 def build(package_path,chatgpt_path,claude_path,out_dir):
