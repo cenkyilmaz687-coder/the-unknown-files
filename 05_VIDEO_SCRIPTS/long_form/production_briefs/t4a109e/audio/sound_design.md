@@ -1,4 +1,4 @@
-# JWST Little Red Dot — Stage 9 Sound Cue Plan
+# JWST Little Red Dot — Stage 10 Sound Cue Plan
 
 **Topic:** `t4a109e` | Sound design only; no assets acquired or cleared.
 
