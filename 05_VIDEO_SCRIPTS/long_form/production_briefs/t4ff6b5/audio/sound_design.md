@@ -1,4 +1,4 @@
-# Hera / DART — Stage 9 Sound Cue Plan
+# Hera / DART — Stage 10 Sound Cue Plan
 
 **Topic:** `t4ff6b5` | Sound design only; no assets acquired or cleared.
 
