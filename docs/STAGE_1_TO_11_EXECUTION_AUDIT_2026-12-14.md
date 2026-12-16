@@ -54,8 +54,8 @@ The previous media-pack inventory was recorded in the earlier project session, b
 ## Latest CI verification (2026-12-16)
 
 - Long-form tooling tests: **28/28 passed**.
-- Full repository test suite: 288 passed (GitHub Actions run 49848696299).
-- Automation workflow: **success** (2026-12-16); stale model evaluations were safely ignored until fresh evaluations are provided.
+- Full repository test suite: **289/289 passed** in 150.14 seconds (GitHub Actions run 49852074572).
+- Automation workflow: **success** (GitHub Actions run 49852297556); stale model evaluations were safely ignored until fresh evaluations are provided.
 - A limited GitHub code search for common credential markers (ghp_, BEGIN PRIVATE KEY, AKIA, sk-) returned no matches. This is not a substitute for GitHub secret scanning or a complete security audit.
 
 ## Scope boundary
