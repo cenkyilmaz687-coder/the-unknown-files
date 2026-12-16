@@ -124,12 +124,42 @@ def test_audio_intake_hash_is_stable(tmp_path):
     assert len(first) == 64
 
 
-def test_rights_audit_accepts_empty_template(tmp_path):
+def test_rights_audit_rejects_empty_template(tmp_path):
     import json
     import rights_audit
     register = tmp_path / "rights_register.json"
     register.write_text(json.dumps({"topic_id": "test", "assets": []}), encoding="utf-8")
-    assert rights_audit.audit_register(register) == []
+    errors = rights_audit.audit_register(register)
+    assert any("assets array is empty" in error for error in errors)
+
+
+def test_rights_audit_rejects_missing_topic_id(tmp_path):
+    import json
+    import rights_audit
+    register = tmp_path / "rights_register.json"
+    register.write_text(json.dumps({"assets": []}), encoding="utf-8")
+    errors = rights_audit.audit_register(register)
+    assert any("topic_id" in error for error in errors)
+
+
+def test_rights_audit_rejects_placeholder_clearance(tmp_path):
+    import json
+    import rights_audit
+    register = tmp_path / "rights_register.json"
+    asset = {
+        "asset_id": "A1", "asset_type": "image", "exact_local_path": "asset.png",
+        "source_page_url": "https://example.org/source", "direct_asset_url": "https://example.org/asset.png",
+        "creator_or_rightsholder": "unknown", "asset_title": "Example",
+        "license_name_and_version": "CC BY 4.0", "license_evidence": "pending",
+        "access_date": "2026-12-16", "commercial_use_allowed": True,
+        "modification_allowed": True, "attribution_text": "Creator, CC BY 4.0",
+        "restrictions": "None", "authenticity_class": "stock", "review_status": "cleared"
+    }
+    register.write_text(json.dumps({"topic_id": "test", "assets": [asset]}), encoding="utf-8")
+    errors = rights_audit.audit_register(register)
+    assert any("creator_or_rightsholder" in error for error in errors)
+    assert any("license_evidence" in error for error in errors)
+    assert any("file missing" in error for error in errors)
 
 
 def test_rights_audit_rejects_uncleared_claim_without_exact_urls(tmp_path):
