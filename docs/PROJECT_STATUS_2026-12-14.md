@@ -40,6 +40,13 @@ The graphics are explanatory schematics, not authentic fossils, archaeological p
 - Subtitle drafts remain deliberately untimed; no timestamps are inferred from script word counts.
 - Structural subtitle checks do not certify translation quality or audio synchronization.
 
+## Latest CI verification (2026-12-16)
+
+- Long-form tooling tests: 28/28 passed.
+- Full repository test suite: 288/288 passed.
+- Automation workflow: success.
+- Limited repository code search for common credential markers returned no matches; this is not a complete secret scan.
+
 ## Explicit exclusions and owner gates
 
 This execution covers Stages 1–11 only. Stage 7 voice MP3s are not modified, regenerated, replaced, reviewed or committed. Stages 12–20 are not started.
