@@ -4,11 +4,11 @@ def fixture(topic_count=1):
     weights={"source_verifiability":0.25,"curiosity_hook":0.20,"shorts_fit":0.15,"visual_potential":0.15,"originality":0.10,"bilingual_fit":0.10,"risk":0.05}
     criteria={k:{"weight":w,"direction":"lower_is_better" if k=="risk" else "higher_is_better"} for k,w in weights.items()}
     topics=[{"id":f"T{i+1}","title":f"Mystery {i+1}"} for i in range(topic_count)]
-    package={"package_version":"1.0","topics":topics,"topic_count":topic_count,"criteria":{"criteria":criteria,"selection":{"disagreement_gap_threshold":2}},"rubric_status":"aligned"}
+    package={"package_version":"1.0","topics":topics,"topic_count":topic_count,"criteria":{"criteria":criteria,"source_rules":{"min_reliable_sources":2},"selection":{"disagreement_gap_threshold":2}},"rubric_status":"aligned"}
     package["package_hash"]=ce.package_fingerprint(package)
     def model(name,veto=False):
         scores={k:{"score":3,"reason":"evidence based"} for k in weights}
-        rows=[{"topic_id":topic["id"],"scores":scores,"source_veto":veto,"independent_source_count":1,"fact_status":"partially_supported"} for topic in topics]
+        rows=[{"topic_id":topic["id"],"scores":scores,"source_veto":veto,"independent_source_count":2,"fact_status":"partially_supported"} for topic in topics]
         return {"model":name,"package_version":"1.0","package_hash":package["package_hash"],"rubric_status":"aligned","preferred_top_three":[],"evaluations":rows}
     return package,model("chatgpt"),model("claude",True)
 
@@ -43,8 +43,8 @@ def test_invalid_score_rejected():
     except ValueError as e: assert "1-5 tam sayı" in str(e)
     else: raise AssertionError("out of range score must fail")
 
-def test_zero_independent_sources_requires_veto():
-    p,a,b=fixture(); a["evaluations"][0]["independent_source_count"]=0; a["evaluations"][0]["source_veto"]=False
+def test_fewer_than_two_independent_sources_requires_veto():
+    p,a,b=fixture(); a["evaluations"][0]["independent_source_count"]=1; a["evaluations"][0]["source_veto"]=False
     try: ce.compare(p,a,b)
     except ValueError as e: assert "source_veto=true" in str(e)
     else: raise AssertionError("zero sources must require veto")

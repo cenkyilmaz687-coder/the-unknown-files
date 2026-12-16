@@ -25,7 +25,7 @@ def fixture():
         "package_version": "1.0",
         "topics": topics,
         "topic_count": len(topics),
-        "criteria": {"criteria": criteria, "selection": {"min_eligible_weighted_score": 3.5, "disagreement_gap_threshold": 2}},
+        "criteria": {"criteria": criteria, "source_rules": {"min_reliable_sources": 2}, "selection": {"min_eligible_weighted_score": 3.5, "disagreement_gap_threshold": 2}},
         "rubric_status": "aligned",
     }
     import compare_evaluations as comparison
@@ -37,7 +37,7 @@ def fixture():
                 "topic_id": topic["id"],
                 "scores": {key: {"score": 4, "reason": "Evidence and format suitability reviewed."} for key in WEIGHTS},
                 "source_veto": False,
-                "independent_source_count": 1,
+                "independent_source_count": 2,
                 "fact_status": "supported",
             })
         return {"model": name, "package_version": "1.0", "package_hash": package["package_hash"],

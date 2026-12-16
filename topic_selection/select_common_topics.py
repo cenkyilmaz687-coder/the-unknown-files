@@ -15,7 +15,7 @@ def select_common(package: dict, chatgpt: dict, claude: dict) -> dict:
         reasons = []
         veto, counts, facts = row["source_veto"], row["independent_source_count"], row["fact_status"]
         a, b = row["chatgpt_diagnostic_average"], row["claude_diagnostic_average"]
-        if veto["blocked"]: reasons.append("En az bir model kaynak vetosu verdi veya güvenilir kaynak sayısı sıfır.")
+        if veto["blocked"]: reasons.append("En az bir model kaynak vetosu verdi veya iki bağımsız güvenilir kaynak eşiği sağlanmadı.")
         if a < minimum_score: reasons.append(f"ChatGPT puanı eşik altında: {a} < {minimum_score}.")
         if b < minimum_score: reasons.append(f"Claude puanı eşik altında: {b} < {minimum_score}.")
         if row["disagreement"]: reasons.append("En az bir kriterde puan farkı anlaşmazlık eşiğine ulaştı.")

@@ -111,7 +111,7 @@ def compare(package,chatgpt,claude):
             "topic_id":tid,"title":topic.get("title",""),
             "chatgpt_diagnostic_average":oriented_average(x,criteria),
             "claude_diagnostic_average":oriented_average(y,criteria),
-            "source_veto":{"chatgpt":x["source_veto"],"claude":y["source_veto"],"blocked":veto,"reason":"At least one model vetoed or reported zero substantiated reliable sources"},
+            "source_veto":{"chatgpt":x["source_veto"],"claude":y["source_veto"],"blocked":veto,"reason":"At least one model vetoed or reported fewer than two independent reliable sources"},
             "independent_source_count":{"chatgpt":x["independent_source_count"],"claude":y["independent_source_count"]},
             "fact_status":{"chatgpt":x["fact_status"],"claude":y["fact_status"]},
             "criterion_gaps":gaps,

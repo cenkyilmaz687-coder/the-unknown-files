@@ -104,5 +104,6 @@ def test_one_independent_source_is_deferred():
     package, chatgpt, claude = fixture()
     chatgpt["evaluations"][0]["independent_source_count"] = 1
     chatgpt["evaluations"][0]["source_veto"] = True
+    chatgpt["preferred_top_three"] = ["T2", "T3", "T4"]
     result = sc.select_common(package, chatgpt, claude)
     assert "T1" in [row["topic_id"] for row in result["deferred_topics"]]
