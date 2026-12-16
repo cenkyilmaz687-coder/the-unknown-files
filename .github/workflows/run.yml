@@ -166,19 +166,23 @@ jobs:
           consensus_file="$evaluation_dir/joint_consensus.json"
 
           if [[ -f "$package_file" && -f "$chatgpt_file" && -f "$claude_file" ]]; then
-            python topic_selection/compare_evaluations.py \
-              --package "$package_file" --chatgpt "$chatgpt_file" --claude "$claude_file" \
-              --out "$evaluation_dir/comparison"
-            python topic_selection/select_common_topics.py \
-              --package "$package_file" --chatgpt "$chatgpt_file" --claude "$claude_file" \
-              --out "$evaluation_dir/comparison"
-
-            if [[ -f "$consensus_file" ]]; then
-              python topic_selection/prepare_production_queue.py \
+            if python -c 'import json,sys; from pathlib import Path; sys.path.insert(0,"topic_selection"); import compare_evaluations as ce; p,a,b=[json.loads(Path(x).read_text(encoding="utf-8")) for x in sys.argv[1:4]]; h=ce.package_fingerprint(p); sys.exit(0 if p.get("package_hash")==h and a.get("package_hash")==h and b.get("package_hash")==h else 1)' "$package_file" "$chatgpt_file" "$claude_file"; then
+              python topic_selection/compare_evaluations.py \
                 --package "$package_file" --chatgpt "$chatgpt_file" --claude "$claude_file" \
-                --selection "$consensus_file" --out "$evaluation_dir/production_queue"
+                --out "$evaluation_dir/comparison"
+              python topic_selection/select_common_topics.py \
+                --package "$package_file" --chatgpt "$chatgpt_file" --claude "$claude_file" \
+                --out "$evaluation_dir/comparison"
+              if [[ -f "$consensus_file" ]]; then
+                python topic_selection/prepare_production_queue.py \
+                  --package "$package_file" --chatgpt "$chatgpt_file" --claude "$claude_file" \
+                  --selection "$consensus_file" --out "$evaluation_dir/production_queue"
+              else
+                echo "Independent evaluations validated. Waiting for explicit joint consensus; no automatic overlap selection."
+              fi
             else
-              echo "Independent evaluations validated. Waiting for explicit ChatGPT+Claude joint_consensus.json; no automatic overlap selection and no production queue."
+              rm -rf "$evaluation_dir/comparison" "$evaluation_dir/production_queue"
+              echo "Stored evaluations do not match the current package fingerprint. They are ignored; fresh ChatGPT and Claude evaluations are required. No production queue is created."
             fi
           else
             echo "Waiting for matching ChatGPT and Claude independent evaluations."
