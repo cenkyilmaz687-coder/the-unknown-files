@@ -1057,7 +1057,8 @@ class TestReport:
             [self.approved(topic, topic.sources[0])],
         )
 
-        assert "✅ kaynak şartı sağlandı" in one
+        assert "ONAYLI — Cenk, 2026-11-10" in one
+        assert "kaynak şartı sağlandı" not in one
 
         two = self.render(
             topics,
@@ -1368,15 +1369,16 @@ class TestApply:
         assert result.doc["reviews"][0]["reviewer"] == "Cenk"
         assert result.doc["report_hash"] == rio.package_hash(topics)
 
-    def test_one_approval_clears_topic(self, topics, criteria):
+    def test_one_approval_does_not_clear_topic(self, topics, criteria):
         result = self.run(
             topics,
             criteria,
             [f"T01.1 onay | {NOTE}"],
         )
 
-        assert result.checks[0].status == ts.FINAL_CLEARED
-        assert result.checks[0].selectable
+        assert result.checks[0].status == ts.FINAL_AWAITING
+        assert not result.checks[0].selectable
+        assert result.checks[0].approved_independent == 1
 
     def test_stale_report_hash_rejected(self, topics, criteria):
         result = self.run(
@@ -1630,7 +1632,8 @@ class TestApply:
         )
 
         assert result.checks[0].approved_independent == 1
-        assert result.checks[0].selectable
+        assert not result.checks[0].selectable
+        assert result.checks[0].status == ts.FINAL_VETO
 
     def test_date_defaults_to_today(self, topics, criteria):
         text = (
@@ -1981,7 +1984,8 @@ class TestSourceTypeSecurity:
 
         assert result.errors == []
         assert result.doc is not None
-        assert result.checks[0].selectable
+        assert not result.checks[0].selectable
+        assert result.checks[0].status == ts.FINAL_VETO
 
     def test_report_labels_rss_as_discovery_not_evidence(self, criteria):
         source = ts.Source(
