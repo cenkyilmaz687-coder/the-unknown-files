@@ -16,9 +16,9 @@
 | 5 | Topic research and evidence | Three topic packages and evidence ledgers prepared | Reconfirm two independent reliable sources for every material claim before release |
 | 6 | Script and editorial package | Three TR/EN script packages, metadata and pronunciation guides prepared | Final editorial sign-off remains |
 | 7 | Voice prototype and full narration | Existing prototype intake is documented | Audio files excluded from this execution; owner listening approval, commercial rights and full narration remain open |
-| 8 | Visual storyboarding and asset acquisition | 42 original 1920×1080 explanatory graphics exist; 14 per topic | Exact-file rights, authentic primary-source visuals where required, owner visual review |
-| 9 | Cinematic motion and graphics | Three silent 28-second H.264 previews exist | Full scene-specific motion, language-specific timing and final transitions |
-| 10 | Music, ambience and sound effects | Three original 60-second score loops and three 60-second ambience loops exist | No audio file modified here; SFX, exact-file rights, owner listening and final mix remain |
+| 8 | Visual storyboarding and asset acquisition | Storyboards/prompts exist; the prior 42-graphic external pack is unavailable in the current workspace and image binaries are absent from the repo | Reattach/recreate graphics, then verify exact-file rights and owner visual review |
+| 9 | Cinematic motion and graphics | Motion plans exist; prior three-preview external pack is unavailable in the current workspace and video binaries are absent from the repo | Reattach/recreate previews; complete scene-specific motion and transitions |
+| 10 | Music, ambience and sound effects | Audio excluded from this execution; prior source-loop pack is unavailable in the current workspace | No audio files were opened or modified; all sound assets remain outside scope |
 | 11 | Bilingual subtitle preparation | Six untimed TR/EN drafts contain 1,633 cues | Translation/editorial review and final narration timing remain |
 
 ## Verified media inventory
@@ -30,7 +30,7 @@
 | Little Red Dot (`t4a109e`) | 14 | 28 sec | 60 sec | 60 sec | 257 / 262 |
 | **Total** | **42** | **3 previews** | **3 loops** | **3 loops** | **792 / 841** |
 
-The graphics are explanatory schematics, not authentic fossils, archaeological photographs, spacecraft imagery, JWST observations or measured spectra. Motion files are previews, not completed documentary sequences. Audio loops are source beds, not final mixes.
+The previous media-pack inventory was recorded in the earlier project session, but the pack is not accessible in the current workspace and the media binaries are not in the repository. No claim of current file availability or rights clearance is made.
 
 ## Technical safeguards
 
@@ -42,9 +42,9 @@ The graphics are explanatory schematics, not authentic fossils, archaeological p
 
 ## Latest CI verification (2026-12-16)
 
-- Long-form tooling tests: 28/28 passed.
-- Full repository test suite: 288/288 passed.
-- Automation workflow: **success** (2026-12-16); stale evaluations were ignored pending fresh model reviews.
+- Long-form tooling tests: **28/28 passed**.
+- Full repository test suite: **289/289 passed** in 150.14 seconds (2026-12-16).
+- Automation workflow: **success** (2026-12-16); stale model evaluations were safely ignored until fresh evaluations are provided.
 - Limited repository code search for common credential markers returned no matches; this is not a complete secret scan.
 
 ## Explicit exclusions and owner gates

@@ -7,7 +7,7 @@
 
 ## Result
 
-The repository contains the core project foundation, bilingual architecture, voice standards, three topic research packages and three bilingual script packages. The media preparation work includes 42 explanatory graphics, three short motion previews, six original score/ambience source loops and six untimed subtitle drafts. These are useful prepared assets, not a finished documentary or publication-ready media package.
+The repository contains the core project foundation, bilingual architecture, voice standards, three topic research packages and three bilingual script packages. The prior conversation records a separate 51-file media pack (42 graphics, three motion previews and six audio loops), but that ZIP is not present in the current Project files, Library search results or working container, and the media binaries are not committed in GitHub. Their current file-level presence therefore cannot be re-verified in this session. Six long-form subtitle draft JSON files remain in the repository.
 
 ## Stage-by-stage findings
 
@@ -20,9 +20,9 @@ The repository contains the core project foundation, bilingual architecture, voi
 | 5 | Three research packages and evidence ledgers | Prepared; recheck two independent reliable sources for each material claim before release |
 | 6 | Three Turkish and three English script packages, metadata and pronunciation guides | Prepared; final editorial approval remains |
 | 7 | Voice prototype and full narration | HOLD; existing audio files are explicitly excluded from this execution; owner listening approval, rights evidence and full narration remain |
-| 8 | 42 original 1920×1080 explanatory graphics, 14 per topic | Created; exact-file rights, authentic primary-source visuals where needed and owner review remain |
-| 9 | Three silent 28-second H.264 motion previews | Preview stage complete; full scene-specific animation and final transitions remain |
-| 10 | Three original 60-second score loops and three 60-second ambience loops | Source beds exist; no audio files modified here; SFX, rights review, owner listening and final mix remain |
+| 8 | 42 original 1920×1080 explanatory graphics, 14 per topic | Prior external pack is not accessible in the current workspace and binaries are absent from the repo; reattach/recreate and then review exact-file rights and owner approval |
+| 9 | Three silent 28-second H.264 motion previews | Prior external pack is not accessible in the current workspace and binaries are absent from the repo; reattach/recreate previews before full motion work |
+| 10 | Three original 60-second score loops and three 60-second ambience loops | Audio is excluded; prior pack is unavailable in the current workspace. No audio files were opened, copied or changed |
 | 11 | Six untimed TR/EN subtitle drafts, 1,633 cues total | Structural drafts exist; translation review and timing against final narration remain |
 
 ## Media inventory
@@ -34,7 +34,7 @@ The repository contains the core project foundation, bilingual architecture, voi
 | Little Red Dot (`t4a109e`) | 14 | 28 sec | 60 sec / 60 sec | 257 TR / 262 EN |
 | **Total** | **42** | **3 previews** | **3 score + 3 ambience loops** | **1,633 cues** |
 
-The graphics are explanatory schematics, not primary evidence. The motion previews are not complete edits. The six audio loops are source assets, not final mixes.
+The previous media-pack inventory was recorded in the earlier project session, but the pack is not accessible in the current workspace and the media binaries are not in the repository. No claim of current file availability or rights clearance is made.
 
 ## Engineering changes in this execution
 
@@ -53,9 +53,9 @@ The graphics are explanatory schematics, not primary evidence. The motion previe
 
 ## Latest CI verification (2026-12-16)
 
-- Long-form tooling tests: 28 passed (GitHub Actions run 49848696443).
+- Long-form tooling tests: **28/28 passed**.
 - Full repository test suite: 288 passed (GitHub Actions run 49848696299).
-- Automation workflow: success (GitHub Actions run 49848696445).
+- Automation workflow: **success** (2026-12-16); stale model evaluations were safely ignored until fresh evaluations are provided.
 - A limited GitHub code search for common credential markers (ghp_, BEGIN PRIVATE KEY, AKIA, sk-) returned no matches. This is not a substitute for GitHub secret scanning or a complete security audit.
 
 ## Scope boundary
