@@ -20,7 +20,7 @@ The user must start Claude's web conversation; GitHub Actions cannot silently in
 ## Eligibility and production gates
 Each final topic must:
 - belong to the frozen evaluation package;
-- have source_veto=false and at least one reliable direct supporting source in BOTH model evaluations;
+- have source_veto=false and at least two independent reliable direct supporting sources in BOTH model evaluations;
 - have fact_status other than disputed/unverified in BOTH evaluations;
 - meet the weighted score threshold of 3.5 in BOTH evaluations;
 - have no criterion score gap of 2 or more between models;
