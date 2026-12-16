@@ -1,53 +1,58 @@
 # THE UNKNOWN FILES — stages 1–11 execution audit
 
-**Audit date:** 2026-12-14  
-**Repository:** `cenkyilmaz687-coder/the-unknown-files`  
-**Branch:** `main`  
-**Scope:** The 1–11 long-form roadmap in `docs/LONG_FORM_MASTER_ROADMAP.md`. This is the stage numbering used in this audit; older pipeline labels in `05_VIDEO_SCRIPTS/long_form/README.md` are not interchangeable.
+**Updated:** 2026-12-16
+**Repository:** `cenkyilmaz687-coder/the-unknown-files`
+**Branch:** `main`
+**Scope:** Canonical Stages 1–11 in `docs/LONG_FORM_MASTER_ROADMAP.md`. Stages 12–20 are excluded.
 
-## Executive result
+## Result
 
-Stages 1–6 are complete as documented. Stages 7–11 have useful production assets and passing tooling, but are **not all complete**. No final bilingual documentary can honestly be called finished until full narration, cleared media, synchronized subtitles and rendered masters exist. This audit deliberately does not convert plans, previews or untimed drafts into completed deliverables.
+The repository contains the core project foundation, bilingual architecture, voice standards, three topic research packages and three bilingual script packages. The media preparation work includes 42 explanatory graphics, three short motion previews, six original score/ambience source loops and six untimed subtitle drafts. These are useful prepared assets, not a finished documentary or publication-ready media package.
 
-## Stage-by-stage status
+## Stage-by-stage findings
 
-| Stage | Required outcome | Verified current result | Status |
-|---:|---|---|---|
-| 1 | Project audit and technical foundation | Repository baseline, security/cost constraints, Shorts separation and source controls documented. | COMPLETE |
-| 2 | Long-form architecture | Bilingual 16:9 / 1080p delivery architecture, separate language timelines, stems, subtitle tracks, manifests and QC gates documented. | COMPLETE |
-| 3 | Voice selection | Turkish Kadir Kayışçı (`j82ax9yhzfYwq9lDvRWL`) and English The Global Interpreter (`GxCDrXpL3fXbGD8904td`) are the fixed project voices. | COMPLETE |
-| 4 | Voice direction | Language-specific delivery, pacing and pronunciation standards documented. | COMPLETE |
-| 5 | Topic research and evidence | Three approved topic packages have research ledgers, factual caveats and source records. | COMPLETE FOR THE THREE APPROVED TOPICS |
-| 6 | Script and editorial package | Three complete TR/EN scripts, metadata, pronunciation guides and prototype excerpts are committed. | COMPLETE AS SCRIPT PACKAGES |
-| 7 | Voice prototype and full narration | Both owner-supplied MP3 samples received and fully decoded. TR 28.108 s; EN 53.969 s. The exact text has not been machine-transcribed; human listening cannot be certified by metadata. TR would be about 203 WPM if it contains the 95-word prototype; EN about 129 WPM if it contains the 116-word prototype. | HOLD — FULL NARRATION NOT GENERATED |
-| 8 | Visual storyboarding and asset acquisition | 42 original 1920×1080 explanatory graphics are recorded across the three topics; visual plans and shot lists exist. | ASSETS CREATED — EXACT-FILE RIGHTS / FACTUAL REVIEW NOT COMPLETE |
-| 9 | Cinematic motion and graphics | Three silent 28-second H.264 motion previews exist. | PREVIEWS COMPLETE — FULL SCENE ANIMATION / FINAL EDIT NOT COMPLETE |
-| 10 | Music, ambience and sound effects | Three original 60-second score loops and three abstract ambience loops passed technical QC. | SOURCE BEDS COMPLETE — SFX / RIGHTS REVIEW / FINAL MIX NOT COMPLETE |
-| 11 | Bilingual subtitle preparation | Six TR/EN text drafts contain 1,633 cues in total; structural tooling tests pass. | TEXT DRAFTS COMPLETE — TRANSLATION REVIEW / AUDIO TIMING / FINAL SRT NOT COMPLETE |
+| Stage | Verified deliverable | Status / outstanding work |
+|---:|---|---|
+| 1 | Project rules, security/cost boundaries and Shorts separation | Complete as documented; continue routine Public-repository secret scanning |
+| 2 | Bilingual long-form architecture | Complete as architecture specification |
+| 3 | Turkish Kadir Kayışçı and English The Global Interpreter recorded as selected voice references | Selection recorded; commercial entitlement and usage terms remain unverified |
+| 4 | Voice direction and pronunciation standards | Complete as standards; application requires later narration review |
+| 5 | Three research packages and evidence ledgers | Prepared; recheck two independent reliable sources for each material claim before release |
+| 6 | Three Turkish and three English script packages, metadata and pronunciation guides | Prepared; final editorial approval remains |
+| 7 | Voice prototype and full narration | HOLD; existing audio files are explicitly excluded from this execution; owner listening approval, rights evidence and full narration remain |
+| 8 | 42 original 1920×1080 explanatory graphics, 14 per topic | Created; exact-file rights, authentic primary-source visuals where needed and owner review remain |
+| 9 | Three silent 28-second H.264 motion previews | Preview stage complete; full scene-specific animation and final transitions remain |
+| 10 | Three original 60-second score loops and three 60-second ambience loops | Source beds exist; no audio files modified here; SFX, rights review, owner listening and final mix remain |
+| 11 | Six untimed TR/EN subtitle drafts, 1,633 cues total | Structural drafts exist; translation review and timing against final narration remain |
 
-## Audio sample intake
+## Media inventory
 
-The uploaded originals are preserved unchanged in the conversation attachment store. Their byte sizes, technical metadata and SHA-256 hashes are recorded in `docs/STAGE_6_AUDIO_INTAKE.md`. No audio binary is committed to this public Git repository, in accordance with the existing storage rule.
+| Topic | Visuals | Motion preview | Score / ambience | Subtitle cues |
+|---|---:|---:|---:|---:|
+| Wallaby (`t92b658`) | 14 | 28 sec | 60 sec / 60 sec | 264 TR / 288 EN |
+| Hera / DART (`t4ff6b5`) | 14 | 28 sec | 60 sec / 60 sec | 271 TR / 291 EN |
+| Little Red Dot (`t4a109e`) | 14 | 28 sec | 60 sec / 60 sec | 257 TR / 262 EN |
+| **Total** | **42** | **3 previews** | **3 score + 3 ambience loops** | **1,633 cues** |
 
-The user has designated these two samples as the project's fixed narrator references. That designation is recorded; it does not prove exact script fidelity, commercial-use rights, or that the current ElevenLabs plan can generate the full scripts.
+The graphics are explanatory schematics, not primary evidence. The motion previews are not complete edits. The six audio loops are source assets, not final mixes.
 
-## Work that can proceed without further user input
+## Engineering changes in this execution
 
-- Keep the selected voices fixed; do not substitute other voices.
-- Complete repository-side documentation, test runs, subtitle text preparation, render tooling and media manifests.
-- Use the existing 42 graphics, motion previews and six original score/ambience beds as production inputs, while retaining accurate rights/provenance labels.
-- Prepare render packages and QC reports wherever source files and rights evidence are actually available.
+- Master plan evidence policy aligned to at least two independent reliable sources for every material factual claim.
+- README aligned to the canonical 20-stage roadmap and correct stage boundaries.
+- Rights audit hardened to fail closed for empty registers and missing topic IDs; placeholder licence/creator/evidence claims cannot pass as cleared.
+- Unit tests updated to assert that empty rights registers and placeholder clearance claims fail.
 
-## Non-bypassable blockers
+## Gates that cannot be closed by code or documentation alone
 
-1. **Full narration:** the project records ElevenLabs Free-plan API responses of HTTP 402 `paid_plan_required` for these Voice Library voices. No paid plan is authorized, and no full-length TR/EN narration files are present. The two uploaded clips are short prototypes, not the full scripts.
-2. **Commercial voice rights:** account-specific commercial-use terms, attribution, quota and full-length export access are not evidenced in the repository. Do not assume a licence.
-3. **Exact media rights:** each image/audio file used in a release needs an exact-file source/provenance and usage record. An original generated asset can be recorded as such; a template or generic rights statement is not a clearance.
-4. **Subtitle synchronization:** final timestamps must be aligned to the actual final narration. Assigning guessed timestamps to the current 1,633 cues would produce false completion.
-5. **Final video:** no complete bilingual long-form master is present. A passing unit-test run is not a rendered documentary.
+1. Owner listening approval and commercial-use proof for the selected voice; the voice MP3 files are excluded from this execution.
+2. Exact-file licence and attribution evidence for every third-party visual or sound asset used.
+3. Owner review of original visual/audio assets.
+4. Final editorial/translation review.
+5. Final subtitle timestamps aligned to approved Turkish and English narration.
 
-## Acceptance decision
+## Scope boundary
 
-**Stages 1–6: complete. Stages 7–11: partially complete, not release-ready.**
+No voice MP3 was modified, regenerated, replaced, reviewed or committed. No Stage 12–20 work was started. No final render or automatic publication was performed.
 
-No further user action is needed for the independent repository and production-preparation work. However, the current free-plan restriction and missing rights evidence cannot be bypassed by code or by marking a checklist complete. This audit is the truthful state of the project on 2026-12-14.
+**Acceptance:** Stages 1–6 have their principal preparation deliverables. Stages 8–11 have partial production assets with remaining review/rights/timing gates. Stage 7 remains on hold. No stage is declared fully complete solely because a plan, preview, draft or test exists.
