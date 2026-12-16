@@ -1,4 +1,4 @@
-# JWST Little Red Dot — Stage 8 Motion Plan
+# JWST Little Red Dot — Stage 9 Motion Plan
 
 **Topic:** `t4a109e` | **Prefix:** `LRD`  
 **Rule:** Separate the 2025 photometric candidate from the 2026 spectroscopic redshift measurement of 10.36. The LRD classification and black-hole interpretation remain unresolved.
