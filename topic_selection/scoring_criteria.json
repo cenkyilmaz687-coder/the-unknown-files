@@ -10,7 +10,7 @@
       "label_tr": "Kaynak doğrulanabilirliği",
       "weight": 0.25,
       "direction": "higher_is_better",
-      "description": "En az bir güvenilir kaynak temel iddiayı doğrudan destekliyor mu? İkinci bağımsız kaynak zorunlu değildir; kaynak vetosu ayrıca uygulanır."
+      "description": "Her önemli iddiayı en az iki bağımsız güvenilir kaynak doğrudan destekliyor mu? Aynı basın bültenini yeniden yayımlayan siteler ayrı kaynak sayılmaz."
     },
     "curiosity_hook": {
       "label_tr": "Merak ve ilk kanca",
@@ -50,18 +50,18 @@
     }
   },
   "source_rules": {
-    "min_reliable_sources": 1,
+    "min_reliable_sources": 2,
     "link_open_is_not_sufficient": true,
     "source_must_support_claim": true,
-    "second_independent_source_required": false,
+    "second_independent_source_required": true,
     "rss_is_not_claim_verification": true,
-    "source_review_requires_human_approval": false,
+    "source_review_requires_human_approval": true,
     "weak_or_unverified_claim_is_veto": true
   },
   "veto_rules": [
     {
       "id": "insufficient_sources",
-      "description": "En az bir güvenilir kaynak temel iddiayı doğrudan desteklemiyorsa konu puanına bakılmaksızın seçilemez."
+      "description": "En az iki bağımsız güvenilir kaynak temel iddiayı doğrudan desteklemiyorsa konu puanına bakılmaksızın seçilemez."
     },
     {
       "id": "unsupported_claim",
