@@ -1,4 +1,4 @@
-# Wallaby — Stage 8 Motion Plan
+# Wallaby — Stage 9 Motion Plan
 
 **Topic:** `t92b658` | **Prefix:** `WAL`  
 **Rule:** Human-mediated transport is the leading interpretation, not a directly observed event. The exact route, vessel, people, purpose and method remain unknown.
