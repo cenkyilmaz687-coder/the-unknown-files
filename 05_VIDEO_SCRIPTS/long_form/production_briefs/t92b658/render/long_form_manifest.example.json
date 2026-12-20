@@ -7,7 +7,7 @@
     "tr": {
       "voice_approved": false,
       "voice_commercial_use_allowed": false,
-      "voice_id": "j82ax9yhzfYwq9lDvRWL",
+      "voice_id": null,
       "native_language": "tur",
       "alternate_language": "eng",
       "narration": "audio/narration_tr.wav",
@@ -37,7 +37,7 @@
     "en": {
       "voice_approved": false,
       "voice_commercial_use_allowed": false,
-      "voice_id": "GxCDrXpL3fXbGD8904td",
+      "voice_id": null,
       "native_language": "eng",
       "alternate_language": "tur",
       "narration": "audio/narration_en.wav",
