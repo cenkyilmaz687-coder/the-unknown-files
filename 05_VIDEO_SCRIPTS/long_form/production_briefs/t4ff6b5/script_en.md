@@ -1,9 +1,10 @@
 # Hera's First Look at the Crater Left by NASA's Asteroid Impact
+**Editorial decision:** Editorial structure and evidence limits were reviewed under the owner's delegation on 20 December 2026; cleared for narration preparation.  
 **Topic ID:** t4ff6b5  
 **Language:** English  
 **Format:** 15–25 minute long-form documentary  
-**Version:** Stage 5 research draft — 12 December 2026  
-**Narrator:** The Global Interpreter  
+**Version:** Stage 5 editorial draft — 20 December 2026  
+**Narrator:** Spencer  
 **Note:** Bracketed delivery modes and source markers are not spoken. Visual cues are not narration.
 
 ## 1. Cold open — A stadium-sized mark on an asteroid [HOOK]
