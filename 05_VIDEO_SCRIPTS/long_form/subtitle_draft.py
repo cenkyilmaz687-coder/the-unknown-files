@@ -9,6 +9,7 @@ SENTENCE_END = re.compile(r"(?<=[.!?])\s+")
 
 def extract_narration(markdown):
     paragraphs = []
+    in_sources = False
     for raw in markdown.splitlines():
         line = raw.strip()
         if not line or line.startswith("#") or line.startswith("|") or re.match(r"^\*\*[^*]+:\*\*", line):
