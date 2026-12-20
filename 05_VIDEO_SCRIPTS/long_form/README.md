@@ -26,17 +26,15 @@ Rights-register templates in `assets/rights_register.json` and `audio/audio_righ
 | 3–4 | **FINAL narrator decision: Murat (TR), Spencer (EN); voice-direction standards complete** | Exact provider IDs, commercial-use entitlement and later narration QC are technical gates only; narrator choice is locked |
 | 5–6 | **Complete:** three research packages under the agreed source rule; six scripts passed delegated editorial review on 20 Dec 2026 | Source limitations are documented; voice-generation access/rights and full narration remain separate gates |
 | 7 | Existing merged audition samples and technical intake report | HOLD: exact Murat/Spencer profile IDs and rights are not proven; current connected Free workspace has no speech model; no substitute voice used |
-| 8 | PARTIAL: three new Runway 16:9 explanatory images are verified; the older 42-image media pack binaries are not accessible | See `docs/STAGES_7_12_EXECUTION_REPORT_2026-12-20.md`; exact-file commercial rights and remaining shot assets still need verification |
+| 8 | PARTIAL: nine Runway-generated 16:9 explanatory images are recorded across the three topics; exact local files and rights remain unverified | See `docs/STAGES_7_12_EXECUTION_REPORT_2026-12-20.md`; exact-file commercial rights and remaining shot assets still need verification |
 | 9 | BLOCKED: no video-generation model is available in the connected Free workspace; prior preview binaries remain unverified | Video access or an approved alternative is required; no motion clips were generated in this execution |
 | 10 | BLOCKED: no music or sound-effect model is available in the connected Free workspace; prior loop binaries remain unverified | Audio generation access, exact-file rights and approved narration are required for final mix |
-| 11 | PARTIAL: six untimed drafts (792 TR + 841 EN = 1,633 cues) | Translation QA and final SRT timing remain; timecodes require each language's own final narration |
+| 11 | PARTIAL: six cleaned untimed drafts (769 TR + 820 EN = 1,589 cues) | Translation QA and final SRT timing remain; timecodes require each language's own final narration |
 | 12 | PREPARATION ONLY: FFmpeg renderer and manifest tooling exist | Actual TR/EN timelines require narration, approved visuals/motion and sound files; no final video is claimed |
 
 ## Media pack
 
-The separate media pack contains 42 original explanatory graphics, three 28-second motion previews, three original score loops and three abstract ambience loops. Graphics are explanatory schematics, not authentic fossils, archaeological photographs, spacecraft imagery, JWST observations or measured spectra. Motion previews are not complete edits. Audio loops are source beds, not final mixes.
-
-Media binaries are not committed to this Public repository. The per-topic `generated_media_register.json` files record the inventory and package reference. An inventory entry is not a licence clearance or owner approval.
+Older project notes refer to a 42-image pack, three 28-second motion previews, three score loops and three ambience loops. Their binary files are not currently accessible or verified in this workspace; do not count them as production-ready assets. The nine newly generated stills are recorded in topic-level rights registers, but exact local copies and rights are still unverified. No inventory entry is a licence clearance or owner approval.
 
 ## Rights audit
 
@@ -55,10 +53,10 @@ The audit fails closed for empty asset arrays and missing topic IDs. A `cleared`
 
 | Topic | Turkish cues | English cues |
 |---|---:|---:|
-| Wallaby (`t92b658`) | 264 | 288 |
-| Hera / DART (`t4ff6b5`) | 271 | 291 |
-| Little Red Dot (`t4a109e`) | 257 | 262 |
-| **Total** | **792** | **841** |
+| Wallaby (`t92b658`) | 259 | 285 |
+| Hera / DART (`t4ff6b5`) | 260 | 280 |
+| Little Red Dot (`t4a109e`) | 250 | 255 |
+| **Total** | **769** | **820** |
 
 All six drafts deliberately keep start/end times null and mark translation review as required. They are not final SRT files. Do not infer timestamps from word counts or estimated runtime; time each language against its own final narration.
 
@@ -75,7 +73,7 @@ Routine editorial preparation, visual planning, subtitle QA and timeline prepara
 
 ## 20 Dec 2026 execution update
 
-Three new Runway-generated 16:9 explanatory images have been verified (Wallaby, Hera/DART, CW-LRD-z10). They are illustrative reconstructions, not authentic evidence. See `docs/STAGES_7_12_EXECUTION_REPORT_2026-12-20.md` for exact task/asset IDs, URLs and the current Stage 7–12 gates. The connected Free workspace exposes no speech, video, music or sound-effect generation models; no voice substitution or paid generation was used. Stages 7–12 remain partial/blocked as recorded in the report.
+Nine Runway-generated 16:9 explanatory images have been recorded (three per topic: Wallaby, Hera/DART, CW-LRD-z10). They are illustrative reconstructions, not authentic evidence. See `docs/STAGES_7_12_EXECUTION_REPORT_2026-12-20.md` for exact task/asset IDs, URLs and the current Stage 7–12 gates. The connected Free workspace exposes no speech, video, music or sound-effect generation models; no voice substitution or paid generation was used. Stages 7–12 remain partial/blocked as recorded in the report.
 
 
 ## 20 December 2026 — Continued execution
