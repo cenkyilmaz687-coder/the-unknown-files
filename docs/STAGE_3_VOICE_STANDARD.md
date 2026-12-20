@@ -1,64 +1,62 @@
 # THE UNKNOWN FILES — Stage 3 Voice Standard
 
-**Status:** COMPLETE — voice character selection and human audition approval  
-**Date:** 2026-12-12  
+**Status:** COMPLETE — owner-selected narrator identities recorded; technical and commercial-use checks remain separate production gates  
+**Date:** 2026-12-20  
 **Scope:** 15–25 minute bilingual long-form documentaries  
-**Production focus:** Long-form only. The Shorts pipeline is paused and retained in the repository unchanged.
+**Production focus:** Long-form only. The Shorts pipeline remains separate and unchanged.
 
-## 1. Approved narration voices
+## 1. Owner-selected narration voices
 
-| Language | Voice | ElevenLabs Voice ID | Owner decision |
+| Language | Selected voice | Voice ID | Owner decision |
 |---|---|---|---|
-| Turkish | Kadir Kayışçı | `j82ax9yhzfYwq9lDvRWL` | Approved |
-| English | The Global Interpreter | `GxCDrXpL3fXbGD8904td` | Approved |
+| Turkish | **Murat** | Not recorded in the project evidence yet | Selected by owner |
+| English | **Spencer** | Not recorded in the project evidence yet | Selected by owner |
 
-The owner listened to the Turkish and English audition samples and explicitly approved both voices on 2026-12-12. These are the project's fixed narrator choices; do not silently substitute another voice.
+Murat is the fixed Turkish narrator and Spencer is the fixed English narrator. These names supersede the outdated Kadir Kayışçı and The Global Interpreter references in earlier project records. Do not silently substitute another voice. Do not invent or infer provider voice IDs; add them only after checking the exact voice profiles.
 
 ## 2. Approved voice character
 
-- Deep, full-bodied mid-low/baritone character.
-- Serious, natural, authoritative documentary delivery.
-- Measured pace, clear pronunciation and controlled emphasis.
+- Serious, natural and authoritative documentary delivery.
+- Clear pronunciation, controlled emphasis and consistent tone.
 - No exaggerated theatrical delivery.
 - Narration must remain intelligible above music, ambience and sound effects.
+- Turkish and English performances are reviewed independently; translated scripts need not have identical durations.
 
-The English and Turkish samples were auditioned separately. The final long-form scripts must be tested for pronunciation of names, dates, specialist terms and abbreviations before full narration is generated.
+## 3. Selection versus production
 
-## 3. Free-plan/API limitation
+The owner's selection of Murat and Spencer completes the voice-identity decision in Stage 3. It does not by itself certify:
+- exact provider voice IDs or generation settings;
+- the technical quality of every sample;
+- script fidelity, pronunciation and pacing across a full episode;
+- commercial-use rights, attribution requirements or platform permissions;
+- free-plan quota, full-length generation or export capability;
+- completed long-form narration.
 
-The audition notebook can list the two voices through the ElevenLabs API, but attempting API text-to-speech generation for these Voice Library voices on a Free account returns HTTP 402 `paid_plan_required`. This is a plan restriction, not evidence of an invalid API key or an incorrect voice ID.
+The recent sample files may contain multiple concatenated voice segments because the provider's interface did not allow each segment to be submitted separately. Treat them as audition/reference samples, not as a complete episode narration.
 
-Both audition samples were therefore generated through the ElevenLabs web interface and approved by the owner. Do not repeatedly retry API generation for these Voice Library IDs on the same Free plan. Do not switch to another voice merely to make the API call succeed.
+## 4. Free-first and rights constraints
 
-## 4. Rights and production gates — still required
-
-Stage 3 completion means **voice selection and sample approval**, not blanket clearance for commercial publication or proof that full-length generation is available at no cost.
-
-Before generating full documentary narration or publishing:
-- Verify the current ElevenLabs plan's commercial-use rights and attribution requirements for the account and the exact generation method.
-- Confirm that the selected voices can be used for the intended YouTube use.
-- Confirm available character quota, generation limits and practical full-length export capability.
-- Keep paid services disabled unless the owner explicitly approves a paid plan.
-- Retain the original approved audition files as production references; do not commit audio binaries to GitHub.
-
-If free-plan terms do not grant the required publication rights, the project must not publish voice-generated material under an assumed license. This does not revoke the owner's voice selection.
+- Do not use a paid plan, API, model or service without explicit owner approval.
+- Verify the exact account/plan terms, commercial-use rights, attribution requirements, generation quota and full-length export capability before production or publication.
+- A technical report or successful export is not proof of commercial-use permission.
+- If the free plan does not permit the required use, stop and report the restriction; do not switch voices or bypass it.
 
 ## 5. Production implementation
 
-- Turkish narration uses Kadir Kayışçı.
-- English narration uses The Global Interpreter.
-- Keep the two language narrations independently timed; do not force translations to share the same duration.
-- Generate narration in manageable script sections, then assemble and quality-check the complete language-specific track.
+- Turkish narration uses Murat.
+- English narration uses Spencer.
+- Keep language-specific narration and subtitle timing independent.
+- Generate full narration in manageable sections only after the Stage 6 prototype/editorial gate and rights/quota checks are passed.
 - Keep narration, music, ambience and SFX as separate stems until final mix.
-- Run pronunciation, pacing, clipping, loudness, silence and synchronization checks on the complete tracks.
+- Run pronunciation, pacing, clipping, loudness, silence and synchronization checks on complete tracks.
 - Do not use the Shorts voice pipeline as the long-form renderer.
 
 ## 6. Acceptance
 
-Stage 3 is accepted because:
-1. A Turkish audition sample was generated, listened to and approved by the owner.
-2. An English audition sample was generated, listened to and approved by the owner.
-3. The exact voice names and IDs are recorded above.
-4. The API Free-plan limitation and remaining rights/production checks are documented.
+Stage 3 is accepted because the owner has selected:
+1. Murat for Turkish narration.
+2. Spencer for English narration.
 
-**Next stage:** Stage 4 — detailed voice style and pronunciation rules, followed by Stage 5 — the 15–25 minute documentary script structure.
+Voice IDs, exact generation settings, commercial-use entitlement and full-length production access remain evidence tasks for Stage 7. They do not reopen the owner's voice-selection decision.
+
+**Next:** Stage 4 — apply the language-specific voice direction and pronunciation standards to the approved scripts and narration samples.
