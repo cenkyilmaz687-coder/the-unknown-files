@@ -1,7 +1,7 @@
 # Stage 6 voice prototype — t92b658
 
 **Topic:** The 42,000-year-old wallaby transport evidence  
-**Approved voices:** TR Kadir Kayışçı / EN The Global Interpreter  
+**Selected voices (locked):** TR Murat / EN Spencer. Exact provider profile IDs and usage rights are still unverified; do not substitute another voice.  
 **Purpose:** 60–90 second clean narration sample before full-length generation.
 
 ## Turkish prototype — copy exactly
