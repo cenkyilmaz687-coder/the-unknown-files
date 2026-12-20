@@ -41,9 +41,9 @@ A stage is complete only when its acceptance criteria are met. A plan, prompt, c
 |---:|---|---|
 | 1 | Complete | Technical baseline and separation from Shorts established. |
 | 2 | Complete | Long-form architecture and delivery contract documented. |
-| 3 | Selection recorded | Murat (TR) and Spencer (EN) are the owner's selected voices; earlier Kadir Kayışçı / The Global Interpreter references are superseded. Exact provider IDs, commercial-use entitlement, attribution, quota and full-length access remain unverified. |
+| 3 | **FINAL — LOCKED** | The owner-selected narrators are Murat (TR) and Spencer (EN). This voice-selection decision is final and is not open for reconsideration. Exact provider profile IDs and usage entitlements are separate technical checks; they do not reopen voice selection. |
 | 4 | Complete as standard | Language-specific voice direction and pronunciation standards documented; application requires later narration review. |
-| 5 | Prepared for current three topics | Wallaby, Hera/DART and CW-LRD-z10 Little Red Dot research packages and evidence ledgers prepared; prefer two independent reliable sources per material claim; if a second independent source cannot be found, use one authoritative source with a recorded limitation and cautious attribution. Remove claims that one source cannot adequately support. |
+| 5 | **COMPLETE — with recorded source limitation** | The three approved topic research packages and evidence ledgers are complete under the agreed rule: two independent sources where available; otherwise one authoritative, directly relevant, verifiable source with the limitation recorded and cautious attribution. Unsupported claims were narrowed or removed. |
 | 6 | **Delegated editorial review complete** | All six TR/EN scripts and three evidence ledgers passed delegated editorial structure review on 20 Dec 2026; source limitations and runtime cautions are recorded. No further routine script approval is requested from the owner. |
 | 7 | **HOLD — generation access and rights** | Murat (TR) and Spencer (EN) are selected. The six scripts are cleared for narration preparation. Merged samples are not full episode narration. Exact voice IDs/settings, direct audio-to-script listening QC, commercial-use evidence, free quota/full-length access and complete narration remain open. |
 | 8 | 42 explanatory graphics created | 14 original 1920×1080 schematics per topic are recorded in the separate media pack. Exact-file rights, authentic primary-source visuals where needed and owner review remain open. |
@@ -70,18 +70,18 @@ The first pilot should be Wallaby unless the owner changes the approved order.
 
 ## Work separation and execution boundary
 
-Stage 7 voice prototype MP3s are an owner-only gate and are explicitly excluded from the current Stages 1–11 cleanup. Do not modify, regenerate, replace, review or commit those files. Stages 8–11 can progress independently through visual preparation, motion previews, sound-system documentation, rights-register tooling and subtitle draft validation. Final narration-dependent work, final audio mixing and subtitle timecodes must not be fabricated without approved source audio. Exact-file rights and owner visual/audio review remain separate release gates. Binary media stays outside this Public repository.
+The owner has delegated routine editorial, visual-preparation, subtitle-review and timeline-preparation work. Do not request routine stage-by-stage approvals. Keep Murat (TR) and Spencer (EN) as the fixed narrators. Do not invent provider IDs, rights, narration files, asset files, timecodes or finished renders. Final narration-dependent work, final audio mixing and subtitle timecodes require the actual approved audio tracks. Exact-file rights and final public-release approval remain mandatory. Binary media stays outside this Public repository.
 
 ## Remaining gates inside Stages 1–11 (excluding audio files)
 
-1. Record Murat (TR) and Spencer (EN) as the selected voices. Verify exact provider IDs, current commercial-use terms, attribution, quota and full-length access before generating full narration. Original audition samples remain unchanged unless the owner authorizes edits.
+1. The narrator decision is final: Murat (TR) and Spencer (EN). Verify their exact provider profile IDs, current commercial-use terms, attribution, free quota and full-length access before generating full narration. Never substitute another voice. Keep original audition samples unchanged.
 2. Complete exact-file provenance and rights evidence for every visual asset; obtain owner review and source imagery where a schematic is not sufficient.
 3. Expand the three motion previews into complete scene-specific visual sequences; previews alone do not pass Stage 9.
 4. Complete non-audio sound-design documentation and rights records without modifying or evaluating audio binaries. Final sound mixing remains outside this audio-file-excluded cleanup.
 5. Review all six subtitle drafts for translation, names and numbers. Timecodes remain blocked until approved narration is available; do not fabricate timings.
 6. Six scripts have passed delegated editorial structure review; no routine owner script approval is required. Prefer two independent reliable sources per material claim; where unavailable, use one authoritative source with a documented limitation and cautious attribution.
 
-These are genuine owner/external production gates, not code defects. No documentation edit can honestly mark them complete.
+These are genuine external-account, source-media and asset-availability gates, not code defects. Complete all independent review, preparation and code work without waiting for routine owner approval; only account access, exact source files, licensing evidence and final release approval remain external gates.
 
 ## Existing implementation and test boundary
 
