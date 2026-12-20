@@ -35,10 +35,10 @@ The Turkish scripts meet the 15-minute lower threshold when delivered at approxi
 
 ## 4. Owner intervention point
 Stage 5 does not authorize full voice generation. Stage 6 begins with a short Turkish and English prototype using the already approved voices:
-- Turkish: Kadir Kayışçı — `j82ax9yhzfYwq9lDvRWL`
-- English: The Global Interpreter — `GxCDrXpL3fXbGD8904td`
+- Turkish: **Murat** — exact provider voice ID not yet evidenced.
+- English: **Spencer** — exact provider voice ID not yet evidenced.
 
-The first prototype excerpts are prepared in `05_VIDEO_SCRIPTS/long_form/production_briefs/t92b658/stage6_voice_prototype.md`. The current ElevenLabs Free API restriction for Voice Library voices remains documented. Do not upgrade or substitute. If the account's web interface permits the selected voices, create clean samples there. The owner must listen and explicitly approve both before full narration. If the approved voices cannot be generated through the current account access, stop and ask the owner how to proceed.
+The first prototype excerpts are prepared in `05_VIDEO_SCRIPTS/long_form/production_briefs/t92b658/stage6_voice_prototype.md`. The previous Free API restriction applied to the legacy voice profiles and must not be assumed to apply to Murat or Spencer. Verify the actual profile IDs, current account route, commercial-use terms, quota and full-length export capability. The owner has delegated routine editorial preparation; do not request another script approval. Do not generate full narration until direct audio QC and rights/access checks are complete. Do not upgrade or substitute voices.
 
 
 ## 5. Delegated editorial review — 20 December 2026
