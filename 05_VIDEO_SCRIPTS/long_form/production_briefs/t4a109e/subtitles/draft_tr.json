@@ -2,7 +2,7 @@
   "topic_id": "t4a109e",
   "language": "tr",
   "source_type": "script_text_draft_not_final_subtitles",
-  "cue_count": 257,
+  "cue_count": 250,
   "timing_status": "unresolved",
   "cues": [
     {
@@ -2000,62 +2000,6 @@
     {
       "draft_id": "P039-S004-C01",
       "text": "Ama artık nerede bulunduğunu çok daha iyi biliyoruz.",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P040-S001-C01",
-      "text": "- AAS Nova, 4 Dec 2026:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P041-S001-C01",
-      "text": "- Tanaka et al., ApJL (2026):",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P042-S001-C01",
-      "text": "- University of Tokyo:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P043-S001-C01",
-      "text": "- AAS Nova, spectral discussion: same as",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P044-S001-C01",
-      "text": "- ApJL paper's limitations and future observations:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P045-S001-C01",
-      "text": "- Live Science:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P046-S001-C01",
-      "text": "- Nature Astronomy review:",
       "start_sec": null,
       "end_sec": null,
       "timing_status": "unresolved_until_final_narration",
