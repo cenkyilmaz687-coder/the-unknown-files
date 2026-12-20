@@ -1,8 +1,8 @@
 # Stage 5 completion report — Long-form scripts
 
-**Status:** COMPLETE — bilingual long-form script drafts and evidence packages prepared for all three jointly selected topics.  
+**Status:** COMPLETE — all six bilingual scripts and evidence packages prepared and passed delegated editorial structure review (20 Dec 2026).  
 **Date:** 12 December 2026  
-**Next stage:** Stage 6 — short narration prototype and owner approval.
+**Next stage:** Stage 6 — delegated script clearance is complete; verify Murat/Spencer prototype audio, account rights and full-length generation access.
 
 ## 1. What was completed
 - Reviewed the latest repository consensus record and the three existing production briefs.
@@ -39,3 +39,8 @@ Stage 5 does not authorize full voice generation. Stage 6 begins with a short Tu
 - English: The Global Interpreter — `GxCDrXpL3fXbGD8904td`
 
 The first prototype excerpts are prepared in `05_VIDEO_SCRIPTS/long_form/production_briefs/t92b658/stage6_voice_prototype.md`. The current ElevenLabs Free API restriction for Voice Library voices remains documented. Do not upgrade or substitute. If the account's web interface permits the selected voices, create clean samples there. The owner must listen and explicitly approve both before full narration. If the approved voices cannot be generated through the current account access, stop and ask the owner how to proceed.
+
+
+## 5. Delegated editorial review — 20 December 2026
+
+The owner instructed ChatGPT to complete routine editorial preparation without asking the owner to review each file. All six scripts and three evidence ledgers were checked for structure, factual caveats, source mapping, visual-cue separation and runtime. The six scripts are cleared for narration preparation under delegated editorial review. Wallaby's paper and ANU release are not independent research teams; the script retains independent Science News reporting and labels transport/motive as interpretation. Hera/DART retains the controlled-test distinction and ongoing-mission caveat. CW-LRD-z10 retains the distinction between measured redshift and unresolved physical identity. Full findings: docs/STAGE_6_DELEGATED_EDITORIAL_REVIEW_2026-12-20.md.
