@@ -20,7 +20,7 @@ The connected Runway workspace is Free with 488 credits remaining at the time of
 | 8 — Visual design and material production | PARTIAL | Three finished 16:9 explanatory illustrations are verified below. They are AI-generated reconstructions/visualizations, not documentary evidence. Per-file commercial-use terms and final exact-file rights records remain to be verified before publication. These three images do not complete the 42-image inventory or every shot in the three films. |
 | 9 — Cinematic motion and animation | BLOCKED | No video-generation model is available in the connected Free workspace. No animation or motion clip was generated in this execution. Existing documentation's three 28-second previews remain unverified binaries and cannot be treated as available files. |
 | 10 — Music, ambience and sound effects | BLOCKED | No music or sound-effect model is available in the connected Free workspace. No soundtrack, ambience or SFX file was generated. Previously documented audio loops are not accessible as verified binaries here; no rights or mix clearance is claimed. |
-| 11 — Bilingual subtitles | PARTIAL / AUDIO-DEPENDENT | Repository records six untimed subtitle drafts (792 Turkish and 841 English cues; 1,633 total). The drafts intentionally have null timecodes and require translation review. Final SRTs cannot be timed until the actual Murat and Spencer narration tracks exist. This execution did not claim completed line-by-line translation QA. |
+| 11 — Bilingual subtitles | PARTIAL / AUDIO-DEPENDENT | Six untimed subtitle drafts were regenerated from the six final scripts after removing bibliography/source-marker sections and non-spoken visual-cue directions: 769 Turkish + 820 English = 1,589 cues. All timecodes remain null and translation review is still required. Final SRTs cannot be timed until the actual Murat and Spencer narration tracks exist. This is a structural cleanup, not completed line-by-line translation QA. |
 | 12 — Editing and timeline assembly | PREPARATION ONLY | FFmpeg renderer and manifest tooling are documented in the repository. No complete TR or EN timeline can be assembled without the narration, approved visuals/motion and sound stems. No final video was rendered. |
 
 ## Verified generated visual assets
@@ -64,3 +64,38 @@ All three tasks completed successfully. Use them only as illustrative visuals, n
 ## Completion rule
 
 Do not mark any of Stages 7–12 complete until its acceptance gate in `docs/LONG_FORM_MASTER_ROADMAP.md` is actually met. This report records partial deliverables and real blockers; it does not claim completed films or publication readiness.
+
+## Continued execution — 20 December 2026
+
+### Additional visual assets generated and verified
+
+Six further 16:9 illustrations completed successfully. Together with the first three, the project now has nine verified generated stills:
+
+| Topic | Purpose | Task ID | Asset ID |
+|---|---|---|---|
+| Wallaby | Open-water barrier concept | `23d489cf-7e0b-4f36-8b41-26c36d7b8d25` | `34a8d65c-866d-4fff-a2e6-62a39e0f5f54` |
+| Wallaby | Generic wallaby/pademelon natural-history illustration | `346189ef-3388-45f0-b7e4-b35ea6485d87` | `18216f8f-5cb6-4e79-9874-7d090aacb022` |
+| Hera/DART | Momentum-transfer/ejecta conceptual diagram | `5059ab9c-e5d5-4df6-a749-0db4eadfa9db` | `a3d9bfbb-782f-499f-b906-ccfba4b4e217` |
+| Hera/DART | Blank evidence-status board background | `9f24f65f-daf0-42da-aa8b-74c46df86615` | `d1f99f69-4433-4656-9fa1-8541e2c3e1a0` |
+| CW-LRD-z10 | Emitted/observed wavelength-stretch diagram | `de9ef710-9dfe-4eb7-877d-99c64e744a92` | `030c6a49-69f3-432a-9bc8-7e249903181f` |
+| CW-LRD-z10 | Competing physical-interpretations illustration | `72c100fb-1ad0-4c69-912c-98946e409e88` | `db280a1a-b5b8-4caf-9e6f-6d179d25f1d8` |
+
+All nine generated stills are recorded in their topic-level rights registers. Their rights status is deliberately `unverified`: exact local file paths and asset-specific commercial-use permissions have not yet been established. Do not render or publish them until those checks are complete.
+
+### Subtitle draft cleanup
+
+A structural defect was found in the old subtitle extraction: bibliography entries and visual-cue directions were being treated as spoken narration. The extraction script was corrected to stop at source/reference sections and skip visual-cue directions. All six JSON drafts were regenerated.
+
+- Turkish: 769 cues
+- English: 820 cues
+- Total: 1,589 cues
+- Every cue remains untimed (`start_sec=null`, `end_sec=null`).
+- Every cue retains `translation_review=required`.
+- Maximum draft cue length: 82 characters.
+- No source-list bullets or visual-cue directions remain in the regenerated drafts.
+
+This improves Stage 11 preparation, but does not replace bilingual editorial review or timing against the final narration audio.
+
+### Current remaining gates
+
+Stage 7 remains blocked by exact Murat/Spencer profile identity, rights evidence and speech-generation availability. Stage 9 remains blocked by video-generation access. Stage 10 remains blocked by music/SFX generation access. Stage 12 remains dependent on cleared local assets, full narration, timed subtitles and audio stems.
