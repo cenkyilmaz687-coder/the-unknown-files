@@ -44,7 +44,7 @@ Turkish versions reach the 15-minute minimum only toward the slower end of the a
 | Murat / Spencer labels propagated into scripts and metadata | Complete |
 | Delegated editorial decision recorded | Complete |
 | Direct listening review of merged samples against every supplied text segment | Not independently certified in this repository review; binary samples were not available for playback |
-| Auphonic technical report | Exists in conversation history; does not by itself prove script fidelity or subjective voice quality |
+| Auphonic technical report | Metrics recorded in Stage 6 intake; latest Murat report shows -20.63 LUFS and -1.00 dBTP; -16 LUFS normalization was not applied. It does not prove script fidelity or subjective voice quality. |
 | Exact provider voice IDs/settings | Not evidenced; do not invent |
 | Commercial-use rights, attribution, quota and full-length export access | Not verified |
 | Full Turkish and English episode narration | Not generated/recorded as complete |
@@ -63,3 +63,6 @@ If the selected voices can be generated under the current free account and the t
 4. Use measured narration to finalize subtitle timings and then build independent TR/EN timelines.
 
 No further script approval is required from the owner for routine editorial preparation under this delegation. Final public release remains subject to explicit publication and rights safeguards.
+
+
+The latest Auphonic output record is summarized in docs/STAGE_6_AUDIO_INTAKE.md. It is a technical processing report, not proof of a completed master or a direct listening assessment.
