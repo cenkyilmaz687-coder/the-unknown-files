@@ -1,13 +1,13 @@
 # THE UNKNOWN FILES — Stage 5 Long-form Script Standard
 
-**Status:** COMPLETE — three bilingual long-form script packages prepared; Stage 6 prototype approval pending  
+**Status:** COMPLETE — six bilingual scripts passed delegated editorial structure review on 20 Dec 2026; cleared for narration preparation  
 **Target:** Three jointly selected topics; separate Turkish and English 15–25 minute scripts  
 **Current working target:** Approximately 16–18 minutes per language, subject to actual narration audition and final voice timing.  
 **Format:** Narration-led documentary; chaptered; source-linked; no fabricated dialogue, scenes, quotations or evidence.
 
 ## 1. Editorial rules inherited from the project
 - Preserve the joint consensus topics and their recorded objections. Do not replace or reorder them.
-- The owner remains final decision-maker. This stage prepares scripts; it does not authorize voice generation, visual generation, rendering or publication.
+- The owner delegated routine script review and preparation to ChatGPT. This does not authorize paid services, unsupported rights claims or publication.
 - The long-form architecture requires prefer two independent reliable sources where available for material factual claims; if a second genuinely independent source is unavailable, use one authoritative, directly relevant and verifiable source. A primary research paper and its authors' press release are not automatically independent. For mission updates, distinguish primary mission data from independent reporting.
 - Distinguish documented facts, source-attributed interpretations, hypotheses and unknowns in the spoken narration.
 - Do not claim a candidate is confirmed as a black hole; do not confuse the 2025 photometric candidate identification with the 2026 spectroscopic redshift paper.
