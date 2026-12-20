@@ -1,6 +1,6 @@
 # Stage 6 — prototype quality-control protocol
 
-**Applies to:** Wallaby (`t92b658`) Turkish and English 60–90 second prototype files.  
+**Applies to:** Wallaby (`t92b658`) Turkish and English owner-provided audition samples, including merged multi-segment recordings.  
 **Reference standards:** `docs/STAGE_3_VOICE_STANDARD.md`, `docs/STAGE_4_VOICE_DIRECTION.md`, and the topic's `pronunciation_guide.md`.
 
 ## A. File integrity and technical inspection
@@ -10,7 +10,7 @@ For each language, record the actual measured values; do not infer them from the
 | Check | Acceptance rule |
 |---|---|
 | File opens and decodes | Entire file decodes without errors |
-| Duration | Compare with the 60–90 second target; explain any material deviation |
+| Duration | Record actual duration; a merged audition sample is not full episode narration |
 | Codec / container | Record actual codec and container |
 | Sample rate | Record actual rate; do not resample the original during intake |
 | Channels | Record mono/stereo as delivered |
@@ -23,7 +23,7 @@ Technical properties are descriptive, not automatic grounds to reject a clean TT
 
 ## B. Content and pronunciation
 
-Compare the complete audio against the exact text in `production_briefs/t92b658/stage6_voice_prototype.md`.
+Compare the audio against every exact text segment supplied for the audition. If several segments were concatenated, map each segment to its source text before judging fidelity.
 
 - No omitted, repeated, substituted or improvised words.
 - No changes to the approved script wording.
@@ -66,6 +66,6 @@ For each file, record:
 
 ## E. Approval gate
 
-A technical or editorial PASS is not the owner's approval. After presenting the findings, obtain the owner's explicit approval for **both** Turkish and English prototypes. Full-length narration remains blocked until both approvals are recorded.
+A technical or editorial PASS is not the owner's approval. After presenting the findings, record the delegated editorial decision separately from direct listening QC. The owner's delegation removes routine script-review requests, but it does not permit false claims about unheard audio or unverified commercial rights. Full-length narration remains blocked until both approvals are recorded.
 
 Commercial-use rights, attribution requirements, plan quota and full-length generation access are separate checks and must be verified before full narration or publication. Stage 6 sample approval does not grant a commercial licence.
