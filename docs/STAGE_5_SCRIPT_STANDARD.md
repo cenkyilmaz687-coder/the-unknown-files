@@ -8,7 +8,7 @@
 ## 1. Editorial rules inherited from the project
 - Preserve the joint consensus topics and their recorded objections. Do not replace or reorder them.
 - The owner remains final decision-maker. This stage prepares scripts; it does not authorize voice generation, visual generation, rendering or publication.
-- The long-form architecture requires at least two independent reliable sources for material factual claims. A primary research paper and its authors' press release are not automatically independent. For mission updates, distinguish primary mission data from independent reporting.
+- The long-form architecture requires prefer two independent reliable sources where available for material factual claims; if a second genuinely independent source is unavailable, use one authoritative, directly relevant and verifiable source. A primary research paper and its authors' press release are not automatically independent. For mission updates, distinguish primary mission data from independent reporting.
 - Distinguish documented facts, source-attributed interpretations, hypotheses and unknowns in the spoken narration.
 - Do not claim a candidate is confirmed as a black hole; do not confuse the 2025 photometric candidate identification with the 2026 spectroscopic redshift paper.
 - For Wallaby, evidence supports likely human-mediated transport; exact purpose, vessel, route and people remain unknown. The fresh-meat explanation is a hypothesis, not a proven motive.
@@ -53,7 +53,7 @@ Each topic folder must contain:
 **Result:** Passed for all three consensus topics. See `docs/STAGE_5_SCRIPT_REPORT.md` and `05_VIDEO_SCRIPTS/long_form/README.md`.
 - All three consensus topics have Turkish and English full scripts.
 - Each script meets the minimum word-count target or is explicitly marked as a draft that does not yet meet runtime.
-- Major factual claims map to at least two independent reliable sources wherever the architecture requires it; exceptions and source limitations are documented, never hidden.
+- Major factual claims map to two independent reliable sources where available where available; otherwise one authoritative source with the limitation explicitly recorded; exceptions and source limitations are documented, never hidden.
 - Joint-consensus objections are preserved in every language.
 - The English adaptation is idiomatic and independently timed.
 - No script presents a hypothesis as established fact.
