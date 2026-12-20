@@ -1,9 +1,10 @@
 # Evrenin İlk 450 Milyon Yılından Gelen Küçük Kırmızı Nokta
+**Editoryal karar:** 20 Aralık 2026 tarihinde proje sahibinin delegasyonu kapsamında editoryal yapı ve kaynak sınırları incelendi; seslendirme hazırlığına uygundur.  
 **Topic ID:** t4a109e  
 **Dil:** Türkçe  
 **Format:** 15–25 dakika uzun belgesel  
-**Sürüm:** Stage 5 araştırma taslağı — 12 Aralık 2026  
-**Anlatıcı:** Kadir Kayışçı  
+**Sürüm:** Stage 5 editoryal taslak — 20 Aralık 2026  
+**Anlatıcı:** Murat  
 **Not:** Köşeli parantezli mod ve kaynak işaretleri okunmayacak; görsel notları seslendirme metni değildir.
 
 ## 1. Açılış — Bir nokta, iki büyük soru [HOOK]
