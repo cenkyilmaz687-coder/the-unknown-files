@@ -2,7 +2,7 @@
   "topic_id": "t92b658",
   "language": "en",
   "source_type": "script_text_draft_not_final_subtitles",
-  "cue_count": 288,
+  "cue_count": 285,
   "timing_status": "unresolved",
   "cues": [
     {
@@ -2280,30 +2280,6 @@
     {
       "draft_id": "P047-S002-C02",
       "text": "human.",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P048-S001-C01",
-      "text": "- Kaharudin et al., Science (2026), PubMed abstract:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P049-S001-C01",
-      "text": "- Australian National University, 4 Dec 2026:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P050-S001-C01",
-      "text": "- Science News, 4 Dec 2026:",
       "start_sec": null,
       "end_sec": null,
       "timing_status": "unresolved_until_final_narration",
