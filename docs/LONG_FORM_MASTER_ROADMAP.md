@@ -49,7 +49,7 @@ A stage is complete only when its acceptance criteria are met. A plan, prompt, c
 | 8 | **PARTIAL — three verified explanatory images generated** | Wallaby, Hera/DART and CW-LRD-z10 16:9 stills are complete; all are illustrative, not authentic evidence. Exact-file commercial-use rights, remaining assets and shot coverage remain open. See `docs/STAGES_7_12_EXECUTION_REPORT_2026-12-20.md`. |
 | 9 | **BLOCKED — video generation unavailable** | Connected Free workspace exposes no video-generation model; documented preview binaries remain unverified and no new motion clip was generated. |
 | 10 | **BLOCKED — music/SFX generation unavailable** | Connected Free workspace exposes no music or sound-effect model. No new audio stems were generated; prior loop binaries remain unverified and final mix requires approved narration. |
-| 11 | **PARTIAL — six untimed drafts exist** | 792 Turkish + 841 English cues (1,633 total). Translation QA and final SRT timecodes remain; timecodes must follow each language's own final narration. |
+| 11 | **PARTIAL — six untimed drafts exist** | 769 Turkish + 820 English cues (1,589 total), regenerated without source lists or visual directions. Translation QA and final SRT timecodes remain; timecodes must follow each language's own final narration. |
 | 12 | **PREPARATION ONLY** | FFmpeg renderer and manifest tooling exist, but real TR/EN timelines require narration, approved visuals/motion and sound stems. No final long-form master has been rendered. |
 | 13 | Not started | Full rendered-video technical validation awaits Stage 12. |
 | 14 | Not started | End-to-end editorial QC awaits rendered masters. |
@@ -102,3 +102,6 @@ The long-form renderer, audio mix helper, subtitle generator/validator, audio in
 ## 20 December 2026 — Stages 7–12 execution update
 
 The execution report `docs/STAGES_7_12_EXECUTION_REPORT_2026-12-20.md` records the verified Runway availability check, exact task/asset IDs for three newly generated illustrative stills, ambiguous voice-profile search results, and all remaining gates. The connected Free workspace currently exposes no speech, video-generation, music or sound-effect models. No paid operation or voice substitution was initiated. Do not mark Stages 7–12 complete on the basis of these partial deliverables.
+
+
+**Additional execution note (20 Dec 2026):** Six more 16:9 conceptual illustrations were generated, bringing the verified still-image total to nine. All nine are entered in the topic-level rights registers as `unverified` pending exact file paths and commercial-use terms. Six subtitle drafts were regenerated after correcting source-list/visual-cue leakage; total 1,589 cues, all still untimed and awaiting translation review. See `docs/STAGES_7_12_EXECUTION_REPORT_2026-12-20.md`.
