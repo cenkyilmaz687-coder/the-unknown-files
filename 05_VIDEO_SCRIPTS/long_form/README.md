@@ -23,14 +23,14 @@ Rights-register templates in `assets/rights_register.json` and `audio/audio_righ
 | Stage | Verified deliverable | Remaining gate |
 |---:|---|---|
 | 1–2 | Project foundation and bilingual long-form architecture | Routine maintenance and security review |
-| 3–4 | Murat (TR), Spencer (EN) selected; bilingual voice-direction standards | Exact provider IDs, commercial-use entitlement and later narration QC |
-| 5–6 | Three bilingual research packages and six scripts; delegated editorial structure review passed 20 Dec 2026 | Source limitations are documented; voice-generation access/rights and full narration remain separate gates |
-| 7 | Existing voice prototype intake record | HOLD; voice MP3s are excluded from this execution; direct listening QC, exact voice IDs and commercial rights remain |
-| 8 | 42 original 1920×1080 explanatory graphics (14 per topic) | Exact-file rights, authentic primary-source visuals where needed and owner review |
-| 9 | Three silent 28-second H.264 motion previews | Full scene-specific motion, language-specific timing and final transitions |
-| 10 | Three 60-second score loops and three 60-second ambience loops | SFX, exact-file rights, owner listening and final mix; no audio files modified in this execution |
-| 11 | Six untimed TR/EN subtitle drafts; 1,633 cues | Translation review and final narration timing |
-| 12–20 | Assembly, render, QC, publishing and archive | Outside current execution scope |
+| 3–4 | **FINAL narrator decision: Murat (TR), Spencer (EN); voice-direction standards complete** | Exact provider IDs, commercial-use entitlement and later narration QC are technical gates only; narrator choice is locked |
+| 5–6 | **Complete:** three research packages under the agreed source rule; six scripts passed delegated editorial review on 20 Dec 2026 | Source limitations are documented; voice-generation access/rights and full narration remain separate gates |
+| 7 | Existing merged audition samples and technical intake report | HOLD only for actual provider access/rights, direct audio-to-script listening QC and complete narration; do not substitute Murat or Spencer |
+| 8 | Repository records 42 explanatory graphics in a separate media pack, but the binary pack is not present in the accessible repo/project files | Exact image files, per-file rights evidence and authentic primary-source visuals where required must be accessible before final shot assembly |
+| 9 | Three silent 28-second motion previews are recorded in project documentation; preview binaries are not currently accessible here | Full scene-specific motion, language-specific timing and final transitions require source images and the actual preview/media files |
+| 10 | Three score loops and three ambience loops are recorded in project documentation; audio binaries are not currently accessible here | SFX, exact-file rights and final mix require accessible audio stems and the approved narration tracks |
+| 11 | Six untimed TR/EN subtitle drafts; 1,633 cues; draft structure verified | Complete language QA can proceed now; final SRT timecodes must be generated from each language's own final narration |
+| 12 | FFmpeg renderer and manifest tooling exist | Actual TR/EN timelines require the narration, visual and sound files; no final video is claimed |
 
 ## Media pack
 
@@ -69,6 +69,6 @@ All six drafts deliberately keep start/end times null and mark translation revie
 - `subtitles.py` — timed SRT creation and validation for when final narration exists.
 - `render.py` and related render components are later-stage tooling; their existence does not authorize work on Stages 12–20.
 
-## Execution boundary
+## Delegated execution boundary
 
-This cleanup is limited to Stages 1–11. Stage 7 voice MP3s are not modified, regenerated, replaced, reviewed or committed. No Stage 12–20 work, final render or automatic publishing is included.
+Routine editorial preparation, visual planning, subtitle QA and timeline preparation are delegated; do not request repeated owner approvals. Keep Murat (TR) and Spencer (EN) as fixed narrators. Do not fabricate missing binaries, voice IDs, licences or timecodes. No paid service or voice substitution without explicit authorization. Final public release remains subject to the owner's explicit approval.
