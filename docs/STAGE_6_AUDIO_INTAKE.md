@@ -3,18 +3,18 @@
 **Project:** THE UNKNOWN FILES  
 **Pilot topic:** Wallaby (`t92b658`)  
 **Updated:** 2026-12-14  
-**Status:** Both original MP3 attachments have now been received and passed technical file-integrity inspection. The owner's message identifies these as the project's chosen Turkish and English voice samples. Full narration remains blocked pending the unresolved editorial checks and commercial-use entitlement check.
+**Status:** The owner selected Murat (TR) and Spencer (EN). The current merged audition files are reference samples, not full narration. Their latest Auphonic report is available in the conversation history; the binary samples were not available for direct playback during the 20 Dec repository review. Full narration remains blocked pending exact voice IDs, rights/quota verification and complete-track QC.
 
 ## Owner-selected voices and received files
 
 | Language | Voice | Voice ID | Received file |
 |---|---|---|---|
-| Turkish | Kadir Kayışçı | `j82ax9yhzfYwq9lDvRWL` | `ElevenLabs_2026-12-12T09_30_31_Kadir Kayışçı - Deep, Mature and Soft_pvc_s50_sim75_v4.mp3` |
-| English | The Global Interpreter | `GxCDrXpL3fXbGD8904td` | `ElevenLabs_2026-12-12T09_51_18_mw_multilingual_The Global Interpreter_gen_s50_sim75_v4.mp3` |
+| Turkish | Murat | `j82ax9yhzfYwq9lDvRWL` | `ElevenLabs_2026-12-12T09_30_31_Murat - Deep, Mature and Soft_pvc_s50_sim75_v4.mp3` |
+| English | Spencer | `GxCDrXpL3fXbGD8904td` | `ElevenLabs_2026-12-12T09_51_18_mw_multilingual_Spencer_gen_s50_sim75_v4.mp3` |
 
-The filename is not proof of embedded voice identity, model or generation settings. Actual UI settings remain unknown unless supplied from the ElevenLabs generation screen.
+The filenames and report labels are not proof of embedded voice identity, provider profile ID, model or generation settings. Record these only from the actual provider profile/export details.
 
-## Technical intake — 2026-12-14
+## Previous technical intake — 2026-12-14 (legacy files; do not attribute these measurements to the new Murat/Spencer samples)
 
 | Check | Turkish | English |
 |---|---:|---:|
@@ -31,7 +31,7 @@ The filename is not proof of embedded voice identity, model or generation settin
 
 No decode failure or sample clipping was detected. The original files were not modified, normalized or re-encoded.
 
-## Editorial timing finding
+## Legacy editorial timing finding (applies only to the 14 Dec legacy files)
 
 The approved Wallaby prototype text in `production_briefs/t92b658/stage6_voice_prototype.md` contains 95 Turkish words and 116 English words.
 
@@ -40,7 +40,7 @@ The approved Wallaby prototype text in `production_briefs/t92b658/stage6_voice_p
 
 The audio-to-script comparison has not been machine-transcribed; exact wording, omissions, additions and pronunciation are therefore **not verified**. Voice identity cannot be proven from MP3 metadata alone.
 
-## Remaining gates
+## Current remaining gates
 
 - [x] Turkish and English MP3 files received.
 - [x] File size and SHA-256 recorded.
