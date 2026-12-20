@@ -66,6 +66,6 @@ For each file, record:
 
 ## E. Approval gate
 
-A technical or editorial PASS is not the owner's approval. After presenting the findings, record the delegated editorial decision separately from direct listening QC. The owner's delegation removes routine script-review requests, but it does not permit false claims about unheard audio or unverified commercial rights. Full-length narration remains blocked until both approvals are recorded.
+A technical or editorial PASS is not proof of direct listening QC or commercial rights. Record the delegated editorial decision separately from direct listening QC. The owner's delegation removes routine script-review requests; do not ask for another script approval. Full-length narration remains blocked until the actual merged samples are checked against their source text and voice rights/access are verified.
 
 Commercial-use rights, attribution requirements, plan quota and full-length generation access are separate checks and must be verified before full narration or publication. Stage 6 sample approval does not grant a commercial licence.
