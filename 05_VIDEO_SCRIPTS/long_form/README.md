@@ -23,9 +23,9 @@ Rights-register templates in `assets/rights_register.json` and `audio/audio_righ
 | Stage | Verified deliverable | Remaining gate |
 |---:|---|---|
 | 1–2 | Project foundation and bilingual long-form architecture | Routine maintenance and security review |
-| 3–4 | Selected voice references and bilingual voice-direction standards | Commercial-use entitlement and later narration review |
-| 5–6 | Three bilingual research/script packages | Two-source claim recheck and final editorial sign-off |
-| 7 | Existing voice prototype intake record | HOLD; voice MP3s are excluded from this execution; owner listening approval and commercial rights remain |
+| 3–4 | Murat (TR), Spencer (EN) selected; bilingual voice-direction standards | Exact provider IDs, commercial-use entitlement and later narration QC |
+| 5–6 | Three bilingual research packages and six scripts; delegated editorial structure review passed 20 Dec 2026 | Source limitations are documented; voice-generation access/rights and full narration remain separate gates |
+| 7 | Existing voice prototype intake record | HOLD; voice MP3s are excluded from this execution; direct listening QC, exact voice IDs and commercial rights remain |
 | 8 | 42 original 1920×1080 explanatory graphics (14 per topic) | Exact-file rights, authentic primary-source visuals where needed and owner review |
 | 9 | Three silent 28-second H.264 motion previews | Full scene-specific motion, language-specific timing and final transitions |
 | 10 | Three 60-second score loops and three 60-second ambience loops | SFX, exact-file rights, owner listening and final mix; no audio files modified in this execution |
