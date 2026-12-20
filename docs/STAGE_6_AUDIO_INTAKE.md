@@ -9,10 +9,10 @@
 
 | Language | Voice | Voice ID | Received file |
 |---|---|---|---|
-| Turkish | Murat | `j82ax9yhzfYwq9lDvRWL` | `ElevenLabs_2026-12-12T09_30_31_Murat - Deep, Mature and Soft_pvc_s50_sim75_v4.mp3` |
-| English | Spencer | `GxCDrXpL3fXbGD8904td` | `ElevenLabs_2026-12-12T09_51_18_mw_multilingual_Spencer_gen_s50_sim75_v4.mp3` |
+| Turkish | Murat | Not evidenced | Current merged audition sample; exact filename not verified here |
+| English | Spencer | Not evidenced | Current merged audition sample; exact filename not verified here |
 
-The filenames and report labels are not proof of embedded voice identity, provider profile ID, model or generation settings. Record these only from the actual provider profile/export details.
+The filenames and report labels are not proof of embedded voice identity, provider profile ID, model or generation settings. Exact Murat and Spencer IDs/settings are not recorded in this intake; record them only from the actual provider profile/export details.
 
 ## Previous technical intake — 2026-12-14 (legacy files; do not attribute these measurements to the new Murat/Spencer samples)
 
@@ -49,7 +49,7 @@ The audio-to-script comparison has not been machine-transcribed; exact wording, 
 - [ ] Exact script fidelity and word-by-word comparison.
 - [ ] Human listening review for pronunciation, pacing, tone and artefacts.
 - [ ] Turkish prototype corrected if the 28-second duration reflects the full approved text.
-- [ ] Final owner approval of each prototype after the review findings.
+- [ ] Direct script-fidelity and listening QC of each merged audition sample (delegated; do not request another script approval).
 - [ ] ElevenLabs commercial-use rights, attribution conditions, quota and full-length export capability verified.
 
 **Current decision:** retain both files as the chosen voice-reference samples. Do not mark the Stage 6 production gate complete and do not generate full-length narration until the remaining gates are resolved.
