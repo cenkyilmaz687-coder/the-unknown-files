@@ -23,7 +23,7 @@ No further routine script approval is required from the owner. This delegated ed
 
 The owner previously explained that the provider interface did not permit each voice segment to be submitted separately, so the current Murat/Spencer samples may combine three or four recordings. Treat them as audition/reference samples, not full episode narration.
 
-The Auphonic report in the conversation history can support technical observations about the processed file, but it does not by itself prove exact word-for-word script fidelity, pronunciation throughout, natural pacing across the full script, or commercial-use rights.
+The latest Auphonic report for “Murat TR birlesik” records 3:46.344, MP3 mono 24 kHz/160 kbps, -20.63 LUFS, LRA 3.83 LU, max short-term -18.45 LUFS, max momentary -14.28 LUFS and -1.00 dBTP. Processing options were disabled and -16 LUFS normalization was not applied. Earlier comparison notes describe Murat as more level-consistent and Spencer as having more level variation/long silences; exact file/version mapping remains provisional. These reports do not prove script fidelity, pronunciation, naturalness, or commercial-use rights.
 
 The current binary samples were not directly available for playback during this repository review. Do not claim a listening review was completed in this execution.
 
