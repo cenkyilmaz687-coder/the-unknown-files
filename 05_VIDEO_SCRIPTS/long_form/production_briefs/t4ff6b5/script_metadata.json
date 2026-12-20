@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "topic_id": "t4ff6b5",
   "stage": 5,
-  "status": "draft_ready_for_stage_6_voice_prototype",
+  "status": "delegated_editorial_review_passed_ready_for_narration_preparation",
   "target_duration_minutes": [
     15,
     25
@@ -39,12 +39,12 @@
   },
   "voices": {
     "tr": {
-      "name": "Kadir Kayışçı",
-      "voice_id": "j82ax9yhzfYwq9lDvRWL"
+      "name": "Murat",
+      "voice_id": null
     },
     "en": {
-      "name": "The Global Interpreter",
-      "voice_id": "GxCDrXpL3fXbGD8904td"
+      "name": "Spencer",
+      "voice_id": null
     }
   },
   "script_files": {
@@ -67,10 +67,10 @@
     "H11"
   ],
   "gates": {
-    "owner_script_approval": "not_requested_in_stage_5",
-    "stage_6_short_voice_prototype": "required",
-    "full_narration": "blocked_until_owner_approves_stage_6_prototype",
+    "owner_script_approval": "delegated_editorial_review_passed_2026-12-20",
+    "stage_6_short_voice_prototype": "merged audition samples exist; direct script-fidelity/listening QC and rights verification remain",
+    "full_narration": "blocked_until_voice_ids_rights_and_free_generation_access_verified",
     "commercial_voice_rights": "must_be_checked_before_production",
-    "api_generation": "elevenlabs_free_plan_library_voice_api_restriction_recorded"
+    "api_generation": "previous Free-plan restriction applies to legacy voices only; verify Murat and Spencer actual generation route"
   }
 }
