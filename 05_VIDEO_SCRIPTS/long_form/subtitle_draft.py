@@ -12,14 +12,21 @@ def extract_narration(markdown):
     in_sources = False
     for raw in markdown.splitlines():
         line = raw.strip()
-        if not line or line.startswith("#") or line.startswith("|") or re.match(r"^\*\*[^*]+:\*\*", line):
+        if not line:
+            continue
+        if re.match(r"^#{1,6}\\s*(source markers?|sources?|references?|bibliography|kaynak işaretleri|kaynaklar|kaynakça)\\s*$", line, re.IGNORECASE):
+            in_sources = True
+            continue
+        if in_sources or line.startswith("#") or line.startswith("|") or re.match(r"^\\*\\*[^*]+:\\*\\*", line):
+            continue
+        if re.match(r"^\\[\\s*VISUAL\\s+CUE\\s*:", line, re.IGNORECASE):
             continue
         line = NON_SPOKEN.sub(" ", line)
         line = URL.sub(" ", line)
-        line = re.sub(r"\s+", " ", line).strip()
+        line = re.sub(r"\\s+", " ", line).strip()
         if line:
             paragraphs.append(line)
-    return "\n\n".join(paragraphs)
+    return "\\n\\n".join(paragraphs)
 
 def split_long_sentence(sentence, max_chars=82):
     chunks, current = [], ""
