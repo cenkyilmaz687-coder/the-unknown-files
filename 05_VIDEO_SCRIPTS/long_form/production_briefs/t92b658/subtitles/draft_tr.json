@@ -2,7 +2,7 @@
   "topic_id": "t92b658",
   "language": "tr",
   "source_type": "script_text_draft_not_final_subtitles",
-  "cue_count": 264,
+  "cue_count": 259,
   "timing_status": "unresolved",
   "cues": [
     {
@@ -2072,46 +2072,6 @@
     {
       "draft_id": "P037-S002-C02",
       "text": "yanında başka canlıların da yolculuk etmiş olabileceğini görüyoruz.",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P038-S001-C01",
-      "text": "- Kaharudin et al., Science (2026), PubMed abstract:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P039-S001-C01",
-      "text": "- Australian National University, 4 Dec 2026:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P040-S001-C01",
-      "text": "- Science News, 4 Dec 2026:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P041-S001-C01",
-      "text": "- Science News report of alternative sea-level interpretation: same article, see",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P041-S001-C02",
-      "text": "research evidence ledger.",
       "start_sec": null,
       "end_sec": null,
       "timing_status": "unresolved_until_final_narration",
