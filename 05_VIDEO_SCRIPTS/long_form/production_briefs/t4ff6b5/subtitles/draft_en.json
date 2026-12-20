@@ -2,7 +2,7 @@
   "topic_id": "t4ff6b5",
   "language": "en",
   "source_type": "script_text_draft_not_final_subtitles",
-  "cue_count": 291,
+  "cue_count": 280,
   "timing_status": "unresolved",
   "cues": [
     {
@@ -2240,94 +2240,6 @@
     {
       "draft_id": "P047-S002-C02",
       "text": "for the first time, how to deliberately change the motion of another world.",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P048-S001-C01",
-      "text": "- ESA, 25 Nov 2026:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P049-S001-C01",
-      "text": "- NASA DART mission:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P050-S001-C01",
-      "text": "- Nature, 2023:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P051-S001-C01",
-      "text": "- NASA technical summary:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P052-S001-C01",
-      "text": "- JAXA Hera-Japan:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P053-S001-C01",
-      "text": "- Reuters, 25 Nov 2026:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P054-S001-C01",
-      "text": "- ESA image release: same as",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P055-S001-C01",
-      "text": "- ESA image analysis: same as",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P056-S001-C01",
-      "text": "- JAXA instrument description: same as",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P057-S001-C01",
-      "text": "- JAXA operations plan:",
-      "start_sec": null,
-      "end_sec": null,
-      "timing_status": "unresolved_until_final_narration",
-      "translation_review": "required"
-    },
-    {
-      "draft_id": "P058-S001-C01",
-      "text": "- NASA and Reuters context: and",
       "start_sec": null,
       "end_sec": null,
       "timing_status": "unresolved_until_final_narration",
