@@ -18,7 +18,7 @@ A stage is complete only when its acceptance criteria are met. A plan, prompt, c
 | 2 | Long-form architecture | Define output specifications, topic package, bilingual timeline, separate stems, assets, subtitles, render manifests, QC and approval gates. | Architecture and folder contracts documented. |
 | 3 | Voice selection | Audition and select Turkish and English voices; record IDs and constraints. | Owner-approved voice identity for each language. |
 | 4 | Voice direction and narration standard | Define tone, pace, pauses, emphasis, pronunciation, chunking and continuity per language. | Voice direction standards and pronunciation guides ready. |
-| 5 | Topic research and evidence | Score topic candidates; verify material claims with at least two independent reliable sources; distinguish fact, interpretation and unresolved theory. | Topic approved; evidence ledger and factual guardrails complete. |
+| 5 | Topic research and evidence | Score topic candidates; prefer two independent reliable sources for material claims; when a second genuinely independent source is unavailable, use one authoritative, directly relevant and verifiable source with the limitation explicitly recorded; distinguish fact, interpretation and unresolved theory. | Topic approved; evidence ledger records source quality and independence; single-source claims are narrowly attributed and uncertainty is explicit; unsupported claims are removed. |
 | 6 | Script and editorial package | Write and review full TR/EN scripts, hook, chapter structure, transitions, conclusion, metadata and prototype excerpts. | Both language scripts fact-checked and editorially approved; target runtime plausible. |
 | 7 | Voice prototype and full narration | Intake existing prototypes; check file integrity, technical metadata, script fidelity, pronunciation, pace, naturalness and voice match; obtain owner approval; verify commercial rights, quota and full-length access; generate full language-specific narration. | TR and EN prototype approvals recorded; full narration files pass QC; separate voice stems stored safely. |
 | 8 | Visual storyboarding and asset acquisition | Create scene/shot plans, prompts and continuity rules; acquire or create visuals; verify each exact file's source, licence, commercial use, modification and attribution; disclose AI reconstructions. | Every planned shot has a usable asset or approved graphic treatment and exact-file rights record. |
@@ -41,11 +41,11 @@ A stage is complete only when its acceptance criteria are met. A plan, prompt, c
 |---:|---|---|
 | 1 | Complete | Technical baseline and separation from Shorts established. |
 | 2 | Complete | Long-form architecture and delivery contract documented. |
-| 3 | Selection recorded | Kadir Kayışçı (TR) and The Global Interpreter (EN) are the selected references; commercial-use entitlement, attribution, quota and full-length access remain unverified. |
+| 3 | Selection recorded | Murat (TR) and Spencer (EN) are the owner's selected voices; earlier Kadir Kayışçı / The Global Interpreter references are superseded. Exact provider IDs, commercial-use entitlement, attribution, quota and full-length access remain unverified. |
 | 4 | Complete as standard | Language-specific voice direction and pronunciation standards documented; application requires later narration review. |
-| 5 | Prepared for current three topics | Wallaby, Hera/DART and CW-LRD-z10 Little Red Dot research packages and evidence ledgers prepared; recheck two independent sources per material claim before release. |
-| 6 | Prepared for current scripts | TR/EN long-form scripts, metadata, pronunciation guides and prototype excerpts prepared; final editorial sign-off remains. |
-| 7 | **HOLD — owner approval and rights** | Existing voice prototype MP3s are outside this execution and must not be modified, regenerated, replaced, reviewed or committed. Owner listening approval, commercial-use evidence and full-length generation access remain open. |
+| 5 | Prepared for current three topics | Wallaby, Hera/DART and CW-LRD-z10 Little Red Dot research packages and evidence ledgers prepared; prefer two independent reliable sources per material claim; if a second independent source cannot be found, use one authoritative source with a recorded limitation and cautious attribution. Remove claims that one source cannot adequately support. |
+| 6 | Prepared for current scripts | TR/EN long-form scripts, metadata, pronunciation guides and prototype excerpts prepared; the owner has not yet been presented with a clear Stage 6 approval package, so editorial approval remains pending. |
+| 7 | **HOLD — owner approval and rights** | Murat (TR) and Spencer (EN) are selected. The recent merged audition samples are reference material, not full episode narration. Technical/listening review, exact voice IDs, commercial-use evidence, free quota/full-length access and complete narration remain open. Do not modify original samples without explicit instruction. |
 | 8 | 42 explanatory graphics created | 14 original 1920×1080 schematics per topic are recorded in the separate media pack. Exact-file rights, authentic primary-source visuals where needed and owner review remain open. |
 | 9 | Three motion previews created | Three silent 28-second H.264 previews exist; full scene-specific animation, language-specific timing and final transitions remain open. |
 | 10 | Six original source loops created | Three 60-second score loops and three 60-second ambience loops exist. SFX, exact-file rights, owner listening and final mix remain open; no audio file is modified in this execution. |
@@ -74,12 +74,12 @@ Stage 7 voice prototype MP3s are an owner-only gate and are explicitly excluded 
 
 ## Remaining gates inside Stages 1–11 (excluding audio files)
 
-1. Confirm the selected voice services' current commercial-use terms, attribution, quota and full-length access; no audio files are to be opened, reviewed, regenerated, replaced or committed in this cleanup.
+1. Record Murat (TR) and Spencer (EN) as the selected voices. Verify exact provider IDs, current commercial-use terms, attribution, quota and full-length access before generating full narration. Original audition samples remain unchanged unless the owner authorizes edits.
 2. Complete exact-file provenance and rights evidence for every visual asset; obtain owner review and source imagery where a schematic is not sufficient.
 3. Expand the three motion previews into complete scene-specific visual sequences; previews alone do not pass Stage 9.
 4. Complete non-audio sound-design documentation and rights records without modifying or evaluating audio binaries. Final sound mixing remains outside this audio-file-excluded cleanup.
 5. Review all six subtitle drafts for translation, names and numbers. Timecodes remain blocked until approved narration is available; do not fabricate timings.
-6. Complete final editorial review of all six scripts and recheck two independent reliable sources for every material claim.
+6. Present all six scripts to the owner in a clear review package and obtain explicit editorial approval. Prefer two independent reliable sources per material claim; where unavailable, use one authoritative source with a documented limitation and cautious attribution.
 
 These are genuine owner/external production gates, not code defects. No documentation edit can honestly mark them complete.
 
