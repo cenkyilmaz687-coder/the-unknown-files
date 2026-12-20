@@ -76,3 +76,10 @@ Routine editorial preparation, visual planning, subtitle QA and timeline prepara
 ## 20 Dec 2026 execution update
 
 Three new Runway-generated 16:9 explanatory images have been verified (Wallaby, Hera/DART, CW-LRD-z10). They are illustrative reconstructions, not authentic evidence. See `docs/STAGES_7_12_EXECUTION_REPORT_2026-12-20.md` for exact task/asset IDs, URLs and the current Stage 7–12 gates. The connected Free workspace exposes no speech, video, music or sound-effect generation models; no voice substitution or paid generation was used. Stages 7–12 remain partial/blocked as recorded in the report.
+
+
+## 20 December 2026 — Continued execution
+
+- Nine generated 16:9 still illustrations now exist across the three topics; see topic-level rights registers and `docs/STAGES_7_12_EXECUTION_REPORT_2026-12-20.md`.
+- Subtitle extraction now excludes bibliography/source sections and non-spoken visual-cue directions. Six drafts regenerated: 769 TR + 820 EN = 1,589 untimed cues. Translation QA and audio-based timing remain outstanding.
+- Rights status for all generated stills remains `unverified`; no publication clearance is implied.
