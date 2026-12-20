@@ -45,12 +45,12 @@ A stage is complete only when its acceptance criteria are met. A plan, prompt, c
 | 4 | Complete as standard | Language-specific voice direction and pronunciation standards documented; application requires later narration review. |
 | 5 | **COMPLETE — with recorded source limitation** | The three approved topic research packages and evidence ledgers are complete under the agreed rule: two independent sources where available; otherwise one authoritative, directly relevant, verifiable source with the limitation recorded and cautious attribution. Unsupported claims were narrowed or removed. |
 | 6 | **Delegated editorial review complete** | All six TR/EN scripts and three evidence ledgers passed delegated editorial structure review on 20 Dec 2026; source limitations and runtime cautions are recorded. No further routine script approval is requested from the owner. |
-| 7 | **HOLD — generation access and rights** | Murat (TR) and Spencer (EN) are selected. The six scripts are cleared for narration preparation. Merged samples are not full episode narration. Exact voice IDs/settings, direct audio-to-script listening QC, commercial-use evidence, free quota/full-length access and complete narration remain open. |
-| 8 | 42 explanatory graphics are documented in the separate media-pack inventory; the binary pack is not present in the accessible repository or current Project/Library files | Exact image files, per-file rights evidence and authentic primary-source visuals where required are unavailable for final shot assembly. No binary asset is claimed as delivered in this workspace. |
-| 9 | Three silent 28-second previews are documented, but preview binaries are not accessible in the current workspace | Full scene-specific animation and final transitions require source images and the actual preview/media files. |
-| 10 | Three score loops and three ambience loops are documented, but audio binaries are not accessible in the current workspace | SFX, exact-file rights and final mix require accessible stems and the approved narration tracks. |
-| 11 | Six untimed TR/EN subtitle drafts; 1,633 cues; JSON structure and cue fields checked | Translation/language QA remains to be completed; final SRT timing is blocked until each language's actual narration is available. |
-| 12 | Code complete; real production pending | Separate FFmpeg renderer, manifest gates and manual render workflow exist. No real long-form master has been rendered. |
+| 7 | **BLOCKED — exact profiles, rights and generation access** | Murat (TR) and Spencer (EN) remain fixed. Voice search returned multiple possible matches, none proven to be the auditioned profiles. Connected Free workspace exposes no speech model. No substitute or paid generation was used; full narration and listening QC remain open. |
+| 8 | **PARTIAL — three verified explanatory images generated** | Wallaby, Hera/DART and CW-LRD-z10 16:9 stills are complete; all are illustrative, not authentic evidence. Exact-file commercial-use rights, remaining assets and shot coverage remain open. See `docs/STAGES_7_12_EXECUTION_REPORT_2026-12-20.md`. |
+| 9 | **BLOCKED — video generation unavailable** | Connected Free workspace exposes no video-generation model; documented preview binaries remain unverified and no new motion clip was generated. |
+| 10 | **BLOCKED — music/SFX generation unavailable** | Connected Free workspace exposes no music or sound-effect model. No new audio stems were generated; prior loop binaries remain unverified and final mix requires approved narration. |
+| 11 | **PARTIAL — six untimed drafts exist** | 792 Turkish + 841 English cues (1,633 total). Translation QA and final SRT timecodes remain; timecodes must follow each language's own final narration. |
+| 12 | **PREPARATION ONLY** | FFmpeg renderer and manifest tooling exist, but real TR/EN timelines require narration, approved visuals/motion and sound stems. No final long-form master has been rendered. |
 | 13 | Not started | Full rendered-video technical validation awaits Stage 12. |
 | 14 | Not started | End-to-end editorial QC awaits rendered masters. |
 | 15 | Not started | Final exact-file rights audit awaits acquired assets and full narration. |
@@ -97,3 +97,8 @@ The long-form renderer, audio mix helper, subtitle generator/validator, audio in
 - Keep TR and EN narration/subtitle timings independent.
 - Keep media binaries out of Git unless a specific storage decision is approved.
 - Keep the Shorts pipeline untouched.
+
+
+## 20 December 2026 — Stages 7–12 execution update
+
+The execution report `docs/STAGES_7_12_EXECUTION_REPORT_2026-12-20.md` records the verified Runway availability check, exact task/asset IDs for three newly generated illustrative stills, ambiguous voice-profile search results, and all remaining gates. The connected Free workspace currently exposes no speech, video-generation, music or sound-effect models. No paid operation or voice substitution was initiated. Do not mark Stages 7–12 complete on the basis of these partial deliverables.
