@@ -1,7 +1,94 @@
 {
   "topic_id": "t4ff6b5",
-  "status": "template_only_no_assets_cleared",
-  "assets": [],
+  "status": "assets_recorded_rights_unverified",
+  "assets": [
+    {
+      "asset_id": "80ba946b-4762-4285-9db7-c3a0628102df",
+      "scene_ids": [
+        "HER-S001",
+        "HER-S002"
+      ],
+      "asset_type": "AI-generated still illustration",
+      "exact_local_path": null,
+      "source_page_url": null,
+      "direct_asset_url": "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/c7bbed26-3852-4056-bfc1-1a00b89ba101/338ae508-df2f-41f8-b948-e1c3cc070143/Cinematic_science_documentary_visualization__16_9__Accurate_.png",
+      "creator_or_rightsholder": "Generated through the user's connected Runway workspace; underlying model/provider terms still require verification",
+      "asset_title": "Didymos and Dimorphos conceptual system visualization",
+      "license_name_and_version": "Not yet verified",
+      "license_evidence": "No asset-specific commercial-use license evidence captured; do not treat as cleared.",
+      "access_date": "2026-12-20",
+      "commercial_use_allowed": null,
+      "modification_allowed": null,
+      "attribution_text": "AI-generated illustrative reconstruction; not authentic mission/archaeological/telescope evidence.",
+      "restrictions": [
+        "Do not present as authentic documentary evidence or original scientific data.",
+        "Verify provider terms for commercial YouTube use before publication.",
+        "Download exact file and record local path before rendering."
+      ],
+      "authenticity_class": "AI-generated conceptual illustration",
+      "ai_generated": true,
+      "on_screen_credit": "AI-generated illustration",
+      "end_credit": "AI-generated illustration created for THE UNKNOWN FILES",
+      "review_status": "unverified"
+    },
+    {
+      "asset_id": "a3d9bfbb-782f-499f-b906-ccfba4b4e217",
+      "scene_ids": [
+        "HER-S006",
+        "HER-S008"
+      ],
+      "asset_type": "AI-generated still illustration",
+      "exact_local_path": null,
+      "source_page_url": null,
+      "direct_asset_url": "https://dnznrvs05pmza.cloudfront.net/gemini/gemini-nano-banana-2.1/images/5059ab9c-e5d5-4df6-a749-0db4eadfa9db/fc85053a-1b7e-44f1-9f8f-1a0e230b478c/A_clean_cinematic_scientific_explainer_illustration_of_aster.png",
+      "creator_or_rightsholder": "Generated through the user's connected Runway workspace; underlying model/provider terms still require verification",
+      "asset_title": "Kinetic impact momentum-transfer conceptual diagram",
+      "license_name_and_version": "Not yet verified",
+      "license_evidence": "No asset-specific commercial-use license evidence captured; do not treat as cleared.",
+      "access_date": "2026-12-20",
+      "commercial_use_allowed": null,
+      "modification_allowed": null,
+      "attribution_text": "AI-generated illustrative reconstruction; not authentic mission/archaeological/telescope evidence.",
+      "restrictions": [
+        "Do not present as authentic documentary evidence or original scientific data.",
+        "Verify provider terms for commercial YouTube use before publication.",
+        "Download exact file and record local path before rendering."
+      ],
+      "authenticity_class": "AI-generated conceptual illustration",
+      "ai_generated": true,
+      "on_screen_credit": "AI-generated illustration",
+      "end_credit": "AI-generated illustration created for THE UNKNOWN FILES",
+      "review_status": "unverified"
+    },
+    {
+      "asset_id": "d1f99f69-4433-4656-9fa1-8541e2c3e1a0",
+      "scene_ids": [
+        "HER-S009"
+      ],
+      "asset_type": "AI-generated still illustration",
+      "exact_local_path": null,
+      "source_page_url": null,
+      "direct_asset_url": "https://dnznrvs05pmza.cloudfront.net/gemini/gemini-nano-banana-2.1/images/9f24f65f-daf0-42da-aa8b-74c46df86615/1c6872c3-d321-413a-9cbb-8c469bff8056/A_minimalist_dark_scientific_documentary_evidence_board_back.png",
+      "creator_or_rightsholder": "Generated through the user's connected Runway workspace; underlying model/provider terms still require verification",
+      "asset_title": "Blank evidence-status board background",
+      "license_name_and_version": "Not yet verified",
+      "license_evidence": "No asset-specific commercial-use license evidence captured; do not treat as cleared.",
+      "access_date": "2026-12-20",
+      "commercial_use_allowed": null,
+      "modification_allowed": null,
+      "attribution_text": "AI-generated illustrative reconstruction; not authentic mission/archaeological/telescope evidence.",
+      "restrictions": [
+        "Do not present as authentic documentary evidence or original scientific data.",
+        "Verify provider terms for commercial YouTube use before publication.",
+        "Download exact file and record local path before rendering."
+      ],
+      "authenticity_class": "AI-generated conceptual illustration",
+      "ai_generated": true,
+      "on_screen_credit": "AI-generated illustration",
+      "end_credit": "AI-generated illustration created for THE UNKNOWN FILES",
+      "review_status": "unverified"
+    }
+  ],
   "required_fields": [
     "asset_id",
     "scene_ids",
@@ -30,5 +117,5 @@
     "restricted",
     "rejected"
   ],
-  "rule": "No asset is cleared until its exact source, applicable license and attribution have been checked."
+  "rule": "These assets are recorded for provenance only. No asset is cleared until exact file, provider commercial-use terms, modification rights and required attribution have been checked."
 }
