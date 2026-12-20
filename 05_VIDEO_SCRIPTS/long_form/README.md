@@ -25,12 +25,12 @@ Rights-register templates in `assets/rights_register.json` and `audio/audio_righ
 | 1–2 | Project foundation and bilingual long-form architecture | Routine maintenance and security review |
 | 3–4 | **FINAL narrator decision: Murat (TR), Spencer (EN); voice-direction standards complete** | Exact provider IDs, commercial-use entitlement and later narration QC are technical gates only; narrator choice is locked |
 | 5–6 | **Complete:** three research packages under the agreed source rule; six scripts passed delegated editorial review on 20 Dec 2026 | Source limitations are documented; voice-generation access/rights and full narration remain separate gates |
-| 7 | Existing merged audition samples and technical intake report | HOLD only for actual provider access/rights, direct audio-to-script listening QC and complete narration; do not substitute Murat or Spencer |
-| 8 | Repository records 42 explanatory graphics in a separate media pack, but the binary pack is not present in the accessible repo/project files | Exact image files, per-file rights evidence and authentic primary-source visuals where required must be accessible before final shot assembly |
-| 9 | Three silent 28-second motion previews are recorded in project documentation; preview binaries are not currently accessible here | Full scene-specific motion, language-specific timing and final transitions require source images and the actual preview/media files |
-| 10 | Three score loops and three ambience loops are recorded in project documentation; audio binaries are not currently accessible here | SFX, exact-file rights and final mix require accessible audio stems and the approved narration tracks |
-| 11 | Six untimed TR/EN subtitle drafts; 1,633 cues; draft structure verified | Complete language QA can proceed now; final SRT timecodes must be generated from each language's own final narration |
-| 12 | FFmpeg renderer and manifest tooling exist | Actual TR/EN timelines require the narration, visual and sound files; no final video is claimed |
+| 7 | Existing merged audition samples and technical intake report | HOLD: exact Murat/Spencer profile IDs and rights are not proven; current connected Free workspace has no speech model; no substitute voice used |
+| 8 | PARTIAL: three new Runway 16:9 explanatory images are verified; the older 42-image media pack binaries are not accessible | See `docs/STAGES_7_12_EXECUTION_REPORT_2026-12-20.md`; exact-file commercial rights and remaining shot assets still need verification |
+| 9 | BLOCKED: no video-generation model is available in the connected Free workspace; prior preview binaries remain unverified | Video access or an approved alternative is required; no motion clips were generated in this execution |
+| 10 | BLOCKED: no music or sound-effect model is available in the connected Free workspace; prior loop binaries remain unverified | Audio generation access, exact-file rights and approved narration are required for final mix |
+| 11 | PARTIAL: six untimed drafts (792 TR + 841 EN = 1,633 cues) | Translation QA and final SRT timing remain; timecodes require each language's own final narration |
+| 12 | PREPARATION ONLY: FFmpeg renderer and manifest tooling exist | Actual TR/EN timelines require narration, approved visuals/motion and sound files; no final video is claimed |
 
 ## Media pack
 
@@ -72,3 +72,7 @@ All six drafts deliberately keep start/end times null and mark translation revie
 ## Delegated execution boundary
 
 Routine editorial preparation, visual planning, subtitle QA and timeline preparation are delegated; do not request repeated owner approvals. Keep Murat (TR) and Spencer (EN) as fixed narrators. Do not fabricate missing binaries, voice IDs, licences or timecodes. No paid service or voice substitution without explicit authorization. Final public release remains subject to the owner's explicit approval.
+
+## 20 Dec 2026 execution update
+
+Three new Runway-generated 16:9 explanatory images have been verified (Wallaby, Hera/DART, CW-LRD-z10). They are illustrative reconstructions, not authentic evidence. See `docs/STAGES_7_12_EXECUTION_REPORT_2026-12-20.md` for exact task/asset IDs, URLs and the current Stage 7–12 gates. The connected Free workspace exposes no speech, video, music or sound-effect generation models; no voice substitution or paid generation was used. Stages 7–12 remain partial/blocked as recorded in the report.
