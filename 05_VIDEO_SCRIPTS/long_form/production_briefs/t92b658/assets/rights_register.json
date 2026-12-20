@@ -1,7 +1,94 @@
 {
   "topic_id": "t92b658",
-  "status": "template_only_no_assets_cleared",
-  "assets": [],
+  "status": "assets_recorded_rights_unverified",
+  "assets": [
+    {
+      "asset_id": "7e5f059d-4a26-4f7e-bfa5-7e3f6b5cc850",
+      "scene_ids": [
+        "WAL-S001",
+        "WAL-S004"
+      ],
+      "asset_type": "AI-generated still illustration",
+      "exact_local_path": null,
+      "source_page_url": null,
+      "direct_asset_url": "https://dnznrvs05pmza.cloudfront.net/gemini/nano_banana_puffin/images/6e463c18-d23d-4452-ba01-bede7a060356/2abc4420-2582-43e4-998c-344a9c4d6c29/Cinematic_documentary_establishing_frame__16_9__A_scientific.png",
+      "creator_or_rightsholder": "Generated through the user's connected Runway workspace; underlying model/provider terms still require verification",
+      "asset_title": "Fordata Island conceptual coastal landscape",
+      "license_name_and_version": "Not yet verified",
+      "license_evidence": "No asset-specific commercial-use license evidence captured; do not treat as cleared.",
+      "access_date": "2026-12-20",
+      "commercial_use_allowed": null,
+      "modification_allowed": null,
+      "attribution_text": "AI-generated illustrative reconstruction; not authentic mission/archaeological/telescope evidence.",
+      "restrictions": [
+        "Do not present as authentic documentary evidence or original scientific data.",
+        "Verify provider terms for commercial YouTube use before publication.",
+        "Download exact file and record local path before rendering."
+      ],
+      "authenticity_class": "AI-generated conceptual illustration",
+      "ai_generated": true,
+      "on_screen_credit": "AI-generated illustration",
+      "end_credit": "AI-generated illustration created for THE UNKNOWN FILES",
+      "review_status": "unverified"
+    },
+    {
+      "asset_id": "34a8d65c-866d-4fff-a2e6-62a39e0f5f54",
+      "scene_ids": [
+        "WAL-S009",
+        "WAL-S011"
+      ],
+      "asset_type": "AI-generated still illustration",
+      "exact_local_path": null,
+      "source_page_url": null,
+      "direct_asset_url": "https://dnznrvs05pmza.cloudfront.net/gemini/gemini-nano-banana-2.1/images/23d489cf-7e0b-4f36-8b41-26c36d7b8d25/7ca8bed5-2a6e-4616-b8f1-425f9d6b7176/A_restrained_cinematic_scientific_documentary_illustration_o.png",
+      "creator_or_rightsholder": "Generated through the user's connected Runway workspace; underlying model/provider terms still require verification",
+      "asset_title": "Open-water barrier conceptual illustration",
+      "license_name_and_version": "Not yet verified",
+      "license_evidence": "No asset-specific commercial-use license evidence captured; do not treat as cleared.",
+      "access_date": "2026-12-20",
+      "commercial_use_allowed": null,
+      "modification_allowed": null,
+      "attribution_text": "AI-generated illustrative reconstruction; not authentic mission/archaeological/telescope evidence.",
+      "restrictions": [
+        "Do not present as authentic documentary evidence or original scientific data.",
+        "Verify provider terms for commercial YouTube use before publication.",
+        "Download exact file and record local path before rendering."
+      ],
+      "authenticity_class": "AI-generated conceptual illustration",
+      "ai_generated": true,
+      "on_screen_credit": "AI-generated illustration",
+      "end_credit": "AI-generated illustration created for THE UNKNOWN FILES",
+      "review_status": "unverified"
+    },
+    {
+      "asset_id": "18216f8f-5cb6-4e79-9874-7d090aacb022",
+      "scene_ids": [
+        "WAL-S006"
+      ],
+      "asset_type": "AI-generated still illustration",
+      "exact_local_path": null,
+      "source_page_url": null,
+      "direct_asset_url": "https://dnznrvs05pmza.cloudfront.net/gemini/gemini-nano-banana-2.1/images/346189ef-3388-45f0-b7e4-b35ea6485d87/8e23dd15-7687-45d3-964f-e12491c0344f/A_scientifically_cautious_natural_history_illustration_on_a_.png",
+      "creator_or_rightsholder": "Generated through the user's connected Runway workspace; underlying model/provider terms still require verification",
+      "asset_title": "Generic wallaby and pademelon natural-history illustration",
+      "license_name_and_version": "Not yet verified",
+      "license_evidence": "No asset-specific commercial-use license evidence captured; do not treat as cleared.",
+      "access_date": "2026-12-20",
+      "commercial_use_allowed": null,
+      "modification_allowed": null,
+      "attribution_text": "AI-generated illustrative reconstruction; not authentic mission/archaeological/telescope evidence.",
+      "restrictions": [
+        "Do not present as authentic documentary evidence or original scientific data.",
+        "Verify provider terms for commercial YouTube use before publication.",
+        "Download exact file and record local path before rendering."
+      ],
+      "authenticity_class": "AI-generated conceptual illustration",
+      "ai_generated": true,
+      "on_screen_credit": "AI-generated illustration",
+      "end_credit": "AI-generated illustration created for THE UNKNOWN FILES",
+      "review_status": "unverified"
+    }
+  ],
   "required_fields": [
     "asset_id",
     "scene_ids",
@@ -30,5 +117,5 @@
     "restricted",
     "rejected"
   ],
-  "rule": "No asset is cleared until its exact source, applicable license and attribution have been checked."
+  "rule": "These assets are recorded for provenance only. No asset is cleared until exact file, provider commercial-use terms, modification rights and required attribution have been checked."
 }
