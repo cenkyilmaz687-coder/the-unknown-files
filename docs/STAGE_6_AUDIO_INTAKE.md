@@ -40,6 +40,24 @@ The approved Wallaby prototype text in `production_briefs/t92b658/stage6_voice_p
 
 The audio-to-script comparison has not been machine-transcribed; exact wording, omissions, additions and pronunciation are therefore **not verified**. Voice identity cannot be proven from MP3 metadata alone.
 
+## Latest Auphonic report — conversation record, 20 Dec 2026
+
+The report titled **“Murat TR birlesik”** records the following output:
+- Duration: **3:46.344**
+- Format: MP3, mono, 24 kHz, 160 kbps
+- Program loudness: **-20.63 LUFS**
+- Loudness range (LRA): **3.83 LU**
+- Maximum short-term loudness: **-18.45 LUFS**
+- Maximum momentary loudness: **-14.28 LUFS**
+- True peak: **-1.00 dBTP**
+- Leveler gain: **+2.63 dB**
+- Jingle: present
+- Processing options: reported as disabled; the output statistics were blank and **-16 LUFS normalization was not applied**.
+
+An earlier technical comparison recorded the Murat sample at approximately 3:24, -19.95 LUFS, -0.97 dBTP and 1.60 LU LRA; Spencer at approximately 3:46, -20.66 LUFS, -1.26 dBTP and 3.90 LU LRA. It described Murat as more level-consistent and Spencer as having more level variation/long silences. Because the report/file versions and labels are not all available as binary source files in this repository, treat these earlier values as provisional until matched to the exact files.
+
+**Interpretation:** the reports support a technical comparison, not a final mastering pass. The latest Murat report does not show that -16 LUFS normalization or the intended final processing was applied. The available reports do not certify pronunciation, naturalness, emotional delivery, exact script fidelity or the quality of transitions between concatenated segments. No direct listening review is claimed.
+
 ## Current remaining gates
 
 - [x] Turkish and English MP3 files received.
